@@ -1,0 +1,231 @@
+// ignore_for_file: prefer_const_constructors, prefer_const_literals_to_create_immutables
+
+import 'package:flutter/material.dart';
+import 'package:flutter_project_quiz_app/core/app_routes/app_routes.dart';
+import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
+import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
+import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
+import 'package:flutter_project_quiz_app/view/components/custom_button/custom_button.dart';
+import 'package:flutter_project_quiz_app/view/components/custom_from_card/custom_from_card.dart';
+import 'package:flutter_project_quiz_app/view/components/custom_loader/custom_loader.dart';
+import 'package:flutter_project_quiz_app/view/components/custom_netwrok_image/custom_network_image.dart';
+import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
+import 'package:flutter_project_quiz_app/view/screens/authentication/auth_controller/auth_controller.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+
+class CreateSingUpScreen extends StatelessWidget {
+  CreateSingUpScreen({super.key});
+  final AuthController authController = Get.find<AuthController>();
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SingleChildScrollView(
+        child: Form(
+          key: formKey,
+          child: Obx(() {
+            return Padding(
+              padding: const EdgeInsets.only(
+                  left: 20, right: 20, top: 80, bottom: 20),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Center(
+                    child: CustomText(
+                      textAlign: TextAlign.center,
+                      text: AppStrings.joinMedroyale,
+                      fontSize: 32,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.neutral,
+                    ),
+                  ),
+                  Center(
+                    child: CustomText(
+                      textAlign: TextAlign.center,
+                      text: AppStrings.createAccountTitle,
+                      fontSize: 32,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.primary,
+                      bottom: 20.h,
+                    ),
+                  ),
+
+                  ///================== Full Name ====================
+                  CustomFormCard(
+                    hintText: AppStrings.fullName,
+                    title: AppStrings.fullName,
+                    controller: authController.fullNameController.value,
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return AppStrings.fieldCantBeEmpty;
+                      }
+                      return null;
+                    },
+                  ),
+
+                  ///================== Country ====================
+                  CustomFormCard(
+                    prefixIcon: CustomNetworkImage(
+                      imageUrl: AppConstants.bdFlag,
+                      height: 20,
+                      width: 20,
+                      borderRadius: BorderRadius.circular(70),
+                    ),
+                    suffixIcon: Icon(
+                      Icons.keyboard_arrow_down_outlined,
+                      color: AppColors.neutral03,
+                      size: 25,
+                    ),
+                    hintText: AppStrings.countryname,
+                    title: AppStrings.country,
+                    controller: authController.countryController.value,
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return AppStrings.fieldCantBeEmpty;
+                      }
+                      return null;
+                    },
+                  ),
+
+                  ///================== University ====================
+                  CustomFormCard(
+                    hintText: AppStrings.universityName,
+                    title: AppStrings.university,
+                    controller: authController.universityController.value,
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return AppStrings.fieldCantBeEmpty;
+                      }
+                      return null;
+                    },
+                  ),
+
+                  ///================== profession ====================
+                  CustomFormCard(
+                    hintText: AppStrings.profession,
+                    title: AppStrings.profession,
+                    controller: authController.professionController.value,
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return AppStrings.fieldCantBeEmpty;
+                      }
+                      return null;
+                    },
+                  ),
+
+                  ///================== Email ====================
+                  CustomFormCard(
+                    hintText: AppStrings.hindEmail,
+                    title: AppStrings.email,
+                    controller: authController.emailController.value,
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return AppStrings.fieldCantBeEmpty;
+                      }
+                      return null;
+                    },
+                  ),
+
+                  ///================== Password ====================
+                  CustomFormCard(
+                    hintText: AppStrings.password,
+                    title: AppStrings.password,
+                    controller: authController.passwordController.value,
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return AppStrings.fieldCantBeEmpty;
+                      }
+                      return null;
+                    },
+                  ),
+
+                  ///================== Confirm Password ====================
+                  CustomFormCard(
+                    hintText: AppStrings.password,
+                    title: AppStrings.confirmPassword,
+                    controller: authController.passwordController.value,
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return AppStrings.fieldCantBeEmpty;
+                      }
+                      return null;
+                    },
+                  ),
+                  SizedBox(
+                    height: 10.h,
+                  ),
+
+                  ///================== Checkbox ====================
+                  Row(
+                    children: [
+                      CustomText(
+                        text: AppStrings.agreeWith,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w400,
+                        color: AppColors.neutral,
+                        right: 5.w,
+                      ),
+                      CustomText(
+                        text: AppStrings.termsAndConditions,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w400,
+                        color: AppColors.neutral03,
+                      ),
+                    ],
+                  ),
+                  SizedBox(
+                    height: 20.h,
+                  ),
+
+                  ///================== Sing Up Button ====================
+                  authController.signUpLoading.value
+                      ? CustomLoader()
+                      : CustomButton(
+                          onTap: () {
+                            if (formKey.currentState!.validate()) {
+                              authController.signUp();
+                            }
+                          },
+                          title: AppStrings.singUp,
+                          fillColor: AppColors.primary,
+                        ),
+                  SizedBox(
+                    height: 15.h,
+                  ),
+
+                  ///================== Already Have An Account ====================
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      CustomText(
+                        text: AppStrings.alreadyHaveAnAccount,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w400,
+                        color: AppColors.neutral,
+                        right: 5.w,
+                      ),
+                      GestureDetector(
+                        onTap: () {
+                          Get.toNamed(AppRoutes.loginScreen);
+                        },
+                        child: CustomText(
+                          text: AppStrings.singin,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.primary,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            );
+          }),
+        ),
+      ),
+    );
+  }
+}

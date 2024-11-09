@@ -1,0 +1,365 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_project_quiz_app/core/app_routes/app_routes.dart';
+import 'package:flutter_project_quiz_app/service/api_check.dart';
+import 'package:flutter_project_quiz_app/service/api_client.dart';
+import 'package:flutter_project_quiz_app/service/api_url.dart';
+import 'package:flutter_project_quiz_app/utils/ToastMsg/toast_message.dart';
+import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
+import 'package:flutter_project_quiz_app/view/screens/authentication/otp_verify/otp_verify_screen.dart';
+import 'package:get/get.dart';
+import 'package:google_sign_in/google_sign_in.dart';
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
+import 'package:http/http.dart' as http;
+
+import '../../../../model/country_model.dart';
+
+class AuthController extends GetxController {
+  final FirebaseAuth auth = FirebaseAuth.instance;
+  final GoogleSignIn googleSignIn = GoogleSignIn();
+
+//============================= Sign Up With Google ==============================
+  Future<void> signUpWithGoogle() async {
+    try {
+      final GoogleSignInAccount? googleSignInAccount =
+          await googleSignIn.signIn();
+
+      if (googleSignInAccount == null) {
+        debugPrint(
+            "==========================Null google sign in account===================================");
+        return;
+      }
+
+      final GoogleSignInAuthentication googleSignInAuthentication =
+          await googleSignInAccount.authentication;
+
+      final AuthCredential credential = GoogleAuthProvider.credential(
+          idToken: googleSignInAuthentication.idToken,
+          accessToken: googleSignInAuthentication.accessToken);
+
+      final UserCredential userCredential =
+          await auth.signInWithCredential(credential);
+
+      debugPrint(
+          "==========================User credential================================${userCredential.user?.displayName.toString()}");
+
+      debugPrint(
+          "==========================User credential================================${userCredential.user?.email.toString()}");
+    } catch (e) {
+      if (kDebugMode) {
+        print(
+            "==========================Error in google sign in==============================$e");
+      }
+    }
+  }
+
+  void signIn() async {
+    User? user = await signInWithApple();
+    if (user != null) {
+      print("Successfully signed in with Apple: ${user.uid}");
+    } else {
+      print("Apple sign-in failed.");
+    }
+  }
+
+  // Method to perform sign-in with Apple and Firebase
+  Future<User?> signInWithApple() async {
+    // Only available on iOS 13+ and macOS
+    if (Platform.isIOS || Platform.isMacOS) {
+      try {
+        // Request Apple credentials
+        final appleCredential = await SignInWithApple.getAppleIDCredential(
+          scopes: [
+            AppleIDAuthorizationScopes.email,
+            AppleIDAuthorizationScopes.fullName,
+          ],
+        );
+
+        // Create OAuth credential for Firebase
+        final oauthCredential = OAuthProvider("apple.com").credential(
+          idToken: appleCredential.identityToken,
+          accessToken: appleCredential.authorizationCode,
+        );
+
+        // Sign in with Firebase
+        final UserCredential userCredential =
+            await auth.signInWithCredential(oauthCredential);
+
+        return userCredential.user;
+      } on FirebaseAuthException catch (e) {
+        print("Error with Apple Sign-In: $e");
+        return null;
+      } catch (error) {
+        print("General error: $error");
+        return null;
+      }
+    } else {
+      print("Apple Sign-In is only available on iOS and macOS.");
+      return null;
+    }
+  }
+
+  //=====================>> SIGN UP CONTROLLER <<====================
+
+  Rx<TextEditingController> fullNameController = TextEditingController().obs;
+  Rx<TextEditingController> countryController = TextEditingController().obs;
+  Rx<TextEditingController> universityController = TextEditingController().obs;
+  Rx<TextEditingController> professionController = TextEditingController().obs;
+  Rx<TextEditingController> emailController = TextEditingController().obs;
+  Rx<TextEditingController> passwordController = TextEditingController().obs;
+
+//===========================>> SIGN UP METHOD <<=======================
+
+  RxBool signUpLoading = false.obs;
+
+  Future<void> signUp() async {
+    signUpLoading.value = true;
+    refresh();
+
+    var body = {
+      "fullName": fullNameController.value.text,
+      "university": universityController.value.text,
+      "profession": professionController.value.text,
+      "email": emailController.value.text,
+      "password": passwordController.value.text,
+      "country": {
+        "common": countryController.value.text ,
+        "shortName": "BD",
+        "flagUrl": ""
+
+      },
+    };
+
+    var response = await ApiClient.postData(ApiUrl.signUp, jsonEncode(body));
+
+    if (response.statusCode == 201) {
+
+      signUpLoading.value = false;
+      refresh();
+      showCustomSnackBar(response.statusText!, isError: false);
+      Get.offAllNamed(AppRoutes.otpVerifyScreen);
+      clearSignUp();
+    } else {
+      if (response.statusText == ApiClient.somethingWentWrong) {
+        showCustomSnackBar(AppStrings.checknetworkconnection, isError: false);
+        signUpLoading.value = false;
+        refresh();
+        return;
+      } else {
+        ApiChecker.checkApi(response);
+        signUpLoading.value = false;
+        refresh();
+        return;
+
+      }
+    }
+  }
+  clearSignUp() {
+    fullNameController.value.clear();
+    countryController.value.clear();
+    universityController.value.clear();
+    professionController.value.clear();
+    emailController.value.clear();
+    passwordController.value.clear();
+  }
+  //================================>> SIGN IN CONTROLLER <<============================
+
+  Rx<TextEditingController> signInEmailController = TextEditingController(
+    text: kDebugMode ? "mehedimdf@gmail.com" : "",
+  ).obs;
+  Rx<TextEditingController> signInPasswordController = TextEditingController(
+    text: kDebugMode ? "12345678" : "",
+  ).obs;
+
+  //================================>> SIGN IN METHOD <<============================
+
+  RxBool signInLoading = false.obs;
+  Future<void> userLogin() async {
+    signInLoading.value = true;
+    refresh();
+    var body = {
+      "email": signInEmailController.value.text,
+      "password": signInPasswordController.value.text
+    };
+
+    var response = await ApiClient.postData(ApiUrl.login, jsonEncode(body));
+
+    if (response.statusCode == 200) {
+      signInLoading.value = false;
+      refresh();
+      showCustomSnackBar(response.body["message"]!, isError: false);
+      Get.offAllNamed(AppRoutes.homeScreen);
+    } else {
+      signInLoading.value = false;
+      refresh();
+      if (response.statusText == ApiClient.somethingWentWrong) {
+        showCustomSnackBar(AppStrings.checknetworkconnection, isError: true);
+        return;
+      } else {
+        ApiChecker.checkApi(response);
+        return;
+      }
+    }
+  }
+
+
+
+  //=================================>> FORGET PASSWORD CONTROLLER <<===========================
+
+  Rx<TextEditingController> forgetEmailController = TextEditingController().obs;
+
+  //=================================>> FORGET PASSWORD METHOD <<===========================
+
+  RxBool forgetPasswordLoading = false.obs;
+  Future<void> forgetPassword() async {
+    forgetPasswordLoading.value = true;
+    refresh();
+    var body = {"email": forgetEmailController.value.text};
+
+    var response =
+    await ApiClient.postData(ApiUrl.forgotPassword, jsonEncode(body));
+
+    if (response.statusCode == 200) {
+      forgetPasswordLoading.value = false;
+      refresh();
+      showCustomSnackBar(response.body["message"]!, isError: false);
+      Get.to(() => OtpVerifyScreen(
+       // email: forgetEmailController.value.text,
+        //title: AppStrings.forgotPassword,
+      )
+      );
+    } else {
+      if (response.statusText == ApiClient.somethingWentWrong) {
+        showCustomSnackBar(AppStrings.checknetworkconnection, isError: false);
+        forgetPasswordLoading.value = false;
+        refresh();
+        return;
+      } else {
+        ApiChecker.checkApi(response);
+        forgetPasswordLoading.value = false;
+        refresh();
+        return;
+      }
+    }
+  }
+
+
+  //============================>> VALIDATION CONTROLLER <<===========================
+
+  Rx<TextEditingController> otpController = TextEditingController().obs;
+
+  //============================>> VALIDATION METHOD <<===========================
+
+  RxBool validationLoading = false.obs;
+
+  Future<void> validation() async {
+    validationLoading.value = true;
+    refresh();
+
+    var body = {
+      "email": forgetEmailController.value.text,
+      "otp": otpController.value.text,
+    };
+
+    var response = await ApiClient.postData(
+      ApiUrl.otp,
+        jsonEncode(body));
+
+    if (response.statusCode == 200) {
+      validationLoading.value = false;
+      refresh();
+      showCustomSnackBar(response.body["message"]!, isError: false);
+      Get.offAllNamed(AppRoutes.createNewPassword);
+    } else {
+      if (response.statusText == ApiClient.somethingWentWrong) {
+        showCustomSnackBar(AppStrings.checknetworkconnection, isError: true);
+        validationLoading.value = false;
+        refresh();
+        return;
+      } else {
+        ApiChecker.checkApi(response);
+        validationLoading.value = false;
+        refresh();
+        return;
+      }
+    }
+  }
+
+
+
+  //==================================== >> RESET PASSWORD CONTROLLER <<============================
+
+  Rx<TextEditingController> resetNewPasswordController =
+      TextEditingController().obs;
+  Rx<TextEditingController> resetConfirmPasswordController =
+      TextEditingController().obs;
+
+  //==================================== >> RESET PASSWORD METHOD <<============================
+
+  RxBool resetPasswordLoading = false.obs;
+  Future<void> resetPassword() async {
+    resetPasswordLoading.value = true;
+    refresh();
+    var body = {
+      "email": forgetEmailController.value.text,
+      "newPassword": resetNewPasswordController.value.text,
+    };
+
+    var response = await ApiClient.postData(
+        ApiUrl.forgotCreateNewPassword, jsonEncode(body));
+
+    if (response.statusCode == 200) {
+      resetPasswordLoading.value = false;
+      refresh();
+      showCustomSnackBar(response.body["message"], isError: false);
+      Get.offAllNamed(AppRoutes.loginScreen);
+    } else {
+      if (response.statusText == ApiClient.somethingWentWrong) {
+        showCustomSnackBar(AppStrings.checknetworkconnection, isError: false);
+        resetPasswordLoading.value = false;
+        refresh();
+        return;
+      } else {
+        ApiChecker.checkApi(response);
+        resetPasswordLoading.value = false;
+        refresh();
+        return;
+      }
+    }
+  }
+
+
+
+  ///============================= Get Flag ===============
+
+  String countryFlag = "https://restcountries.com/v3.1/all";
+
+  RxList<CountryModel> countryList = <CountryModel>[].obs;
+
+ getCountryFlag() async {
+   var response = await http.get(Uri.parse(countryFlag));
+
+
+
+
+   if (response.statusCode == 200) {
+     var json = jsonDecode(response.body);
+     countryList.value = (json as List).map((e) => CountryModel.fromJson(e)).toList();
+     debugPrint("Country List : ${countryList.length}");
+   }
+   else {
+     print(response.reasonPhrase);
+   }
+
+ }
+ @override
+  void onInit() {
+   getCountryFlag();
+    super.onInit();
+  }
+
+}

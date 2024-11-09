@@ -1,0 +1,20 @@
+<svg width="375" height="812" viewBox="0 0 375 812" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_31708_10180)">
+<rect width="375" height="812" fill="url(#paint0_linear_31708_10180)"/>
+<path opacity="0.1" fill-rule="evenodd" clip-rule="evenodd" d="M-17.2656 738.562C49.4659 738.562 103.562 684.466 103.562 617.734C103.562 551.003 49.4659 496.906 -17.2656 496.906C-83.9972 496.906 -138.094 551.003 -138.094 617.734C-138.094 684.466 -83.9972 738.562 -17.2656 738.562Z" fill="#1794EF"/>
+<path opacity="0.2" fill-rule="evenodd" clip-rule="evenodd" d="M-14 830C101.428 830 195 736.428 195 621C195 505.572 101.428 412 -14 412C-129.428 412 -223 505.572 -223 621C-223 736.428 -129.428 830 -14 830Z" stroke="#1794EF"/>
+<path opacity="0.1" fill-rule="evenodd" clip-rule="evenodd" d="M384.734 184.562C451.466 184.562 505.562 130.466 505.562 63.7344C505.562 -2.99716 451.466 -57.0938 384.734 -57.0938C318.003 -57.0938 263.906 -2.99716 263.906 63.7344C263.906 130.466 318.003 184.562 384.734 184.562Z" fill="#1794EF"/>
+<path opacity="0.2" fill-rule="evenodd" clip-rule="evenodd" d="M388 276C503.428 276 597 182.428 597 67C597 -48.4275 503.428 -142 388 -142C272.572 -142 179 -48.4275 179 67C179 182.428 272.572 276 388 276Z" stroke="#1794EF"/>
+<path opacity="0.1" fill-rule="evenodd" clip-rule="evenodd" d="M68 190C81.2548 190 92 179.255 92 166C92 152.745 81.2548 142 68 142C54.7452 142 44 152.745 44 166C44 179.255 54.7452 190 68 190Z" fill="#1794EF"/>
+<path opacity="0.2" fill-rule="evenodd" clip-rule="evenodd" d="M275 536C280.523 536 285 531.523 285 526C285 520.477 280.523 516 275 516C269.477 516 265 520.477 265 526C265 531.523 269.477 536 275 536Z" fill="#1794EF"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_31708_10180" x1="-420.5" y1="1341.5" x2="-1275.5" y2="-560.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="#1794EF"/>
+</linearGradient>
+<clipPath id="clip0_31708_10180">
+<rect width="375" height="812" fill="white"/>
+</clipPath>
+</defs>
+</svg>
