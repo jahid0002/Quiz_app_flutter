@@ -1,0 +1,119 @@
+// ignore_for_file: prefer_const_constructors
+
+import 'package:flutter/material.dart';
+import 'package:flutter_project_quiz_app/core/app_routes/app_routes.dart';
+import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
+import 'package:flutter_project_quiz_app/utils/app_icons/app_icons.dart';
+import 'package:flutter_project_quiz_app/view/components/custom_image/custom_image.dart';
+import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
+import 'package:flutter_project_quiz_app/view/screens/question_history_screen/inner_widget/custom_text_container_two.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+class CustomBookContainer extends StatelessWidget {
+  const CustomBookContainer({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return  Padding(
+      padding: EdgeInsets.only(bottom: 15.h),
+      child: Container(
+        height: 200.h,
+        width: MediaQuery.sizeOf(context).width,
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          borderRadius: BorderRadius.all(Radius.circular(12)),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(15.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              CustomText(
+                text:
+                "Which symptom combination most strongly suggests bacterial tonsillitis rather than viral?",
+                fontSize: 14,
+                fontWeight: FontWeight.w400,
+                color: AppColors.neutral,
+                maxLines: 5,
+                textAlign: TextAlign.start,
+              ),
+
+              Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Align(
+                    alignment: Alignment.topRight,
+                      child: IconButton(onPressed: (){
+                        Get.toNamed(AppRoutes.quizQuestionScreen);
+                      }, icon: CustomImage(imageSrc: AppIcons.arrownarrowright))),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      ///=============== Date=========
+                      Flexible(
+                        flex: 2,
+                        fit: FlexFit.tight,
+                        child: CustomTextContainerTwo(
+                          text: "20 oct",
+                        ),
+                      ),
+
+                      ///=============== Menu Book=========
+                      Flexible(
+                        flex: 1,
+                        fit: FlexFit.tight,
+                        child: Container(
+                          padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                          decoration: BoxDecoration(
+                            color: AppColors.white,
+                            borderRadius: BorderRadius.all(Radius.circular(8)),
+                            border: Border.all(color: AppColors.neutral03),
+                          ),
+                          child: GestureDetector(
+                            onTap: () {
+                              Get.toNamed(AppRoutes.bookCategoriseScreen);
+                            },
+                            child: CustomImage(imageSrc: AppIcons.book1,height: 18,width: 15,),
+                          ),
+                        ),
+                      ),
+
+                      ///=============== Long Text Container=========
+                      Flexible(
+                        //fit: FlexFit.tight,
+                        flex: 3,
+                        child: Container(
+                          padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                          decoration: BoxDecoration(
+                            color: AppColors.green,
+                            borderRadius: BorderRadius.all(Radius.circular(8)),
+                          ),
+                          child: CustomText(
+                            text: "Tonsillitis",
+                            fontSize: 14,
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.white,
+                          ),
+                        ),
+                      ),
+
+                      Flexible(
+                        flex: 2,
+                        fit: FlexFit.tight,
+                        child: CustomTextContainerTwo(
+                          text: "+ Review",
+                        ),
+                      ),
+                    ],
+                  ),
+
+                ],
+              )
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

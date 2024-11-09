@@ -1,0 +1,18 @@
+class ApiUrl {
+  static const String baseUrl = "http://192.168.12.100:5005/v1";
+  static const String imageUrl = "http://192.168.12.100:5005";
+  // server url : http://115.127.156.14:5002/api/v1
+  // local url : http://192.168.12.31:5003/api/v1
+//========================= Authentication =========================
+
+  static const String login = "/auth/login";
+  static const String forgotPassword = "/auth/forget-password/send-otp";
+  static const String otp = "/auth/verify-otp";
+  static const String forgotCreateNewPassword = "/auth/reset-password";
+  static const String signUp = "/user/create";
+
+
+//=============================== Home =============================
+
+//========================= Profile =========================
+}
