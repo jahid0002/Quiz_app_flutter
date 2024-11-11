@@ -8,8 +8,11 @@ class ApiUrl {
   static const String login = "/auth/login";
   static const String forgotPassword = "/auth/forget-password/send-otp";
   static const String otp = "/auth/verify-otp";
+  static const String userVerify = "/auth/verify-email";
   static const String forgotCreateNewPassword = "/auth/reset-password";
   static const String signUp = "/user/create";
+  ///============= Profile Apis ===============
+  static String getUserProfile({required String userId}) => "/user/$userId";
 
 
 //=============================== Home =============================

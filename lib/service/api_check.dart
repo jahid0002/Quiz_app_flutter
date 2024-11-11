@@ -10,7 +10,7 @@ class ApiChecker {
       await SharePrefsHelper.remove(AppConstants.bearerToken);
       Get.offAllNamed(AppRoutes.loginScreen);
     } else {
-      showCustomSnackBar(response.statusText!, getXSnackBar: getXSnackBar);
+      showCustomSnackBar(response.body["error"]!, getXSnackBar: getXSnackBar);
     }
   }
 }

@@ -29,7 +29,8 @@ class AppConstants {
   static const String politicalMove = 'https://images.unsplash.com/photo-1569000971870-7605f9bd8734?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjZ8fHBvbGl0aWNhbCUyMHN0YXRlbWVudHxlbnwwfHwwfHx8MA%3D%3D';
 
   static String profileImage = 'https://ntvb.tmsimg.com/assets/assets/866126_v9_bc.jpg';
-  static String bdFlag = 'https://flagcdn.com/w320/gs.png';
+  static String bdFlag = 'https://flagcdn.com/w320/bd.png';
+  static String pkFlag = 'https://flagcdn.com/w320/pk.png';
 }
 
 enum Status { loading, error, completed, internetError }

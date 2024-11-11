@@ -98,7 +98,7 @@ class ForgetPassword extends StatelessWidget {
                     CustomButton(
                       onTap: () {
                         if (formKey.currentState!.validate()) {
-                          authController.forgetPassword();
+                          authController.forgetPassword(isForgot: true, email: authController.forgetEmailController.value.text);
                         }
                        // Get.toNamed(AppRoutes.otpVerifyScreen);
                       },

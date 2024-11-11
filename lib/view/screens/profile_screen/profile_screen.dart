@@ -2,17 +2,16 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_project_quiz_app/core/app_routes/app_routes.dart';
+import 'package:flutter_project_quiz_app/service/api_url.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
-import 'package:flutter_project_quiz_app/utils/app_icons/app_icons.dart';
 import 'package:flutter_project_quiz_app/utils/app_images/app_images.dart';
 import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
-import 'package:flutter_project_quiz_app/view/components/custom_app_bar/custom_app_bar.dart';
-import 'package:flutter_project_quiz_app/view/components/custom_image/custom_image.dart';
+import 'package:flutter_project_quiz_app/view/components/custom_loader/custom_loader.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_netwrok_image/custom_network_image.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
+import 'package:flutter_project_quiz_app/view/components/general_error.dart';
 import 'package:flutter_project_quiz_app/view/components/nav_bar/nav_bar.dart';
-import 'package:flutter_project_quiz_app/view/screens/profile_screen/inner_widget/custom_profile_appbar/custom_profile_appbar.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/inner_widget/custom_recent_profile.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/inner_widget/custrom_profile_score.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/profile_controller/profile_controller.dart';
@@ -31,204 +30,222 @@ class ProfileScreen extends StatelessWidget {
       // backgroundColor: AppColors.primary,
       body: Obx(
         () {
-          return Stack(
-            children: [
-              SizedBox(
-                width: double.infinity,
-                height: double.infinity,
-                child: SvgPicture.asset(
-                  AppImages.quizImage,
-                  width: MediaQuery.of(context).size.width,
-                  height: MediaQuery.of(context).size.height,
-                  fit: BoxFit.cover,
-                ),
-              ),
-
-              ///================== Profile Appbar ====================
-              // CustomProfileAppbar(
-              //   appBarContent: "Profile",
-              //   icon: Icons.settings,
-              //   iconOnTap: () {
-              //     Get.toNamed(AppRoutes.settingsScreen);
-              //   },
-              // ),
-              Padding(
-                padding: const EdgeInsets.only(
-                  top: 80,
-                  left: 10,
-                  right: 10,
-                ),
-                child: Column(
-                  children: [
-                    //========= App Bar ===========//
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        GestureDetector(
-                          onTap: () {
-                            Navigator.pop(context);
-                          },
-                          child: Icon(
-                            Icons.arrow_back,
-                            color: AppColors.white,
-                          ),
-                        ),
-                        CustomText(
-                          text: AppStrings.profile,
-                          fontSize: 24,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.white,
-                        ),
-                        IconButton(
-                          onPressed: () {
-                            Get.toNamed(AppRoutes.settingsScreen);
-                          },
-                          icon: Icon(
-                            Icons.settings,
-                            color: AppColors.white,
-                          ),
-                        )
-                      ],
+          switch (profileController.rxRequestStatus.value) {
+            case Status.loading:
+              return Center(child: CustomLoader());
+            case Status.internetError:
+              return Center(child: CustomLoader());
+            case Status.error:
+              return GeneralErrorScreen(
+                  onTap: () => profileController.getUserProfile());
+            case Status.completed:
+              return Stack(
+                children: [
+                  SizedBox(
+                    width: double.infinity,
+                    height: double.infinity,
+                    child: SvgPicture.asset(
+                      AppImages.quizImage,
+                      width: MediaQuery.of(context).size.width,
+                      height: MediaQuery.of(context).size.height,
+                      fit: BoxFit.cover,
                     ),
-                    SizedBox(height: 80),
-                    //===================== body ======================//
+                  ),
 
-                    Expanded(
-                      child: Stack(
-                        clipBehavior: Clip.none,
-                        children: [
-                          Container(
-                            height: MediaQuery.sizeOf(context).height,
-                            width: MediaQuery.sizeOf(context).width,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.only(
-                                topLeft: Radius.circular(30),
-                                topRight: Radius.circular(30),
-                              ),
-                              gradient: LinearGradient(
-                                begin: Alignment.topCenter,
-                                end: Alignment.center,
-                                colors: [AppColors.primary, AppColors.white],
+                  ///================== Profile Appbar ====================
+                  // CustomProfileAppbar(
+                  //   appBarContent: "Profile",
+                  //   icon: Icons.settings,
+                  //   iconOnTap: () {
+                  //     Get.toNamed(AppRoutes.settingsScreen);
+                  //   },
+                  // ),
+                  Padding(
+                    padding: const EdgeInsets.only(
+                      top: 80,
+                      left: 10,
+                      right: 10,
+                    ),
+                    child: Column(
+                      children: [
+                        //========= App Bar ===========//
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            GestureDetector(
+                              onTap: () {
+                                Navigator.pop(context);
+                              },
+                              child: Icon(
+                                Icons.arrow_back,
+                                color: AppColors.white,
                               ),
                             ),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                SizedBox(height: 70.h),
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    CustomText(
-                                      text: "MehediBin Hassan",
-                                      fontSize: 24,
-                                      fontWeight: FontWeight.w700,
-                                      color: AppColors.neutral,
-                                    ),
-                                    SizedBox(width: 10.w),
-                                    CustomImage(
-                                      imageSrc: AppIcons.flag1,
-                                      height: 20,
-                                      width: 20,
-                                    )
-                                  ],
-                                ),
-                                SizedBox(height: 20.h),
-                                CustromProfileScore(),
-                                Expanded(
-                                  child: Padding(
-                                    padding: const EdgeInsets.symmetric(horizontal: 10),
-                                    child: Container(
-                                      width: MediaQuery.sizeOf(context).width,
-                                      decoration: BoxDecoration(
-                                        color: AppColors.white,
-                                        borderRadius:
-                                            BorderRadius.all(Radius.circular(30)),
-                                      ),
-                                      child: Padding(
-                                        padding: EdgeInsets.symmetric(
-                                            horizontal: 20.0.w, vertical: 20.w),
-                                        child: ListView(
-                                          padding: EdgeInsets.zero,
-                                          shrinkWrap: true,
-                                          physics: BouncingScrollPhysics(),
-                                          children: [
-                                            CustomRecentProfile(),
-                                            CustomRecentProfile(),
-                                            CustomRecentProfile(),
-                                            CustomRecentProfile(),
-                                            CustomRecentProfile(),
-                                            CustomRecentProfile(),
-                                            CustomRecentProfile(),
-                                            CustomRecentProfile(),
-                                            CustomRecentProfile(),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
+                            CustomText(
+                              text: AppStrings.profile,
+                              fontSize: 24,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.white,
+                            ),
+                            IconButton(
+                              onPressed: () {
+                                Get.toNamed(AppRoutes.settingsScreen);
+                              },
+                              icon: Icon(
+                                Icons.settings,
+                                color: AppColors.white,
+                              ),
+                            )
+                          ],
+                        ),
+                        SizedBox(height: 80),
+                        //===================== body ======================//
+
+                        Expanded(
+                          child: Stack(
+                            clipBehavior: Clip.none,
+                            children: [
+                              Container(
+                                height: MediaQuery.sizeOf(context).height,
+                                width: MediaQuery.sizeOf(context).width,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.only(
+                                    topLeft: Radius.circular(30),
+                                    topRight: Radius.circular(30),
+                                  ),
+                                  gradient: LinearGradient(
+                                    begin: Alignment.topCenter,
+                                    end: Alignment.center,
+                                    colors: [
+                                      AppColors.primary,
+                                      AppColors.white
+                                    ],
                                   ),
                                 ),
-                              ],
-                            ),
-                          ),
-                          //============= Profile Image =============//
-                          Positioned(
-                            top: -60.h,
-                            // right: 0,
-                            left: MediaQuery.sizeOf(context).width / 3.2,
-                            child: Stack(
-                              children: [
-                                profileController.profileImage.value == null
-                                    ? CustomNetworkImage(
-                                        imageUrl: AppConstants.profileImage,
-                                        height: 120.h,
-                                        width: 120.w,
-                                        boxShape: BoxShape.circle,
-                                      )
-                                    : Container(
-                                        height: 120.h,
-                                        width: 120.w,
-                                        decoration: BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          image: DecorationImage(
-                                            image: FileImage(profileController
-                                                .profileImage.value!),
-                                            fit: BoxFit.cover,
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    SizedBox(height: 70.h),
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: [
+                                        CustomText(
+                                          text: profileController.profileModel
+                                                  .value.fullName ??
+                                              "",
+                                          fontSize: 24,
+                                          fontWeight: FontWeight.w700,
+                                          color: AppColors.neutral,
+                                        ),
+                                        SizedBox(width: 10.w),
+                                        CustomNetworkImage(
+                                            imageUrl: profileController
+                                                    .profileModel
+                                                    .value
+                                                    .country!
+                                                    .flagUrl ??
+                                               AppConstants.bdFlag,
+                                            height: 25,
+                                            width: 35)
+                                      ],
+                                    ),
+                                    SizedBox(height: 20.h),
+                                    CustromProfileScore(),
+                                    Expanded(
+                                      child: Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 10),
+                                        child: Container(
+                                          width:
+                                              MediaQuery.sizeOf(context).width,
+                                          decoration: BoxDecoration(
+                                            color: AppColors.white,
+                                            borderRadius: BorderRadius.all(
+                                                Radius.circular(30)),
+                                          ),
+                                          child: Padding(
+                                            padding: EdgeInsets.symmetric(
+                                                horizontal: 20.0.w,
+                                                vertical: 20.w),
+                                            child: ListView(
+                                              padding: EdgeInsets.zero,
+                                              shrinkWrap: true,
+                                              physics: BouncingScrollPhysics(),
+                                              children: [
+                                                CustomRecentProfile(),
+                                                CustomRecentProfile(),
+                                                CustomRecentProfile(),
+                                                CustomRecentProfile(),
+                                                CustomRecentProfile(),
+                                                CustomRecentProfile(),
+                                                CustomRecentProfile(),
+                                                CustomRecentProfile(),
+                                                CustomRecentProfile(),
+                                              ],
+                                            ),
                                           ),
                                         ),
                                       ),
-                                Positioned(
-                                  bottom: 5,
-                                  right: 0,
-                                  child: GestureDetector(
-                                    onTap: () {
-                                      profileController.getFileImage();
-                                    },
-                                    child: Container(
-                                      height: 30,
-                                      width: 30,
-                                      decoration: BoxDecoration(
-                                        color: AppColors.white,
-                                        shape: BoxShape.circle,
-                                      ),
-                                      child: const Icon(
-                                        Icons.camera_alt,
-                                        size: 18,
-                                        color: AppColors.primary,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              //============= Profile Image =============//
+                              Positioned(
+                                top: -60.h,
+                                // right: 0,
+                                left: MediaQuery.sizeOf(context).width / 3.2,
+                                child: Stack(
+                                  children: [
+                                    profileController.profileImage.value != null
+                                        ? CustomNetworkImage(
+                                            imageUrl:
+                                                "${ApiUrl.imageUrl}${profileController.profileModel.value.image ?? ""}",
+                                            height: 120.h,
+                                            width: 120.w,
+                                            boxShape: BoxShape.circle,
+                                          )
+                                        : CustomNetworkImage(
+                                            imageUrl: AppConstants.profileImage,
+                                            height: 120.h,
+                                            width: 120.w,
+                                            boxShape: BoxShape.circle,
+                                          ),
+                                    Positioned(
+                                      bottom: 5,
+                                      right: 0,
+                                      child: GestureDetector(
+                                        onTap: () {
+                                          profileController.getFileImage();
+                                        },
+                                        child: Container(
+                                          height: 30,
+                                          width: 30,
+                                          decoration: BoxDecoration(
+                                            color: AppColors.white,
+                                            shape: BoxShape.circle,
+                                          ),
+                                          child: const Icon(
+                                            Icons.camera_alt,
+                                            size: 18,
+                                            color: AppColors.primary,
+                                          ),
+                                        ),
                                       ),
                                     ),
-                                  ),
+                                  ],
                                 ),
-                              ],
-                            ),
+                              ),
+                            ],
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
-              )
-            ],
-          );
+                  )
+                ],
+              );
+          }
         },
       ),
       bottomNavigationBar: NavBar(currentIndex: 3),

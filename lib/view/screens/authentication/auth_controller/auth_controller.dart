@@ -5,10 +5,12 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_project_quiz_app/core/app_routes/app_routes.dart';
+import 'package:flutter_project_quiz_app/helper/shared_prefe/shared_prefe.dart';
 import 'package:flutter_project_quiz_app/service/api_check.dart';
 import 'package:flutter_project_quiz_app/service/api_client.dart';
 import 'package:flutter_project_quiz_app/service/api_url.dart';
 import 'package:flutter_project_quiz_app/utils/ToastMsg/toast_message.dart';
+import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
 import 'package:flutter_project_quiz_app/view/screens/authentication/otp_verify/otp_verify_screen.dart';
 import 'package:get/get.dart';
@@ -127,21 +129,23 @@ class AuthController extends GetxController {
       "email": emailController.value.text,
       "password": passwordController.value.text,
       "country": {
-        "common": countryController.value.text ,
+        "common": countryController.value.text,
         "shortName": "BD",
         "flagUrl": ""
-
       },
     };
 
     var response = await ApiClient.postData(ApiUrl.signUp, jsonEncode(body));
 
     if (response.statusCode == 201) {
-
       signUpLoading.value = false;
       refresh();
       showCustomSnackBar(response.statusText!, isError: false);
-      Get.offAllNamed(AppRoutes.otpVerifyScreen);
+      Get.offAllNamed(AppRoutes.otpVerifyScreen,
+          arguments: AuthModel(
+            emailController.value.text,
+            AppStrings.signUp,
+          ));
       clearSignUp();
     } else {
       if (response.statusText == ApiClient.somethingWentWrong) {
@@ -154,10 +158,10 @@ class AuthController extends GetxController {
         signUpLoading.value = false;
         refresh();
         return;
-
       }
     }
   }
+
   clearSignUp() {
     fullNameController.value.clear();
     countryController.value.clear();
@@ -192,8 +196,19 @@ class AuthController extends GetxController {
       signInLoading.value = false;
       refresh();
       showCustomSnackBar(response.body["message"]!, isError: false);
-      Get.offAllNamed(AppRoutes.homeScreen);
+      SharePrefsHelper.setString(
+          AppConstants.bearerToken, response.body["data"]["accessToken"]);
+      SharePrefsHelper.setString(
+          AppConstants.userId, response.body["data"]["_id"]);
+      if (response.body["data"]["isEmailVerified"] == false) {
+        forgetPassword(
+            isForgot: false, email: signInEmailController.value.text);
+      } else {
+        Get.offAllNamed(AppRoutes.homeScreen);
+      }
     } else {
+      debugPrint(
+          "===========response status code ${response.body["error"]}===============${response.body}");
       signInLoading.value = false;
       refresh();
       if (response.statusText == ApiClient.somethingWentWrong) {
@@ -206,8 +221,6 @@ class AuthController extends GetxController {
     }
   }
 
-
-
   //=================================>> FORGET PASSWORD CONTROLLER <<===========================
 
   Rx<TextEditingController> forgetEmailController = TextEditingController().obs;
@@ -215,23 +228,32 @@ class AuthController extends GetxController {
   //=================================>> FORGET PASSWORD METHOD <<===========================
 
   RxBool forgetPasswordLoading = false.obs;
-  Future<void> forgetPassword() async {
+  Future<void> forgetPassword(
+      {required bool isForgot, required String email}) async {
     forgetPasswordLoading.value = true;
     refresh();
-    var body = {"email": forgetEmailController.value.text};
+    var body = {"email": email};
 
     var response =
-    await ApiClient.postData(ApiUrl.forgotPassword, jsonEncode(body));
+        await ApiClient.postData(ApiUrl.forgotPassword, jsonEncode(body));
 
     if (response.statusCode == 200) {
       forgetPasswordLoading.value = false;
       refresh();
       showCustomSnackBar(response.body["message"]!, isError: false);
-      Get.to(() => OtpVerifyScreen(
-       // email: forgetEmailController.value.text,
-        //title: AppStrings.forgotPassword,
-      )
-      );
+      if (isForgot) {
+        Get.offAllNamed(AppRoutes.otpVerifyScreen,
+            arguments: AuthModel(
+              forgetEmailController.value.text,
+              AppStrings.forgotPassword,
+            ));
+      } else {
+        Get.offAllNamed(AppRoutes.otpVerifyScreen,
+            arguments: AuthModel(
+              email,
+              AppStrings.login,
+            ));
+      }
     } else {
       if (response.statusText == ApiClient.somethingWentWrong) {
         showCustomSnackBar(AppStrings.checknetworkconnection, isError: false);
@@ -247,7 +269,6 @@ class AuthController extends GetxController {
     }
   }
 
-
   //============================>> VALIDATION CONTROLLER <<===========================
 
   Rx<TextEditingController> otpController = TextEditingController().obs;
@@ -256,24 +277,37 @@ class AuthController extends GetxController {
 
   RxBool validationLoading = false.obs;
 
-  Future<void> validation() async {
+  Future<void> validation(
+      {required String email, required String screenName}) async {
+    debugPrint("================ Screen Name $screenName");
+
     validationLoading.value = true;
     refresh();
 
     var body = {
-      "email": forgetEmailController.value.text,
+      "email": email,
       "otp": otpController.value.text,
     };
-
-    var response = await ApiClient.postData(
-      ApiUrl.otp,
-        jsonEncode(body));
+    var body2 = {
+      "email": email,
+      "code": otpController.value.text,
+    };
+    var response = screenName == AppStrings.login
+        ? await ApiClient.postData(ApiUrl.userVerify, jsonEncode(body2))
+        : await ApiClient.postData(ApiUrl.otp, jsonEncode(body));
 
     if (response.statusCode == 200) {
       validationLoading.value = false;
       refresh();
+      refresh();
       showCustomSnackBar(response.body["message"]!, isError: false);
-      Get.offAllNamed(AppRoutes.createNewPassword);
+      if (screenName == AppStrings.forgotPassword) {
+        Get.offAllNamed(AppRoutes.createNewPassword);
+      } else if (screenName == AppStrings.signUp) {
+        Get.offAllNamed(AppRoutes.loginScreen);
+      } else {
+        Get.offAllNamed(AppRoutes.homeScreen);
+      }
     } else {
       if (response.statusText == ApiClient.somethingWentWrong) {
         showCustomSnackBar(AppStrings.checknetworkconnection, isError: true);
@@ -288,8 +322,6 @@ class AuthController extends GetxController {
       }
     }
   }
-
-
 
   //==================================== >> RESET PASSWORD CONTROLLER <<============================
 
@@ -332,34 +364,37 @@ class AuthController extends GetxController {
     }
   }
 
-
-
   ///============================= Get Flag ===============
 
   String countryFlag = "https://restcountries.com/v3.1/all";
 
   RxList<CountryModel> countryList = <CountryModel>[].obs;
 
- getCountryFlag() async {
-   var response = await http.get(Uri.parse(countryFlag));
+  getCountryFlag() async {
+    var response = await http.get(Uri.parse(countryFlag));
 
-
-
-
-   if (response.statusCode == 200) {
-     var json = jsonDecode(response.body);
-     countryList.value = (json as List).map((e) => CountryModel.fromJson(e)).toList();
-     debugPrint("Country List : ${countryList.length}");
-   }
-   else {
-     print(response.reasonPhrase);
-   }
-
- }
- @override
-  void onInit() {
-   getCountryFlag();
-    super.onInit();
+    if (response.statusCode == 200) {
+      var json = jsonDecode(response.body);
+      countryList.value =
+          (json as List).map((e) => CountryModel.fromJson(e)).toList();
+      debugPrint("Country List : ${countryList.length}");
+    } else {
+      print(response.reasonPhrase);
+    }
   }
 
+  @override
+  void onInit() {
+    getCountryFlag();
+    super.onInit();
+  }
+}
+
+class AuthModel {
+  final String email;
+  final String screenName;
+  AuthModel(
+    this.email,
+    this.screenName,
+  );
 }
