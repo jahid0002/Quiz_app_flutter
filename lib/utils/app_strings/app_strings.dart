@@ -15,6 +15,7 @@ class   AppStrings {
   ///====================== Onboarding Strings =========================
   static const String loginOrSignUp = "Login or Sign Up";
   static const String login = "Login";
+  static const String save = "Save";
   static const String signUp = "Sign Up";
   static const String signUpForFree = "Sign up for free";
   static const String ent = "ENT";
@@ -64,6 +65,8 @@ class   AppStrings {
   static const String otpTitle = "Code has been send to mail";
   static const String resendCode = "Resend code in 53 s";
   static const String enterYourNewPassword = "Enter Your New Password";
+  static const String oldPassword = "Old Password";
+  static const String newPassword = "New Password";
   static const String setIncorrectQuestionInterval = "Set incorrect question interval";
   static const String confirmYourNewPassword = "Confirm Your New Password";
   static const String dontHaveAnAccount = "Don’t have an account yet?";

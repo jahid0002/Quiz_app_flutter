@@ -11,9 +11,14 @@ class ApiUrl {
   static const String userVerify = "/auth/verify-email";
   static const String forgotCreateNewPassword = "/auth/reset-password";
   static const String signUp = "/user/create";
+  static const String createNewPassword = "/auth/change-password";
+  static const String privacyPolicy = "/privacy-policy/retrive";
+  static const String termsCondition = "/terms-condition/retrive";
+  static const String infoRetrieve = "/info/retrive/all";
+ // static const String updateProfile = "/user/update";
   ///============= Profile Apis ===============
   static String getUserProfile({required String userId}) => "/user/$userId";
-
+  static String updateProfile({required String userId}) => "/user/update/$userId";
 
 //=============================== Home =============================
 
