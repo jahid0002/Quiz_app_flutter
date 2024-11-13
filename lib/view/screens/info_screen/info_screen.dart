@@ -1,5 +1,4 @@
 // ignore_for_file: prefer_const_constructors
-
 import 'package:flutter/material.dart';
 import 'package:flutter_project_quiz_app/core/app_routes/app_routes.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
@@ -15,7 +14,6 @@ import 'package:flutter_project_quiz_app/view/components/nav_bar/nav_bar.dart';
 import 'package:flutter_project_quiz_app/view/screens/home_screen/inner_widget/custom_home_appbar.dart';
 import 'package:flutter_project_quiz_app/view/screens/home_screen/inner_widget/custom_home_row.dart';
 import 'package:flutter_project_quiz_app/view/screens/info_screen/info_controller/info_controller.dart';
-import 'package:flutter_project_quiz_app/view/screens/info_screen/info_model/info_model.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';

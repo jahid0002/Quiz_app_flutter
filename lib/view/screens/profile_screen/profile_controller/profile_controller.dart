@@ -1,3 +1,5 @@
+// ignore_for_file: unnecessary_brace_in_string_interps
+
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
@@ -6,7 +8,6 @@ import 'package:flutter_project_quiz_app/service/api_client.dart';
 import 'package:flutter_project_quiz_app/service/api_url.dart';
 import 'package:flutter_project_quiz_app/utils/ToastMsg/toast_message.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
-import 'package:flutter_project_quiz_app/view/screens/profile_screen/privacy_policy_screen/privacy_model/privacy_model.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/profile_model/profile_model.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';

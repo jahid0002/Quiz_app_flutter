@@ -1,6 +1,7 @@
 // ignore_for_file: prefer_const_constructors, prefer_const_literals_to_create_immutables
 
 import 'package:flutter/material.dart';
+import 'package:flutter_project_quiz_app/core/app_routes/app_routes.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
 import 'package:flutter_project_quiz_app/utils/app_images/app_images.dart';
 import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
@@ -8,6 +9,7 @@ import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text
 import 'package:flutter_project_quiz_app/view/screens/friend_screen/inner_widget/custom_friend_row.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:get/get.dart';
 
 class FriendScreen extends StatelessWidget {
   const FriendScreen({super.key});
@@ -58,7 +60,7 @@ class FriendScreen extends StatelessWidget {
                       ),
                       IconButton(
                           onPressed: () {
-                            //Get.toNamed(AppRoutes.settingsScreen);
+                            Get.toNamed(AppRoutes.friendSearchScreen);
                           },
                           icon: Icon(
                             Icons.search,

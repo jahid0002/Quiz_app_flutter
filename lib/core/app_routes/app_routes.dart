@@ -8,6 +8,7 @@ import 'package:flutter_project_quiz_app/view/screens/authentication/login_scree
 import 'package:flutter_project_quiz_app/view/screens/authentication/sing_up_screen/sing_up_screen.dart';
 import 'package:flutter_project_quiz_app/view/screens/book_categorise_screen/book_categorise_screen.dart';
 import 'package:flutter_project_quiz_app/view/screens/friend_screen/friend_screen.dart';
+import 'package:flutter_project_quiz_app/view/screens/friend_screen/friend_search_screen.dart';
 import 'package:flutter_project_quiz_app/view/screens/home_screen/home_screen.dart';
 import 'package:flutter_project_quiz_app/view/screens/info_screen/info_screen.dart';
 import 'package:flutter_project_quiz_app/view/screens/leader_board_screen/leader_board_screen.dart';
@@ -60,6 +61,7 @@ class AppRoutes {
   static const String quizQuestionScreen = "/QuizQuestionScreen";
   static const String quizQuestionPartScreen = "/QuizQuestionPartScreen";
   static const String friendScreen = "/FriendScreen";
+  static const String friendSearchScreen = "/FriendSearchScreen";
 
 
 
@@ -94,6 +96,7 @@ class AppRoutes {
     GetPage(name: quizQuestionScreen, page: () =>  QuizQuestionScreen()),
     GetPage(name: quizQuestionPartScreen, page: () =>  QuizQuestionPartScreen()),
     GetPage(name: friendScreen, page: () =>  FriendScreen()),
+    GetPage(name: friendSearchScreen, page: () =>  FriendSearchScreen()),
 
 
 

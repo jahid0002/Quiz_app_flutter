@@ -196,46 +196,20 @@ class ProfileScreen extends StatelessWidget {
                                 top: -60.h,
                                 // right: 0,
                                 left: MediaQuery.sizeOf(context).width / 3.2,
-                                child: Stack(
-                                  children: [
-                                    profileController.profileImage.value != null
-                                        ? CustomNetworkImage(
-                                            imageUrl:
-                                                "${ApiUrl.imageUrl}${profileController.profileModel.value.image ?? ""}",
-                                            height: 120.h,
-                                            width: 120.w,
-                                            boxShape: BoxShape.circle,
-                                          )
-                                        : CustomNetworkImage(
-                                            imageUrl: AppConstants.profileImage,
-                                            height: 120.h,
-                                            width: 120.w,
-                                            boxShape: BoxShape.circle,
-                                          ),
-                                    Positioned(
-                                      bottom: 5,
-                                      right: 0,
-                                      child: GestureDetector(
-                                        onTap: () {
-                                          profileController.getFileImage();
-                                        },
-                                        child: Container(
-                                          height: 30,
-                                          width: 30,
-                                          decoration: BoxDecoration(
-                                            color: AppColors.white,
-                                            shape: BoxShape.circle,
-                                          ),
-                                          child: const Icon(
-                                            Icons.camera_alt,
-                                            size: 18,
-                                            color: AppColors.primary,
-                                          ),
-                                        ),
+                                child: profileController.profileImage.value != null
+                                    ? CustomNetworkImage(
+                                        imageUrl:
+                                            "${ApiUrl.imageUrl}${profileController.profileModel.value.image ?? ""}",
+                                        height: 120.h,
+                                        width: 120.w,
+                                        boxShape: BoxShape.circle,
+                                      )
+                                    : CustomNetworkImage(
+                                        imageUrl: AppConstants.profileImage,
+                                        height: 120.h,
+                                        width: 120.w,
+                                        boxShape: BoxShape.circle,
                                       ),
-                                    ),
-                                  ],
-                                ),
                               ),
                             ],
                           ),

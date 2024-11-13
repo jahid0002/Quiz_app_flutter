@@ -20,7 +20,7 @@ class CustomPopupmenuButton extends StatelessWidget {
     return PopupMenuButton(
       color: AppColors.white,
       icon: Icon(
-        icons ?? Icons.arrow_forward_ios,
+        icons ?? Icons.arrow_drop_down,
         color: AppColors.brinkPink,
       ),
       itemBuilder: (context) => List.generate(items.length, (index) {
@@ -31,7 +31,7 @@ class CustomPopupmenuButton extends StatelessWidget {
             text: items[index],
             color: AppColors.black,
             fontSize: 16.w,
-            fontWeight: FontWeight.w500,
+            fontWeight: FontWeight.w300,
           ),
         );
       }),

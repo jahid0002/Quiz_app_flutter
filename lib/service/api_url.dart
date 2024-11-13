@@ -19,6 +19,11 @@ class ApiUrl {
   ///============= Profile Apis ===============
   static String getUserProfile({required String userId}) => "/user/$userId";
   static String updateProfile({required String userId}) => "/user/update/$userId";
+  static String friendSearch({required String userId,
+    required String fullName,
+    required String country,
+    required String university,
+    required String profession}) => "/user/search/$userId/$fullName/$country$university/$profession";
 
 //=============================== Home =============================
 

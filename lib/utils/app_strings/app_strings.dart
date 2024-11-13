@@ -15,7 +15,7 @@ class   AppStrings {
   ///====================== Onboarding Strings =========================
   static const String loginOrSignUp = "Login or Sign Up";
   static const String login = "Login";
-  static const String save = "Save";
+  static const String save = "Save Changes";
   static const String signUp = "Sign Up";
   static const String signUpForFree = "Sign up for free";
   static const String ent = "ENT";
@@ -47,6 +47,8 @@ class   AppStrings {
   static const String termsAndConditions = "Terms and Conditions.";
   static const String singUp = "Sign up";
   static const String update = "Update";
+  static const String searchFriends = "Looking New Opponent";
+  static const String findYourOpponent = "Let's Find Opponent";
   static const String allQuestion = "All question";
   static const String singin = "Sign In";
   static const String eustachian = "Eustachian Tube ";
@@ -75,6 +77,11 @@ class   AppStrings {
 
 
   static const String nahid = "Nahid Hossain";
+  static const String name = "Name";
+  static const String email2 = "Email";
+  static const String country2 = "Country";
+  static const String university2 = "University";
+  static const String profession2 = "Profession";
   static const String letSPlayTheQuiz = "Let’s play the quiz";
   static const String rank = "Rank";
   static const String xp = "XP";
