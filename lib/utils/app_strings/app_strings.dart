@@ -47,7 +47,7 @@ class   AppStrings {
   static const String termsAndConditions = "Terms and Conditions.";
   static const String singUp = "Sign up";
   static const String update = "Update";
-  static const String searchFriends = "Looking New Opponent";
+  static const String searchFriends = "Search here...";
   static const String findYourOpponent = "Let's Find Opponent";
   static const String allQuestion = "All question";
   static const String singin = "Sign In";

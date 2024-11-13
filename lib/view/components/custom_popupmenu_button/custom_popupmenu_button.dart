@@ -30,7 +30,7 @@ class CustomPopupmenuButton extends StatelessWidget {
             textAlign: TextAlign.center,
             text: items[index],
             color: AppColors.black,
-            fontSize: 16.w,
+            fontSize: 14.w,
             fontWeight: FontWeight.w300,
           ),
         );

@@ -9,6 +9,7 @@ import 'package:flutter_project_quiz_app/view/components/custom_popupmenu_button
 import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_text_field/custom_text_field.dart';
 import 'package:flutter_project_quiz_app/view/screens/friend_screen/friend_controller/friend_controller.dart';
+import 'package:flutter_project_quiz_app/view/screens/friend_screen/inner_widget/custom_drop.dart';
 import 'package:flutter_project_quiz_app/view/screens/friend_screen/inner_widget/custom_friend_row.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -46,57 +47,36 @@ class FriendSearchScreen extends StatelessWidget {
                   return Column(
                     children: [
                       CustomAppBar(appBarContent: AppStrings.findYourOpponent),
-                      Row(
-                        children: [
-                          Expanded(
-                            flex: 3,
-                            child: CustomTextField(
-                              fillColor: AppColors.white,
-                              fieldBorderColor: AppColors.white,
-                              hintStyle: TextStyle(color: AppColors.grey_1),
-                              hintText: AppStrings.searchFriends,
-                              focusNode: FocusNode(),
-                              prefixIcon: Icon(
-                                Icons.search,
-                                size: 28,
-                                color: AppColors.grey_1,
+                      Container(
+                        height: 50.h,
+                        width: MediaQuery.sizeOf(context).width,
+                        decoration: BoxDecoration(
+                          color: AppColors.white,
+                         borderRadius: BorderRadius.circular(15),
+                        ),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              flex: 2,
+                              child: CustomDrop(),
+                            ),
+                            Expanded(
+                              flex: 4,
+                              child: CustomTextField(
+                                fillColor: AppColors.white,
+                                fieldBorderColor: AppColors.white,
+                                hintStyle: TextStyle(color: AppColors.grey_1),
+                                hintText: AppStrings.searchFriends,
+                                focusNode: FocusNode(),
+                                /*suffixIcon: Icon(
+                                  Icons.search,
+                                  size: 28,
+                                  color: AppColors.grey_1,
+                                ),*/
                               ),
                             ),
-                          ),
-                          SizedBox(
-                            width: 5.w,
-                          ),
-                          Expanded(
-                            flex: 2,
-                            child: Container(
-                              height: 52.h,
-                              width: 100.w,
-                              decoration: BoxDecoration(
-                                  color: AppColors.white,
-                                  borderRadius: BorderRadius.circular(15)),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                                children: [
-                                  CustomText(
-                                    text: friendController.currentCetagory.value,
-                                    fontSize: 14.w,
-                                    fontWeight: FontWeight.w400,
-                                    color: AppColors.neutral,
-                                  ),
-                                  CustomPopupmenuButton(
-                                    onChanged: (value) {
-                                      friendController.currentCetagory.value = value;
-                                    },
-                                    items: friendController.cetagoryList,
-                                  )
-                                ],
-                              ),
-                            ),
-                          ),
-                          SizedBox(
-                            height: 10.h,
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                       SizedBox(
                         height: 20,
