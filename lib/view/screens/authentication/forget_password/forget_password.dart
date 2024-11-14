@@ -1,7 +1,5 @@
 // ignore_for_file: prefer_const_constructors
-
 import 'package:flutter/material.dart';
-import 'package:flutter_project_quiz_app/core/app_routes/app_routes.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
 import 'package:flutter_project_quiz_app/utils/app_icons/app_icons.dart';
 import 'package:flutter_project_quiz_app/utils/app_images/app_images.dart';
@@ -98,7 +96,7 @@ class ForgetPassword extends StatelessWidget {
                     CustomButton(
                       onTap: () {
                         if (formKey.currentState!.validate()) {
-                          authController.forgetPassword();
+                          authController.forgetPassword(isForgot: true, email: authController.forgetEmailController.value.text);
                         }
                        // Get.toNamed(AppRoutes.otpVerifyScreen);
                       },

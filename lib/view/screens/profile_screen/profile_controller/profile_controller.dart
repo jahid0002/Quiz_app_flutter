@@ -1,9 +1,19 @@
+// ignore_for_file: unnecessary_brace_in_string_interps
+
+import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter_project_quiz_app/service/api_check.dart';
+import 'package:flutter_project_quiz_app/service/api_client.dart';
+import 'package:flutter_project_quiz_app/service/api_url.dart';
+import 'package:flutter_project_quiz_app/utils/ToastMsg/toast_message.dart';
+import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
+import 'package:flutter_project_quiz_app/view/screens/profile_screen/profile_model/profile_model.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+import '../../../../helper/shared_prefe/shared_prefe.dart';
 
-class ProfileController extends GetxController{
+class ProfileController extends GetxController {
   RxBool firstValue = false.obs;
   //===================================== Get Profile Image ==================================
   Rx<File?> profileImage = Rx<File?>(null); // Initialize Rx variable properly
@@ -17,5 +27,142 @@ class ProfileController extends GetxController{
       debugPrint("=============================> image path ${image.path}");
       profileImage.value = File(image.path); // Automatically triggers UI update
     }
+  }
+
+  //=========================== Get Profile ===============================//
+  final rxRequestStatus = Status.loading.obs;
+  void setRxRequestStatus(Status value) => rxRequestStatus.value = value;
+
+  Rx<ProfileModel> profileModel = ProfileModel().obs;
+
+  Future<void> getUserProfile() async {
+    final userId = await SharePrefsHelper.getString(AppConstants.userId);
+
+    var response =
+        await ApiClient.getData(ApiUrl.getUserProfile(userId: userId));
+
+    if (response.statusCode == 200) {
+      try {
+        setRxRequestStatus(Status.completed);
+
+        var data = response.body["data"];
+        profileModel.value = ProfileModel.fromJson(data);
+
+        SharePrefsHelper.setString(AppConstants.userId, profileModel.value.id);
+        initProfileTextField(profileModel.value);
+        debugPrint(
+            '======================================>Profile Image ${profileModel.value}');
+        refresh();
+      } catch (e) {
+        // Catch parsing issues
+        setRxRequestStatus(Status.error);
+        debugPrint("Parsing error: $e");
+        refresh();
+      }
+    } else {
+      if (response.statusText == ApiClient.somethingWentWrong) {
+        setRxRequestStatus(Status.internetError);
+      } else {
+        setRxRequestStatus(Status.error);
+      }
+      ApiChecker.checkApi(response);
+      refresh();
+    }
+  }
+
+  ///================= Update Profile ===================
+  Rx<TextEditingController> fullNameController = TextEditingController().obs;
+  Rx<TextEditingController> countryController = TextEditingController().obs;
+  Rx<TextEditingController> universityController = TextEditingController().obs;
+  Rx<TextEditingController> professionController = TextEditingController().obs;
+
+  initProfileTextField(ProfileModel model) {
+    fullNameController.value.text = model.fullName ?? '';
+    countryController.value.text = model.country?.common ?? '';
+    universityController.value.text = model.university ?? '';
+    professionController.value.text = model.profession ?? '';
+  }
+
+  //======================================== Update Profile ==============================
+
+  RxBool updateLoading = false.obs;
+  Future<void> updateUserProfile() async {
+    final id = await SharePrefsHelper.getString(AppConstants.userId);
+    debugPrint("===================================>${id}");
+    updateLoading.value = true;
+    refresh();
+    Map<String, dynamic> body = {
+      "fullName": fullNameController.value.text,
+      "country": {
+        "common": countryController.value.text,
+        // "shortName": "BD",
+        // "flagUrl": ""
+      },
+      "university": universityController.value.text,
+      "profession": professionController.value.text,
+    };
+
+    var respons = profileImage.value == null
+        ? await ApiClient.patchData(
+            ApiUrl.updateProfile(userId: id), jsonEncode(body))
+        : await ApiClient.patchMultipartData(
+            ApiUrl.updateProfile(userId: id),
+            body,
+            /* multipartBody: [
+          MultipartBody('profile_image', profileImage.value!)
+        ]*/
+          );
+
+    if (respons.statusCode == 200) {
+      updateLoading.value = false;
+      profileImage.value = null;
+      getUserProfile();
+      refresh();
+      Get.back();
+    } else {
+      updateLoading.value = false;
+      refresh();
+      ApiChecker.checkApi(respons);
+    }
+  }
+
+  //================================= Create New Password ============================
+
+  Rx<TextEditingController> oldPasswordController = TextEditingController().obs;
+  Rx<TextEditingController> newPasswordController = TextEditingController().obs;
+  Rx<TextEditingController> confirmPasswordController = TextEditingController().obs;
+
+  RxBool createPasswordLoading = false.obs;
+
+  Future<void> createNewPassword() async {
+    final id = await SharePrefsHelper.getString(AppConstants.userId);
+    debugPrint("===================================>${id}");
+    createPasswordLoading.value = true;
+    refresh();
+    var body = {
+      "id": id,
+      "oldPassword": oldPasswordController.value.text,
+      "newPassword": newPasswordController.value.text,
+    };
+    // await Future.delayed(const Duration(seconds: 2));
+    var response = await ApiClient.postData(ApiUrl.createNewPassword, jsonEncode(body));
+    if (response.statusCode == 200) {
+      createPasswordLoading.value = false;
+      refresh();
+      showCustomSnackBar(response.body['message'], isError: false);
+      //Get.offAndToNamed(AppRoutes.signInScreen);
+    } else {
+      createPasswordLoading.value = false;
+      refresh();
+      showCustomSnackBar(response.body['message'], isError: true);
+      ApiChecker.checkApi(response);
+    }
+    refresh();
+  }
+
+  @override
+  void onInit() {
+    getUserProfile();
+    super.onInit();
   }
 }
