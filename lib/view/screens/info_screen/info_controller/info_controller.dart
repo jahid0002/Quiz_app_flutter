@@ -39,6 +39,7 @@ class InfoController extends GetxController{
         // SharePrefsHelper.setString(AppConstants.userId, infoModel.value.id);
         // initProfileTextField(profileModel.value);
         debugPrint(
+            // ignore: invalid_use_of_protected_member
             '======================================>Profile Image ${infoModel.value}');
         refresh();
       } catch (e) {

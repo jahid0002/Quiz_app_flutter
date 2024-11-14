@@ -23,7 +23,7 @@ class PrivacyController extends GetxController {
       try {
         rxRequestStatus.value = Status.completed;
 
-        var data = response.body["data"];
+       // var data = response.body["data"];
         privacyModel.value = PrivacyModel();
 
         // SharePrefsHelper.setString(AppConstants.userId, profileModel.value.id);

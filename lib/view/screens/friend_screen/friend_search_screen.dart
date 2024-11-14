@@ -5,8 +5,6 @@ import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
 import 'package:flutter_project_quiz_app/utils/app_images/app_images.dart';
 import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_app_bar/custom_app_bar.dart';
-import 'package:flutter_project_quiz_app/view/components/custom_popupmenu_button/custom_popupmenu_button.dart';
-import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_text_field/custom_text_field.dart';
 import 'package:flutter_project_quiz_app/view/screens/friend_screen/friend_controller/friend_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/friend_screen/inner_widget/custom_drop.dart';

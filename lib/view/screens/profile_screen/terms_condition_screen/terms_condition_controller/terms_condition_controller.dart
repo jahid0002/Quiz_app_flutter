@@ -23,7 +23,7 @@ class TermsConditionController extends GetxController {
       try {
         rxRequestStatus.value = Status.completed;
 
-        var data = response.body["data"];
+       // var data = response.body["data"];
         termsModel.value = TermsModel();
 
         // SharePrefsHelper.setString(AppConstants.userId, profileModel.value.id);
