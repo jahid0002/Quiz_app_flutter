@@ -99,6 +99,7 @@ class _UserNavBarState extends State<NavBar> {
                                     selectedIcon[index],
                                     height: 24.h,
                                     width: 24.w,
+                                    // ignore: deprecated_member_use
                                     color: AppColors.white,
                                   ),
                                 ),
@@ -108,6 +109,7 @@ class _UserNavBarState extends State<NavBar> {
                               unselectedIcon[index],
                               height: 24.h,
                               width: 24.w,
+                              // ignore: deprecated_member_use
                               color: AppColors.neutral03,
                             ),
                            /* SizedBox(height: 4.h),
