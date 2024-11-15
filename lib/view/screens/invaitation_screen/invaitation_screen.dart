@@ -5,23 +5,20 @@ import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/utils/app_images/app_images.dart';
 import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
-import 'package:flutter_project_quiz_app/view/components/custom_loader/custom_loader.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
-import 'package:flutter_project_quiz_app/view/components/general_error.dart';
 import 'package:flutter_project_quiz_app/view/components/nav_bar/nav_bar.dart';
 import 'package:flutter_project_quiz_app/view/screens/invaitation_screen/inner_widget/invaitation_card.dart';
 import 'package:flutter_project_quiz_app/view/screens/invaitation_screen/invitation_controller/invitation_controller.dart';
-import 'package:flutter_project_quiz_app/view/screens/profile_screen/profile_controller/profile_controller.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
 class InvaitationScreen extends StatelessWidget {
   InvaitationScreen({super.key});
-  final ProfileController profileController = Get.find<ProfileController>();
-  final InvitationController invitationController = Get.find<InvitationController>();
-  final ScrollController scrollController = ScrollController(); 
 
+  final InvitationController invitationController =
+      Get.find<InvitationController>();
+  final ScrollController scrollController = ScrollController();
 
   @override
   Widget build(BuildContext context) {
@@ -29,92 +26,102 @@ class InvaitationScreen extends StatelessWidget {
       // backgroundColor: AppColors.primary,
       body: Obx(
         () {
-          switch (profileController.rxRequestStatus.value) {
-            case Status.loading:
-              return Center(child: CustomLoader());
-            case Status.internetError:
-              return Center(child: CustomLoader());
-            case Status.error:
-              return GeneralErrorScreen(
-                  onTap: () => profileController.getUserProfile());
-            case Status.completed:
-              return Stack(
-                children: [
-                  SizedBox(
-                    width: double.infinity,
-                    height: double.infinity,
-                    child: SvgPicture.asset(
-                      AppImages.quizImage,
-                      width: MediaQuery.of(context).size.width,
-                      height: MediaQuery.of(context).size.height,
-                      fit: BoxFit.cover,
+          return Stack(
+            children: [
+              SizedBox(
+                width: double.infinity,
+                height: double.infinity,
+                child: SvgPicture.asset(
+                  AppImages.quizImage,
+                  width: MediaQuery.of(context).size.width,
+                  height: MediaQuery.of(context).size.height,
+                  fit: BoxFit.cover,
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(
+                  top: 40,
+                  left: 10,
+                  right: 10,
+                ),
+                child: Column(
+                  children: [
+                    //========= App Bar ===========//
+                    Center(
+                      child: CustomText(
+                        text: AppStrings.invitedList,
+                        fontSize: 24,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.white,
+                      ),
                     ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.only(
-                      top: 40,
-                      left: 10,
-                      right: 10,
-                    ),
-                    child: Column(
-                      children: [
-                        //========= App Bar ===========//
-                        Center(
-                          child: CustomText(
-                            text: AppStrings.invitedList,
-                            fontSize: 24,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.white,
-                          ),
-                        ),
-                        SizedBox(height: 40),
-                        //===================== body ======================//
+                    SizedBox(height: 40),
+                    //===================== body ======================//
 
-                        Expanded(
-                          child: Stack(
-                            clipBehavior: Clip.none,
-                            children: [
-                              Container(
-                                height: MediaQuery.sizeOf(context).height,
-                                width: MediaQuery.sizeOf(context).width,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.only(
-                                    topLeft: Radius.circular(30),
-                                    topRight: Radius.circular(30),
-                                  ),
-                                  gradient: LinearGradient(
-                                    begin: Alignment.topCenter,
-                                    end: Alignment.center,
-                                    colors: [
-                                      AppColors.white, 
-                                      AppColors.primary,
-                                     // AppColors.white
-                                    ],
-                                  ),
-                                ),
-                               child: 
-                                Padding(
-                                  padding:  EdgeInsets.symmetric(horizontal: 10.w),
-                                  child: ListView( 
-                                    shrinkWrap: true,
-                                   // crossAxisAlignment: CrossAxisAlignment.center,
-                                    children: List.generate( 4, (index) => CustomInvaitationCard()),
-                                      
+                    Expanded(
+                      child: Stack(
+                        clipBehavior: Clip.none,
+                        children: [
+                          Container(
+                            height: MediaQuery.sizeOf(context).height,
+                            width: MediaQuery.sizeOf(context).width,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.only(
+                                topLeft: Radius.circular(30),
+                                topRight: Radius.circular(30),
+                              ),
+                              gradient: LinearGradient(
+                                begin: Alignment.topCenter,
+                                end: Alignment.center,
+                                colors: [
+                                  AppColors.white,
+                                  AppColors.primary,
+                                  // AppColors.white
+                                ],
+                              ),
+                            ),
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(horizontal: 10.w),
+                              child: invitationController.invitationList.isEmpty
+                                  ? Center(
+                                      child: CustomText(
+                                        text: "No Invitations",
+                                        fontSize: 20.w,
+                                        fontWeight: FontWeight.w400,
+                                        color: AppColors.neutral,
+                                      ),
+                                    )
+                                  : ListView(
+                                      shrinkWrap: true,
+                                      // crossAxisAlignment: CrossAxisAlignment.center,
+                                      children: List.generate(
+                                        invitationController
+                                            .invitationList.length,
+                                        (index) { 
+                                          final data = invitationController
+                                              .invitationList[index];
+                                          return CustomInvaitationCard(
+                                          possition: "${index + 1}",
+                                          name: data.player.fullName??'',
+                                          score: '100',
+                                          image: AppConstants.profileImage,
+                                          flag: AppConstants.bdFlag,
+                                          acceptInvaitationButton: () {},
+                                          rejectInvaitationButton: () {},
+                                        );
+                                        }
+                                      ),
                                     ),
-                                ),
-                                    
-                                  
-                                ),
-                              
-                            ],
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  )
-                ],
-              );
-          }
+                  ],
+                ),
+              )
+            ],
+          );
         },
       ),
       bottomNavigationBar: NavBar(currentIndex: 3),

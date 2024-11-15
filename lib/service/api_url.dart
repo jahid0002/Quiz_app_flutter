@@ -21,7 +21,11 @@ class ApiUrl {
   static String getUserProfile({required String userId}) => "/user/$userId";
   static String updateProfile({required String userId}) => "/user/update/$userId";
   static String friendSearch({required String cetagory, required String query}) => "/user/search?$cetagory=$query";   
-  static String playFriend = "/quiz/init-quiz/play-friend";// Play Friend   
+  static String playFriend = "/quiz/init-quiz/play-friend";// Play Friend     
+
+  //=========================== Leaderboard =========================== 
+
+  static String getLeaderboard({required String period}) => "/leaderboard/retrive?period=$period";
 
 //=============================== Home =============================
 

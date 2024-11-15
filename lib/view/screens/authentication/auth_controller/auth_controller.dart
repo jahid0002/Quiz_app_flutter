@@ -11,6 +11,7 @@ import 'package:flutter_project_quiz_app/helper/shared_prefe/shared_prefe.dart';
 import 'package:flutter_project_quiz_app/service/api_check.dart';
 import 'package:flutter_project_quiz_app/service/api_client.dart';
 import 'package:flutter_project_quiz_app/service/api_url.dart';
+import 'package:flutter_project_quiz_app/service/socket_service.dart';
 import 'package:flutter_project_quiz_app/utils/ToastMsg/toast_message.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
@@ -199,7 +200,8 @@ class AuthController extends GetxController {
       SharePrefsHelper.setString(
           AppConstants.bearerToken, response.body["data"]["accessToken"]);
       SharePrefsHelper.setString(
-          AppConstants.userId, response.body["data"]["_id"]);
+          AppConstants.userId, response.body["data"]["_id"]);  
+            SocketApi.init();
       if (response.body["data"]["isEmailVerified"] == false) {
         forgetPassword(
             isForgot: false, email: signInEmailController.value.text);

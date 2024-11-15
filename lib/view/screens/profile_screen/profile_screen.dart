@@ -11,7 +11,6 @@ import 'package:flutter_project_quiz_app/view/components/custom_loader/custom_lo
 import 'package:flutter_project_quiz_app/view/components/custom_netwrok_image/custom_network_image.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
 import 'package:flutter_project_quiz_app/view/components/general_error.dart';
-import 'package:flutter_project_quiz_app/view/components/nav_bar/nav_bar.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/inner_widget/custom_recent_profile.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/inner_widget/custrom_profile_score.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/profile_controller/profile_controller.dart';
@@ -74,9 +73,13 @@ class ProfileScreen extends StatelessWidget {
                           children: [
                             GestureDetector(
                               onTap: () {
-                              //  Navigator.pop(context);
+                                Navigator.pop(context);
                               },
-                              child: SizedBox()
+                              child: Icon(
+                                Icons.arrow_back_ios, 
+                                size: 22,
+                                color: AppColors.white,
+                              )
                             ),
                             CustomText(
                               text: AppStrings.profile,
@@ -219,7 +222,7 @@ class ProfileScreen extends StatelessWidget {
           }
         },
       ),
-      bottomNavigationBar: NavBar(currentIndex: 3),
+    //  bottomNavigationBar: NavBar(currentIndex: 3),
     );
   }
 }
