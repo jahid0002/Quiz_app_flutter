@@ -1,6 +1,7 @@
 class ApiUrl {
   static const String baseUrl = "http://192.168.12.100:5005/v1";
   static const String imageUrl = "http://192.168.12.100:5005";
+  static  String socketUrl({required String id}) => "http://192.168.12.100:5005?userId=$id";
   // server url : http://115.127.156.14:5002/api/v1
   // local url : http://192.168.12.31:5003/api/v1
 //========================= Authentication =========================
@@ -19,11 +20,8 @@ class ApiUrl {
   ///============= Profile Apis ===============
   static String getUserProfile({required String userId}) => "/user/$userId";
   static String updateProfile({required String userId}) => "/user/update/$userId";
-  static String friendSearch({required String userId,
-    required String fullName,
-    required String country,
-    required String university,
-    required String profession}) => "/user/search/$userId/$fullName/$country$university/$profession";
+  static String friendSearch({required String cetagory, required String query}) => "/user/search?$cetagory=$query";   
+  static String playFriend = "/quiz/init-quiz/play-friend";// Play Friend   
 
 //=============================== Home =============================
 

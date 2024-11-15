@@ -6,6 +6,7 @@ import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_app_bar/custom_app_bar.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_image/custom_image.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
+import 'package:flutter_project_quiz_app/view/components/nav_bar/nav_bar.dart';
 import 'package:flutter_project_quiz_app/view/screens/leader_board_screen/inner_widget/custom_leader_row.dart';
 import 'package:flutter_project_quiz_app/view/screens/leader_board_screen/inner_widget/custom_score_image.dart';
 import 'package:flutter_project_quiz_app/view/screens/leader_board_screen/leader_board_controller/leader_board_controller.dart';
@@ -148,7 +149,8 @@ class LeaderBoardScreen extends StatelessWidget {
             );
           }
         ),
-      ),
+      ), 
+      bottomNavigationBar: NavBar(currentIndex: 2),
     );
   }
 

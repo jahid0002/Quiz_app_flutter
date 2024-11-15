@@ -105,6 +105,7 @@ class   AppStrings {
   static const String findOpponent = "Find new opponent";
   static const String backToHome = "Back To Home";
   static const String profile = "Profile";
+  static const String invitedList = "Invited List";
   static const String friends = "Friends";
   static const String leaderBoard = "Leader Board";
   static const String recentMatches = "Recent Matches";
