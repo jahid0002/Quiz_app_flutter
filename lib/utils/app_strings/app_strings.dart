@@ -23,8 +23,10 @@ class   AppStrings {
   static const String questionHistory = "Question History";
   static const String quizQuestion = "Quiz Question";
   static const String weekly = "Weekly";
+  static const String weeklySmall = "weekly";
   static const String newText = "New 23";
   static const String monthly = "Monthly";
+  static const String monthlySamll = "monthly";
   static const String deuText = "Deu 47";
   static const String incorrect = "Incorrect";
   static const String verify = "Verify";
