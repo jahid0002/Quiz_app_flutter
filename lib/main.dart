@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_project_quiz_app/core/app_routes/app_routes.dart';
 import 'package:flutter_project_quiz_app/core/dependency/dependency_injection.dart';
 import 'package:flutter_project_quiz_app/firebase_options.dart';
+import 'package:flutter_project_quiz_app/service/socket_service.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -13,8 +14,8 @@ void main() async{
   WidgetsFlutterBinding.ensureInitialized();
   DeviceUtils.lockDevicePortrait();
   DependencyInjection di = DependencyInjection();
-  di.dependencies();
-
+  di.dependencies();  
+  SocketApi.init();
 
 // ...
   await Firebase.initializeApp(

@@ -4,8 +4,8 @@ import 'package:flutter_project_quiz_app/core/app_routes/app_routes.dart';
 import 'package:flutter_project_quiz_app/utils/app_icons/app_icons.dart';
 import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
 import 'package:flutter_project_quiz_app/view/screens/book_categorise_screen/book_categorise_screen.dart';
+import 'package:flutter_project_quiz_app/view/screens/invaitation_screen/invaitation_screen.dart';
 import 'package:flutter_project_quiz_app/view/screens/leader_board_screen/leader_board_screen.dart';
-import 'package:flutter_project_quiz_app/view/screens/profile_screen/profile_screen.dart';
 import 'package:flutter_project_quiz_app/view/screens/question_history_screen/question_history_screen.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -28,13 +28,13 @@ class _UserNavBarState extends State<NavBar> {
     AppIcons.homeIcon,
     AppIcons.question,
     AppIcons.leaderboard,
-    AppIcons.person,
+    AppIcons.invitaionIcon,
   ];
   final List<String> unselectedIcon = [
     AppIcons.homeIcon,
     AppIcons.question,
     AppIcons.leaderboard,
-    AppIcons.person,
+    AppIcons.invitaionIcon,
   ];
 
   final List<String> userNavText = [
@@ -183,7 +183,7 @@ class _UserNavBarState extends State<NavBar> {
           Get.to(() => LeaderBoardScreen());
           break;
         case 3:
-          Get.to(() => ProfileScreen());
+          Get.to(() => InvaitationScreen());
           break;
       }
     }

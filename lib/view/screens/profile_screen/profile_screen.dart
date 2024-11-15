@@ -62,7 +62,7 @@ class ProfileScreen extends StatelessWidget {
                   // ),
                   Padding(
                     padding: const EdgeInsets.only(
-                      top: 80,
+                      top: 40,
                       left: 10,
                       right: 10,
                     ),
@@ -74,12 +74,9 @@ class ProfileScreen extends StatelessWidget {
                           children: [
                             GestureDetector(
                               onTap: () {
-                                Navigator.pop(context);
+                              //  Navigator.pop(context);
                               },
-                              child: Icon(
-                                Icons.arrow_back,
-                                color: AppColors.white,
-                              ),
+                              child: SizedBox()
                             ),
                             CustomText(
                               text: AppStrings.profile,

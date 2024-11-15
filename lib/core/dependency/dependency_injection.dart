@@ -2,6 +2,7 @@ import 'package:flutter_project_quiz_app/view/screens/authentication/auth_contro
 import 'package:flutter_project_quiz_app/view/screens/book_categorise_screen/book_categorise_controller/book_categorise_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/friend_screen/friend_controller/friend_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/info_screen/info_controller/info_controller.dart';
+import 'package:flutter_project_quiz_app/view/screens/invaitation_screen/invitation_controller/invitation_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/leader_board_screen/leader_board_controller/leader_board_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/privacy_policy_screen/privacy_controller/privacy_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/profile_controller/profile_controller.dart';
@@ -24,6 +25,7 @@ class DependencyInjection extends Bindings {
     Get.lazyPut(() => AuthController(), fenix: true);
     Get.lazyPut(() => PrivacyController(), fenix: true);
     Get.lazyPut(() => TermsConditionController(), fenix: true);
+    Get.lazyPut(() => InvitationController(), fenix: true);
 
   }
 }

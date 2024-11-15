@@ -5,7 +5,10 @@ import 'package:flutter_project_quiz_app/view/components/custom_image/custom_ima
 import 'package:flutter_project_quiz_app/view/components/custom_netwrok_image/custom_network_image.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 class CustomStackProfile extends StatelessWidget {
-  const CustomStackProfile({super.key});
+  const CustomStackProfile({super.key, this.imageSrc, this.countryFlag}); 
+
+  final String? imageSrc; 
+  final String? countryFlag;
 
   @override
   Widget build(BuildContext context) {
@@ -13,7 +16,7 @@ class CustomStackProfile extends StatelessWidget {
       children: [
         ///================== Profile Image ====================
         CustomNetworkImage(
-          imageUrl: AppConstants.profileImage,
+          imageUrl: imageSrc?? AppConstants.profileImage,
           height: 70.h,
           width: 70.w,
           boxShape: BoxShape.circle,
@@ -23,7 +26,7 @@ class CustomStackProfile extends StatelessWidget {
             bottom: 0,
             right: 0,
             child: CustomImage(
-                imageSrc: AppIcons.flag1,
+                imageSrc: countryFlag?? AppIcons.flag1,
                 height: 20.h,
                 width: 20.w)),
 

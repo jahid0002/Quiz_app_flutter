@@ -29,6 +29,7 @@ class AppIcons {
   static const String google3 = "$basePath/google3.png";
   static const String goole4 = "$basePath/goole4.png";
   static const String apple = "$basePath/apple.png";
+  static const String invitaionIcon = "$basePath/invitaion_icon.svg";
 
 
 }
