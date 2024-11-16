@@ -74,8 +74,8 @@ class FriendSearchScreen extends StatelessWidget {
                                   friendController.searchFriend(
                                       searchValue: p0);
                                 } else {
-                                  friendController.searchList.clear();
-                                } 
+                                  friendController.searchList.clear(); 
+                                }
                                 friendController.searchController.refresh();
                               },
                             ),
@@ -119,30 +119,33 @@ class FriendSearchScreen extends StatelessWidget {
                                             ? AppImages.profileimage
                                             : data.image
                                         : AppImages.profileimage,
-                                    countryFlag: AppConstants.bdFlag,  
-                                     //  data.country?.flagUrl ?? AppIcons.flag1,
+                                    countryFlag: AppConstants.bdFlag,
+                                    //  data.country?.flagUrl ?? AppIcons.flag1,
                                     playButtonOnTap: () {
-                                      // Get.toNamed(AppRoutes.loadingQuizScreen); 
-                         friendController.playFriend(friendId: data.id??'');
+                                      
+                                      friendController.playFriend(
+                                          friendId: data.id ?? '');
                                     },
-                                     
                                   );
                                 }),
                               )
-                            : friendController.searchController.value.text.isNotEmpty ? Center(
-                                child: CustomText(
-                                text: "Not Found",
-                                fontSize: 20,
-                                fontWeight: FontWeight.w400,
-                                color: AppColors.neutral03,
-                              )):Center(
-                                child: CustomText(
-                                  text: "Search your friend",
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.w400,
-                                  color: AppColors.neutral03,
-                                ),
-                              ),
+                            : friendController
+                                    .searchController.value.text.isNotEmpty
+                                ? Center(
+                                    child: CustomText(
+                                    text: "Not Found",
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.w400,
+                                    color: AppColors.neutral03,
+                                  ))
+                                : Center(
+                                    child: CustomText(
+                                      text: "Search your friend",
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.w400,
+                                      color: AppColors.neutral03,
+                                    ),
+                                  ),
                       ),
                     ),
                   ],
