@@ -13,7 +13,7 @@ import 'package:flutter_project_quiz_app/view/screens/home_screen/home_screen.da
 import 'package:flutter_project_quiz_app/view/screens/info_screen/info_screen.dart';
 import 'package:flutter_project_quiz_app/view/screens/leader_board_screen/leader_board_screen.dart';
 import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/loading_quiz_screen.dart';
-import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/partner_screen/partner_screen.dart';
+import 'package:flutter_project_quiz_app/view/screens/partner_screen/partner_screen.dart';
 import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/quiz_screen/quiz_screen.dart';
 import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/quiz_success/quiz_success.dart';
 import 'package:flutter_project_quiz_app/view/screens/onboarding_screen/onboarding_screen_one.dart';

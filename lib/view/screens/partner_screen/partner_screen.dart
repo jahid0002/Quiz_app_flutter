@@ -9,12 +9,15 @@ import 'package:flutter_project_quiz_app/utils/app_images/app_images.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_image/custom_image.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_netwrok_image/custom_network_image.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
+import 'package:flutter_project_quiz_app/view/screens/friend_screen/friend_controller/friend_controller.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
 class PartnerScreen extends StatelessWidget {
-  const PartnerScreen({super.key});
+   PartnerScreen({super.key}); 
+
+  final FriendController friendController = Get.find<FriendController>(); 
 
   @override
   Widget build(BuildContext context) {
@@ -62,53 +65,35 @@ class PartnerScreen extends StatelessWidget {
                   SizedBox(
                     height: 15.h,
                   ),
-                  Container(
+                  Container( 
+                    alignment: Alignment.center,
                     height: 40,
                     width: 170.w,
                     decoration: BoxDecoration(
                       color: AppColors.primary,
                       borderRadius: BorderRadius.all(Radius.circular(10)),
                     ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: [
-                        ///================== Name ====================
-                        CustomText(
-                          text: "Nahid",
-                          fontSize: 14,
-                          fontWeight: FontWeight.w500,
-                          color: AppColors.white,
-                        ),
-                        Container(
-                          height: 20.h,
-                          width: 1.w,
-                          color: AppColors.white,
-                        ),
-
-                        ///================== Rank ====================
-                        CustomText(
-                          text: "22",
-                          fontSize: 14,
-                          fontWeight: FontWeight.w500,
-                          color: AppColors.white,
-                        ),
-                      ],
+                    child: CustomText(
+                      text: friendController.quizModel.value.participantA!.fullName??'',
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.white,
                     ),
                   ),
-                  CustomText(
-                    top: 10.h,
-                    text: "University",
-                    fontSize: 12,
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.white,
-                  ),
-                  CustomText(
-                    top: 10.h,
-                    text: "King's College London",
-                    fontSize: 12,
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.neutral,
-                  ),
+                  // CustomText(
+                  //   top: 10.h,
+                  //   text: "University",
+                  //   fontSize: 12,
+                  //   fontWeight: FontWeight.w400,
+                  //   color: AppColors.white,
+                  // ),
+                  // CustomText(
+                  //   top: 10.h,
+                  //   text: "King's College London",
+                  //   fontSize: 12,     
+                  //   fontWeight: FontWeight.w400,
+                  //   color: AppColors.neutral,
+                  // ),
                 ],
               ),
             ),
@@ -139,53 +124,35 @@ class PartnerScreen extends StatelessWidget {
               SizedBox(
                 height: 15.h,
               ),
-              Container(
+              Container( 
+                alignment: Alignment.center,
                 height: 40,
                 width: 170.w,
                 decoration: BoxDecoration(
                   color: AppColors.primary,
                   borderRadius: BorderRadius.all(Radius.circular(10)),
                 ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    ///================== Name ====================
-                    CustomText(
-                      text: "Nahid",
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.white,
-                    ),
-                    Container(
-                      height: 20.h,
-                      width: 1.w,
-                      color: AppColors.white,
-                    ),
-
-                    ///================== Rank ====================
-                    CustomText(
-                      text: "22",
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.white,
-                    ),
-                  ],
+                child: CustomText(
+                  text: friendController.quizModel.value.participantB!.fullName??'',
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                  color: AppColors.white,
                 ),
               ),
-              CustomText(
-                top: 10.h,
-                text: "University",
-                fontSize: 12,
-                fontWeight: FontWeight.w400,
-                color: AppColors.white,
-              ),
-              CustomText(
-                top: 10.h,
-                text: "King's College London",
-                fontSize: 12,
-                fontWeight: FontWeight.w400,
-                color: AppColors.neutral,
-              ),
+              // CustomText(
+              //   top: 10.h,
+              //   text: "University",
+              //   fontSize: 12,
+              //   fontWeight: FontWeight.w400,
+              //   color: AppColors.white,
+              // ),
+              // CustomText(
+              //   top: 10.h,
+              //   text: "King's College London",
+              //   fontSize: 12,
+              //   fontWeight: FontWeight.w400,
+              //   color: AppColors.neutral,
+              // ),
             ],
           ),
         ),],
