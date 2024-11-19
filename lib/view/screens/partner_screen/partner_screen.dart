@@ -1,7 +1,6 @@
 // ignore_for_file: prefer_const_constructors, prefer_const_literals_to_create_immutables
 
 import 'package:flutter/material.dart';
-import 'package:flutter_project_quiz_app/core/app_routes/app_routes.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/utils/app_icons/app_icons.dart';
@@ -17,14 +16,14 @@ import 'package:get/get.dart';
 class PartnerScreen extends StatelessWidget {
    PartnerScreen({super.key}); 
 
-  final FriendController friendController = Get.find<FriendController>(); 
+  final FriendController friendController = Get.find<FriendController>();  
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: GestureDetector(
         onTap: (){
-          Get.toNamed(AppRoutes.quizScreen);
+         // Get.toNamed(AppRoutes.quizScreen);
         },
         child: Stack(
           children: [
