@@ -1,37 +1,72 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_project_quiz_app/core/app_routes/app_routes.dart';
 import 'package:flutter_project_quiz_app/service/socket_service.dart';
-import 'package:flutter_project_quiz_app/view/screens/invaitation_screen/invitation_model/invitation_model.dart';
+import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
+import 'package:flutter_project_quiz_app/view/screens/invaitation_screen/invitation_model/invitation_model2.dart';
+import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/loading_quiz_screen.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class InvitationController extends GetxController {
-  RxList<InvitationModel> invitationList = <InvitationModel>[].obs;
-  // ignore: prefer_typing_uninitialized_variables
 
-  listenNewNotification() {
-    debugPrint("Faction Socket===========>>>>>>>>>>>>");
-    SocketApi.socket.on("quiz-invitation", (value) {
-      debugPrint("Notification Socket===========>>>>>>>>>>>>$value");
 
-      Map<String, dynamic> getresponse = value;
-      // invitationId?.value = value["quizId"];
+  //============================ Listen socket ================================
+  RxList<InvitationModel2> invitationList = <InvitationModel2>[].obs;
+  // ignore: prefer_typing_uninitialized_variables 
 
-      // ProfileModel newNotification =
-      //  ProfileModel.fromJson(getresponse["player"]);
+listenNewNotification()async {
+  debugPrint("Faction Socket===========>>>>>>>>>>>>");
+ SocketApi.socket.on("quiz-invitation", (dynamic value) async{
+    debugPrint("Notification Socket===========>>>>>>>>>>>>$value"); 
+    debugPrint("Notification Socket end ===========>>>>>>>>>>>>"); 
 
-      // var invitationId = getresponse["quizId"];
 
-      refresh();
-      InvitationModel newInvitation = InvitationModel.fromJson(getresponse);
-      // InvitationModel(player: newNotification, quizId: invitationId);
+    Map<String, dynamic> getresponse = await value;
 
-      add(newInvitation);
-    });
+    // Refreshing the UI with new invitations
+    refresh();
+    try {  
+       debugPrint("init value ===========>>>>>>>>>>>>"); 
+      InvitationModel2 newInvitation = InvitationModel2.fromJson(getresponse); 
+       debugPrint("init end ===========>>>>>>>>>>>>");  
 
-    // doctorNotificationList.refresh();
+       
+
+      add(newInvitation); 
+      debugPrint("newInvitation q length ===========>>>>>>>>>>>>${newInvitation.quiz?.questions?.length}");
+    } catch (e, stackTrace) {
+      debugPrint("Error parsing invitation: $e");
+      debugPrint("StackTrace: $stackTrace");
+    }
+  });
+}  
+
+ //=================================== Send Event Socket ================================   
+
+  sendEvent( {required InvitationModel2 data}) async { 
+  
+
+  var response =  {
+    "quizId": data.quizId.toString(), 
+    "participantId": data.quiz?.participantB?.id, 
+    "quiz": data.toJson(), 
+
+
+  };
+      
+
+//====================== Net Cannected Condition ================================
+    SocketApi.sendEvent("accept-quiz", response);  
+    debugPrint("Send Event Socket===========>>>>>>>>>>>>");        
+    Get.to(()=>  LoadingQuizScreen(whoAreYou: AppStrings.participantB,)); 
   }
+
+
+
+
+
 //================================ Local Storage ================================
 
   final String key = 'invitationList';
@@ -48,7 +83,7 @@ class InvitationController extends GetxController {
           ? []
           : (jsonDecode(str) as List)
               .map(
-                (e) => InvitationModel.fromJson(e),
+                (e) => InvitationModel2.fromJson(e),
               )
               .toList();
     } catch (e) {
@@ -57,7 +92,7 @@ class InvitationController extends GetxController {
   }
 
   //================================= Save Data ================================
-  Future<void> add(InvitationModel task) async {
+  Future<void> add(InvitationModel2 task) async {
     final SharedPreferences prefs = await SharedPreferences.getInstance(); 
     debugPrint("===========================>> Save Data============ ${task.toJson()}"); 
 
@@ -76,6 +111,7 @@ class InvitationController extends GetxController {
   //================================= Delete Data ================================
   Future<void> delete(String id) async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
+    // ignore: unrelated_type_equality_checks
     invitationList.removeWhere((element) => element.quizId == id);
     invitationList.refresh();
     prefs.setString(
@@ -84,11 +120,34 @@ class InvitationController extends GetxController {
           (e) => e.toJson(),
         ))));
   } 
+    
+//================================ Start Quiz Lisener ================================ 
 
+startQuiz()async {
+  debugPrint("Start Quiz Socket===========>>>>>>>>>>>>");
+ SocketApi.socket.on("quiz-start", (dynamic value) async{
+    debugPrint("Notification Socket===========>>>>>>>>>>>>$value"); 
+ // ignore: unused_local_variable
+ Map<String, dynamic> getresponse = await value;  
+ if(getresponse["status"] == "ready"){
+   debugPrint("Play Game===========>>>>>>>>>>>>"); 
+    Get.toNamed(AppRoutes.quizScreen);
+ }
+  refresh(); 
+
+});
+
+    
+
+   
+ 
+} 
+   
   
 
   @override
-  void onInit() {
+  void onInit() { 
+    startQuiz();
     listenNewNotification(); 
     getAll();
     super.onInit();

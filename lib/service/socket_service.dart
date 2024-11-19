@@ -52,8 +52,8 @@ class SocketApi {
       debugPrint('>>>>>>>>>> Socket instance disconnected <<<<<<<<<<<<$data');
     });
   } 
- static void sendEvent(String eventName, dynamic data) {
-    socket.emit(eventName, data);
+ static void sendEvent(String eventName, dynamic data)async {
+    socket.emit(eventName, data, );
   }
 
   // Static instance of the class
