@@ -402,5 +402,11 @@ class DateConverter {
 
     // Return spent weeks and total weeks as a list of two integers
     return [spentWeeks, totalWeeks];
-  }
+  } 
+
+
+ static double parseTime(String input) {
+  String numericPart = input.replaceAll(RegExp(r'[^0-9.]'), ''); // Remove non-numeric characters
+  return double.parse(numericPart);
+}
 }

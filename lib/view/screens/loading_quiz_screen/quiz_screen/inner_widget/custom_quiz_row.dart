@@ -59,21 +59,22 @@ class CustomQuizRow extends StatelessWidget {
                   fontSize: 20,
                   fontWeight: FontWeight.w600,
                   color: AppColors.white,
-                ),
-                GestureDetector( 
-                  onTap: onTap,
-                  child: Container(
-                    height: 40.h,
-                    width: 40.w,
-                    decoration: BoxDecoration(
-                      color: AppColors.white,
-                      borderRadius: BorderRadius.all(
-                        Radius.circular(30),
-                      ),
-                    ),
-                    child: Icon(Icons.check, color: AppColors.primary),
-                  ),
-                ),
+                ), 
+                SizedBox(),
+                // GestureDetector( 
+                //   onTap: onTap,
+                //   child: Container(
+                //     height: 40.h,
+                //     width: 40.w,
+                //     decoration: BoxDecoration(
+                //       color: AppColors.white,
+                //       borderRadius: BorderRadius.all(
+                //         Radius.circular(30),
+                //       ),
+                //     ),
+                //     child: Icon(Icons.check, color: AppColors.primary),
+                //   ),
+                // ),
               ],
             ),
           ),

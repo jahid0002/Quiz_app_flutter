@@ -10,20 +10,22 @@ class CustomSlider extends StatefulWidget {
       this.max,
       this.currentValue,
       this.height,
-      this.currentWidth});
+      this.currentWidth, this.color});
 
   final double? min;
   final double? max;
   final double? currentValue;
   final double? height;
-  final double? currentWidth;
+  final double? currentWidth; 
+  final Color? color;
 
   @override
   State<CustomSlider> createState() => _CustomSliderState();
 }
 
 class _CustomSliderState extends State<CustomSlider> {
-  double width = 0;
+  double width = 0; 
+
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +46,7 @@ class _CustomSliderState extends State<CustomSlider> {
           decoration: BoxDecoration(
             color: widget.currentValue == null || widget.currentValue == 0
                 ? AppColors.white
-                : AppColors.red,
+                : widget.color?? AppColors.red,
             borderRadius: const BorderRadius.only(
                 bottomLeft: Radius.circular(10), topLeft: Radius.circular(10)),
           ),
