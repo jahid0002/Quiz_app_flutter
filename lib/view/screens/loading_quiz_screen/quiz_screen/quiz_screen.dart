@@ -1,6 +1,5 @@
 // ignore_for_file: prefer_const_constructors, prefer_const_literals_to_create_immutables
 import 'package:flutter/material.dart';
-import 'package:flutter_project_quiz_app/core/app_routes/app_routes.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/utils/app_icons/app_icons.dart';
@@ -9,16 +8,449 @@ import 'package:flutter_project_quiz_app/view/components/custom_image/custom_ima
 import 'package:flutter_project_quiz_app/view/components/custom_netwrok_image/custom_network_image.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_slider/custom_slider.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
+import 'package:flutter_project_quiz_app/view/screens/friend_screen/friend_controller/friend_controller.dart';
+import 'package:flutter_project_quiz_app/view/screens/invaitation_screen/invitation_controller/invitation_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/quiz_screen/inner_widget/custom_quiz_row.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
-class QuizScreen extends StatelessWidget {
-  const QuizScreen({super.key});
+class QuizScreen extends StatefulWidget {
+  const QuizScreen({super.key, required this.whoAreYou});
+
+  final String whoAreYou;
+
+  @override
+  State<QuizScreen> createState() => _QuizScreenState();
+}
+
+class _QuizScreenState extends State<QuizScreen> {
+  final InvitationController invitationController =
+      Get.find<InvitationController>();
+
+  final FriendController friendController = Get.find<FriendController>();
+  int index = 0;
+  Color a = AppColors.primary;
+  Color b = AppColors.primary;
+  Color c = AppColors.primary;
+  Color d = AppColors.primary;
+  Color e = AppColors.primary;
+
+  //======================= Participant A =======================
+  submitProcess(
+      {required String result,
+      required String option,
+      required String answer}) {
+    debugPrint("========================>> $result");
+
+    if (result == answer) {
+      if (option == "a") {
+        a = AppColors.green;
+      } else if (option == "b") {
+        b = AppColors.green;
+      } else if (option == "c") {
+        c = AppColors.green;
+      } else if (option == "d") {
+        d = AppColors.green;
+      } else if (option == "e") {
+        e = AppColors.green;
+      }
+    } else {
+      if (option == "a") {
+        a = AppColors.red;
+      } else if (option == "b") {
+        b = AppColors.red;
+      } else if (option == "c") {
+        c = AppColors.red;
+      } else if (option == "d") {
+        d = AppColors.red;
+      } else if (option == "e") {
+        e = AppColors.red;
+      }
+    }
+
+    setState(() {});
+
+    if (index < friendController.quizModel.value.questions!.length-1) {
+      Future.delayed(Duration(seconds: 1), () {
+            index++;
+
+      a = AppColors.primary;
+      b = AppColors.primary;
+      c = AppColors.primary;
+      d = AppColors.primary;
+      e = AppColors.primary;
+      setState(() {});
+      });
+    } else {
+      // Get.toNamed(AppRoutes.resultScreen);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
+    debugPrint("whoAreYou: ${widget.whoAreYou}");
+    return Obx(() {
+      if (friendController.quizModel.value.participantA?.fullName != null) {
+        return buldParticipantA(context);
+      } else {
+        return buldParticipantB(context);
+      }
+    });
+  }
+
+  buldParticipantA(context) {
+    // ignore: unused_element
+
+    return Scaffold(
+      body: Stack(
+        children: [
+          SizedBox(
+            width: double.infinity,
+            height: double.infinity,
+            child: SvgPicture.asset(
+              AppImages.quizImage,
+              width: MediaQuery.of(context).size.width,
+              height: MediaQuery.of(context).size.height,
+              fit: BoxFit.cover,
+            ),
+          ),
+          SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.only(
+                top: 80,
+                left: 20,
+                right: 20,
+              ),
+              child: Column(
+                children: [
+                  Container(
+                    padding: EdgeInsets.all(15),
+                    width: MediaQuery.sizeOf(context).width,
+                    decoration: BoxDecoration(
+                        color: AppColors.purple.withOpacity(0.5),
+                        borderRadius: BorderRadius.all(Radius.circular(10))),
+                    child: Column(
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            ///================== 1st Person =================
+                            Column(
+                              children: [
+                                Stack(
+                                  children: [
+                                    ///================== Profile Image ====================
+                                    CustomNetworkImage(
+                                      imageUrl: friendController.quizModel.value
+                                              .participantA?.image ??
+                                          AppConstants.profileImage,
+                                      height: 50.h,
+                                      width: 50.w,
+                                      boxShape: BoxShape.circle,
+                                    ),
+
+                                    ///================== Flag Image ====================
+                                    Positioned(
+                                      bottom: 0,
+                                      right: 0,
+                                      child: CustomNetworkImage(
+                                        imageUrl: AppConstants.bdFlag,
+                                        height: 20.h,
+                                        width: 20.w,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                SizedBox(
+                                  height: 15.h,
+                                ),
+                                Container(
+                                  // height: 35,
+                                  // width: 150.w,
+                                  decoration: BoxDecoration(
+                                    color: AppColors.primary,
+                                    borderRadius:
+                                        BorderRadius.all(Radius.circular(10)),
+                                  ),
+                                  child: Center(
+                                    child: Padding(
+                                      padding: EdgeInsets.all(5.0.w),
+                                      child: CustomText(
+                                        text: friendController.quizModel.value
+                                                .participantA?.fullName ??
+                                            "",
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w600,
+                                        color: AppColors.white,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                CustomText(
+                                  top: 10.h,
+                                  text: "0",
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppColors.primary,
+                                ),
+                              ],
+                            ),
+
+                            ///================== VS Icon ====================
+                            CustomImage(imageSrc: AppIcons.vsIcon),
+
+                            ///================== 2nd Person =================
+                            Column(
+                              children: [
+                                Stack(
+                                  children: [
+                                    ///================== Profile Image ====================
+                                    CustomNetworkImage(
+                                      imageUrl:
+                                          // friendController.quizModel.value.participantB?.image??
+                                          AppConstants.userNtr,
+                                      height: 50.h,
+                                      width: 50.w,
+                                      boxShape: BoxShape.circle,
+                                    ),
+
+                                    ///================== Flag Image ====================
+                                    Positioned(
+                                      bottom: 0,
+                                      right: 0,
+                                      child: CustomNetworkImage(
+                                        imageUrl: AppConstants.pkFlag,
+                                        height: 20.h,
+                                        width: 20.w,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                SizedBox(
+                                  height: 15.h,
+                                ),
+                                Container(
+                                  // height: 35,
+                                  //  width: 100.w,
+                                  decoration: BoxDecoration(
+                                    color: AppColors.primary,
+                                    borderRadius:
+                                        BorderRadius.all(Radius.circular(10)),
+                                  ),
+                                  child: Center(
+                                    child: Padding(
+                                      padding: EdgeInsets.all(5.0.w),
+                                      child: CustomText(
+                                        text: friendController.quizModel.value
+                                                .participantB?.fullName ??
+                                            "",
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w600,
+                                        color: AppColors.white,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                CustomText(
+                                  top: 10.h,
+                                  text: "0",
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppColors.primary,
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                        SizedBox(
+                          height: 20.h,
+                        ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            CustomText(
+                              text: "-10",
+                              fontSize: 12,
+                              fontWeight: FontWeight.w500,
+                              color: AppColors.red,
+                              right: 20,
+                            ),
+                            CustomSlider(
+                              height: 12,
+                              currentWidth: 250,
+                              currentValue: 50,
+                              min: 0,
+                              max: 100,
+                            ),
+                          ],
+                        )
+                      ],
+                    ),
+                  ),
+                  SizedBox(
+                    height: 20.h,
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      ///================== 1 =================
+                      CustomText(
+                        text: "${index + 1}",
+                        fontSize: 80,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.primary,
+                      ),
+
+                      ///================== / =================
+                      CustomText(
+                        text: "/",
+                        fontSize: 80,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.primary,
+                      ),
+
+                      ///================== 8 =================
+                      Column(
+                        children: [
+                          SizedBox(
+                            height: 40.h,
+                          ),
+                          CustomText(
+                            text: friendController
+                                    .quizModel.value.questions?.length
+                                    .toString() ??
+                                "",
+                            fontSize: 30,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.primary,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  CustomText(
+                    text: friendController
+                            .quizModel.value.questions?[index].question ??
+                        "",
+                    fontSize: 20,
+                    fontWeight: FontWeight.w600,
+                    maxLines: 2,
+                    textAlign: TextAlign.center,
+                    color: AppColors.neutral,
+                    bottom: 30.h,
+                  ),
+                  Column(
+                    children: [
+                      ///================== A =================
+                      CustomQuizRow(
+                        color: a,
+                        optionName: "A",
+                        option: friendController.quizModel.value
+                                .questions?[index].options?.optionA ??
+                            "",
+                        onTap: () {
+                          submitProcess(
+                              result: friendController.quizModel.value
+                                      .questions?[index].options?.optionA ??
+                                  "",
+                              option: "a",
+                              answer: friendController.quizModel.value
+                                      .questions?[index].options?.answer ??
+                                  "");
+                        },
+                      ),
+                      //================== B =================
+
+                      CustomQuizRow(
+                        color: b,
+                        optionName: "B",
+                        option: friendController.quizModel.value
+                                .questions?[index].options?.optionB ??
+                            "",
+                        onTap: () {
+                          submitProcess(
+                              result: friendController.quizModel.value
+                                      .questions?[index].options?.optionB ??
+                                  "",
+                              option: "b",
+                              answer: friendController.quizModel.value
+                                      .questions?[index].options?.answer ??
+                                  "");
+                        },
+                      ),
+                      //================== C =================
+                      CustomQuizRow(
+                        color: c,
+                        optionName: "C",
+                        option: friendController.quizModel.value
+                                .questions?[index].options?.optionC ??
+                            "",
+                        onTap: () {
+                          submitProcess(
+                              result: friendController.quizModel.value
+                                      .questions?[index].options?.optionC ??
+                                  "",
+                              option: "c",
+                              answer: friendController.quizModel.value
+                                      .questions?[index].options?.answer ??
+                                  "");
+                        },
+                      ),
+                      //================== D =================
+                      CustomQuizRow(
+                        color: d,
+                        optionName: "D",
+                        option: friendController.quizModel.value
+                                .questions?[index].options?.optionD ??
+                            "",
+                        onTap: () {
+                          submitProcess(
+                              result: friendController.quizModel.value
+                                      .questions?[index].options?.optionD ??
+                                  "",
+                              option: "d",
+                              answer: friendController.quizModel.value
+                                      .questions?[index].options?.answer ??
+                                  "");
+                        },
+                      ),
+                      //================== E =================
+                      CustomQuizRow(
+                        color: e,
+                        optionName: "E",
+                        option: friendController.quizModel.value
+                                .questions?[index].options?.optionE ??
+                            "",
+                        onTap: () {
+                          submitProcess(
+                              result: friendController.quizModel.value
+                                      .questions?[index].options?.optionE ??
+                                  "",
+                              option: "e",
+                              answer: friendController.quizModel.value
+                                      .questions?[index].options?.answer ??
+                                  "");
+                        },
+                      ),
+                      //  Get.toNamed(AppRoutes.quizSuccess);
+                      SizedBox(
+                        height: 40.h,
+                      ),
+                    ],
+                  )
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  buldParticipantB(context) {
     return Scaffold(
       body: Stack(
         children: [
@@ -65,7 +497,7 @@ class QuizScreen extends StatelessWidget {
                                       width: 50.w,
                                       boxShape: BoxShape.circle,
                                     ),
-              
+
                                     ///================== Flag Image ====================
                                     Positioned(
                                         bottom: 0,
@@ -105,10 +537,10 @@ class QuizScreen extends StatelessWidget {
                                 ),
                               ],
                             ),
-              
+
                             ///================== VS Icon ====================
                             CustomImage(imageSrc: AppIcons.vsIcon),
-              
+
                             ///================== 2nd Person =================
                             Column(
                               children: [
@@ -121,7 +553,7 @@ class QuizScreen extends StatelessWidget {
                                       width: 50.w,
                                       boxShape: BoxShape.circle,
                                     ),
-              
+
                                     ///================== Flag Image ====================
                                     Positioned(
                                         bottom: 0,
@@ -202,7 +634,7 @@ class QuizScreen extends StatelessWidget {
                         fontWeight: FontWeight.w700,
                         color: AppColors.primary,
                       ),
-              
+
                       ///================== / =================
                       CustomText(
                         text: "/",
@@ -210,7 +642,7 @@ class QuizScreen extends StatelessWidget {
                         fontWeight: FontWeight.w700,
                         color: AppColors.primary,
                       ),
-              
+
                       ///================== 8 =================
                       Column(
                         children: [
@@ -237,21 +669,18 @@ class QuizScreen extends StatelessWidget {
                     color: AppColors.neutral,
                     bottom: 30.h,
                   ),
-                 Column(
-                   children: [
-                     GestureDetector(
-                         onTap: (){
-                           Get.toNamed(AppRoutes.quizSuccess);
-                         },
-                         child: CustomQuizRow()),
-                     CustomQuizRow(),
-                     CustomQuizRow(),
-                     CustomQuizRow(),
-                     CustomQuizRow(),
-                     CustomQuizRow(),
-                     SizedBox(height: 40.h,),
-                   ],
-                 )
+                  Column(
+                    children: [
+                      CustomQuizRow(
+                        optionName: 'A',
+                        option: '',
+                        onTap: () {},
+                      ),
+                      SizedBox(
+                        height: 40.h,
+                      ),
+                    ],
+                  )
                 ],
               ),
             ),
