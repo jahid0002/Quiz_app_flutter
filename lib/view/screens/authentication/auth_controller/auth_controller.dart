@@ -1,8 +1,6 @@
 // ignore_for_file: avoid_print
-
 import 'dart:convert';
 import 'dart:io';
-
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -32,7 +30,7 @@ class AuthController extends GetxController {
 
       if (googleSignInAccount == null) {
         debugPrint(
-            "==========================Null google sign in account===================================");
+            "============Null google sign in account================");
         return;
       }
 
@@ -47,18 +45,19 @@ class AuthController extends GetxController {
           await auth.signInWithCredential(credential);
 
       debugPrint(
-          "==========================User credential================================${userCredential.user?.displayName.toString()}");
+          "===========User credential=============${userCredential.user?.displayName.toString()}");
 
       debugPrint(
-          "==========================User credential================================${userCredential.user?.email.toString()}");
+          "==========User credential================${userCredential.user?.email.toString()}");
     } catch (e) {
       if (kDebugMode) {
         print(
-            "==========================Error in google sign in==============================$e");
+            "===========Error in google sign in==============================$e");
       }
     }
   }
 
+///============================= Sign In With Apple ==============================
   void signIn() async {
     User? user = await signInWithApple();
     if (user != null) {
@@ -179,7 +178,7 @@ class AuthController extends GetxController {
     text: kDebugMode ? "12345678" : "",
   ).obs;
 
-  //================================>> SIGN IN METHOD <<============================
+  //================================>> SIGN IN METHOD <<======================
 
   RxBool signInLoading = false.obs;
   Future<void> userLogin() async {
