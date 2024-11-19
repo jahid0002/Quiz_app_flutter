@@ -12,7 +12,6 @@ import 'package:flutter_project_quiz_app/view/screens/friend_screen/friend_searc
 import 'package:flutter_project_quiz_app/view/screens/home_screen/home_screen.dart';
 import 'package:flutter_project_quiz_app/view/screens/info_screen/info_screen.dart';
 import 'package:flutter_project_quiz_app/view/screens/leader_board_screen/leader_board_screen.dart';
-import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/loading_quiz_screen.dart';
 import 'package:flutter_project_quiz_app/view/screens/partner_screen/partner_screen.dart';
 import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/quiz_screen/quiz_screen.dart';
 import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/quiz_success/quiz_success.dart';
@@ -79,7 +78,7 @@ class AppRoutes {
     GetPage(name: createNewPassword, page: () => CreateNewPassword()),
     GetPage(name: homeScreen, page: () => const HomeScreen()),
     GetPage(name: infoScreen, page: () =>  InfoScreen()),
-    GetPage(name: loadingQuizScreen, page: () =>  LoadingQuizScreen()),
+   // GetPage(name: loadingQuizScreen, page: () =>  LoadingQuizScreen()),
     GetPage(name: partnerScreen, page: () =>  PartnerScreen()),
     GetPage(name: quizScreen, page: () =>  QuizScreen()),
     GetPage(name: quizSuccess, page: () =>  QuizSuccess()),

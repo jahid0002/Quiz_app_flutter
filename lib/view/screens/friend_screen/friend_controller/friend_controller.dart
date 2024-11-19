@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
-import 'package:flutter_project_quiz_app/core/app_routes/app_routes.dart';
 import 'package:flutter_project_quiz_app/helper/shared_prefe/shared_prefe.dart';
 import 'package:flutter_project_quiz_app/service/api_check.dart';
 import 'package:flutter_project_quiz_app/service/api_client.dart';
@@ -10,6 +9,7 @@ import 'package:flutter_project_quiz_app/utils/ToastMsg/toast_message.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
 import 'package:flutter_project_quiz_app/view/screens/friend_screen/friend_model/friend_model.dart';
+import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/loading_quiz_screen.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/profile_model/profile_model.dart';
 import 'package:get/get.dart';
 
@@ -154,7 +154,8 @@ class FriendController extends GetxController {
      // Get.offAllNamed(AppRoutes.homeScreen);  
      quizModel.value = QuizModel.fromJson(response.body["data"]); 
      debugPrint('======================================>Play Friend ${quizModel.value}');
-      Get.toNamed(AppRoutes.loadingQuizScreen);
+     // Get.toNamed(AppRoutes.loadingQuizScreen); 
+     Get.to(()=>  LoadingQuizScreen(whoAreYou: AppStrings.participantA ,));
     } else {
       if (response.statusText == ApiClient.somethingWentWrong) {
         playStartLoading.value = false; 
@@ -165,7 +166,7 @@ class FriendController extends GetxController {
       }
       ApiChecker.checkApi(response);
     }
-  }
+  } 
 }
 // To parse this JSON data, do
 //

@@ -128,6 +128,7 @@ class   AppStrings {
   static const String accountInformation = "Edit Profile";
   static const String title1 = "Find best quiz for your career that will help you to develop your skill";
   static const String quizQuestionTitle = "Which symptom combination most strongly suggests bacterial tonsillitis rather than\nviral?";
-
+  static const String participantB = "Participant B";
+  static const String participantA = "Participant A";
 
 }

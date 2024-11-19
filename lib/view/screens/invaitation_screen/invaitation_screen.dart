@@ -101,14 +101,16 @@ class InvaitationScreen extends StatelessWidget {
                                           final data = invitationController
                                               .invitationList[index];
                                           return CustomInvaitationCard(
-                                          possition: data.quizId??'',
-                                          name: data.player?.fullName??'',
+                                          possition: "${data.quizId}",
+                                          name: data.quiz?.participantA?.fullName??'',
                                           score: '100',
                                           image: AppConstants.profileImage,
                                           flag: AppConstants.bdFlag,
-                                          acceptInvaitationButton: () {},
+                                          acceptInvaitationButton: () { 
+                                            invitationController.sendEvent(data: data);
+                                          },
                                           rejectInvaitationButton: () { 
-                                            invitationController.delete(data.quizId!);
+                                            invitationController.delete(data.quizId??"");
                                           },
                                         );
                                         }
