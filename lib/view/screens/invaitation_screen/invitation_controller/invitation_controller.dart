@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_project_quiz_app/service/socket_service.dart';
-import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
 import 'package:flutter_project_quiz_app/view/screens/invaitation_screen/invitation_model/invitation_model2.dart';
 import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/loading_quiz_screen.dart';
 import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/quiz_screen/quiz_screen.dart';
@@ -70,7 +69,7 @@ listenNewNotification()async {
 
       debugPrint("invitationModel ============>>>>>>>jjj>>>>>${invitationModel.value.toJson()}");
 
-    Get.to(()=>  const LoadingQuizScreen(whoAreYou: AppStrings.participantB,)); 
+    Get.to(()=>  const LoadingQuizScreen()); 
   }
 
 
@@ -141,7 +140,7 @@ startQuiz()async {
  Map<String, dynamic> getresponse = await value;  
  if(getresponse["status"] == "ready"){
    debugPrint("Play Game===========>>>>>>>>>>>>"); 
-    Get.to(()=> QuizScreen(whoAreYou: AppStrings.participantA,));
+    Get.to(()=> QuizScreen());
  }
   refresh(); 
 

@@ -7,14 +7,15 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomQuizRow extends StatelessWidget {
   const CustomQuizRow({
-    super.key, required this.optionName, required this.option, required this.onTap, this.color,
+    super.key, required this.optionName, required this.option, required this.onTap, this.color, this.optionSize,
   
   });
 
   final String optionName;
   final String option;
   final VoidCallback onTap; 
-  final Color? color;
+  final Color? color; 
+  final double? optionSize;
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +57,7 @@ class CustomQuizRow extends StatelessWidget {
                 ///================== 36.1°C - 37.2°C =================
                 CustomText(
                   text: option,
-                  fontSize: 20,
+                  fontSize: optionSize??14.w,
                   fontWeight: FontWeight.w600,
                   color: AppColors.white,
                 ), 
