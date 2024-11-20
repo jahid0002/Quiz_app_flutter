@@ -118,7 +118,7 @@ class   AppStrings {
   static const String changePassword = "Change Password";
   static const String changePasswordTitle = "last change 1 year ago";
   static const String reviewModeSettings = "Review mode settings";
-  static const String reviewModeSettingsTitle = "Change the time for each interval";
+  static const String reviewModeSettingsTitle = "Change the time";
   static const String privacyPolicy = "Privacy Policy";
   static const String termsCondition = "Terms & Condition";
   static const String privacyPolicyTitle1 = "We collect and use your information to manage accounts and bookings. We do not sell your data but may share it for bookings or legal purposes. We take steps to protect your data but cannot guarantee complete security. You can update or delete your information at any time. This policy may change, and by continuing to use the app, you agree to the changes. Contact us at [Contact Email] with privacy concerns.";
@@ -130,5 +130,6 @@ class   AppStrings {
   static const String quizQuestionTitle = "Which symptom combination most strongly suggests bacterial tonsillitis rather than\nviral?";
   static const String participantB = "Participant B";
   static const String participantA = "Participant A";
+  static const String ex7d = "Ex. 7 d";
 
 }
