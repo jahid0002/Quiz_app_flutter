@@ -1,5 +1,7 @@
 // ignore_for_file: prefer_const_constructors, prefer_const_literals_to_create_immutables
 import 'package:flutter/material.dart';
+import 'package:flutter_project_quiz_app/core/app_routes/app_routes.dart';
+import 'package:flutter_project_quiz_app/helper/time_converter/time_converter.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/utils/app_icons/app_icons.dart';
@@ -25,6 +27,15 @@ class QuizScreen extends StatefulWidget {
 }
 
 class _QuizScreenState extends State<QuizScreen> {
+  @override
+  void initState() {
+    super.initState(); 
+    //  if (friendController.quizModel.value.participantA?.fullName != null) { 
+    //   timeScore();
+    //  }
+    timeScore();
+  }
+
   final InvitationController invitationController =
       Get.find<InvitationController>();
 
@@ -35,55 +46,151 @@ class _QuizScreenState extends State<QuizScreen> {
   Color c = AppColors.primary;
   Color d = AppColors.primary;
   Color e = AppColors.primary;
+  bool isSubmit = false;
+
+//============================== Time and Score =======================
+
+  double readTime = 5;
+  double answerTime = 10;
+
+  double score = 0;
+
+  bool isReadTime = true;
+
+  timeScore() {
+    // bool firstTime = true;
+
+    // if (firstTime) {
+    //   firstTime = false;
+    //   readTime = DateConverter.parseTime(
+    //       friendController.quizModel.value.questions![index].readTime!);
+    //   answerTime = DateConverter.parseTime(
+    //       friendController.quizModel.value.questions![index].answerTime!);  
+    //       setState(() {
+            
+    //       });
+    // }
+
+    if (isReadTime) {
+      Future.delayed(Duration(seconds: 1), () {
+        if (readTime == 0) {
+          isReadTime = false;
+        }
+        readTime -= 1;
+        setState(() {});
+        timeScore();
+      });
+    } else {
+      Future.delayed(Duration(seconds: 1), () {
+        setState(() {
+          if (answerTime == 0) {
+            if (index <
+                friendController.quizModel.value.questions!.length - 1) {
+              index += 1;
+              isSubmit = false;
+              isReadTime = true;
+              readTime = DateConverter.parseTime(friendController.quizModel.value
+                  .questions![index].readTime!);
+              answerTime = DateConverter.parseTime(friendController.quizModel.value
+                  .questions![index].answerTime!);
+            } else {
+              Get.toNamed(AppRoutes.quizSuccess);
+              return;
+            }
+          }
+          answerTime -= 1;
+          timeScore();
+        });
+      });
+    }
+  }
 
   //======================= Participant A =======================
   submitProcess(
       {required String result,
       required String option,
       required String answer}) {
-    debugPrint("========================>> $result");
-
-    if (result == answer) {
-      if (option == "a") {
-        a = AppColors.green;
-      } else if (option == "b") {
-        b = AppColors.green;
-      } else if (option == "c") {
-        c = AppColors.green;
-      } else if (option == "d") {
-        d = AppColors.green;
-      } else if (option == "e") {
-        e = AppColors.green;
-      }
-    } else {
-      if (option == "a") {
-        a = AppColors.red;
-      } else if (option == "b") {
-        b = AppColors.red;
-      } else if (option == "c") {
-        c = AppColors.red;
-      } else if (option == "d") {
-        d = AppColors.red;
-      } else if (option == "e") {
-        e = AppColors.red;
-      }
-    }
-
-    setState(() {});
-
-    if (index < friendController.quizModel.value.questions!.length-1) {
-      Future.delayed(Duration(seconds: 1), () {
-            index++;
-
-      a = AppColors.primary;
-      b = AppColors.primary;
-      c = AppColors.primary;
-      d = AppColors.primary;
-      e = AppColors.primary;
+    if (!isSubmit) {
+      isSubmit = true;
       setState(() {});
-      });
-    } else {
-      // Get.toNamed(AppRoutes.resultScreen);
+      debugPrint("========================>> $result");
+
+      if (result == answer) {
+        if (option == "a") {
+          a = AppColors.green;
+        } else if (option == "b") {
+          b = AppColors.green;
+        } else if (option == "c") {
+          c = AppColors.green;
+        } else if (option == "d") {
+          d = AppColors.green;
+        } else if (option == "e") {
+          e = AppColors.green;
+        }
+      } else {
+        if (option == "a") {
+          a = AppColors.red;
+        } else if (option == "b") {
+          b = AppColors.red;
+        } else if (option == "c") {
+          c = AppColors.red;
+        } else if (option == "d") {
+          d = AppColors.red;
+        } else if (option == "e") {
+          e = AppColors.red;
+        }
+      }
+
+      //===========================  Show Right Answer   =======================
+      if (friendController.quizModel.value.questions != null) {
+        String? dataA =
+            friendController.quizModel.value.questions![index].options?.optionA;
+        String? dataB =
+            friendController.quizModel.value.questions![index].options?.optionB;
+        String? dataC =
+            friendController.quizModel.value.questions![index].options?.optionC;
+        String? dataD =
+            friendController.quizModel.value.questions![index].options?.optionD;
+        String? dataE =
+            friendController.quizModel.value.questions![index].options?.optionE;
+
+        if (answer == dataA) {
+          a = AppColors.green;
+        } else if (answer == dataB) {
+          b = AppColors.green;
+        } else if (answer == dataC) {
+          c = AppColors.green;
+        } else if (answer == dataD) {
+          d = AppColors.green;
+        } else if (answer == dataE) {
+          e = AppColors.green;
+        }
+      }
+
+      setState(() {});
+
+      if (index < friendController.quizModel.value.questions!.length - 1) {
+        Future.delayed(Duration(seconds: 1), () {
+          index++;
+
+          a = AppColors.primary;
+          b = AppColors.primary;
+          c = AppColors.primary;
+          d = AppColors.primary;
+          e = AppColors.primary;
+          isSubmit = false;
+          isReadTime = true;
+          readTime = DateConverter.parseTime(friendController.quizModel.value
+                  .questions![index].readTime!);
+              answerTime = DateConverter.parseTime(friendController.quizModel.value
+                  .questions![index].answerTime!);
+          // timeScore();
+
+          setState(() {});
+        });
+      } else {
+        // Get.toNamed(AppRoutes.resultScreen);
+      }
     }
   }
 
@@ -271,18 +378,23 @@ class _QuizScreenState extends State<QuizScreen> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             CustomText(
-                              text: "-10",
+                              text: "${isReadTime ? readTime : answerTime} s",
                               fontSize: 12,
                               fontWeight: FontWeight.w500,
                               color: AppColors.red,
                               right: 20,
                             ),
+
+////////////////////// ================== SLIDER ====================
+
                             CustomSlider(
                               height: 12,
                               currentWidth: 250,
-                              currentValue: 50,
+                              currentValue: isReadTime ? readTime : answerTime,
                               min: 0,
-                              max: 100,
+                              max: isReadTime ? 5 : 10,
+                              color:
+                                  isReadTime ? AppColors.red : AppColors.green,
                             ),
                           ],
                         )
