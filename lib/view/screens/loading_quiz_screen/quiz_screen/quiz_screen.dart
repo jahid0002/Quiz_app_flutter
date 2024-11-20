@@ -18,28 +18,41 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
 class QuizScreen extends StatefulWidget {
-  const QuizScreen({super.key, required this.whoAreYou});
+  const QuizScreen({super.key, });
 
-  final String whoAreYou;
+ 
+  
 
   @override
   State<QuizScreen> createState() => _QuizScreenState();
 }
 
-class _QuizScreenState extends State<QuizScreen> {
+class _QuizScreenState extends State<QuizScreen> { 
+
+  final double optionSize = 14.w;
   @override
   void initState() {
-    super.initState(); 
-    //  if (friendController.quizModel.value.participantA?.fullName != null) { 
+    super.initState();
+    //  if (friendController.quizModel.value.participantA?.fullName != null) {
     //   timeScore();
     //  }
-    timeScore();
+    selected();
   }
 
   final InvitationController invitationController =
       Get.find<InvitationController>();
 
   final FriendController friendController = Get.find<FriendController>();
+
+//============================== Right Function =======================
+  selected() {
+    if (friendController.quizModel.value.participantA?.fullName != null) {
+      timeScoreA();
+    } else {
+      timeScoreB();
+    }
+  }
+
   int index = 0;
   Color a = AppColors.primary;
   Color b = AppColors.primary;
@@ -50,26 +63,27 @@ class _QuizScreenState extends State<QuizScreen> {
 
 //============================== Time and Score =======================
 
+  double totalScore = 0;
+
   double readTime = 5;
   double answerTime = 10;
 
   double score = 0;
 
   bool isReadTime = true;
+  bool firstTime = true;
+  //============================= Time and Score =======================
+  void timeScoreA() {
+    //bool firstTime = true;
 
-  timeScore() {
-    // bool firstTime = true;
-
-    // if (firstTime) {
-    //   firstTime = false;
-    //   readTime = DateConverter.parseTime(
-    //       friendController.quizModel.value.questions![index].readTime!);
-    //   answerTime = DateConverter.parseTime(
-    //       friendController.quizModel.value.questions![index].answerTime!);  
-    //       setState(() {
-            
-    //       });
-    // }
+    if (firstTime) {
+      firstTime = false;
+      readTime = DateConverter.parseTime(
+          friendController.quizModel.value.questions![index].readTime!);
+      answerTime = DateConverter.parseTime(
+          friendController.quizModel.value.questions![index].answerTime!);
+      setState(() {});
+    }
 
     if (isReadTime) {
       Future.delayed(Duration(seconds: 1), () {
@@ -78,7 +92,7 @@ class _QuizScreenState extends State<QuizScreen> {
         }
         readTime -= 1;
         setState(() {});
-        timeScore();
+        timeScoreA();
       });
     } else {
       Future.delayed(Duration(seconds: 1), () {
@@ -89,24 +103,25 @@ class _QuizScreenState extends State<QuizScreen> {
               index += 1;
               isSubmit = false;
               isReadTime = true;
-              readTime = DateConverter.parseTime(friendController.quizModel.value
-                  .questions![index].readTime!);
-              answerTime = DateConverter.parseTime(friendController.quizModel.value
-                  .questions![index].answerTime!);
+              readTime = DateConverter.parseTime(
+                  friendController.quizModel.value.questions![index].readTime!);
+              answerTime = DateConverter.parseTime(friendController
+                  .quizModel.value.questions![index].answerTime!);
             } else {
               Get.toNamed(AppRoutes.quizSuccess);
               return;
             }
           }
           answerTime -= 1;
-          timeScore();
+          timeScoreA();
         });
       });
     }
   }
 
   //======================= Participant A =======================
-  submitProcess(
+
+  void submitProcessPartA(
       {required String result,
       required String option,
       required String answer}) {
@@ -116,6 +131,16 @@ class _QuizScreenState extends State<QuizScreen> {
       debugPrint("========================>> $result");
 
       if (result == answer) {
+        // ====================== Total Score ======================
+
+        double time = DateConverter.parseTime(
+            friendController.quizModel.value.questions![index].answerTime!);
+
+        double onTime = time - answerTime;
+        double score = 20 - onTime;
+
+        totalScore += score;
+
         if (option == "a") {
           a = AppColors.green;
         } else if (option == "b") {
@@ -180,10 +205,10 @@ class _QuizScreenState extends State<QuizScreen> {
           e = AppColors.primary;
           isSubmit = false;
           isReadTime = true;
-          readTime = DateConverter.parseTime(friendController.quizModel.value
-                  .questions![index].readTime!);
-              answerTime = DateConverter.parseTime(friendController.quizModel.value
-                  .questions![index].answerTime!);
+          readTime = DateConverter.parseTime(
+              friendController.quizModel.value.questions![index].readTime!);
+          answerTime = DateConverter.parseTime(
+              friendController.quizModel.value.questions![index].answerTime!);
           // timeScore();
 
           setState(() {});
@@ -196,7 +221,7 @@ class _QuizScreenState extends State<QuizScreen> {
 
   @override
   Widget build(BuildContext context) {
-    debugPrint("whoAreYou: ${widget.whoAreYou}");
+  //  debugPrint("whoAreYou: ${widget.whoAreYou}");
     return Obx(() {
       if (friendController.quizModel.value.participantA?.fullName != null) {
         return buldParticipantA(context);
@@ -250,9 +275,10 @@ class _QuizScreenState extends State<QuizScreen> {
                                   children: [
                                     ///================== Profile Image ====================
                                     CustomNetworkImage(
-                                      imageUrl: friendController.quizModel.value
-                                              .participantA?.image ??
-                                          AppConstants.profileImage,
+                                      imageUrl: 
+                                      // friendController.quizModel.value
+                                      //         .participantA?.image ??
+                                          AppConstants.bdFlag,
                                       height: 50.h,
                                       width: 50.w,
                                       boxShape: BoxShape.circle,
@@ -295,9 +321,10 @@ class _QuizScreenState extends State<QuizScreen> {
                                     ),
                                   ),
                                 ),
+                                //=================== Participant A Score ===================
                                 CustomText(
                                   top: 10.h,
-                                  text: "0",
+                                  text: "$totalScore",
                                   fontSize: 12,
                                   fontWeight: FontWeight.w700,
                                   color: AppColors.primary,
@@ -360,6 +387,7 @@ class _QuizScreenState extends State<QuizScreen> {
                                     ),
                                   ),
                                 ),
+                                //===================== Participant B Score ================
                                 CustomText(
                                   top: 10.h,
                                   text: "0",
@@ -387,14 +415,16 @@ class _QuizScreenState extends State<QuizScreen> {
 
 ////////////////////// ================== SLIDER ====================
 
-                            CustomSlider(
-                              height: 12,
-                              currentWidth: 250,
-                              currentValue: isReadTime ? readTime : answerTime,
-                              min: 0,
-                              max: isReadTime ? 5 : 10,
-                              color:
-                                  isReadTime ? AppColors.red : AppColors.green,
+                            Flexible(
+                              child: CustomSlider(
+                                height: 12,
+                                currentWidth: 250,
+                                currentValue: isReadTime ? readTime : answerTime,
+                                min: 0,
+                                max: isReadTime ? 5 : 10,
+                                color:
+                                    isReadTime ? AppColors.red : AppColors.green,
+                              ),
                             ),
                           ],
                         )
@@ -409,9 +439,9 @@ class _QuizScreenState extends State<QuizScreen> {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       ///================== 1 =================
-                      CustomText(
+                      CustomText( 
                         text: "${index + 1}",
-                        fontSize: 80,
+                        fontSize: 60.w,
                         fontWeight: FontWeight.w700,
                         color: AppColors.primary,
                       ),
@@ -419,7 +449,7 @@ class _QuizScreenState extends State<QuizScreen> {
                       ///================== / =================
                       CustomText(
                         text: "/",
-                        fontSize: 80,
+                        fontSize: 60.w,
                         fontWeight: FontWeight.w700,
                         color: AppColors.primary,
                       ),
@@ -442,29 +472,35 @@ class _QuizScreenState extends State<QuizScreen> {
                         ],
                       ),
                     ],
-                  ),
-                  CustomText(
-                    text: friendController
-                            .quizModel.value.questions?[index].question ??
-                        "",
-                    fontSize: 20,
-                    fontWeight: FontWeight.w600,
-                    maxLines: 2,
-                    textAlign: TextAlign.center,
-                    color: AppColors.neutral,
-                    bottom: 30.h,
+                  ), 
+                  //=========================== Question =========================
+                  SizedBox( 
+                   // height: 200.h,
+                    child: CustomText( 
+                      text: friendController
+                              .quizModel.value.questions?[index].question ??
+                          "",
+                      fontSize: 16.w,
+                      fontWeight: FontWeight.w600,
+                      maxLines: 4,
+                      textAlign: TextAlign.justify,
+                      color: AppColors.neutral,
+                      bottom: 30.h,  
+                      
+                    ),
                   ),
                   Column(
                     children: [
                       ///================== A =================
-                      CustomQuizRow(
+                      CustomQuizRow( 
+                        
                         color: a,
                         optionName: "A",
                         option: friendController.quizModel.value
                                 .questions?[index].options?.optionA ??
                             "",
                         onTap: () {
-                          submitProcess(
+                          submitProcessPartA(
                               result: friendController.quizModel.value
                                       .questions?[index].options?.optionA ??
                                   "",
@@ -483,7 +519,7 @@ class _QuizScreenState extends State<QuizScreen> {
                                 .questions?[index].options?.optionB ??
                             "",
                         onTap: () {
-                          submitProcess(
+                          submitProcessPartA(
                               result: friendController.quizModel.value
                                       .questions?[index].options?.optionB ??
                                   "",
@@ -501,7 +537,7 @@ class _QuizScreenState extends State<QuizScreen> {
                                 .questions?[index].options?.optionC ??
                             "",
                         onTap: () {
-                          submitProcess(
+                          submitProcessPartA(
                               result: friendController.quizModel.value
                                       .questions?[index].options?.optionC ??
                                   "",
@@ -519,7 +555,7 @@ class _QuizScreenState extends State<QuizScreen> {
                                 .questions?[index].options?.optionD ??
                             "",
                         onTap: () {
-                          submitProcess(
+                          submitProcessPartA(
                               result: friendController.quizModel.value
                                       .questions?[index].options?.optionD ??
                                   "",
@@ -537,7 +573,7 @@ class _QuizScreenState extends State<QuizScreen> {
                                 .questions?[index].options?.optionE ??
                             "",
                         onTap: () {
-                          submitProcess(
+                          submitProcessPartA(
                               result: friendController.quizModel.value
                                       .questions?[index].options?.optionE ??
                                   "",
@@ -560,6 +596,155 @@ class _QuizScreenState extends State<QuizScreen> {
         ],
       ),
     );
+  }
+//================================== PARTICIPANT B ================================
+ 
+  void timeScoreB() {
+    //bool firstTime = true;
+
+    if (firstTime) {
+      firstTime = false;
+      readTime = DateConverter.parseTime(invitationController
+          .invitationModel.value.quiz!.questions![index].readTime!);
+      answerTime = DateConverter.parseTime(invitationController
+          .invitationModel.value.quiz!.questions![index].answerTime!);
+      setState(() {});
+    }
+
+    if (isReadTime) {
+      Future.delayed(Duration(seconds: 1), () {
+        if (readTime == 0) {
+          isReadTime = false;
+        }
+        readTime -= 1;
+        setState(() {});
+        timeScoreB();
+      });
+    } else {
+      Future.delayed(Duration(seconds: 1), () {
+        setState(() {
+          if (answerTime == 0) {
+            if (index <
+                invitationController
+                        .invitationModel.value.quiz!.questions!.length -
+                    1) {
+              index += 1;
+              isSubmit = false;
+              isReadTime = true;
+              readTime = DateConverter.parseTime(invitationController
+                  .invitationModel.value.quiz!.questions![index].readTime!);
+              answerTime = DateConverter.parseTime(invitationController
+                  .invitationModel.value.quiz!.questions![index].answerTime!);
+            } else {
+              Get.toNamed(AppRoutes.quizSuccess);
+              return;
+            }
+          }
+          answerTime -= 1;
+          timeScoreB();
+        });
+      });
+    }
+  }
+
+  void submitProcessPartB(
+      {required String result,
+      required String option,
+      required String answer}) {
+    if (!isSubmit) {
+      isSubmit = true;
+      setState(() {});
+      debugPrint("========================>> $result");
+
+      if (result == answer) {
+        // ====================== Total Score ======================
+
+        double time = DateConverter.parseTime(invitationController
+            .invitationModel.value.quiz!.questions![index].answerTime!);
+
+        double onTime = time - answerTime;
+        double score = 20 - onTime;
+
+        totalScore += score;
+
+        if (option == "a") {
+          a = AppColors.green;
+        } else if (option == "b") {
+          b = AppColors.green;
+        } else if (option == "c") {
+          c = AppColors.green;
+        } else if (option == "d") {
+          d = AppColors.green;
+        } else if (option == "e") {
+          e = AppColors.green;
+        }
+      } else {
+        if (option == "a") {
+          a = AppColors.red;
+        } else if (option == "b") {
+          b = AppColors.red;
+        } else if (option == "c") {
+          c = AppColors.red;
+        } else if (option == "d") {
+          d = AppColors.red;
+        } else if (option == "e") {
+          e = AppColors.red;
+        }
+      }
+
+      //===========================  Show Right Answer   =======================
+      if (invitationController.invitationModel.value.quiz!.questions != null) {
+        String? dataA = invitationController
+            .invitationModel.value.quiz!.questions![index].options?.optionA;
+        String? dataB = invitationController
+            .invitationModel.value.quiz!.questions![index].options?.optionB;
+        String? dataC = invitationController
+            .invitationModel.value.quiz!.questions![index].options?.optionC;
+        String? dataD = invitationController
+            .invitationModel.value.quiz!.questions![index].options?.optionD;
+        String? dataE = invitationController
+            .invitationModel.value.quiz!.questions![index].options?.optionE;
+
+        if (answer == dataA) {
+          a = AppColors.green;
+        } else if (answer == dataB) {
+          b = AppColors.green;
+        } else if (answer == dataC) {
+          c = AppColors.green;
+        } else if (answer == dataD) {
+          d = AppColors.green;
+        } else if (answer == dataE) {
+          e = AppColors.green;
+        }
+      }
+
+      setState(() {});
+
+      if (index <
+          invitationController.invitationModel.value.quiz!.questions!.length -
+              1) {
+        Future.delayed(Duration(seconds: 1), () {
+          index++;
+
+          a = AppColors.primary;
+          b = AppColors.primary;
+          c = AppColors.primary;
+          d = AppColors.primary;
+          e = AppColors.primary;
+          isSubmit = false;
+          isReadTime = true;
+          readTime = DateConverter.parseTime(invitationController
+              .invitationModel.value.quiz!.questions![index].readTime!);
+          answerTime = DateConverter.parseTime(invitationController
+              .invitationModel.value.quiz!.questions![index].answerTime!);
+          // timeScore();
+
+          setState(() {});
+        });
+      } else {
+        // Get.toNamed(AppRoutes.resultScreen);
+      }
+    }
   }
 
   buldParticipantB(context) {
@@ -604,7 +789,9 @@ class _QuizScreenState extends State<QuizScreen> {
                                   children: [
                                     ///================== Profile Image ====================
                                     CustomNetworkImage(
-                                      imageUrl: AppConstants.profileImage,
+                                      imageUrl:
+                                          //  invitationController.invitationModel.value.quiz?.participantB?.image??
+                                          AppConstants.userNtr,
                                       height: 50.h,
                                       width: 50.w,
                                       boxShape: BoxShape.circle,
@@ -612,12 +799,14 @@ class _QuizScreenState extends State<QuizScreen> {
 
                                     ///================== Flag Image ====================
                                     Positioned(
-                                        bottom: 0,
-                                        right: 0,
-                                        child: CustomImage(
-                                            imageSrc: AppIcons.flag1,
-                                            height: 20.h,
-                                            width: 20.w)),
+                                      bottom: 0,
+                                      right: 0,
+                                      child: CustomNetworkImage(
+                                        imageUrl: AppConstants.pkFlag,
+                                        height: 20.h,
+                                        width: 20.w,
+                                      ),
+                                    ),
                                   ],
                                 ),
                                 SizedBox(
@@ -625,24 +814,33 @@ class _QuizScreenState extends State<QuizScreen> {
                                 ),
                                 Container(
                                   height: 35,
-                                  width: 100.w,
+                                 // width: 100.w,
                                   decoration: BoxDecoration(
                                     color: AppColors.primary,
                                     borderRadius:
                                         BorderRadius.all(Radius.circular(10)),
                                   ),
                                   child: Center(
-                                    child: CustomText(
-                                      text: "Nahid",
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w600,
-                                      color: AppColors.white,
+                                    child: Padding(
+                                      padding:  EdgeInsets.all(8.0.w),
+                                      child: CustomText(
+                                        text: invitationController
+                                                .invitationModel
+                                                .value
+                                                .quiz
+                                                ?.participantB
+                                                ?.fullName ??
+                                            "",
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w600,
+                                        color: AppColors.white,
+                                      ),
                                     ),
                                   ),
                                 ),
                                 CustomText(
                                   top: 10.h,
-                                  text: "+10",
+                                  text: totalScore.toString(),
                                   fontSize: 12,
                                   fontWeight: FontWeight.w700,
                                   color: AppColors.primary,
@@ -660,7 +858,15 @@ class _QuizScreenState extends State<QuizScreen> {
                                   children: [
                                     ///================== Profile Image ====================
                                     CustomNetworkImage(
-                                      imageUrl: AppConstants.profileImage,
+                                      imageUrl: 
+                                      
+                                      //  invitationController
+                                      //         .invitationModel
+                                      //         .value
+                                      //         .quiz
+                                      //         ?.participantA
+                                      //         ?.image ??
+                                          AppConstants.bdFlag, 
                                       height: 50.h,
                                       width: 50.w,
                                       boxShape: BoxShape.circle,
@@ -668,12 +874,14 @@ class _QuizScreenState extends State<QuizScreen> {
 
                                     ///================== Flag Image ====================
                                     Positioned(
-                                        bottom: 0,
-                                        right: 0,
-                                        child: CustomImage(
-                                            imageSrc: AppIcons.flag1,
-                                            height: 20.h,
-                                            width: 20.w)),
+                                      bottom: 0,
+                                      right: 0,
+                                      child: CustomNetworkImage(
+                                        imageUrl: AppConstants.bdFlag,
+                                        height: 20.h,
+                                        width: 20.w,
+                                      ),
+                                    ),
                                   ],
                                 ),
                                 SizedBox(
@@ -681,18 +889,27 @@ class _QuizScreenState extends State<QuizScreen> {
                                 ),
                                 Container(
                                   height: 35,
-                                  width: 100.w,
+                                  // width: 100.w,
                                   decoration: BoxDecoration(
                                     color: AppColors.primary,
                                     borderRadius:
                                         BorderRadius.all(Radius.circular(10)),
                                   ),
                                   child: Center(
-                                    child: CustomText(
-                                      text: "Nahid",
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w600,
-                                      color: AppColors.white,
+                                    child: Padding(
+                                      padding: EdgeInsets.all(5.0.w),
+                                      child: CustomText(
+                                        text: invitationController
+                                                .invitationModel
+                                                .value
+                                                .quiz
+                                                ?.participantA
+                                                ?.fullName ??
+                                            "",
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w600,
+                                        color: AppColors.white,
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -714,18 +931,23 @@ class _QuizScreenState extends State<QuizScreen> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             CustomText(
-                              text: "-10",
+                              text: "${isReadTime ? readTime : answerTime} s",
                               fontSize: 12,
                               fontWeight: FontWeight.w500,
                               color: AppColors.red,
                               right: 20,
                             ),
-                            CustomSlider(
-                              height: 12,
-                              currentWidth: 250,
-                              currentValue: 50,
-                              min: 0,
-                              max: 100,
+                            //================== Slider ====================
+                            Flexible(
+                              child: CustomSlider(
+                                height: 12,
+                                currentWidth: 250,
+                                currentValue: isReadTime ? readTime : answerTime,
+                                min: 0,
+                                max: isReadTime ? 5 : 10,
+                                color:
+                                    isReadTime ? AppColors.red : AppColors.green,
+                              ),
                             ),
                           ],
                         )
@@ -741,8 +963,8 @@ class _QuizScreenState extends State<QuizScreen> {
                     children: [
                       ///================== 1 =================
                       CustomText(
-                        text: "1",
-                        fontSize: 80,
+                        text: "${index + 1}",
+                        fontSize: 60.w,
                         fontWeight: FontWeight.w700,
                         color: AppColors.primary,
                       ),
@@ -750,7 +972,7 @@ class _QuizScreenState extends State<QuizScreen> {
                       ///================== / =================
                       CustomText(
                         text: "/",
-                        fontSize: 80,
+                        fontSize: 60.w,
                         fontWeight: FontWeight.w700,
                         color: AppColors.primary,
                       ),
@@ -762,31 +984,127 @@ class _QuizScreenState extends State<QuizScreen> {
                             height: 40.h,
                           ),
                           CustomText(
-                            text: "8",
+                            text: invitationController.invitationModel.value
+                                    .quiz?.questions?.length
+                                    .toString() ??
+                                "",
                             fontSize: 30,
                             fontWeight: FontWeight.w700,
-                            color: AppColors.primary,
+                            color: AppColors.primary, 
                           ),
                         ],
                       ),
                     ],
                   ),
-                  CustomText(
-                    text:
-                        "What is the normal range for adult body temperature?",
-                    fontSize: 20,
-                    fontWeight: FontWeight.w600,
-                    maxLines: 2,
-                    textAlign: TextAlign.center,
-                    color: AppColors.neutral,
-                    bottom: 30.h,
+                  SizedBox(
+                    child: CustomText(
+                      text: invitationController.invitationModel.value.quiz
+                              ?.questions?[index].question ??
+                          "",
+                      fontSize: 16.w,
+                      fontWeight: FontWeight.w600,
+                      maxLines: 4,
+                      textAlign: TextAlign.justify,
+                      color: AppColors.neutral,
+                      bottom: 30.h,
+                    ),
                   ),
                   Column(
                     children: [
+                      ///================== A =================
                       CustomQuizRow(
-                        optionName: 'A',
-                        option: '',
-                        onTap: () {},
+                        color: a,
+                        optionName: "A",
+                        option: invitationController.invitationModel.value.quiz
+                                ?.questions?[index].options?.optionA ??
+                            "",
+                        onTap: () {
+                          submitProcessPartB(
+                            result: invitationController.invitationModel.value
+                                    .quiz?.questions?[index].options?.optionA ??
+                                "",
+                            option: "a",
+                            answer: invitationController.invitationModel.value
+                                    .quiz?.questions?[index].options?.answer ??
+                                "",
+                          );
+                        },
+                      ),
+                      //================== B =================
+                      CustomQuizRow(
+                        color: b,
+                        optionName: "B",
+                        option: invitationController.invitationModel.value.quiz
+                                ?.questions?[index].options?.optionB ??
+                            "",
+                        onTap: () {
+                          submitProcessPartB(
+                            result: invitationController.invitationModel.value
+                                    .quiz?.questions?[index].options?.optionB ??
+                                "",
+                            option: "b",
+                            answer: invitationController.invitationModel.value
+                                    .quiz?.questions?[index].options?.answer ??
+                                "",
+                          );
+                        },
+                      ),
+                      //================== C =================
+                      CustomQuizRow(
+                        color: c,
+                        optionName: "C",
+                        option: invitationController.invitationModel.value.quiz
+                                ?.questions?[index].options?.optionC ??
+                            "",
+                        onTap: () {
+                          submitProcessPartB(
+                            result: invitationController.invitationModel.value
+                                    .quiz?.questions?[index].options?.optionC ??
+                                "",
+                            option: "c",
+                            answer: invitationController.invitationModel.value
+                                    .quiz?.questions?[index].options?.answer ??
+                                "",
+                          );
+                        },
+                      ),
+                      //================== D =================
+                      CustomQuizRow(
+                        color: d,
+                        optionName: "D",
+                        option: invitationController.invitationModel.value.quiz
+                                ?.questions?[index].options?.optionD ??
+                            "",
+                        onTap: () {
+                          submitProcessPartB(
+                            result: invitationController.invitationModel.value
+                                    .quiz?.questions?[index].options?.optionD ??
+                                "",
+                            option: "d",
+                            answer: invitationController.invitationModel.value
+                                    .quiz?.questions?[index].options?.answer ??
+                                "",
+                          );
+                        },
+                      ),
+                      //================== E =================
+                      CustomQuizRow(
+                        color: e,
+                        optionName: "E",
+                        option: invitationController.invitationModel.value.quiz
+                                ?.questions?[index].options?.optionE ??
+                            "",
+                        onTap: () {
+                          submitProcessPartB(
+                            result: invitationController.invitationModel.value
+                                    .quiz?.questions?[index].options?.optionE ??
+                                "",
+                            option: "e",
+                            answer: invitationController.invitationModel.value
+                                    .quiz?.questions?[index].options?.answer ??
+                                "",
+                          );
+                        },
                       ),
                       SizedBox(
                         height: 40.h,

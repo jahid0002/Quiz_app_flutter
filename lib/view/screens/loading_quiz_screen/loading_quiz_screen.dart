@@ -3,7 +3,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_project_quiz_app/core/app_routes/app_routes.dart';
 import 'package:flutter_project_quiz_app/utils/app_images/app_images.dart';
-import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_loader/custom_loader.dart';
 import 'package:flutter_project_quiz_app/view/screens/friend_screen/friend_controller/friend_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/invaitation_screen/invitation_controller/invitation_controller.dart';
@@ -11,9 +10,9 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
 class LoadingQuizScreen extends StatefulWidget {
-  const LoadingQuizScreen({super.key, required this.whoAreYou});
+  const LoadingQuizScreen({super.key,});
 
-  final String whoAreYou;
+ // final String whoAreYou;
 
   
 
@@ -28,13 +27,13 @@ class _LoadingQuizScreenState extends State<LoadingQuizScreen> {
   @override
   void initState() {
     super.initState();
-    if (widget.whoAreYou == AppStrings.participantB) { 
-      invitationController.startQuiz();
-    } else {
+    
+   
+ 
       Future.delayed(Duration(seconds: 3), () {
-        Get.toNamed(AppRoutes.partnerScreen);
+      Get.toNamed(AppRoutes.quizScreen);
       });
-    }
+    
   }
 
   @override
