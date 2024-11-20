@@ -23,6 +23,7 @@ class CustomFormCard extends StatelessWidget {
   final int? maxLine;
   final double? fontSize;
   final Color? titleColor;
+  final TextInputType? keyboardType;
 
   const CustomFormCard({
     super.key,
@@ -40,7 +41,7 @@ class CustomFormCard extends StatelessWidget {
     this.maxLine,
     this.fontSize,
     this.titleColor,
-    this.prefixIcon,
+    this.prefixIcon, this.keyboardType,
   });
 
   @override
@@ -71,11 +72,14 @@ class CustomFormCard extends StatelessWidget {
           inputTextStyle: GoogleFonts.poppins(color: AppColors.black),
           fillColor: hasBackgroundColor ? AppColors.black : AppColors.white,
           fieldBorderColor: AppColors.neutral03,
-          keyboardType:
-              isPassword ? TextInputType.visiblePassword : TextInputType.text,
+          keyboardType: keyboardType ?? (isPassword ? TextInputType.visiblePassword : TextInputType.text),
+
+
+
           onTap: onTap,
           maxLines: isPassword ? 1 : maxLine,
           fieldBorderRadius: 15,
+
         ),
         SizedBox(height: 15.h),
       ],
