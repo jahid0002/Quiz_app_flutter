@@ -25,7 +25,12 @@ class ApiUrl {
 
   //=========================== Leaderboard =========================== 
 
-  static String getLeaderboard({required String period}) => "/leaderboard/retrive?period=$period";
+  static String getLeaderboard({required String period}) => "/leaderboard/retrive?period=$period";   
+
+  //============================== Submit Quiz ============================== 
+
+ static String submitQuiz = "/quiz-session/create";
+
 
 //=============================== Home =============================
 
