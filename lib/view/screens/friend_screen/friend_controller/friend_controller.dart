@@ -12,6 +12,7 @@ import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
 import 'package:flutter_project_quiz_app/view/screens/friend_screen/friend_model/friend_model.dart';
 import 'package:flutter_project_quiz_app/view/screens/friend_screen/friend_model/quiz_model.dart';
 import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/loading_quiz_screen.dart';
+import 'package:flutter_project_quiz_app/view/screens/partner_screen/partner_screen.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/profile_model/profile_model.dart';
 import 'package:get/get.dart';
 
@@ -157,9 +158,9 @@ class FriendController extends GetxController {
       quizModel.value = QuizModel.fromJson(response.body["data"]);
       debugPrint(
           '======================================>Play Friend ${quizModel.value}');
-       Get.to(()=>  const LoadingQuizScreen()); 
+      Get.to(() =>  PartnerScreen());
       // Get.to(() => const LoadingQuizScreen(
-           
+
       //     ));
     } else {
       if (response.statusText == ApiClient.somethingWentWrong) {
@@ -181,17 +182,17 @@ class FriendController extends GetxController {
       Map<String, dynamic> getresponse = await value;
       if (getresponse["status"] == "ready") {
         debugPrint("Play Game===========>>>>>>>>>>>>");
-        // Get.toNamed(AppRoutes.loadingQuizScreen);  
-         Get.to(()=>  const LoadingQuizScreen()); 
-      //  Get.to(()=> QuizScreen(whoAreYou: AppStrings.participantA,)); 
+        // Get.toNamed(AppRoutes.loadingQuizScreen);
+        Get.to(() => const LoadingQuizScreen());
+        //  Get.to(()=> QuizScreen(whoAreYou: AppStrings.participantA,));
       }
       refresh();
     });
-  } 
+  }
 
   @override
   void onInit() {
-   startQuiz();
+    startQuiz();
     super.onInit();
   }
 }
