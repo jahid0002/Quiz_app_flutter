@@ -54,6 +54,10 @@ class CustomSettingContainer extends StatelessWidget {
                         fontSize: 14.sp,
                         fontWeight: FontWeight.w400,
                         color: AppColors.neutral03,
+                        maxLines: 2,
+
+                        textAlign: TextAlign.start,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ],
                   ),
