@@ -210,12 +210,15 @@ class AuthController extends GetxController {
     } else {
       debugPrint(
           "===========response status code ${response.body["error"]}===============${response.body}");
-      signInLoading.value = false;
-      refresh();
+      
       if (response.statusText == ApiClient.somethingWentWrong) {
-        showCustomSnackBar(AppStrings.checknetworkconnection, isError: true);
+        showCustomSnackBar(AppStrings.checknetworkconnection, isError: true); 
+        signInLoading.value = false;
+      refresh();
         return;
-      } else {
+      } else { 
+          signInLoading.value = false;
+      refresh();
         ApiChecker.checkApi(response);
         return;
       }
