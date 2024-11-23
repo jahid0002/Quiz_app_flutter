@@ -61,7 +61,7 @@ listenNewNotification()async {
 //====================== Net Cannected Condition ================================
     SocketApi.sendEvent("accept-quiz", response);   
 
-    
+      delete( data.quizId.toString());
     debugPrint("Send Event Socket===========>>>>>>>>>>>>");      
       
       invitationModel.value = data; 

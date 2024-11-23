@@ -1223,7 +1223,8 @@ class _QuizScreenState extends State<QuizScreen> {
     );
   }
 
-//===================================>> SEND EVENT <<==================================
+//===================================>> SEND EVENT <<==================================   
+bool isFinish = false;
   sendEvent(
       {required String quizId,
       required String participantId,
@@ -1245,8 +1246,11 @@ class _QuizScreenState extends State<QuizScreen> {
 
     SocketApi.sendEvent("update-score", event);
 
-    if (friendController.quizModel.value.participantA != null) {
-      if (status == AppStrings.finish &&
+    if(!isFinish){ 
+     
+      if (friendController.quizModel.value.participantA != null) {
+      if (
+       // status == AppStrings.finish &&
           index + 1 == friendController.quizModel.value.questions!.length) {
         debugPrint(
             "=======================>> Participant A Finish with Send Response");
@@ -1254,10 +1258,17 @@ class _QuizScreenState extends State<QuizScreen> {
           quizId: friendController.quizModel.value.quizId ?? '',
           participantId:
               friendController.quizModel.value.participantA?.id ?? '',
-        );
+        ); 
+         isFinish = true;  
+      if(mounted){
+        setState(() {
+          
+        });
+      }
       }
     } else {
-      if (status == AppStrings.finish &&
+      if (
+        //status == AppStrings.finish &&
           index + 1 ==
               invitationController
                   .invitationModel.value.quiz!.questions!.length) {
@@ -1268,8 +1279,17 @@ class _QuizScreenState extends State<QuizScreen> {
           participantId: invitationController
                   .invitationModel.value.quiz?.participantB?.id ??
               "",
-        );
+        ); 
+         isFinish = true;  
+      if(mounted){
+        setState(() {
+          
+        });
       }
+      } 
+    }
+    }else{
+      debugPrint("==============================>> All Ready Finish");
     }
 
     debugPrint("==============================>> Send Event $event");
@@ -1291,34 +1311,34 @@ class _QuizScreenState extends State<QuizScreen> {
         setState(() {});
       }
 
-      if (friendController.quizModel.value.participantA != null) {
-        if (dataMap["state"] == AppStrings.finish &&
-            index + 1 == friendController.quizModel.value.questions!.length) {
-          debugPrint(
-              "=======================>> Participant A Finish with Received Response");
-          sendResult(
-            quizId: friendController.quizModel.value.quizId ?? '',
-            participantId:
-                friendController.quizModel.value.participantA?.id ?? '',
-          );
-        }
-      } else {
-        if (dataMap["state"] == AppStrings.finish &&
-            index + 1 ==
-                invitationController
-                    .invitationModel.value.quiz!.questions!.length) {
-          debugPrint(
-              "=======================>> Participant B Finish with Received Response");
+      // if (friendController.quizModel.value.participantA != null) {
+      //   if (dataMap["state"] == AppStrings.finish &&
+      //       index + 1 == friendController.quizModel.value.questions!.length) {
+      //     debugPrint(
+      //         "=======================>> Participant A Finish with Received Response");
+      //     sendResult(
+      //       quizId: friendController.quizModel.value.quizId ?? '',
+      //       participantId:
+      //           friendController.quizModel.value.participantA?.id ?? '',
+      //     );
+      //   }
+      // } else {
+      //   if (dataMap["state"] == AppStrings.finish &&
+      //       index + 1 ==
+      //           invitationController
+      //               .invitationModel.value.quiz!.questions!.length) {
+      //     debugPrint(
+      //         "=======================>> Participant B Finish with Received Response");
 
-          sendResult(
-            quizId:
-                invitationController.invitationModel.value.quiz?.quizId ?? "",
-            participantId: invitationController
-                    .invitationModel.value.quiz?.participantB?.id ??
-                "",
-          );
-        }
-      }
+      //     sendResult(
+      //       quizId:
+      //           invitationController.invitationModel.value.quiz?.quizId ?? "",
+      //       participantId: invitationController
+      //               .invitationModel.value.quiz?.participantB?.id ??
+      //           "",
+      //     );
+      //   }
+      // }
 
       debugPrint("=======================>> Parse Data $dataMap");
     });
