@@ -9,6 +9,7 @@ import 'package:flutter_project_quiz_app/service/api_url.dart';
 import 'package:flutter_project_quiz_app/utils/ToastMsg/toast_message.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/profile_model/profile_model.dart';
+import 'package:flutter_project_quiz_app/view/screens/profile_screen/set_dafault_time_screen/review_mode_model/review_mode_model.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../../../helper/shared_prefe/shared_prefe.dart';
@@ -108,9 +109,10 @@ class ProfileController extends GetxController {
         : await ApiClient.patchMultipartData(
             ApiUrl.updateProfile(userId: id),
             body,
-            /* multipartBody: [
+ multipartBody: [
           MultipartBody('profile_image', profileImage.value!)
-        ]*/
+        ]
+
           );
 
     if (respons.statusCode == 200) {
@@ -159,10 +161,85 @@ class ProfileController extends GetxController {
     }
     refresh();
   }
+  ///===================== Review Mode Get Api============
+  final rxReviewModeStatus = Status.loading.obs;
+  void setReviewModeStatus(Status value) => rxReviewModeStatus.value = value;
+
+  Rx<ReviewModeModel> reviewModeModel = ReviewModeModel().obs;
+
+  Future<void> getReviewMode() async {
+    final userId = await SharePrefsHelper.getString(AppConstants.userId);
+
+    var response = await ApiClient.getData(ApiUrl.getReviewMode(userId: userId));
+    if (response.statusCode == 200) {
+      try {
+        rxReviewModeStatus.value = Status.completed;
+        var data = response.body["data"];
+        reviewModeModel.value = ReviewModeModel.fromJson(data);
+        SharePrefsHelper.setString(AppConstants.userId, reviewModeModel.value.id);
+        //initProfileTextField(reviewModeModel.value);
+        debugPrint(
+            '======================================> Image ${reviewModeModel.value.toJson()}');
+        refresh();
+      } catch (e) {
+        // Catch parsing issues
+        setReviewModeStatus(Status.error);
+        debugPrint("Parsing error: $e");
+        refresh();
+      }
+    } else {
+      if (response.statusText == ApiClient.somethingWentWrong) {
+        setReviewModeStatus(Status.internetError);
+      } else {
+        setReviewModeStatus(Status.error);
+      }
+      ApiChecker.checkApi(response);
+      refresh();
+    }
+  }
+  ///============ Review Mode Setting =====================
+  Rx<TextEditingController> set1Controller = TextEditingController().obs;
+  Rx<TextEditingController> set2Controller = TextEditingController().obs;
+  Rx<TextEditingController> set3Controller = TextEditingController().obs;
+  Rx<TextEditingController> set4Controller = TextEditingController().obs;
+  Rx<TextEditingController> set5Controller = TextEditingController().obs;
+  Rx<TextEditingController> set6Controller = TextEditingController().obs;
+  Rx<TextEditingController> set7Controller = TextEditingController().obs;
+
+  RxBool reviewModeLoading = false.obs;
+/*
+
+  Future<void> reviewModeLoading() async {
+    final id = await SharePrefsHelper.getLisOfString(AppConstants.userId);
+    debugPrint("===================================>${id}");
+    reviewModeLoading.value = true;
+    refresh();
+    var body = {
+      "intervals": id,
+    };
+    // await Future.delayed(const Duration(seconds: 2));
+    var response = await ApiClient.patchData(ApiUrl.reviewMode, jsonEncode(body));
+    if (response.statusCode == 200) {
+      createPasswordLoading.value = false;
+      refresh();
+      showCustomSnackBar(response.body['message'], isError: false);
+      //Get.offAndToNamed(AppRoutes.signInScreen);
+    } else {
+      createPasswordLoading.value = false;
+      refresh();
+      showCustomSnackBar(response.body['message'], isError: true);
+      ApiChecker.checkApi(response);
+    }
+    refresh();
+  }
+*/
+
+
 
   @override
   void onInit() {
     getUserProfile();
+    getReviewMode();
     super.onInit();
   }
 }
