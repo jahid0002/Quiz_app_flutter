@@ -137,8 +137,10 @@ class FriendController extends GetxController {
   RxBool playStartLoading = false.obs;
 
   playFriend({required String friendId}) async {
-    playStartLoading.value = true;
-    refresh();
+    playStartLoading.value = true; 
+    quizModel.value = QuizModel();
+    refresh(); 
+
 
     final userId = await SharePrefsHelper.getString(AppConstants.userId);
 
@@ -155,10 +157,12 @@ class FriendController extends GetxController {
       refresh();
       showCustomSnackBar(response.body["message"], isError: false);
       // Get.offAllNamed(AppRoutes.homeScreen);
-      quizModel.value = QuizModel.fromJson(response.body["data"]);
+      quizModel.value = QuizModel.fromJson(response.body["data"]);  
+      refresh();
       debugPrint(
-          '======================================>Play Friend ${quizModel.value}');
-      Get.to(() =>  PartnerScreen());
+          '======================================>Play Friend ${quizModel.value.toJson()}');
+      Get.to(() =>  PartnerScreen(quizModel: quizModel.value,)); 
+     // startQuiz();
       // Get.to(() => const LoadingQuizScreen(
 
       //     ));

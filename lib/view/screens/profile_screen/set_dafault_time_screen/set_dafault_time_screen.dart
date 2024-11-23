@@ -12,6 +12,7 @@ import 'package:flutter_project_quiz_app/view/components/general_error.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/profile_controller/profile_controller.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+// ignore: must_be_immutable
 class SetDafaultTimeScreen extends StatelessWidget {
    SetDafaultTimeScreen({super.key});
   ProfileController profileController =Get.find<ProfileController>();

@@ -8,15 +8,16 @@ import 'package:flutter_project_quiz_app/utils/app_images/app_images.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_image/custom_image.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_netwrok_image/custom_network_image.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
-import 'package:flutter_project_quiz_app/view/screens/friend_screen/friend_controller/friend_controller.dart';
+import 'package:flutter_project_quiz_app/view/screens/friend_screen/friend_model/quiz_model.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:get/get.dart';
 
 class PartnerScreen extends StatelessWidget {
-   PartnerScreen({super.key}); 
+   PartnerScreen({super.key, required this.quizModel});  
 
-  final FriendController friendController = Get.find<FriendController>();  
+   final QuizModel quizModel;
+
+ // final FriendController friendController = Get.find<FriendController>();  
 
   @override
   Widget build(BuildContext context) {
@@ -73,7 +74,7 @@ class PartnerScreen extends StatelessWidget {
                       borderRadius: BorderRadius.all(Radius.circular(10)),
                     ),
                     child: CustomText(
-                      text: friendController.quizModel.value.participantA!.fullName??'',
+                      text: quizModel.participantA?.fullName??'',
                       fontSize: 14,
                       fontWeight: FontWeight.w500,
                       color: AppColors.white,
@@ -132,7 +133,7 @@ class PartnerScreen extends StatelessWidget {
                   borderRadius: BorderRadius.all(Radius.circular(10)),
                 ),
                 child: CustomText(
-                  text: friendController.quizModel.value.participantB!.fullName??'',
+                  text: quizModel.participantB?.fullName??'',
                   fontSize: 14,
                   fontWeight: FontWeight.w500,
                   color: AppColors.white,

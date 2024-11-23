@@ -132,6 +132,7 @@ class   AppStrings {
   static const String participantA = "Participant A";
 
   static const String playing = "Playing";
+  static const String playAgain = "Play Again";
   static const String finish = "Finish";
   static const String win = "win";
   static const String congratulation = "Congratulation";
