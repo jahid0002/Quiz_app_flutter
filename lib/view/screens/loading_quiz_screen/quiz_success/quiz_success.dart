@@ -10,17 +10,30 @@ import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_button/custom_button.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_image/custom_image.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_netwrok_image/custom_network_image.dart';
-import 'package:flutter_project_quiz_app/view/components/custom_slider/custom_slider.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
+import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/quiz_screen/quiz_controller/quiz_controller.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
 class QuizSuccess extends StatelessWidget {
-  const QuizSuccess({super.key});
+  QuizSuccess({super.key});
+
+  final QuizController quizController = Get.find<QuizController>();
 
   @override
   Widget build(BuildContext context) {
+    if (quizController.quizModel.value.participantA?.fullName != null) {
+      //=============== Retrun Participent A =================
+      return buldParticipantA(context);
+    } else {
+      //=============== Retrun Participent B =================
+      return buldParticipantB(context);
+    }
+  }
+
+  //======================== Retrun Participent A =================
+  Widget buldParticipantA(BuildContext context) {
     return Scaffold(
       body: Stack(
         children: [
@@ -75,23 +88,30 @@ class QuizSuccess extends StatelessWidget {
                           ),
                           Container(
                             height: 35,
-                            width: 100.w,
+                            // width: 100.w,
                             decoration: BoxDecoration(
                               color: AppColors.primary,
-                              borderRadius: BorderRadius.all(Radius.circular(10)),
+                              borderRadius:
+                                  BorderRadius.all(Radius.circular(10)),
                             ),
                             child: Center(
-                              child: CustomText(
-                                text: "Nahid",
-                                fontSize: 14,
-                                fontWeight: FontWeight.w600,
-                                color: AppColors.white,
+                              child: Padding(
+                                padding: EdgeInsets.all(5.0.w),
+                                child: CustomText(
+                                  text: quizController.quizModel.value
+                                          .participantA?.fullName ??
+                                      '',
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.white,
+                                ),
                               ),
                             ),
                           ),
                           CustomText(
                             top: 10.h,
-                            text: "+10",
+                            text:
+                                "${quizController.finalResultModel.value.playerScore ?? 0}",
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
                             color: AppColors.primary,
@@ -130,23 +150,30 @@ class QuizSuccess extends StatelessWidget {
                           ),
                           Container(
                             height: 35,
-                            width: 100.w,
+                           // width: 100.w,
                             decoration: BoxDecoration(
                               color: AppColors.primary,
-                              borderRadius: BorderRadius.all(Radius.circular(10)),
+                              borderRadius:
+                                  BorderRadius.all(Radius.circular(10)),
                             ),
                             child: Center(
-                              child: CustomText(
-                                text: "Nahid",
-                                fontSize: 14,
-                                fontWeight: FontWeight.w600,
-                                color: AppColors.white,
+                              child: Padding(
+                                padding:  EdgeInsets.all(5.0.w),
+                                child: CustomText(
+                                  text: quizController.quizModel.value
+                                          .participantB?.fullName ??
+                                      '',
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.white,
+                                ),
                               ),
                             ),
                           ),
                           CustomText(
                             top: 10.h,
-                            text: "+10",
+                            text:
+                                "${quizController.finalResultModel.value.opponentScore ?? 0}",
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
                             color: AppColors.primary,
@@ -158,30 +185,32 @@ class QuizSuccess extends StatelessWidget {
                   SizedBox(
                     height: 10.h,
                   ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      CustomText(
-                        text: "-10",
-                        fontSize: 12,
-                        fontWeight: FontWeight.w500,
-                        color: AppColors.red,
-                        right: 20,
-                      ),
-                      CustomSlider(
-                        height: 12,
-                        currentWidth: 250,
-                        currentValue: 50,
-                        min: 0,
-                        max: 100,
-                      ),
-                    ],
-                  ),
+                  // Row(
+                  //   mainAxisAlignment: MainAxisAlignment.center,
+                  //   children: [
+                  //     CustomText(
+                  //       text: "-10",
+                  //       fontSize: 12,
+                  //       fontWeight: FontWeight.w500,
+                  //       color: AppColors.red,
+                  //       right: 20,
+                  //     ),
+                  //     // CustomSlider(
+                  //     //   height: 12,
+                  //     //   currentWidth: 250,
+                  //     //   currentValue: 50,
+                  //     //   min: 0,
+                  //     //   max: 100,
+                  //     // ),
+                  //   ],
+                  // ),
 
                   ///================== Name =================
                   CustomText(
                     top: 20.h,
-                    text: "Mehedi Hassan",
+                    text:
+                        quizController.quizModel.value.participantA?.fullName ??
+                            '',
                     fontSize: 38,
                     fontWeight: FontWeight.w700,
                     color: AppColors.primary,
@@ -189,47 +218,328 @@ class QuizSuccess extends StatelessWidget {
 
                   ///================== Congratulation =================
                   CustomText(
-                    text: "Congratulation",
+                    text: quizController.finalResultModel.value.result ==
+                            AppStrings.win
+                        ? AppStrings.congratulation
+                        : AppStrings.loseGame,
                     fontSize: 38,
                     fontWeight: FontWeight.w700,
-                    color: AppColors.neutral,
+                    color:quizController.finalResultModel.value.result ==
+                            AppStrings.win
+                        ? AppColors.green :AppColors.red,
                     bottom: 20.h,
                   ),
                   CustomImage(imageSrc: AppIcons.congratulationicon),
-                  ///================== Congratulation =================
+
+                  ///================== Xp =================
                   CustomText(
                     top: 10.h,
-                    text: "+20 XP",
+                    text: quizController.finalResultModel.value.result ==
+                            AppStrings.win
+                        ? "+${quizController.finalResultModel.value.xp ?? 0} XP"
+                        : "-${quizController.finalResultModel.value.xp ?? 0} XP",
                     fontSize: 38,
                     fontWeight: FontWeight.w700,
-                    color: AppColors.neutral,
+                    color:quizController.finalResultModel.value.result ==
+                            AppStrings.win
+                        ? AppColors.green :AppColors.red,
                     bottom: 20.h,
                   ),
                   Padding(
-                    padding: const EdgeInsets.only(left: 20, right: 20,),
+                    padding: const EdgeInsets.only(
+                      left: 20,
+                      right: 20,
+                    ),
                     child: Column(
                       children: [
                         CustomButton(
                           height: 45.h,
-                          onTap: (){},title: AppStrings.rematch,),
-                        SizedBox(height: 10.h,),
+                          onTap: () {},
+                          title: AppStrings.rematch,
+                        ),
+                        SizedBox(
+                          height: 10.h,
+                        ),
                         CustomButton(
                           height: 45.h,
                           fillColor: Colors.transparent,
                           isBorder: true,
                           borderWidth: 1,
                           textColor: AppColors.primary,
-                          onTap: (){},title: AppStrings.findOpponent,),
-                        SizedBox(height: 10.h,),
+                          onTap: () {},
+                          title: AppStrings.findOpponent,
+                        ),
+                        SizedBox(
+                          height: 10.h,
+                        ),
                         CustomButton(
                           height: 45.h,
                           fillColor: Colors.transparent,
                           isBorder: true,
                           borderWidth: 1,
                           textColor: AppColors.primary,
-                          onTap: (){
+                          onTap: () {
                             Get.toNamed(AppRoutes.homeScreen);
-                          },title: AppStrings.backToHome,),
+                          },
+                          title: AppStrings.backToHome,
+                        ),
+                      ],
+                    ),
+                  )
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  //======================== Retrun Participent B =================
+  Widget buldParticipantB(BuildContext context) {
+    return Scaffold(
+      body: Stack(
+        children: [
+          SizedBox(
+            width: double.infinity,
+            height: double.infinity,
+            child: SvgPicture.asset(
+              AppImages.quizImage,
+              width: MediaQuery.of(context).size.width,
+              height: MediaQuery.of(context).size.height,
+              fit: BoxFit.cover,
+            ),
+          ),
+          SingleChildScrollView(
+            child: Padding(
+              padding: EdgeInsets.only(
+                top: 80.h,
+                left: 0,
+                right: 0,
+              ),
+              child: Column(
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      ///================== 1st Person =================
+                      Column(
+                        children: [
+                          Stack(
+                            children: [
+                              ///================== Profile Image ====================
+                              CustomNetworkImage(
+                                imageUrl: AppConstants.profileImage,
+                                height: 50.h,
+                                width: 50.w,
+                                boxShape: BoxShape.circle,
+                              ),
+
+                              ///================== Flag Image ====================
+                              Positioned(
+                                  bottom: 0,
+                                  right: 0,
+                                  child: CustomImage(
+                                      imageSrc: AppIcons.flag1,
+                                      height: 20.h,
+                                      width: 20.w)),
+                            ],
+                          ),
+                          SizedBox(
+                            height: 10.h,
+                          ),
+                          Container(
+                            height: 35,
+                          //  width: 100.w,
+                            decoration: BoxDecoration(
+                              color: AppColors.primary,
+                              borderRadius:
+                                  BorderRadius.all(Radius.circular(10)),
+                            ),
+                            child: Center(
+                              child: Padding(
+                                padding:  EdgeInsets.all(5.0.w),
+                                child: CustomText(
+                                  text: quizController.invitationModel.value.quiz?.participantB?.fullName ?? "",
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.white,
+                                ),
+                              ),
+                            ),
+                          ),
+                          CustomText(
+                            top: 10.h,
+                            text: "${quizController.finalResultModel.value.playerScore ?? 0}",
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.primary,
+                          ),
+                        ],
+                      ),
+
+                      ///================== VS Icon ====================
+                      CustomImage(imageSrc: AppIcons.vsIcon),
+
+                      ///================== 2nd Person =================
+                      Column(
+                        children: [
+                          Stack(
+                            children: [
+                              ///================== Profile Image ====================
+                              CustomNetworkImage(
+                                imageUrl: AppConstants.profileImage,
+                                height: 50.h,
+                                width: 50.w,
+                                boxShape: BoxShape.circle,
+                              ),
+
+                              ///================== Flag Image ====================
+                              Positioned(
+                                  bottom: 0,
+                                  right: 0,
+                                  child: CustomImage(
+                                      imageSrc: AppIcons.flag1,
+                                      height: 20.h,
+                                      width: 20.w)),
+                            ],
+                          ),
+                          SizedBox(
+                            height: 10.h,
+                          ),
+                          Container(
+                            height: 35,
+                           // width: 100.w,
+                            decoration: BoxDecoration(
+                              color: AppColors.primary,
+                              borderRadius:
+                                  BorderRadius.all(Radius.circular(10)),
+                            ),
+                            child: Center(
+                              child: Padding(
+                                padding:  EdgeInsets.all(5.0.w),
+                                child: CustomText(
+                                  text: quizController.invitationModel.value.quiz?.participantA?.fullName ?? "",
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.white,
+                                ),
+                              ),
+                            ),
+                          ),
+                          CustomText(
+                            top: 10.h,
+                            text: "${quizController.finalResultModel.value.opponentScore ?? 0}",
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.primary,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  SizedBox(
+                    height: 10.h,
+                  ),
+                  // Row(
+                  //   mainAxisAlignment: MainAxisAlignment.center,
+                  //   children: [
+                  //     CustomText(
+                  //       text: "-10",
+                  //       fontSize: 12,
+                  //       fontWeight: FontWeight.w500,
+                  //       color: AppColors.red,
+                  //       right: 20,
+                  //     ),
+                  //     CustomSlider(
+                  //       height: 12,
+                  //       currentWidth: 250,
+                  //       currentValue: 50,
+                  //       min: 0,
+                  //       max: 100,
+                  //     ),
+                  //   ],
+                  // ),
+
+                  ///================== Name =================
+                  CustomText(
+                    top: 20.h,
+                    text: quizController.invitationModel.value.quiz?.participantB?.fullName ?? "",
+                    fontSize: 38,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.primary,
+                  ),
+
+                  ///================== Congratulation =================
+                    CustomText(
+                    text: quizController.finalResultModel.value.result ==
+                            AppStrings.win
+                        ? AppStrings.congratulation
+                        : AppStrings.loseGame,
+                    fontSize: 38,
+                    fontWeight: FontWeight.w700,
+                    color:quizController.finalResultModel.value.result ==
+                            AppStrings.win
+                        ? AppColors.green :AppColors.red,
+                    bottom: 20.h,
+                  ),
+                  CustomImage(imageSrc: AppIcons.congratulationicon),
+
+                  ///================== Xp =================
+                CustomText(
+                    top: 10.h,
+                    text: quizController.finalResultModel.value.result ==
+                            AppStrings.win
+                        ? "+${quizController.finalResultModel.value.xp ?? 0} XP"
+                        : "-${quizController.finalResultModel.value.xp ?? 0} XP",
+                    fontSize: 38,
+                    fontWeight: FontWeight.w700,
+                    color:quizController.finalResultModel.value.result ==
+                            AppStrings.win
+                        ? AppColors.green :AppColors.red,
+                    bottom: 20.h,
+                  ), 
+
+
+                  Padding(
+                    padding: const EdgeInsets.only(
+                      left: 20,
+                      right: 20,
+                    ),
+                    child: Column(
+                      children: [
+                        CustomButton(
+                          height: 45.h,
+                          onTap: () {},
+                          title: AppStrings.rematch,
+                        ),
+                        SizedBox(
+                          height: 10.h,
+                        ),
+                        CustomButton(
+                          height: 45.h,
+                          fillColor: Colors.transparent,
+                          isBorder: true,
+                          borderWidth: 1,
+                          textColor: AppColors.primary,
+                          onTap: () {},
+                          title: AppStrings.findOpponent,
+                        ),
+                        SizedBox(
+                          height: 10.h,
+                        ),
+                        CustomButton(
+                          height: 45.h,
+                          fillColor: Colors.transparent,
+                          isBorder: true,
+                          borderWidth: 1,
+                          textColor: AppColors.primary,
+                          onTap: () {
+                            Get.toNamed(AppRoutes.homeScreen);
+                          },
+                          title: AppStrings.backToHome,
+                        ),
                       ],
                     ),
                   )

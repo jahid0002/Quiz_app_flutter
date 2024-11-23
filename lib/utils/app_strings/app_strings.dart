@@ -133,6 +133,9 @@ class   AppStrings {
 
   static const String playing = "Playing";
   static const String finish = "Finish";
+  static const String win = "win";
+  static const String congratulation = "Congratulation";
+  static const String loseGame = "Lose Game";
 
   static const String ex7d = "Ex. 7 d";
 
