@@ -13,7 +13,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 
 class PartnerScreen extends StatelessWidget {
-   PartnerScreen({super.key, required this.quizModel});  
+   const PartnerScreen({super.key, required this.quizModel});  
 
    final QuizModel quizModel;
 

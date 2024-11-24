@@ -187,7 +187,7 @@ class FriendController extends GetxController {
       if (getresponse["status"] == "ready") {
         debugPrint("Play Game===========>>>>>>>>>>>>");
         // Get.toNamed(AppRoutes.loadingQuizScreen);
-        Get.to(() => const LoadingQuizScreen());
+        Get.to(() =>  LoadingQuizScreen());
         //  Get.to(()=> QuizScreen(whoAreYou: AppStrings.participantA,));
       }
       refresh();

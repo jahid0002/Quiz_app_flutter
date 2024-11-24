@@ -275,23 +275,27 @@ class _QuizSuccessState extends State<QuizSuccess> {
                       right: 20,
                     ),
                     child: Column(
-                      children: [  
-                          invitationController.invitationList.isNotEmpty
+                      children: [   
+
+                        //============================= Play Again Button ===========================
+                        quizController.newInvitation.value.quiz != null
                             ? CustomButton(
                                 height: 45.h, 
                                 width: 200.w,
                                 onTap: () {
-                                 
+                                 quizController.sendAcceptEvent(data: quizController.newInvitation.value);
                                 },
                                 title: AppStrings.playAgain,
                               )
                             : SizedBox(),
-
+                                SizedBox(
+                          height: 10.h,
+                        ),
                         //============================= Rematch Button ===========================
                         CustomButton(
                           height: 45.h,
                           onTap: () { 
-                            friendController.playFriend(friendId: quizController.quizModel.value.participantB?.id ?? '');	  
+                            quizController.playFriend(friendId: quizController.quizModel.value.participantB?.id ?? '');	  
                           },
                           title: AppStrings.rematch,
                         ),
@@ -548,22 +552,24 @@ class _QuizSuccessState extends State<QuizSuccess> {
                     child: Column(
                       children: [  
 
-                        invitationController.invitationList.isNotEmpty
+                        quizController.newInvitation.value.quiz != null
                             ? CustomButton(
                                 height: 45.h, 
                                 width: 200.w,
                                 onTap: () {
-                                 
+                                  quizController.sendAcceptEvent(data: quizController.newInvitation.value);
                                 },
                                 title: AppStrings.playAgain,
                               )
                             : SizedBox(),
-                        
+                         SizedBox(
+                          height: 10.h,
+                        ),
                         //============================= Rematch Button ===========================
                         CustomButton(
                           height: 45.h,
                           onTap: () { 
-                            friendController.playFriend(friendId: quizController.invitationModel.value.quiz?.participantA?.id ?? '');	 
+                            quizController.playFriend(friendId: quizController.invitationModel.value.quiz?.participantA?.id ?? '');	 
                           },
                           title: AppStrings.rematch,
                         ),

@@ -41,7 +41,7 @@ listenNewNotification()async {
   });
 }  
 
- //=================================== Send Event Socket ================================   
+ //=================================== Send ACCEPT QUIZ Event Socket ================================   
     
     Rx<InvitationModel2> invitationModel = InvitationModel2().obs; 
 
@@ -68,7 +68,7 @@ listenNewNotification()async {
 
       debugPrint("invitationModel ============>>>>>>>jjj>>>>>${invitationModel.value.toJson()}");
 
-    Get.to(()=>  const LoadingQuizScreen()); 
+    Get.to(()=>   LoadingQuizScreen()); 
   }
 
 
@@ -139,7 +139,7 @@ startQuiz()async {
  Map<String, dynamic> getresponse = await value;  
  if(getresponse["status"] == "ready"){
    debugPrint("Play Game===========>>>>>>>>>>>>"); 
-    Get.to(()=> const LoadingQuizScreen());
+    Get.to(()=>  LoadingQuizScreen());
  }
   refresh(); 
 
