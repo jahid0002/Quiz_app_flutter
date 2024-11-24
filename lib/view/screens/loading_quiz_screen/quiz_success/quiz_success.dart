@@ -11,8 +11,6 @@ import 'package:flutter_project_quiz_app/view/components/custom_button/custom_bu
 import 'package:flutter_project_quiz_app/view/components/custom_image/custom_image.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_netwrok_image/custom_network_image.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
-import 'package:flutter_project_quiz_app/view/screens/friend_screen/friend_controller/friend_controller.dart';
-import 'package:flutter_project_quiz_app/view/screens/invaitation_screen/invitation_controller/invitation_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/quiz_screen/quiz_controller/quiz_controller.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -27,16 +25,16 @@ class QuizSuccess extends StatefulWidget {
 
 class _QuizSuccessState extends State<QuizSuccess> { 
     final QuizController quizController = Get.find<QuizController>();
-  final FriendController friendController = Get.find<FriendController>();
-  final InvitationController invitationController = Get.find<InvitationController>();   
+  // final FriendController friendController = Get.find<FriendController>();
+  // final InvitationController invitationController = Get.find<InvitationController>();   
  
- @override
-  void initState() {
-  //  friendController.quizModel.value = QuizModel();  
-   // invitationController.invitationModel.value = InvitationModel2();   
-    invitationController.listenNewNotification();
-    super.initState();
-  }
+//  @override
+//   void initState() {
+//   //  friendController.quizModel.value = QuizModel();  
+//    // invitationController.invitationModel.value = InvitationModel2();   
+//     invitationController.listenNewNotification();
+//     super.initState();
+//   }
 
 
 
@@ -278,12 +276,12 @@ class _QuizSuccessState extends State<QuizSuccess> {
                       children: [   
 
                         //============================= Play Again Button ===========================
-                        quizController.newInvitation.value.quiz != null
+                        quizController.invitationList.isNotEmpty 
                             ? CustomButton(
                                 height: 45.h, 
                                 width: 200.w,
                                 onTap: () {
-                                 quizController.sendAcceptEvent(data: quizController.newInvitation.value);
+                                 quizController.sendEvent(data: quizController.invitationList[0]);
                                 },
                                 title: AppStrings.playAgain,
                               )
@@ -552,12 +550,12 @@ class _QuizSuccessState extends State<QuizSuccess> {
                     child: Column(
                       children: [  
 
-                        quizController.newInvitation.value.quiz != null
+                        quizController.invitationList.isNotEmpty
                             ? CustomButton(
                                 height: 45.h, 
                                 width: 200.w,
                                 onTap: () {
-                                  quizController.sendAcceptEvent(data: quizController.newInvitation.value);
+                                  quizController.sendEvent(data: quizController.invitationList[0]);
                                 },
                                 title: AppStrings.playAgain,
                               )

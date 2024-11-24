@@ -5,6 +5,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_project_quiz_app/core/app_routes/app_routes.dart';
+import 'package:flutter_project_quiz_app/helper/shared_prefe/shared_prefe.dart';
 import 'package:flutter_project_quiz_app/helper/time_converter/time_converter.dart';
 import 'package:flutter_project_quiz_app/service/api_client.dart';
 import 'package:flutter_project_quiz_app/service/api_url.dart';
@@ -18,8 +19,6 @@ import 'package:flutter_project_quiz_app/view/components/custom_image/custom_ima
 import 'package:flutter_project_quiz_app/view/components/custom_netwrok_image/custom_network_image.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_slider/custom_slider.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
-import 'package:flutter_project_quiz_app/view/screens/friend_screen/friend_controller/friend_controller.dart';
-import 'package:flutter_project_quiz_app/view/screens/invaitation_screen/invitation_controller/invitation_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/quiz_screen/inner_widget/custom_quiz_row.dart';
 import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/quiz_screen/quiz_controller/quiz_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/quiz_screen/quiz_model/quiz_model.dart';
@@ -38,38 +37,63 @@ class QuizScreen extends StatefulWidget {
 
 class _QuizScreenState extends State<QuizScreen> {
   final double optionSize = 14.w;
-  @override 
+  @override
+  void initState() {
+    super.initState();
 
-void initState() {
-  super.initState();
-  
-  // Ensure controllers are ready before accessing their data
-  WidgetsBinding.instance.addPostFrameCallback((_) {
-    listenEvent();
-    selected();  // Defer calling `selected()` until after the initial build
-  });
-}
+    // Ensure controllers are ready before accessing their data
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      quizController.onReady();
 
-final InvitationController invitationController = Get.find<InvitationController>();
-final FriendController friendController = Get.find<FriendController>();
-final QuizController quizController = Get.find<QuizController>();
+      quizController.dataDecode();
+      listenEvent();
+      selected(); // Defer calling `selected()` until after the initial build
+    });
+  }
+
+  String? userId;
+// final InvitationController invitationController = Get.find<InvitationController>();
+// final FriendController friendController = Get.find<FriendController>();
+  final QuizController quizController = Get.find<QuizController>();
 
 //============================== Right Function =======================
-void selected() {
-  if (friendController.quizModel.value.participantA?.fullName != null) {
-    quizController.quizModel.value = friendController.quizModel.value;
-    quizController.quizModel.refresh();
-    timeScoreA();
-  } else if (invitationController.invitationModel.value.quiz?.participantA?.fullName != null) {
-    quizController.invitationModel.value = invitationController.invitationModel.value;
-    quizController.invitationModel.refresh();
-    timeScoreB();
-  } else if (quizController.invitationModel.value.quiz?.participantA?.fullName != null) {
-    timeScoreB();
-  } else if (quizController.quizModel.value.participantA?.fullName != null) {
-    timeScoreA();
+  void selected() async {
+    final id = await SharePrefsHelper.getString(AppConstants.userId);
+    userId = await SharePrefsHelper.getString(AppConstants.userId);
+    setState(() {});
+    if (quizController.invitationModel.value.quiz?.participantA?.fullName !=
+        null) {
+      timeScoreB();
+    } else if (quizController.quizModel.value.participantA?.fullName != null) {
+      timeScoreA();
+    } else if (id.isNotEmpty &&
+        id == quizController.invitationModel.value.quiz?.participantB?.id) {
+      timeScoreB();
+    } else if (id.isNotEmpty &&
+        id == quizController.quizModel.value.participantB?.id) {
+      timeScoreB();
+    } else if (id.isNotEmpty &&
+        id == quizController.invitationModel.value.quiz?.participantA?.id) {
+      timeScoreA();
+    } else if (id.isNotEmpty &&
+        id == quizController.quizModel.value.participantA?.id) {
+      timeScoreA();
+    }
+
+    // if (friendController.quizModel.value.participantA?.fullName != null) {
+    //   quizController.quizModel.value = friendController.quizModel.value;
+    //   quizController.quizModel.refresh();
+    //   timeScoreA();
+    // } else if (invitationController.invitationModel.value.quiz?.participantA?.fullName != null) {
+    //   quizController.invitationModel.value = invitationController.invitationModel.value;
+    //   quizController.invitationModel.refresh();
+    //   timeScoreB();
+    // } else if (quizController.invitationModel.value.quiz?.participantA?.fullName != null) {
+    //   timeScoreB();
+    // } else if (quizController.quizModel.value.participantA?.fullName != null) {
+    //   timeScoreA();
+    // }
   }
-}
 
 //   void initState() {
 //     super.initState();
@@ -135,75 +159,75 @@ void selected() {
 
   bool isReadTime = true;
   bool firstTime = true;
-  //============================= Time and Score ======================= 
+  //============================= Time and Score =======================
 
+  Timer? _timer; // Define the Timer globally within your class
 
-Timer? _timer;  // Define the Timer globally within your class
-
-void timeScoreA() {
-  if (firstTime) {
-    firstTime = false;
-    readTime = DateConverter.parseTime(
-        quizController.quizModel.value.questions![index].readTime!);
-    answerTime = DateConverter.parseTime(
-        quizController.quizModel.value.questions![index].answerTime!);
-    if (mounted) setState(() {});
-  }
-
-  _timer?.cancel();  // Ensure any previous timer is cancelled before starting a new one
-  _timer = Timer.periodic(Duration(seconds: 1), (timer) {
-    if (!mounted) {
-      timer.cancel();  // Prevent memory leaks if the widget is unmounted
-      return;
+  void timeScoreA() {
+    if (firstTime) {
+      firstTime = false;
+      readTime = DateConverter.parseTime(
+          quizController.quizModel.value.questions![index].readTime!);
+      answerTime = DateConverter.parseTime(
+          quizController.quizModel.value.questions![index].answerTime!);
+      if (mounted) setState(() {});
     }
 
-    setState(() {
-      if (isReadTime) {
-        if (readTime > 0) {
-          readTime -= 1;
-        } else {
-          isReadTime = false;  // Switch to answer time tracking
-        }
-      } else {
-        if (answerTime > 0) {
-          answerTime -= 1;
-        } else {
-          timer.cancel();  // Stop timer when the question time ends
-          _handleQuestionCompletion();  // Handle the end of the question logic
-        }
+    _timer
+        ?.cancel(); // Ensure any previous timer is cancelled before starting a new one
+    _timer = Timer.periodic(Duration(seconds: 1), (timer) {
+      if (!mounted) {
+        timer.cancel(); // Prevent memory leaks if the widget is unmounted
+        return;
       }
+
+      setState(() {
+        if (isReadTime) {
+          if (readTime > 0) {
+            readTime -= 1;
+          } else {
+            isReadTime = false; // Switch to answer time tracking
+          }
+        } else {
+          if (answerTime > 0) {
+            answerTime -= 1;
+          } else {
+            timer.cancel(); // Stop timer when the question time ends
+            _handleQuestionCompletion(); // Handle the end of the question logic
+          }
+        }
+      });
     });
-  });
-}
-
-void _handleQuestionCompletion() {
-  if (index < quizController.quizModel.value.questions!.length - 1) {
-    index++;
-    isSubmit = false;
-    isReadTime = true;
-    readTime = DateConverter.parseTime(
-        quizController.quizModel.value.questions![index].readTime!);
-    answerTime = DateConverter.parseTime(
-        quizController.quizModel.value.questions![index].answerTime!);
-    timeScoreA();  // Restart timer for the next question
-  } else {
-    sendEvent(
-      quizId: quizController.quizModel.value.quizId ?? "",
-      participantId: quizController.quizModel.value.participantA?.id ?? "",
-      score: totalScore,
-      index: index,
-      questionLength: quizController.quizModel.value.questions?.length ?? 0,
-    );
-    // Navigate to the success screen
-    // Get.toNamed(AppRoutes.quizSuccess);
   }
-}
 
-@override
-void dispose() {
-  _timer?.cancel();  // Clean up the timer when the widget is disposed
-  super.dispose();
-}
+  void _handleQuestionCompletion() {
+    if (index < quizController.quizModel.value.questions!.length - 1) {
+      index++;
+      isSubmit = false;
+      isReadTime = true;
+      readTime = DateConverter.parseTime(
+          quizController.quizModel.value.questions![index].readTime!);
+      answerTime = DateConverter.parseTime(
+          quizController.quizModel.value.questions![index].answerTime!);
+      timeScoreA(); // Restart timer for the next question
+    } else {
+      sendEvent(
+        quizId: quizController.quizModel.value.quizId ?? "",
+        participantId: quizController.quizModel.value.participantA?.id ?? "",
+        score: totalScore,
+        index: index,
+        questionLength: quizController.quizModel.value.questions?.length ?? 0,
+      );
+      // Navigate to the success screen
+      // Get.toNamed(AppRoutes.quizSuccess);
+    }
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel(); // Clean up the timer when the widget is disposed
+    super.dispose();
+  }
 
   // void timeScoreA() {
   //   //bool firstTime = true;
@@ -265,88 +289,87 @@ void dispose() {
   //   }
   // }
 
-  //======================= Participant A ======================= 
+  //======================= Participant A =======================
   void submitProcessPartA({
-  required String result,
-  required String option,
-  required String answer,
-}) {
-  if (!isSubmit) {
-    isSubmit = true;
+    required String result,
+    required String option,
+    required String answer,
+  }) {
+    if (!isSubmit) {
+      isSubmit = true;
 
-    // Change widget state safely after the current frame
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) {
-        setState(() {});
-      }
+      // Change widget state safely after the current frame
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          setState(() {});
+        }
 
-      debugPrint("========================>> $result");
+        debugPrint("========================>> $result");
 
-      if (result == answer) {
-        double time = DateConverter.parseTime(
-          quizController.quizModel.value.questions![index].answerTime!,
-        );
-        double onTime = time - answerTime;
-        double score = 20 - onTime;
-        totalScore += score;
-
-        if (option == "a") a = AppColors.green;
-        if (option == "b") b = AppColors.green;
-        if (option == "c") c = AppColors.green;
-        if (option == "d") d = AppColors.green;
-        if (option == "e") e = AppColors.green;
-      } else {
-        if (option == "a") a = AppColors.red;
-        if (option == "b") b = AppColors.red;
-        if (option == "c") c = AppColors.red;
-        if (option == "d") d = AppColors.red;
-        if (option == "e") e = AppColors.red;
-      }
-
-      // Show the correct answer
-      final questions = quizController.quizModel.value.questions;
-      if (questions != null) {
-        final options = questions[index].options;
-        if (answer == options?.optionA) a = AppColors.green;
-        if (answer == options?.optionB) b = AppColors.green;
-        if (answer == options?.optionC) c = AppColors.green;
-        if (answer == options?.optionD) d = AppColors.green;
-        if (answer == options?.optionE) e = AppColors.green;
-      }
-
-      // Send event after all state changes
-      sendEvent(
-        quizId: friendController.quizModel.value.quizId ?? "",
-        participantId: friendController.quizModel.value.participantA?.id ?? "",
-        score: totalScore,
-        index: index,
-        questionLength: friendController.quizModel.value.questions?.length ?? 0,
-      );
-
-      if (index < quizController.quizModel.value.questions!.length - 1) {
-        Future.delayed(Duration(seconds: 1), () {
-          index++;
-          a = b = c = d = e = AppColors.primary;
-          isSubmit = false;
-          isReadTime = true;
-          readTime = DateConverter.parseTime(
-            quizController.quizModel.value.questions![index].readTime!,
-          );
-          answerTime = DateConverter.parseTime(
+        if (result == answer) {
+          double time = DateConverter.parseTime(
             quizController.quizModel.value.questions![index].answerTime!,
           );
+          double onTime = time - answerTime;
+          double score = 20 - onTime;
+          totalScore += score;
 
-          if (mounted) {
-            setState(() {});
-          }
-        });
-      } else {
-        // Get.toNamed(AppRoutes.resultScreen);
-      }
-    });
+          if (option == "a") a = AppColors.green;
+          if (option == "b") b = AppColors.green;
+          if (option == "c") c = AppColors.green;
+          if (option == "d") d = AppColors.green;
+          if (option == "e") e = AppColors.green;
+        } else {
+          if (option == "a") a = AppColors.red;
+          if (option == "b") b = AppColors.red;
+          if (option == "c") c = AppColors.red;
+          if (option == "d") d = AppColors.red;
+          if (option == "e") e = AppColors.red;
+        }
+
+        // Show the correct answer
+        final questions = quizController.quizModel.value.questions;
+        if (questions != null) {
+          final options = questions[index].options;
+          if (answer == options?.optionA) a = AppColors.green;
+          if (answer == options?.optionB) b = AppColors.green;
+          if (answer == options?.optionC) c = AppColors.green;
+          if (answer == options?.optionD) d = AppColors.green;
+          if (answer == options?.optionE) e = AppColors.green;
+        }
+
+        // Send event after all state changes
+        sendEvent(
+          quizId: quizController.quizModel.value.quizId ?? "",
+          participantId: quizController.quizModel.value.participantA?.id ?? "",
+          score: totalScore,
+          index: index,
+          questionLength: quizController.quizModel.value.questions?.length ?? 0,
+        );
+
+        if (index < quizController.quizModel.value.questions!.length - 1) {
+          Future.delayed(Duration(seconds: 1), () {
+            index++;
+            a = b = c = d = e = AppColors.primary;
+            isSubmit = false;
+            isReadTime = true;
+            readTime = DateConverter.parseTime(
+              quizController.quizModel.value.questions![index].readTime!,
+            );
+            answerTime = DateConverter.parseTime(
+              quizController.quizModel.value.questions![index].answerTime!,
+            );
+
+            if (mounted) {
+              setState(() {});
+            }
+          });
+        } else {
+          // Get.toNamed(AppRoutes.resultScreen);
+        }
+      });
+    }
   }
-}
-
 
   // void submitProcessPartA(
   //     {required String result,
@@ -465,25 +488,34 @@ void dispose() {
   Widget build(BuildContext context) {
     //  debugPrint("whoAreYou: ${widget.whoAreYou}");
     return Obx(() {
-      if (friendController.quizModel.value.participantA?.fullName != null) {
-        return buldParticipantA(context);
-      } else if (invitationController
-              .invitationModel.value.quiz?.participantA?.fullName !=
-          null) {
-        return buldParticipantB(context);
+      if (quizController.invitationModel.value.quiz?.participantA?.fullName !=
+          null) { 
+            return buldParticipantB(context);
+       // timeScoreB();
       } else if (quizController.quizModel.value.participantA?.fullName !=
-          null) {
-        return buldParticipantA(context);
-      } else if (quizController
-              .invitationModel.value.quiz?.participantA?.fullName !=
-          null) {
+          null) { 
+            return buldParticipantA(context);
+       // timeScoreA();
+      } else if (userId != null &&
+          userId ==
+              quizController.invitationModel.value.quiz?.participantB?.id) { 
+            return buldParticipantB(context);
+       // timeScoreB();
+      } else if (userId != null &&
+          userId == quizController.quizModel.value.participantB?.id) {
         return buldParticipantB(context);
+       // timeScoreB();
+      } else if (userId != null &&
+          userId ==
+              quizController.invitationModel.value.quiz?.participantA?.id) { 
+            return buldParticipantA(context);
+      //  timeScoreA();
+      } else if (userId != null &&
+          userId == quizController.quizModel.value.participantA?.id) { 
+            return buldParticipantA(context);
+       // timeScoreA();
       } else {
-        return buldParticipantA(context);
-        
-        //  Container( 
-        //   color: AppColors.white,
-        // );
+        return Container();
       }
     });
   }
@@ -566,7 +598,7 @@ void dispose() {
                                     child: Padding(
                                       padding: EdgeInsets.all(5.0.w),
                                       child: CustomText(
-                                        text: friendController.quizModel.value
+                                        text: quizController.quizModel.value
                                                 .participantA?.fullName ??
                                             "",
                                         fontSize: 14,
@@ -632,7 +664,7 @@ void dispose() {
                                     child: Padding(
                                       padding: EdgeInsets.all(5.0.w),
                                       child: CustomText(
-                                        text: friendController.quizModel.value
+                                        text: quizController.quizModel.value
                                                 .participantB?.fullName ??
                                             "",
                                         fontSize: 14,
@@ -679,12 +711,12 @@ void dispose() {
                                     isReadTime ? readTime : answerTime,
                                 min: 0,
                                 max: isReadTime
-                                    ? DateConverter.parseTime(friendController
+                                    ? DateConverter.parseTime(quizController
                                         .quizModel
                                         .value
                                         .questions![index]
                                         .readTime!)
-                                    : DateConverter.parseTime(friendController
+                                    : DateConverter.parseTime(quizController
                                         .quizModel
                                         .value
                                         .questions![index]
@@ -729,7 +761,7 @@ void dispose() {
                             height: 40.h,
                           ),
                           CustomText(
-                            text: friendController
+                            text: quizController
                                     .quizModel.value.questions?.length
                                     .toString() ??
                                 "",
@@ -745,7 +777,7 @@ void dispose() {
                   SizedBox(
                     // height: 200.h,
                     child: CustomText(
-                      text: friendController
+                      text: quizController
                               .quizModel.value.questions?[index].question ??
                           "",
                       fontSize: 16.w,
@@ -762,16 +794,16 @@ void dispose() {
                       CustomQuizRow(
                         color: a,
                         optionName: "A",
-                        option: friendController.quizModel.value
-                                .questions?[index].options?.optionA ??
+                        option: quizController.quizModel.value.questions?[index]
+                                .options?.optionA ??
                             "",
                         onTap: () {
                           submitProcessPartA(
-                              result: friendController.quizModel.value
+                              result: quizController.quizModel.value
                                       .questions?[index].options?.optionA ??
                                   "",
                               option: "a",
-                              answer: friendController.quizModel.value
+                              answer: quizController.quizModel.value
                                       .questions?[index].options?.answer ??
                                   "");
                         },
@@ -781,16 +813,16 @@ void dispose() {
                       CustomQuizRow(
                         color: b,
                         optionName: "B",
-                        option: friendController.quizModel.value
-                                .questions?[index].options?.optionB ??
+                        option: quizController.quizModel.value.questions?[index]
+                                .options?.optionB ??
                             "",
                         onTap: () {
                           submitProcessPartA(
-                              result: friendController.quizModel.value
+                              result: quizController.quizModel.value
                                       .questions?[index].options?.optionB ??
                                   "",
                               option: "b",
-                              answer: friendController.quizModel.value
+                              answer: quizController.quizModel.value
                                       .questions?[index].options?.answer ??
                                   "");
                         },
@@ -799,16 +831,16 @@ void dispose() {
                       CustomQuizRow(
                         color: c,
                         optionName: "C",
-                        option: friendController.quizModel.value
-                                .questions?[index].options?.optionC ??
+                        option: quizController.quizModel.value.questions?[index]
+                                .options?.optionC ??
                             "",
                         onTap: () {
                           submitProcessPartA(
-                              result: friendController.quizModel.value
+                              result: quizController.quizModel.value
                                       .questions?[index].options?.optionC ??
                                   "",
                               option: "c",
-                              answer: friendController.quizModel.value
+                              answer: quizController.quizModel.value
                                       .questions?[index].options?.answer ??
                                   "");
                         },
@@ -817,16 +849,16 @@ void dispose() {
                       CustomQuizRow(
                         color: d,
                         optionName: "D",
-                        option: friendController.quizModel.value
-                                .questions?[index].options?.optionD ??
+                        option: quizController.quizModel.value.questions?[index]
+                                .options?.optionD ??
                             "",
                         onTap: () {
                           submitProcessPartA(
-                              result: friendController.quizModel.value
+                              result: quizController.quizModel.value
                                       .questions?[index].options?.optionD ??
                                   "",
                               option: "d",
-                              answer: friendController.quizModel.value
+                              answer: quizController.quizModel.value
                                       .questions?[index].options?.answer ??
                                   "");
                         },
@@ -835,16 +867,16 @@ void dispose() {
                       CustomQuizRow(
                         color: e,
                         optionName: "E",
-                        option: friendController.quizModel.value
-                                .questions?[index].options?.optionE ??
+                        option: quizController.quizModel.value.questions?[index]
+                                .options?.optionE ??
                             "",
                         onTap: () {
                           submitProcessPartA(
-                              result: friendController.quizModel.value
+                              result: quizController.quizModel.value
                                       .questions?[index].options?.optionE ??
                                   "",
                               option: "e",
-                              answer: friendController.quizModel.value
+                              answer: quizController.quizModel.value
                                       .questions?[index].options?.answer ??
                                   "");
                         },
@@ -863,71 +895,70 @@ void dispose() {
       ),
     );
   }
-//================================== PARTICIPANT B Time ================================ 
+//================================== PARTICIPANT B Time ================================
 
-
-void timeScoreB() {
-  if (firstTime) {
-    firstTime = false;
-    readTime = DateConverter.parseTime(quizController
-        .invitationModel.value.quiz!.questions![index].readTime!);
-    answerTime = DateConverter.parseTime(quizController
-        .invitationModel.value.quiz!.questions![index].answerTime!);
-    if (mounted) setState(() {});
-  }
-
-  Timer.periodic(Duration(seconds: 1), (timer) {
-    if (!mounted) {
-      timer.cancel();  // Prevent memory leaks if widget is unmounted
-      return;
+  void timeScoreB() {
+    if (firstTime) {
+      firstTime = false;
+      readTime = DateConverter.parseTime(quizController
+          .invitationModel.value.quiz!.questions![index].readTime!);
+      answerTime = DateConverter.parseTime(quizController
+          .invitationModel.value.quiz!.questions![index].answerTime!);
+      if (mounted) setState(() {});
     }
 
-    setState(() {
-      if (isReadTime) {
-        if (readTime > 0) {
-          readTime -= 1;
-        } else {
-          isReadTime = false;  // Switch to answer time tracking
-        }
-      } else {
-        if (answerTime > 0) {
-          answerTime -= 1;
-        } else {
-          timer.cancel();  // Stop timer when question time ends
-          _handleQuestionCompletionA();
-        }
+    Timer.periodic(Duration(seconds: 1), (timer) {
+      if (!mounted) {
+        timer.cancel(); // Prevent memory leaks if widget is unmounted
+        return;
       }
+
+      setState(() {
+        if (isReadTime) {
+          if (readTime > 0) {
+            readTime -= 1;
+          } else {
+            isReadTime = false; // Switch to answer time tracking
+          }
+        } else {
+          if (answerTime > 0) {
+            answerTime -= 1;
+          } else {
+            timer.cancel(); // Stop timer when question time ends
+            _handleQuestionCompletionA();
+          }
+        }
+      });
     });
-  });
-}
-
-void _handleQuestionCompletionA() {
-  if (index < quizController.invitationModel.value.quiz!.questions!.length - 1) {
-    index++;
-    isSubmit = false;
-    isReadTime = true;
-    readTime = DateConverter.parseTime(quizController
-        .invitationModel.value.quiz!.questions![index].readTime!);
-    answerTime = DateConverter.parseTime(quizController
-        .invitationModel.value.quiz!.questions![index].answerTime!);
-    timeScoreB();  // Restart timer for the next question
-  } else {
-    sendEvent(
-      quizId: quizController.invitationModel.value.quizId ?? "",
-      participantId: quizController
-              .invitationModel.value.quiz?.participantB?.id ?? "",
-      score: totalScore,
-      index: index,
-      questionLength: quizController
-              .invitationModel.value.quiz?.questions?.length ?? 0,
-    );
-    // Navigate to success screen
-    // Get.toNamed(AppRoutes.quizSuccess);
   }
-}
 
+  void _handleQuestionCompletionA() {
+    if (index <
+        quizController.invitationModel.value.quiz!.questions!.length - 1) {
+      index++;
+      isSubmit = false;
+      isReadTime = true;
+      readTime = DateConverter.parseTime(quizController
+          .invitationModel.value.quiz!.questions![index].readTime!);
+      answerTime = DateConverter.parseTime(quizController
+          .invitationModel.value.quiz!.questions![index].answerTime!);
+      timeScoreB(); // Restart timer for the next question
+    } else {
+      sendEvent(
+        quizId: quizController.invitationModel.value.quizId ?? "",
+        participantId:
+            quizController.invitationModel.value.quiz?.participantB?.id ?? "",
+        score: totalScore,
+        index: index,
+        questionLength:
+            quizController.invitationModel.value.quiz?.questions?.length ?? 0,
+      );
+      // Navigate to success screen
+      // Get.toNamed(AppRoutes.quizSuccess);
+    }
+  }
 
- // void timeScoreB() {
+  // void timeScoreB() {
   //   //bool firstTime = true;
 
   //   if (firstTime) {
@@ -991,106 +1022,108 @@ void _handleQuestionCompletionA() {
   //   }
   // }
 
-//================================== PARTICIPANT B Point & Option ================================ 
-void submitProcessPartB({
-  required String result,
-  required String option,
-  required String answer,
-}) {
-  if (!isSubmit) {
-    isSubmit = true;
+//================================== PARTICIPANT B Point & Option ================================
+  void submitProcessPartB({
+    required String result,
+    required String option,
+    required String answer,
+  }) {
+    if (!isSubmit) {
+      isSubmit = true;
 
-    // Safely update the state after the current frame is built
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) {
-        setState(() {
-          // Update state after checking the answer
-          debugPrint("========================>> $result");
+      // Safely update the state after the current frame is built
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          setState(() {
+            // Update state after checking the answer
+            debugPrint("========================>> $result");
 
-          if (result == answer) {
-            // Calculate score
-            double time = DateConverter.parseTime(invitationController
-                .invitationModel.value.quiz!.questions![index].answerTime!);
-            double onTime = time - answerTime;
-            double score = 20 - onTime;
-            totalScore += score;
-
-            // Set correct option color
-            _setOptionColor(option, AppColors.green);
-          } else {
-            // Set incorrect option color
-            _setOptionColor(option, AppColors.red);
-          }
-
-          // Show the correct answer
-          _highlightCorrectAnswer(answer);
-
-          // Send event data
-          sendEvent(
-            quizId: invitationController.invitationModel.value.quizId ?? "",
-            participantId: invitationController
-                    .invitationModel.value.quiz?.participantB?.id ?? "",
-            score: totalScore,
-            index: index,
-            questionLength: invitationController
-                    .invitationModel.value.quiz?.questions?.length ?? 0,
-          );
-        });
-      }
-
-      // Handle the next question with a delay
-      if (index <
-          invitationController.invitationModel.value.quiz!.questions!.length - 1) {
-        Future.delayed(Duration(seconds: 1), () {
-          if (mounted) {
-            setState(() {
-              index++;
-              _resetOptionColors();
-              isSubmit = false;
-              isReadTime = true;
-              readTime = DateConverter.parseTime(invitationController
-                  .invitationModel.value.quiz!.questions![index].readTime!);
-              answerTime = DateConverter.parseTime(invitationController
+            if (result == answer) {
+              // Calculate score
+              double time = DateConverter.parseTime(quizController
                   .invitationModel.value.quiz!.questions![index].answerTime!);
-            });
-          }
-        });
-      } else {
-        // Navigate to result screen
-        // Get.toNamed(AppRoutes.resultScreen);
-      }
-    });
+              double onTime = time - answerTime;
+              double score = 20 - onTime;
+              totalScore += score;
+
+              // Set correct option color
+              _setOptionColor(option, AppColors.green);
+            } else {
+              // Set incorrect option color
+              _setOptionColor(option, AppColors.red);
+            }
+
+            // Show the correct answer
+            _highlightCorrectAnswer(answer);
+
+            // Send event data
+            sendEvent(
+              quizId: quizController.invitationModel.value.quizId ?? "",
+              participantId:
+                  quizController.invitationModel.value.quiz?.participantB?.id ??
+                      "",
+              score: totalScore,
+              index: index,
+              questionLength: quizController
+                      .invitationModel.value.quiz?.questions?.length ??
+                  0,
+            );
+          });
+        }
+
+        // Handle the next question with a delay
+        if (index <
+            quizController.invitationModel.value.quiz!.questions!.length - 1) {
+          Future.delayed(Duration(seconds: 1), () {
+            if (mounted) {
+              setState(() {
+                index++;
+                _resetOptionColors();
+                isSubmit = false;
+                isReadTime = true;
+                readTime = DateConverter.parseTime(quizController
+                    .invitationModel.value.quiz!.questions![index].readTime!);
+                answerTime = DateConverter.parseTime(quizController
+                    .invitationModel.value.quiz!.questions![index].answerTime!);
+              });
+            }
+          });
+        } else {
+          // Navigate to result screen
+          // Get.toNamed(AppRoutes.resultScreen);
+        }
+      });
+    }
   }
-}
 
 // Utility function to set option colors
-void _setOptionColor(String option, Color color) {
-  if (option == "a") a = color;
-  if (option == "b") b = color;
-  if (option == "c") c = color;
-  if (option == "d") d = color;
-  if (option == "e") e = color;
-}
+  void _setOptionColor(String option, Color color) {
+    if (option == "a") a = color;
+    if (option == "b") b = color;
+    if (option == "c") c = color;
+    if (option == "d") d = color;
+    if (option == "e") e = color;
+  }
 
 // Utility function to highlight the correct answer
-void _highlightCorrectAnswer(String answer) {
-  final options = invitationController
-      .invitationModel.value.quiz!.questions![index].options;
-  if (answer == options?.optionA) a = AppColors.green;
-  if (answer == options?.optionB) b = AppColors.green;
-  if (answer == options?.optionC) c = AppColors.green;
-  if (answer == options?.optionD) d = AppColors.green;
-  if (answer == options?.optionE) e = AppColors.green;
-}
+  void _highlightCorrectAnswer(String answer) {
+    final options =
+        quizController.invitationModel.value.quiz!.questions![index].options;
+    if (answer == options?.optionA) a = AppColors.green;
+    if (answer == options?.optionB) b = AppColors.green;
+    if (answer == options?.optionC) c = AppColors.green;
+    if (answer == options?.optionD) d = AppColors.green;
+    if (answer == options?.optionE) e = AppColors.green;
+  }
 
 // Utility function to reset option colors
-void _resetOptionColors() {
-  a = AppColors.primary;
-  b = AppColors.primary;
-  c = AppColors.primary;
-  d = AppColors.primary;
-  e = AppColors.primary;
-}
+  void _resetOptionColors() {
+    a = AppColors.primary;
+    b = AppColors.primary;
+    c = AppColors.primary;
+    d = AppColors.primary;
+    e = AppColors.primary;
+  }
 
   // void submitProcessPartB(
   //     {required String result,
@@ -1285,7 +1318,7 @@ void _resetOptionColors() {
                                     child: Padding(
                                       padding: EdgeInsets.all(8.0.w),
                                       child: CustomText(
-                                        text: invitationController
+                                        text: quizController
                                                 .invitationModel
                                                 .value
                                                 .quiz
@@ -1360,7 +1393,7 @@ void _resetOptionColors() {
                                     child: Padding(
                                       padding: EdgeInsets.all(5.0.w),
                                       child: CustomText(
-                                        text: invitationController
+                                        text: quizController
                                                 .invitationModel
                                                 .value
                                                 .quiz
@@ -1409,20 +1442,18 @@ void _resetOptionColors() {
                                     isReadTime ? readTime : answerTime,
                                 min: 0,
                                 max: isReadTime
-                                    ? DateConverter.parseTime(
-                                        invitationController
-                                            .invitationModel
-                                            .value
-                                            .quiz!
-                                            .questions![index]
-                                            .readTime!)
-                                    : DateConverter.parseTime(
-                                        invitationController
-                                            .invitationModel
-                                            .value
-                                            .quiz!
-                                            .questions![index]
-                                            .answerTime!),
+                                    ? DateConverter.parseTime(quizController
+                                        .invitationModel
+                                        .value
+                                        .quiz!
+                                        .questions![index]
+                                        .readTime!)
+                                    : DateConverter.parseTime(quizController
+                                        .invitationModel
+                                        .value
+                                        .quiz!
+                                        .questions![index]
+                                        .answerTime!),
                                 color: isReadTime
                                     ? AppColors.red
                                     : AppColors.green,
@@ -1463,8 +1494,8 @@ void _resetOptionColors() {
                             height: 40.h,
                           ),
                           CustomText(
-                            text: invitationController.invitationModel.value
-                                    .quiz?.questions?.length
+                            text: quizController.invitationModel.value.quiz
+                                    ?.questions?.length
                                     .toString() ??
                                 "",
                             fontSize: 30,
@@ -1477,7 +1508,7 @@ void _resetOptionColors() {
                   ),
                   SizedBox(
                     child: CustomText(
-                      text: invitationController.invitationModel.value.quiz
+                      text: quizController.invitationModel.value.quiz
                               ?.questions?[index].question ??
                           "",
                       fontSize: 16.w,
@@ -1494,17 +1525,17 @@ void _resetOptionColors() {
                       CustomQuizRow(
                         color: a,
                         optionName: "A",
-                        option: invitationController.invitationModel.value.quiz
+                        option: quizController.invitationModel.value.quiz
                                 ?.questions?[index].options?.optionA ??
                             "",
                         onTap: () {
                           submitProcessPartB(
-                            result: invitationController.invitationModel.value
-                                    .quiz?.questions?[index].options?.optionA ??
+                            result: quizController.invitationModel.value.quiz
+                                    ?.questions?[index].options?.optionA ??
                                 "",
                             option: "a",
-                            answer: invitationController.invitationModel.value
-                                    .quiz?.questions?[index].options?.answer ??
+                            answer: quizController.invitationModel.value.quiz
+                                    ?.questions?[index].options?.answer ??
                                 "",
                           );
                         },
@@ -1513,17 +1544,17 @@ void _resetOptionColors() {
                       CustomQuizRow(
                         color: b,
                         optionName: "B",
-                        option: invitationController.invitationModel.value.quiz
+                        option: quizController.invitationModel.value.quiz
                                 ?.questions?[index].options?.optionB ??
                             "",
                         onTap: () {
                           submitProcessPartB(
-                            result: invitationController.invitationModel.value
-                                    .quiz?.questions?[index].options?.optionB ??
+                            result: quizController.invitationModel.value.quiz
+                                    ?.questions?[index].options?.optionB ??
                                 "",
                             option: "b",
-                            answer: invitationController.invitationModel.value
-                                    .quiz?.questions?[index].options?.answer ??
+                            answer: quizController.invitationModel.value.quiz
+                                    ?.questions?[index].options?.answer ??
                                 "",
                           );
                         },
@@ -1532,17 +1563,17 @@ void _resetOptionColors() {
                       CustomQuizRow(
                         color: c,
                         optionName: "C",
-                        option: invitationController.invitationModel.value.quiz
+                        option: quizController.invitationModel.value.quiz
                                 ?.questions?[index].options?.optionC ??
                             "",
                         onTap: () {
                           submitProcessPartB(
-                            result: invitationController.invitationModel.value
-                                    .quiz?.questions?[index].options?.optionC ??
+                            result: quizController.invitationModel.value.quiz
+                                    ?.questions?[index].options?.optionC ??
                                 "",
                             option: "c",
-                            answer: invitationController.invitationModel.value
-                                    .quiz?.questions?[index].options?.answer ??
+                            answer: quizController.invitationModel.value.quiz
+                                    ?.questions?[index].options?.answer ??
                                 "",
                           );
                         },
@@ -1551,17 +1582,17 @@ void _resetOptionColors() {
                       CustomQuizRow(
                         color: d,
                         optionName: "D",
-                        option: invitationController.invitationModel.value.quiz
+                        option: quizController.invitationModel.value.quiz
                                 ?.questions?[index].options?.optionD ??
                             "",
                         onTap: () {
                           submitProcessPartB(
-                            result: invitationController.invitationModel.value
-                                    .quiz?.questions?[index].options?.optionD ??
+                            result: quizController.invitationModel.value.quiz
+                                    ?.questions?[index].options?.optionD ??
                                 "",
                             option: "d",
-                            answer: invitationController.invitationModel.value
-                                    .quiz?.questions?[index].options?.answer ??
+                            answer: quizController.invitationModel.value.quiz
+                                    ?.questions?[index].options?.answer ??
                                 "",
                           );
                         },
@@ -1570,17 +1601,17 @@ void _resetOptionColors() {
                       CustomQuizRow(
                         color: e,
                         optionName: "E",
-                        option: invitationController.invitationModel.value.quiz
+                        option: quizController.invitationModel.value.quiz
                                 ?.questions?[index].options?.optionE ??
                             "",
                         onTap: () {
                           submitProcessPartB(
-                            result: invitationController.invitationModel.value
-                                    .quiz?.questions?[index].options?.optionE ??
+                            result: quizController.invitationModel.value.quiz
+                                    ?.questions?[index].options?.optionE ??
                                 "",
                             option: "e",
-                            answer: invitationController.invitationModel.value
-                                    .quiz?.questions?[index].options?.answer ??
+                            answer: quizController.invitationModel.value.quiz
+                                    ?.questions?[index].options?.answer ??
                                 "",
                           );
                         },

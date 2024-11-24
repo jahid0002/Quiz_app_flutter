@@ -29,7 +29,7 @@ class ApiClient extends GetxService {
       //'Content-Type': 'application/x-www-form-urlencoded',
       'Accept': 'application/json',
 
-      'Authorization': bearerToken
+      'Authorization': 'Bearer $bearerToken'
     };
     try {
       debugPrint('====> API Call: $uri\nHeader: ${headers ?? mainHeaders}');

@@ -4,12 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
 import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
-import 'package:flutter_project_quiz_app/view/screens/friend_screen/friend_controller/friend_controller.dart';
+import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/quiz_screen/quiz_controller/quiz_controller.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 class CustomDrop extends StatelessWidget {
-  final FriendController friendController = Get.find<FriendController>();
+  final QuizController friendController = Get.find<QuizController>();
   CustomDrop({super.key});
 
   @override
