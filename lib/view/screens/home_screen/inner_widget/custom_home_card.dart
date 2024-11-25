@@ -48,8 +48,8 @@ class CustomHomeCard extends StatelessWidget {
              Row(
                children: [
                  CustomButton(
-                   height: 45,
-                   width: 80,
+                   height: 45.w,
+                   width: 80.w,
                    fontSize: 16,
                    marginHorizontal: 0,
                    marginVertical: 0,
@@ -58,8 +58,8 @@ class CustomHomeCard extends StatelessWidget {
                    },title: "Play",),
                  SizedBox(width: 20.w,),
                  CustomButton(
-                   height: 45,
-                   width: 80,
+                   height: 45.w,
+                   width: 80.w,
                    fontSize: 16,
                    marginHorizontal: 0,
                    marginVertical: 0,

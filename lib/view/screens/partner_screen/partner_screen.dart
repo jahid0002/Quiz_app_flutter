@@ -9,16 +9,30 @@ import 'package:flutter_project_quiz_app/view/components/custom_image/custom_ima
 import 'package:flutter_project_quiz_app/view/components/custom_netwrok_image/custom_network_image.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
 import 'package:flutter_project_quiz_app/view/screens/friend_screen/friend_model/quiz_model.dart';
+import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/quiz_screen/quiz_controller/quiz_controller.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:get/get.dart';
 
-class PartnerScreen extends StatelessWidget {
-   PartnerScreen({super.key, required this.quizModel});  
+class PartnerScreen extends StatefulWidget {
+    const PartnerScreen({super.key, required this.quizModel});  
 
-   final QuizModel quizModel;
+   final QuizModel quizModel; 
+
+  @override
+  State<PartnerScreen> createState() => _PartnerScreenState();
+}
+
+class _PartnerScreenState extends State<PartnerScreen> { 
+   final QuizController quizController = Get.find<QuizController>();  
+
+   @override
+  void initState() {
+    quizController.onReady();
+    super.initState();
+  }
 
  // final FriendController friendController = Get.find<FriendController>();  
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -74,7 +88,7 @@ class PartnerScreen extends StatelessWidget {
                       borderRadius: BorderRadius.all(Radius.circular(10)),
                     ),
                     child: CustomText(
-                      text: quizModel.participantA?.fullName??'',
+                      text: widget.quizModel.participantA?.fullName??'',
                       fontSize: 14,
                       fontWeight: FontWeight.w500,
                       color: AppColors.white,
@@ -133,7 +147,7 @@ class PartnerScreen extends StatelessWidget {
                   borderRadius: BorderRadius.all(Radius.circular(10)),
                 ),
                 child: CustomText(
-                  text: quizModel.participantB?.fullName??'',
+                  text: widget.quizModel.participantB?.fullName??'',
                   fontSize: 14,
                   fontWeight: FontWeight.w500,
                   color: AppColors.white,

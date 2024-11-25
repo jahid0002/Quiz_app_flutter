@@ -8,7 +8,7 @@ import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
 import 'package:flutter_project_quiz_app/view/components/nav_bar/nav_bar.dart';
 import 'package:flutter_project_quiz_app/view/screens/invaitation_screen/inner_widget/invaitation_card.dart';
-import 'package:flutter_project_quiz_app/view/screens/invaitation_screen/invitation_controller/invitation_controller.dart';
+import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/quiz_screen/quiz_controller/quiz_controller.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -16,8 +16,8 @@ import 'package:get/get.dart';
 class InvaitationScreen extends StatelessWidget {
   InvaitationScreen({super.key});
 
-  final InvitationController invitationController =
-      Get.find<InvitationController>();
+  final QuizController invitationController =
+      Get.find<QuizController>();
   final ScrollController scrollController = ScrollController();
 
   @override
