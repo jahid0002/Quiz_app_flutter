@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_project_quiz_app/core/app_routes/app_routes.dart';
 import 'package:flutter_project_quiz_app/helper/shared_prefe/shared_prefe.dart';
 import 'package:flutter_project_quiz_app/helper/time_converter/time_converter.dart';
+import 'package:flutter_project_quiz_app/service/api_check.dart';
 import 'package:flutter_project_quiz_app/service/api_client.dart';
 import 'package:flutter_project_quiz_app/service/api_url.dart';
 import 'package:flutter_project_quiz_app/service/socket_service.dart';
@@ -22,6 +23,7 @@ import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text
 import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/quiz_screen/inner_widget/custom_quiz_row.dart';
 import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/quiz_screen/quiz_controller/quiz_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/quiz_screen/quiz_model/quiz_model.dart';
+import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/quiz_screen/quiz_model/worng_answer_model.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -46,7 +48,9 @@ class _QuizScreenState extends State<QuizScreen> {
       quizController.onReady();
 
       quizController.dataDecode();
+      isFinish = false;
       listenEvent();
+      finishQuiz();
       selected(); // Defer calling `selected()` until after the initial build
     });
   }
@@ -137,6 +141,10 @@ class _QuizScreenState extends State<QuizScreen> {
 //       return;
 //     }
 //   }
+
+  //============================== Worng Answer List =======================
+
+  List<Map<String, dynamic>> wrongAnswerList = [];
 
   //=================== Opponent Score =======================
   var oponentScrore = 0;
@@ -304,7 +312,7 @@ class _QuizScreenState extends State<QuizScreen> {
           setState(() {});
         }
 
-        debugPrint("========================>> $result");
+        debugPrint("===========Result=============>> $result");
 
         if (result == answer) {
           double time = DateConverter.parseTime(
@@ -324,7 +332,22 @@ class _QuizScreenState extends State<QuizScreen> {
           if (option == "b") b = AppColors.red;
           if (option == "c") c = AppColors.red;
           if (option == "d") d = AppColors.red;
-          if (option == "e") e = AppColors.red;
+          if (option == "e") e = AppColors.red; 
+
+          //=================== Save wrong answer =================== 
+
+          final questions = quizController.quizModel.value.questions;
+          WrongAnswerModel wrongAnswerModel = WrongAnswerModel(
+            mainId: questions?[index].mainId ?? '',
+            questionId: questions?[index].questionId ?? '',
+            performAnswer: result,
+          );
+
+          wrongAnswerList.add(wrongAnswerModel.toJson()); 
+            if(mounted){
+            setState(() {});
+          } 
+          debugPrint("wrongAnswerList length ===========>>>>>>>>>>>>$wrongAnswerList");
         }
 
         // Show the correct answer
@@ -489,31 +512,31 @@ class _QuizScreenState extends State<QuizScreen> {
     //  debugPrint("whoAreYou: ${widget.whoAreYou}");
     return Obx(() {
       if (quizController.invitationModel.value.quiz?.participantA?.fullName !=
-          null) { 
-            return buldParticipantB(context);
-       // timeScoreB();
+          null) {
+        return buldParticipantB(context);
+        // timeScoreB();
       } else if (quizController.quizModel.value.participantA?.fullName !=
-          null) { 
-            return buldParticipantA(context);
-       // timeScoreA();
+          null) {
+        return buldParticipantA(context);
+        // timeScoreA();
       } else if (userId != null &&
           userId ==
-              quizController.invitationModel.value.quiz?.participantB?.id) { 
-            return buldParticipantB(context);
-       // timeScoreB();
+              quizController.invitationModel.value.quiz?.participantB?.id) {
+        return buldParticipantB(context);
+        // timeScoreB();
       } else if (userId != null &&
           userId == quizController.quizModel.value.participantB?.id) {
         return buldParticipantB(context);
-       // timeScoreB();
+        // timeScoreB();
       } else if (userId != null &&
           userId ==
-              quizController.invitationModel.value.quiz?.participantA?.id) { 
-            return buldParticipantA(context);
-      //  timeScoreA();
+              quizController.invitationModel.value.quiz?.participantA?.id) {
+        return buldParticipantA(context);
+        //  timeScoreA();
       } else if (userId != null &&
-          userId == quizController.quizModel.value.participantA?.id) { 
-            return buldParticipantA(context);
-       // timeScoreA();
+          userId == quizController.quizModel.value.participantA?.id) {
+        return buldParticipantA(context);
+        // timeScoreA();
       } else {
         return Container();
       }
@@ -1050,7 +1073,24 @@ class _QuizScreenState extends State<QuizScreen> {
               _setOptionColor(option, AppColors.green);
             } else {
               // Set incorrect option color
-              _setOptionColor(option, AppColors.red);
+              _setOptionColor(option, AppColors.red); 
+
+
+             //=================== Save wrong answer =================== 
+
+          final questions = quizController.invitationModel.value.quiz?.questions;
+          WrongAnswerModel wrongAnswerModel = WrongAnswerModel(
+            mainId: questions?[index].mainId ?? '',
+            questionId: questions?[index].questionId ?? '',
+            performAnswer: result,
+          );
+
+          wrongAnswerList.add(wrongAnswerModel.toJson()); 
+            if(mounted){
+            setState(() {});
+          } 
+          debugPrint("wrongAnswerList length ===========>>>>>>>>>>>>$wrongAnswerList");
+        
             }
 
             // Show the correct answer
@@ -1343,7 +1383,7 @@ class _QuizScreenState extends State<QuizScreen> {
                             ),
 
                             ///================== VS Icon ====================
-                            CustomImage(imageSrc: AppIcons.vsIcon),
+                            CustomImage(imageSrc: AppIcons.vsIcon,), 
 
                             ///================== 2nd Person =================
                             Column(
@@ -1631,6 +1671,7 @@ class _QuizScreenState extends State<QuizScreen> {
   }
 
 //===================================>> SEND EVENT <<==================================
+
   bool isFinish = false;
   sendEvent(
       {required String quizId,
@@ -1746,24 +1787,19 @@ class _QuizScreenState extends State<QuizScreen> {
   }
 
   sendResult({required String quizId, required String participantId}) async {
-    var body = {
-      "_quizId": quizId,
-      "participantId": participantId,
-      "score": totalScore.toInt(),
-      "failedQuestions": [
-        {
-          "_mainId": "673082bcd306cac25ffdb35e",
-          "questionId": "5680",
-          "performAnswer": "Feni"
-        },
-        {
-          "_mainId": "673089b1a6c0c80bf68f8c61",
-          "questionId": "4047",
-          "performAnswer": "1952"
-        }
-      ]
+  var body = {
+  "_quizId": quizController.invitationModel.value.quizId?? quizController.quizModel.value.quizId ?? "", // Ensure quizId is a string
+  "participantId": participantId.toString(), // Ensure participantId is a string
+  "score": totalScore.toInt(), // Ensure score is an integer
+  "failedQuestions": wrongAnswerList.map((item) {
+    return {
+      "_mainId": item["mainId"]?.toString() ?? '', // Convert to string, fallback to empty string
+      "questionId": item["questionId"]?.toString() ?? '',
+      "performAnswer": item["performAnswer"]?.toString() ?? '',
     };
-
+  }).toList(), // Convert the list to JSON-compatible format
+};
+  
     var response =
         await ApiClient.postData(ApiUrl.submitQuiz, jsonEncode(body));
 
@@ -1774,10 +1810,48 @@ class _QuizScreenState extends State<QuizScreen> {
         quizController.finalResultModel.refresh();
         debugPrint("Final Result ${quizController.finalResultModel.value}");
 
+        // isFinish = true;
+        // if (mounted) {
+        //   setState(() {});
+        // }
+
         Get.offAllNamed(AppRoutes.quizSuccess);
       } else {
-        quizController.finishQuiz();
+        finishQuiz();
       }
+    }else{
+      ApiChecker.checkApi(response);
     }
+  }
+
+  //========================== Finish Quiz Lisener ================================
+
+  finishQuiz() async {
+    debugPrint("Final Result Socket===========>>>>>>>>>>>>");
+    SocketApi.socket.on("get-result", (dynamic value) async {
+      debugPrint("Final Result Socket===========>>>>>>>>>>>>$value");
+
+      Map<String, dynamic> getresponse = await value;
+
+      quizController.finalResultModel.value =
+          FinalResultModel.fromJson(getresponse);
+
+      quizController.finalResultModel.refresh();
+
+      debugPrint(
+          "Final Result Socket===========>>>>>>>>>>>>${quizController.finalResultModel.value}");
+
+      if (quizController.finalResultModel.value.result != null) {
+        // isFinish = true;
+        // if (mounted) {
+        //   setState(() {});
+        // }
+        Get.toNamed(AppRoutes.quizSuccess);
+      }
+
+      if (mounted) {
+        setState(() {});
+      }
+    });
   }
 }

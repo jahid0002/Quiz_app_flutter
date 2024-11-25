@@ -188,7 +188,6 @@
  import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_project_quiz_app/core/app_routes/app_routes.dart';
 import 'package:flutter_project_quiz_app/helper/shared_prefe/shared_prefe.dart';
 import 'package:flutter_project_quiz_app/service/api_check.dart';
 import 'package:flutter_project_quiz_app/service/api_client.dart';
@@ -227,7 +226,7 @@ class QuizController extends GetxController {
         setRxRequestStatus(Status.completed);
 
         var data = response.body["data"];
-        friendsModel.value = FriendsModel.fromJson(data);
+        friendsModel.value = FriendsModel.fromJson(data);  
 
         SharePrefsHelper.setString(AppConstants.userId, friendsModel.value.id);
         //initProfileTextField(friendsModel.value);
@@ -352,7 +351,10 @@ class QuizController extends GetxController {
       refresh();
       showCustomSnackBar(response.body["message"], isError: false);
       // Get.offAllNamed(AppRoutes.homeScreen);
-      quizModel.value = QuizModel.fromJson(response.body["data"]);    
+      quizModel.value = QuizModel.fromJson(response.body["data"]);     
+
+      SharePrefsHelper.remove(AppConstants.quizModel); 
+      refresh();
 
       SharePrefsHelper.setString(AppConstants.quizModel, jsonEncode(quizModel.value.toJson()));    
 
@@ -470,7 +472,9 @@ listenNewNotification()async {
       invitationModel.value = data;  
       
 
-      debugPrint("invitationModel ============>>>>>>>jjj>>>>>${invitationModel.value.toJson()}");    
+      debugPrint("invitationModel ============>>>>>>>jjj>>>>>${invitationModel.value.toJson()}");   
+
+              SharePrefsHelper.remove(AppConstants.invitationModel);  
 
       SharePrefsHelper.setString(AppConstants.invitationModel, jsonEncode(data.toJson())); 
 
@@ -573,24 +577,24 @@ listenNewNotification()async {
   
   Rx<FinalResultModel> finalResultModel = FinalResultModel().obs;
 
-  finishQuiz() async {
-    debugPrint("Final Result Socket===========>>>>>>>>>>>>");
-    SocketApi.socket.on("get-result", (dynamic value) async {
-      debugPrint("Final Result Socket===========>>>>>>>>>>>>$value");
+  // finishQuiz() async {
+  //   debugPrint("Final Result Socket===========>>>>>>>>>>>>");
+  //   SocketApi.socket.on("get-result", (dynamic value) async {
+  //     debugPrint("Final Result Socket===========>>>>>>>>>>>>$value");
 
-      Map<String, dynamic> getresponse = await value;
+  //     Map<String, dynamic> getresponse = await value;
 
-      finalResultModel.value = FinalResultModel.fromJson(getresponse);
-      debugPrint(
-          "Final Result Socket===========>>>>>>>>>>>>${finalResultModel.value}");
+  //     finalResultModel.value = FinalResultModel.fromJson(getresponse);
+  //     debugPrint(
+  //         "Final Result Socket===========>>>>>>>>>>>>${finalResultModel.value}");
 
-      if (finalResultModel.value.result != null) {
-        Get.toNamed(AppRoutes.quizSuccess);
-      }
+  //     if (finalResultModel.value.result != null) {
+  //       Get.toNamed(AppRoutes.quizSuccess);
+  //     }
 
-      refresh();
-    });
-  } 
+  //     refresh();  
+  //   });
+  // } 
   //========================================== Data Decode ================================   
 
 
