@@ -16,7 +16,7 @@
 //   final double? max;
 //   final double? currentValue;
 //   final double? height;
-//   final double? currentWidth; 
+//   final double? currentWidth;
 //   final Color? color;
 
 //   @override
@@ -24,8 +24,7 @@
 // }
 
 // class _CustomSliderState extends State<CustomSlider> {
-//   double width = 0; 
-
+//   double width = 0;
 
 //   @override
 //   Widget build(BuildContext context) {
@@ -100,31 +99,32 @@ class CustomSlider extends StatefulWidget {
 
 class _CustomSliderState extends State<CustomSlider>
     with SingleTickerProviderStateMixin {
-  double width = 0;
   late AnimationController _controller;
-  late Animation<double> _animation;
-  double _animatedHeight = 0;
+  late Animation<double> _widthAnimation;
+  double width = 0;
 
   @override
   void initState() {
     super.initState();
     _controller = AnimationController(
-      duration: const Duration(seconds: 1),
+      duration: const Duration(seconds: 2), // Duration for smooth transition
       vsync: this,
-    )..repeat(reverse: true); // This will make it animate up and down
-    _animation = Tween<double>(begin: 0, end: 15).animate(_controller)
-      ..addListener(() {
-        setState(() {
-          _animatedHeight = _animation.value;
-        });
+    );
+    _controller.addListener(() {
+      setState(() {
+        // Update the width value based on animation progress
+        width = _widthAnimation.value;
       });
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     createMethod();
+
     return Stack(
       children: [
+        // Background slider container
         Container(
           width: widget.currentWidth ?? MediaQuery.sizeOf(context).width / 3,
           height: widget.height ?? 7.w,
@@ -133,44 +133,62 @@ class _CustomSliderState extends State<CustomSlider>
             borderRadius: BorderRadius.circular(10),
           ),
         ),
-        Positioned(
-          bottom: _animatedHeight, // Control vertical movement
-          child: Container(
-            height: widget.height ?? 7.w,
-            width: width,
-            decoration: BoxDecoration(
-              color: widget.currentValue == null || widget.currentValue == 0
-                  ? AppColors.white
-                  : widget.color ?? AppColors.red,
-              borderRadius: const BorderRadius.only(
-                  bottomLeft: Radius.circular(10), topLeft: Radius.circular(10)),
-            ),
-          ),
+        // Slider fill (animated width increase/decrease)
+        AnimatedBuilder(
+          animation: _controller,
+          builder: (context, child) {
+            return Container(
+              height: widget.height ?? 7.w,
+              width: width,
+              decoration: BoxDecoration(
+                color: widget.currentValue == null || widget.currentValue == 0
+                    ? AppColors.white
+                    : widget.color ?? AppColors.red,
+                borderRadius: const BorderRadius.only(
+                    bottomLeft: Radius.circular(10),
+                    topLeft: Radius.circular(10),
+                    topRight: Radius.circular(10),
+                    bottomRight: Radius.circular(10)),
+              ),
+            );
+          },
         ),
       ],
     );
   }
 
+  // Method to calculate width based on currentValue and animate it smoothly
   void createMethod() {
     if (widget.max != null &&
         widget.min != null &&
         widget.currentValue != null) {
       double minMax = widget.max! - widget.min!;
+      double percent = (widget.currentValue! - widget.min!) / minMax;
 
-      double percent = minMax / widget.currentValue!;
-
-      double mediaHight =
+      double mediaWidth =
           widget.currentWidth ?? MediaQuery.sizeOf(context).width / 3;
 
-      width = mediaHight / percent;
+      double targetWidth = mediaWidth * percent;
 
-      setState(() {});
+      // Create a Tween to smoothly interpolate between current width and target width
+      _widthAnimation = Tween<double>(begin: width, end: targetWidth).animate(
+        CurvedAnimation(
+          parent: _controller,
+          curve: Curves.easeInOut, // Smooth easing for width change
+        ),
+      );
+
+      if (!_controller.isAnimating) {
+        _controller.forward(
+            from: 0); // Start the animation if not already running
+      }
     }
   }
 
   @override
   void dispose() {
-    _controller.dispose(); // Always dispose animation controllers
+    _controller
+        .dispose(); // Dispose of the animation controller to avoid memory leaks
     super.dispose();
   }
 }
