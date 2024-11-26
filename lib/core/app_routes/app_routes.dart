@@ -76,7 +76,7 @@ class AppRoutes {
     GetPage(name: forgetPassword, page: () => ForgetPassword()),
     GetPage(name: otpVerifyScreen, page: () => OtpVerifyScreen()),
     GetPage(name: createNewPassword, page: () => CreateNewPassword()),
-    GetPage(name: homeScreen, page: () => const HomeScreen()),
+    GetPage(name: homeScreen, page: () =>  HomeScreen()),
     GetPage(name: infoScreen, page: () =>  InfoScreen()),
     GetPage(name: loadingQuizScreen, page: () =>  LoadingQuizScreen()),
    //GetPage(name: partnerScreen, page: () =>  PartnerScreen()),

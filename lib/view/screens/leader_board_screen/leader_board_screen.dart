@@ -125,7 +125,7 @@ class LeaderBoardScreen extends StatelessWidget {
           ),
         ),
       ),
-      bottomNavigationBar: NavBar(currentIndex: 2),
+      bottomNavigationBar: NavBar(currentIndex: 3),
     );
   }
 

@@ -128,7 +128,7 @@ class InvaitationScreen extends StatelessWidget {
           );
         },
       ),
-      bottomNavigationBar: NavBar(currentIndex: 3),
+      bottomNavigationBar: NavBar(currentIndex: 4),
     );
   }
 }
