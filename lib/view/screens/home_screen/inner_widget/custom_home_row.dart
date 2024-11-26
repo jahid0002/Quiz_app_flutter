@@ -6,7 +6,10 @@ import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 class CustomHomeRow extends StatelessWidget {
-  const CustomHomeRow({super.key});
+  const CustomHomeRow({super.key, required this.rank, required this.xp}); 
+
+   final String rank; 
+   final String xp;
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +39,7 @@ class CustomHomeRow extends StatelessWidget {
                 color: AppColors.white,
               ),
               CustomText(
-                text: "22",
+                text: rank,
                 fontSize: 34,
                 fontWeight: FontWeight.w700,
                 color: AppColors.white,
@@ -57,7 +60,7 @@ class CustomHomeRow extends StatelessWidget {
                 color: AppColors.white,
               ),
               CustomText(
-                text: "42",
+                text: xp,
                 fontSize: 34,
                 fontWeight: FontWeight.w700,
                 color: AppColors.white,

@@ -30,7 +30,19 @@ class ApiUrl {
 
   //============================== Submit Quiz ============================== 
 
- static String submitQuiz = "/quiz-session/create";
+ static String submitQuiz = "/quiz-session/create";    
+
+ //================== Resend Match ========================== 
+  
+  static String resendMatch({required String userId}) => "/match-history/retrive/$userId"; 
+
+  //========================== Question History ==============================   
+
+
+   static String questionHistory({required String userId}) => "/question-history/retrive/$userId";   
+   static String questionHistoryCorrectAndIncorrect({required String userId, required bool type}) => "/question-history/retrive/$userId/?isCurrect=$type";   
+
+
 
 
 //=============================== Home =============================

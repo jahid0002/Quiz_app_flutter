@@ -9,6 +9,7 @@ import 'package:flutter_project_quiz_app/service/api_url.dart';
 import 'package:flutter_project_quiz_app/utils/ToastMsg/toast_message.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/profile_model/profile_model.dart';
+import 'package:flutter_project_quiz_app/view/screens/profile_screen/profile_model/resend_match_model.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/set_dafault_time_screen/review_mode_model/review_mode_model.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
@@ -31,6 +32,7 @@ class ProfileController extends GetxController {
   }
 
   //=========================== Get Profile ===============================//
+
   final rxRequestStatus = Status.loading.obs;
   void setRxRequestStatus(Status value) => rxRequestStatus.value = value;
 
@@ -49,7 +51,6 @@ class ProfileController extends GetxController {
         var data = response.body["data"];
         profileModel.value = ProfileModel.fromJson(data);
 
-        SharePrefsHelper.setString(AppConstants.userId, profileModel.value.id);
         initProfileTextField(profileModel.value);
         debugPrint(
             '======================================>Profile Image ${profileModel.value}');
@@ -88,6 +89,7 @@ class ProfileController extends GetxController {
 
   RxBool updateLoading = false.obs;
   Future<void> updateUserProfile() async {
+    // final userId = await SharePrefsHelper.getString(AppConstants.userId);
     final id = await SharePrefsHelper.getString(AppConstants.userId);
     debugPrint("===================================>${id}");
     updateLoading.value = true;
@@ -96,7 +98,7 @@ class ProfileController extends GetxController {
       "fullName": fullNameController.value.text,
       "country": {
         "common": countryController.value.text,
-        // "shortName": "BD",
+        "shortName": "BD",
         // "flagUrl": ""
       },
       "university": universityController.value.text,
@@ -107,13 +109,9 @@ class ProfileController extends GetxController {
         ? await ApiClient.patchData(
             ApiUrl.updateProfile(userId: id), jsonEncode(body))
         : await ApiClient.patchMultipartData(
-            ApiUrl.updateProfile(userId: id),
-            body,
- multipartBody: [
-          MultipartBody('profile_image', profileImage.value!)
-        ]
-
-          );
+            ApiUrl.updateProfile(userId: id), body, multipartBody: [
+            MultipartBody('profile_image', profileImage.value!)
+          ]);
 
     if (respons.statusCode == 200) {
       updateLoading.value = false;
@@ -132,7 +130,8 @@ class ProfileController extends GetxController {
 
   Rx<TextEditingController> oldPasswordController = TextEditingController().obs;
   Rx<TextEditingController> newPasswordController = TextEditingController().obs;
-  Rx<TextEditingController> confirmPasswordController = TextEditingController().obs;
+  Rx<TextEditingController> confirmPasswordController =
+      TextEditingController().obs;
 
   RxBool createPasswordLoading = false.obs;
 
@@ -147,7 +146,8 @@ class ProfileController extends GetxController {
       "newPassword": newPasswordController.value.text,
     };
     // await Future.delayed(const Duration(seconds: 2));
-    var response = await ApiClient.postData(ApiUrl.createNewPassword, jsonEncode(body));
+    var response =
+        await ApiClient.postData(ApiUrl.createNewPassword, jsonEncode(body));
     if (response.statusCode == 200) {
       createPasswordLoading.value = false;
       refresh();
@@ -161,6 +161,7 @@ class ProfileController extends GetxController {
     }
     refresh();
   }
+
   ///===================== Review Mode Get Api============
   final rxReviewModeStatus = Status.loading.obs;
   void setReviewModeStatus(Status value) => rxReviewModeStatus.value = value;
@@ -170,13 +171,14 @@ class ProfileController extends GetxController {
   Future<void> getReviewMode() async {
     final userId = await SharePrefsHelper.getString(AppConstants.userId);
 
-    var response = await ApiClient.getData(ApiUrl.getReviewMode(userId: userId));
+    var response =
+        await ApiClient.getData(ApiUrl.getReviewMode(userId: userId));
     if (response.statusCode == 200) {
       try {
         rxReviewModeStatus.value = Status.completed;
         var data = response.body["data"];
         reviewModeModel.value = ReviewModeModel.fromJson(data);
-        SharePrefsHelper.setString(AppConstants.userId, reviewModeModel.value.id);
+
         //initProfileTextField(reviewModeModel.value);
         debugPrint(
             '======================================> Image ${reviewModeModel.value.toJson()}');
@@ -197,6 +199,7 @@ class ProfileController extends GetxController {
       refresh();
     }
   }
+
   ///============ Review Mode Setting =====================
   Rx<TextEditingController> set1Controller = TextEditingController().obs;
   Rx<TextEditingController> set2Controller = TextEditingController().obs;
@@ -234,12 +237,33 @@ class ProfileController extends GetxController {
   }
 */
 
+//===================================== Get Resend Match ==========================   
+   
+   
 
 
+  RxList<ResaendMatchModel> resendMatchList = <ResaendMatchModel>[].obs;
+
+  getResendMatch() async {
+    final id = await SharePrefsHelper.getString(AppConstants.userId);
+
+    var response = await ApiClient.getData(ApiUrl.resendMatch(userId: id));
+
+    if (response.statusCode == 200) {
+      showCustomSnackBar(response.body['message'], isError: false);
+
+      resendMatchList.value = List<ResaendMatchModel>.from(
+          response.body["data"]["matches"].map((x) => ResaendMatchModel.fromJson(x)));
+    } else {
+      ApiChecker.checkApi(response);  
+    }
+  }
+ 
   @override
   void onInit() {
     getUserProfile();
-    getReviewMode();
+    getReviewMode(); 
+      getResendMatch();
     super.onInit();
   }
 }

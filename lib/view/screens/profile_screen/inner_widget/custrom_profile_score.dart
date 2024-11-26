@@ -7,7 +7,9 @@ import 'package:flutter_project_quiz_app/view/components/custom_image/custom_ima
 import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 class CustromProfileScore extends StatelessWidget {
-  const CustromProfileScore({super.key});
+  const CustromProfileScore({super.key, required this.xp}); 
+
+  final String xp; 
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +40,7 @@ class CustromProfileScore extends StatelessWidget {
                   size: 35,
                 ),
                 CustomText(
-                  text: "20 XP",
+                  text: "$xp XP",
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
                   color: AppColors.white,

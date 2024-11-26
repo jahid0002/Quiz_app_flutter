@@ -9,15 +9,26 @@ import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text
 import 'package:flutter_project_quiz_app/view/screens/question_history_screen/inner_widget/custom_text_container_two.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+
 class CustomBookContainer extends StatelessWidget {
-  const CustomBookContainer({super.key});
+  const CustomBookContainer(
+      {super.key,
+      required this.question,
+      required this.condition,
+      required this.createAt,
+      this.onTap});
+
+  final String question;
+  final String condition;
+  final String createAt;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    return  Padding(
+    return Padding(
       padding: EdgeInsets.only(bottom: 15.h),
       child: Container(
-        height: 200.h,
+       // height: 200.h,
         width: MediaQuery.sizeOf(context).width,
         decoration: BoxDecoration(
           color: AppColors.white,
@@ -31,22 +42,24 @@ class CustomBookContainer extends StatelessWidget {
             children: [
               CustomText(
                 text:
-                "Which symptom combination most strongly suggests bacterial tonsillitis rather than viral?",
+                    question,
                 fontSize: 14,
                 fontWeight: FontWeight.w400,
                 color: AppColors.neutral,
                 maxLines: 5,
                 textAlign: TextAlign.start,
               ),
-
               Column(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Align(
-                    alignment: Alignment.topRight,
-                      child: IconButton(onPressed: (){
-                        Get.toNamed(AppRoutes.quizQuestionScreen);
-                      }, icon: CustomImage(imageSrc: AppIcons.arrownarrowright))),
+                      alignment: Alignment.topRight,
+                      child: IconButton(
+                          onPressed: () {
+                            Get.toNamed(AppRoutes.quizQuestionScreen);
+                          },
+                          icon: CustomImage(
+                              imageSrc: AppIcons.arrownarrowright))),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -55,7 +68,7 @@ class CustomBookContainer extends StatelessWidget {
                         flex: 2,
                         fit: FlexFit.tight,
                         child: CustomTextContainerTwo(
-                          text: "20 oct",
+                          text: createAt,
                         ),
                       ),
 
@@ -64,7 +77,8 @@ class CustomBookContainer extends StatelessWidget {
                         flex: 1,
                         fit: FlexFit.tight,
                         child: Container(
-                          padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                          padding:
+                              EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                           decoration: BoxDecoration(
                             color: AppColors.white,
                             borderRadius: BorderRadius.all(Radius.circular(8)),
@@ -74,7 +88,11 @@ class CustomBookContainer extends StatelessWidget {
                             onTap: () {
                               Get.toNamed(AppRoutes.bookCategoriseScreen);
                             },
-                            child: CustomImage(imageSrc: AppIcons.book1,height: 18,width: 15,),
+                            child: CustomImage(
+                              imageSrc: AppIcons.book1,
+                              height: 18,
+                              width: 15,
+                            ),
                           ),
                         ),
                       ),
@@ -84,13 +102,14 @@ class CustomBookContainer extends StatelessWidget {
                         //fit: FlexFit.tight,
                         flex: 3,
                         child: Container(
-                          padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                          padding:
+                              EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                           decoration: BoxDecoration(
                             color: AppColors.green,
                             borderRadius: BorderRadius.all(Radius.circular(8)),
                           ),
                           child: CustomText(
-                            text: "Tonsillitis",
+                            text: condition,
                             fontSize: 14,
                             fontWeight: FontWeight.w400,
                             color: AppColors.white,
@@ -107,7 +126,6 @@ class CustomBookContainer extends StatelessWidget {
                       ),
                     ],
                   ),
-
                 ],
               )
             ],
