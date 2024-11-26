@@ -71,13 +71,19 @@ class InfoScreen extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.start,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        CustomHomeAppbar(),
+                        CustomHomeAppbar( 
+                          name: AppStrings.nahid, 
+                          image: AppConstants.profileImage,
+                        ),
                         SizedBox(
                           height: 20.h,
                         ),
 
                         ///================== Home Row ====================
-                        CustomHomeRow(),
+                        CustomHomeRow( 
+                          rank: "22", 
+                          xp: "45",
+                        ),
                         SizedBox(
                           height: 20.h,
                         ),

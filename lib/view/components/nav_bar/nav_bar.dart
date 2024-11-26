@@ -151,32 +151,28 @@ class _UserNavBarState extends State<NavBar> {
                     onTap: () {
                       Get.toNamed(AppRoutes.homeScreen);
                     },
-                    child: Card(
-                      elevation: 0,
-                      color: Colors.transparent,
-                      child: Container(
-                        // padding: EdgeInsets.symmetric(horizontal: 20.w),
-                        height: 70.w,
-                        width: 70.w,
-                        decoration: BoxDecoration(
-                            color: widget.currentIndex == 2
-                                ? AppColors.primary
-                                : AppColors.white,
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                              color: Color(0xffEEF6FF),
-                              width: 6,
-                            )),
-                        child: GestureDetector(
-                          onTap: () {
-                            Get.toNamed(AppRoutes.homeScreen);
-                          },
-                          child: Icon(
-                            Icons.home,
-                            color: widget.currentIndex == 2
-                                ? AppColors.white
-                                : AppColors.primary,
-                          ),
+                    child: Container(
+                      // padding: EdgeInsets.symmetric(horizontal: 20.w),
+                      height: 70.w,
+                      width: 70.w,
+                      decoration: BoxDecoration(
+                          color: widget.currentIndex == 2
+                              ? AppColors.primary
+                              : AppColors.white,
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: Color(0xffEEF6FF),
+                            width: 6,
+                          )),
+                      child: GestureDetector(
+                        onTap: () {
+                          Get.toNamed(AppRoutes.homeScreen);
+                        },
+                        child: Icon(
+                          Icons.home,
+                          color: widget.currentIndex == 2
+                              ? AppColors.white
+                              : AppColors.primary,
                         ),
                       ),
                     ),

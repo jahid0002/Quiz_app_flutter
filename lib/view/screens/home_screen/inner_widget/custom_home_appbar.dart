@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_project_quiz_app/core/app_routes/app_routes.dart';
+import 'package:flutter_project_quiz_app/service/api_url.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
@@ -10,7 +11,10 @@ import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 class CustomHomeAppbar extends StatelessWidget {
-  const CustomHomeAppbar({super.key});
+  const CustomHomeAppbar({super.key, required this.name, required this.image}); 
+
+  final String name; 
+  final String image;
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +27,7 @@ class CustomHomeAppbar extends StatelessWidget {
           children: [
             ///================== Name ====================
             CustomText(
-              text: AppStrings.nahid,
+              text: name,
               fontSize: 24,
               fontWeight: FontWeight.w600,
               color: AppColors.neutral,
@@ -43,7 +47,7 @@ class CustomHomeAppbar extends StatelessWidget {
             Get.toNamed(AppRoutes.profileScreen);
           },
           child: CustomNetworkImage(
-            imageUrl: AppConstants.profileImage,
+            imageUrl: image.isEmpty && image == ""? AppConstants.profileImage :"${ApiUrl.imageUrl}$image",
             height: 56.h,
             width: 56.w,
             boxShape: BoxShape.circle,
