@@ -72,15 +72,14 @@ class ProfileScreen extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             GestureDetector(
-                              onTap: () {
-                                Navigator.pop(context);
-                              },
-                              child: Icon(
-                                Icons.arrow_back_ios, 
-                                size: 22,
-                                color: AppColors.white,
-                              )
-                            ),
+                                onTap: () {
+                                  Navigator.pop(context);
+                                },
+                                child: Icon(
+                                  Icons.arrow_back_ios,
+                                  size: 22,
+                                  color: AppColors.white,
+                                )),
                             CustomText(
                               text: AppStrings.profile,
                               fontSize: 24,
@@ -145,13 +144,18 @@ class ProfileScreen extends StatelessWidget {
                                                     .value
                                                     .country!
                                                     .flagUrl ??
-                                               AppConstants.bdFlag,
+                                                AppConstants.bdFlag,
                                             height: 25,
                                             width: 35)
                                       ],
                                     ),
                                     SizedBox(height: 20.h),
-                                    CustromProfileScore(),
+                                    CustromProfileScore( 
+                                      xp: "${profileController.profileModel.value
+                                              .xp
+                                               ??0}"
+                                       
+                                    ),
                                     Expanded(
                                       child: Padding(
                                         padding: const EdgeInsets.symmetric(
@@ -168,21 +172,48 @@ class ProfileScreen extends StatelessWidget {
                                             padding: EdgeInsets.symmetric(
                                                 horizontal: 20.0.w,
                                                 vertical: 20.w),
+
+                                            //========================= Recent Matches =========================//
+
                                             child: ListView(
                                               padding: EdgeInsets.zero,
                                               shrinkWrap: true,
                                               physics: BouncingScrollPhysics(),
-                                              children: [
-                                                CustomRecentProfile(),
-                                                CustomRecentProfile(),
-                                                CustomRecentProfile(),
-                                                CustomRecentProfile(),
-                                                CustomRecentProfile(),
-                                                CustomRecentProfile(),
-                                                CustomRecentProfile(),
-                                                CustomRecentProfile(),
-                                                CustomRecentProfile(),
-                                              ],
+                                              children: List.generate(
+                                                  profileController
+                                                      .resendMatchList
+                                                      .length, (index) {
+                                                final item = profileController
+                                                    .resendMatchList[index];
+                                                return CustomRecentProfile(
+                                                  myImageSrc: profileController
+                                                          .profileModel
+                                                          .value
+                                                          .image ??
+                                                      "",
+                                                  myCountryImageSrc:
+                                                      profileController
+                                                              .profileModel
+                                                              .value
+                                                              .country
+                                                              ?.flagUrl ??
+                                                          "",
+                                                  oppoentImageSrc:
+                                                      item.opponentId?.image ??
+                                                          "",
+                                                  oppoentCountryImageSrc: item
+                                                          .opponentId
+                                                          ?.country
+                                                          ?.flagUrl ??
+                                                      "",
+                                                  xp: item.result == "win"
+                                                      ? "+ ${item.xp ?? "0"} XP"
+                                                      : "- ${item.xp ?? "0"} XP",
+                                                  xpColor: item.result == "win"
+                                                      ? AppColors.lightGreen
+                                                      : AppColors.red,
+                                                );
+                                              }),
                                             ),
                                           ),
                                         ),
@@ -196,20 +227,21 @@ class ProfileScreen extends StatelessWidget {
                                 top: -60.h,
                                 // right: 0,
                                 left: MediaQuery.sizeOf(context).width / 3.2,
-                                child: profileController.profileImage.value != null
-                                    ? CustomNetworkImage(
-                                        imageUrl:
-                                            "${ApiUrl.imageUrl}${profileController.profileModel.value.image ?? ""}",
-                                        height: 120.h,
-                                        width: 120.w,
-                                        boxShape: BoxShape.circle,
-                                      )
-                                    : CustomNetworkImage(
-                                        imageUrl: AppConstants.profileImage,
-                                        height: 120.h,
-                                        width: 120.w,
-                                        boxShape: BoxShape.circle,
-                                      ),
+                                child:
+                                    profileController.profileImage.value != null
+                                        ? CustomNetworkImage(
+                                            imageUrl:
+                                                "${ApiUrl.imageUrl}${profileController.profileModel.value.image ?? ""}",
+                                            height: 120.h,
+                                            width: 120.w,
+                                            boxShape: BoxShape.circle,
+                                          )
+                                        : CustomNetworkImage(
+                                            imageUrl: AppConstants.profileImage,
+                                            height: 120.h,
+                                            width: 120.w,
+                                            boxShape: BoxShape.circle,
+                                          ),
                               ),
                             ],
                           ),
@@ -222,7 +254,7 @@ class ProfileScreen extends StatelessWidget {
           }
         },
       ),
-    //  bottomNavigationBar: NavBar(currentIndex: 3),
+      //  bottomNavigationBar: NavBar(currentIndex: 3),
     );
   }
 }

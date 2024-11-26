@@ -9,6 +9,7 @@ import 'package:flutter_project_quiz_app/service/api_url.dart';
 import 'package:flutter_project_quiz_app/utils/ToastMsg/toast_message.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/profile_model/profile_model.dart';
+import 'package:flutter_project_quiz_app/view/screens/profile_screen/profile_model/resend_match_model.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/set_dafault_time_screen/review_mode_model/review_mode_model.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
@@ -50,7 +51,6 @@ class ProfileController extends GetxController {
         var data = response.body["data"];
         profileModel.value = ProfileModel.fromJson(data);
 
-       
         initProfileTextField(profileModel.value);
         debugPrint(
             '======================================>Profile Image ${profileModel.value}');
@@ -178,7 +178,7 @@ class ProfileController extends GetxController {
         rxReviewModeStatus.value = Status.completed;
         var data = response.body["data"];
         reviewModeModel.value = ReviewModeModel.fromJson(data);
-     
+
         //initProfileTextField(reviewModeModel.value);
         debugPrint(
             '======================================> Image ${reviewModeModel.value.toJson()}');
@@ -237,10 +237,33 @@ class ProfileController extends GetxController {
   }
 */
 
+//===================================== Get Resend Match ==========================   
+   
+   
+
+
+  RxList<ResaendMatchModel> resendMatchList = <ResaendMatchModel>[].obs;
+
+  getResendMatch() async {
+    final id = await SharePrefsHelper.getString(AppConstants.userId);
+
+    var response = await ApiClient.getData(ApiUrl.resendMatch(userId: id));
+
+    if (response.statusCode == 200) {
+      showCustomSnackBar(response.body['message'], isError: false);
+
+      resendMatchList.value = List<ResaendMatchModel>.from(
+          response.body["data"]["matches"].map((x) => ResaendMatchModel.fromJson(x)));
+    } else {
+      ApiChecker.checkApi(response);  
+    }
+  }
+ 
   @override
   void onInit() {
     getUserProfile();
-    getReviewMode();
+    getReviewMode(); 
+      getResendMatch();
     super.onInit();
   }
 }

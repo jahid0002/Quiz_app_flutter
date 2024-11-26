@@ -6,7 +6,7 @@ import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/quiz_s
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/privacy_policy_screen/privacy_controller/privacy_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/profile_controller/profile_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/terms_condition_screen/terms_condition_controller/terms_condition_controller.dart';
-import 'package:flutter_project_quiz_app/view/screens/question_history_screen/question_container/question_container.dart';
+import 'package:flutter_project_quiz_app/view/screens/question_history_screen/question_container/question_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/quiz_question_part_screen/quiz_part_controller/quiz_part_controller.dart';
 import 'package:get/get.dart';
 
@@ -18,7 +18,7 @@ class DependencyInjection extends Bindings {
   //  Get.lazyPut(() => FriendController(), fenix: true);
     Get.lazyPut(() => BookCategoriseController(), fenix: true);
     Get.lazyPut(() => LeaderBoardController(), fenix: true);
-    Get.lazyPut(() => QuestionContainer(), fenix: true);
+    Get.lazyPut(() => QuestionHistoryController(), fenix: true);
     Get.lazyPut(() => QuizPartController(), fenix: true);
     Get.lazyPut(() => ProfileController(), fenix: true);
     Get.lazyPut(() => AuthController(), fenix: true);
@@ -26,6 +26,7 @@ class DependencyInjection extends Bindings {
     Get.lazyPut(() => TermsConditionController(), fenix: true);
  ///   Get.lazyPut(() => InvitationController(), fenix: true);
     Get.lazyPut(() => QuizController(), fenix: true);
+   
 
   }
 }

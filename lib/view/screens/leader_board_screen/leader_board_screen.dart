@@ -154,8 +154,11 @@ class LeaderBoardScreen extends StatelessWidget {
                       top: -70.h,
                       left: 50.h,
                       child: CustomScoreImage(
-                        name: "Nahid Hasan",
-                        score: "1,339 XP",
+                        name: controller
+                                .leaderBoardModelList[1].userId?.fullName ??
+                            "",
+                        score:
+                            "${controller.leaderBoardModelList[1].xp ?? '0'} XP",
                         height: size.w,
                         width: size.w,
                       ),
@@ -167,8 +170,11 @@ class LeaderBoardScreen extends StatelessWidget {
                       top: -40.h,
                       right: 50.h,
                       child: CustomScoreImage(
-                        name: "Ruben Geidt",
-                        score: "1,201 XP",
+                        name: controller
+                                .leaderBoardModelList[2].userId?.fullName ??
+                            "",
+                        score:
+                            "${controller.leaderBoardModelList[2].xp ?? '0'} XP",
                         height: size.w,
                         width: size.w,
                       ),
@@ -181,7 +187,7 @@ class LeaderBoardScreen extends StatelessWidget {
                 child: CustomScoreImage(
                   name:
                       controller.leaderBoardModelList[0].userId?.fullName ?? "",
-                  score: "1,469 XP",
+                  score: "${controller.leaderBoardModelList[0].xp ?? '0'} XP",
                   height: size.w,
                   width: size.w,
                 ),
@@ -189,7 +195,7 @@ class LeaderBoardScreen extends StatelessWidget {
             ],
           ),
           SizedBox(height: 20.h),
-          controller.leaderBoardModelList.length < 3
+          controller.leaderBoardModelList.length <= 3
               ? SizedBox()
               : Container(
                   width: double.infinity,
@@ -201,14 +207,27 @@ class LeaderBoardScreen extends StatelessWidget {
                     padding:
                         EdgeInsets.symmetric(horizontal: 10, vertical: 20.h),
                     child: Column(
-                      children: List.generate(10, (_) => CustomLeaderRow()),
+                      children: List.generate(controller.leaderBoardModelList.length -3,
+                  (index) { 
+                    int i = index + 3;
+                final data = controller.leaderBoardModelList[i];
+                return CustomLeaderRow(
+                  image: data.userId?.image ?? "",
+                  name: data.userId?.fullName ?? '',
+                  xp: '${data.xp ?? '0'} XP',
+                  rank: '${data.rank}',
+                  countryImage: data.userId?.country?.flagUrl ?? '',
+                );
+              }),
                     ),
                   ),
                 ),
+          SizedBox(height: 40.h),
         ],
       ),
     );
   }
+
 //========================================= Monthly Screen ================================
   Widget monthlyScreen(
     Size size,
@@ -234,7 +253,16 @@ class LeaderBoardScreen extends StatelessWidget {
               controller: scrollController,
               shrinkWrap: true,
               children: List.generate(controller.leaderBoardModelList.length,
-                  (_) => CustomLeaderRow()),
+                  (index) {
+                final data = controller.leaderBoardModelList[index];
+                return CustomLeaderRow(
+                  image: data.userId?.image ?? "",
+                  name: data.userId?.fullName ?? '',
+                  xp: '${data.xp ?? '0'} XP',
+                  rank: '${data.rank}',
+                  countryImage: data.userId?.country?.flagUrl ?? '',
+                );
+              }),
             ),
           ),
         ),
