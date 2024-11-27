@@ -33,13 +33,17 @@ class QuestionHistoryScreen extends StatelessWidget {
           case Status.error:
             return Center(
               child: GeneralErrorScreen(
-                onTap: () {},
+                onTap: () { 
+                  questionContainer.getAllQuestionHistory();
+                },
               ),
             );
           case Status.internetError:
             return Center(
                 child: GeneralErrorScreen(
-              onTap: () {},
+              onTap: () { 
+                 questionContainer.getAllQuestionHistory();
+              },
             ));
           case Status.completed:
             return Stack(
@@ -55,87 +59,147 @@ class QuestionHistoryScreen extends StatelessWidget {
                   ),
                 ),
                 CustomAppBar(appBarContent: AppStrings.questionHistory),
-                SingleChildScrollView(
-                  child: Padding(
-                    padding: EdgeInsets.only(
-                      top: 120.h,
-                      left: 20,
-                      right: 20,
-                    ),
-                    child: Column(
-                      children: [
-                        //======================= Tab Bar =======================
-                        Row(
-                            children: List.generate(
-                                questionContainer.tabNamelist.length, (index) {
-                          return GestureDetector(
-                            onTap: () {
-                              questionContainer.currentIndex.value = index;
-                              questionContainer.update();        
-                              questionContainer.getAllQuestionHistory();      
-                            },
-                            child: Padding(
-                              padding: const EdgeInsets.only(right: 10),
-                              child: Container(
-                                padding: EdgeInsets.all(10),
-                                alignment: Alignment.center,
-                                //  height: 50.h,
-                                decoration: BoxDecoration(
-                                  borderRadius:
-                                      BorderRadius.all(Radius.circular(10)),
-                                  color: questionContainer.currentIndex.value ==
-                                          index
-                                      ? AppColors.white
-                                      : AppColors.primary,
-                                ),
-                                child: CustomText(
-                                  text: questionContainer.tabNamelist[index],
-                                  fontSize: 14.sp,
-                                  fontWeight: FontWeight.w400,
-                                  color: AppColors.black,
-                                ),
+                Padding(
+                  padding: EdgeInsets.only(
+                    top: 120.h,
+                    left: 20,
+                    right: 20,
+                  ),
+                  child: Column(
+                    children: [
+                      //======================= Tab Bar =======================
+                      Row(
+                          children: List.generate(
+                              questionContainer.tabNamelist.length, (index) {
+                        return GestureDetector(
+                          onTap: () {
+                            questionContainer.currentIndex.value = index;
+                            questionContainer.update();
+                            questionContainer.getAllQuestionHistory();
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.only(right: 10),
+                            child: Container(
+                              padding: EdgeInsets.all(10),
+                              alignment: Alignment.center,
+                              //  height: 50.h,
+                              decoration: BoxDecoration(
+                                borderRadius:
+                                    BorderRadius.all(Radius.circular(10)),
+                                color: questionContainer.currentIndex.value ==
+                                        index
+                                    ? AppColors.white
+                                    : AppColors.primary,
+                              ),
+                              child: CustomText(
+                                text: questionContainer.tabNamelist[index],
+                                fontSize: 14.sp,
+                                fontWeight: FontWeight.w400,
+                                color: AppColors.black,
                               ),
                             ),
-                          );
-                        })),
-                        SizedBox(
-                          height: 10.h,
+                          ),
+                        );
+                      })),
+                      SizedBox(
+                        height: 10.h,
+                      ),
+                
+                      SizedBox(
+                        height: 10.h,
+                      ),
+                
+                      ///================= Book Container =================
+                      //================= Build All Questions =================
+                      if (questionContainer.currentIndex.value == 0)
+                        Expanded(
+                          child: ListView(  
+                              padding: EdgeInsets.zero,
+                            shrinkWrap: true, 
+                            physics: BouncingScrollPhysics(), 
+                                          
+                              children: List.generate(
+                                  questionContainer.questionHistoryList.length,
+                                  (index) {
+                            final data =
+                                questionContainer.questionHistoryList[index];
+                            return CustomBookContainer(
+                              question: data.mainId?.question ?? '',
+                              condition: data.mainId?.condition ?? '',
+                              createAt: questionContainer.formatDate(
+                                data.mainId?.createdAt ??
+                                    '2024-11-20T09:35:33.360Z',
+                              ),
+                              conditionColor: data.isCorrect != null
+                                  ? (data.isCorrect!
+                                      ? AppColors.green
+                                      : AppColors
+                                          .red) // Use the `!` operator after null check
+                                  : null,
+                              reviewModeButton: () {
+                                questionContainer.addReviewMode(
+                                  index: index,
+                                  mainId: data.mainId?.id ?? '',
+                                  questionId: data.questionId ?? '',
+                                  isCurrect: data.isCorrect ?? false,
+                                  performAnswer: data.performAnswer ?? '',
+                                );
+                              },
+                              reviewModeCall: index ==
+                                          questionContainer
+                                              .addReviewModeIndex.value &&
+                                      questionContainer
+                                              .addReviewModeLoading.value ==
+                                          true
+                                  ? true
+                                  : false,
+                            );
+                          })),
                         ),
-
-                        ///================= Flagged Question Container =================
-                        // Align(
-                        //   alignment: Alignment.centerLeft,
-                        //   child: Container(
-                        //     width: 170.w,
-                        //     padding: EdgeInsets.all(10),
-                        //     decoration: BoxDecoration(
-                        //         color: AppColors.primary,
-                        //         border:
-                        //             Border.all(color: AppColors.white, width: 1),
-                        //         borderRadius: BorderRadius.circular(12)),
-                        //     child: Center(
-                        //       child: GestureDetector(
-                        //         onTap: (){
-                        //           Get.toNamed(AppRoutes.quizQuestionScreen);
-                        //         },
-                        //         child: CustomText(
-                        //           text: "Flagged question only",
-                        //           fontSize: 14,
-                        //           fontWeight: FontWeight.w400,
-                        //           color: AppColors.white,
-                        //         ),
-                        //       ),
-                        //     ),
-                        //   ),
-                        // ),
-                        SizedBox(
-                          height: 10.h,
+                      if (questionContainer.currentIndex.value == 1)
+                        Expanded(
+                          child: ListView(  
+                              padding: EdgeInsets.zero,
+                            shrinkWrap: true, 
+                            physics: BouncingScrollPhysics(),
+                              children: List.generate(
+                                  questionContainer.questionHistoryList.length,
+                                  (index) {
+                            final data =
+                                questionContainer.questionHistoryList[index];
+                            return CustomBookContainer(
+                              question: data.mainId?.question ?? '',
+                              condition: data.mainId?.condition ?? '',
+                              createAt: questionContainer.formatDate(
+                                  data.mainId?.createdAt ??
+                                      '2024-11-20T09:35:33.360Z'),
+                              conditionColor: AppColors.red,
+                              reviewModeButton: () {
+                                questionContainer.addReviewMode(
+                                  index: index,
+                                  mainId: data.mainId?.id ?? '',
+                                  questionId: data.questionId ?? '',
+                                  isCurrect: data.isCorrect ?? false,
+                                  performAnswer: data.performAnswer ?? '',
+                                );
+                              },
+                              reviewModeCall: index ==
+                                          questionContainer
+                                              .addReviewModeIndex.value &&
+                                      questionContainer
+                                              .addReviewModeLoading.value ==
+                                          true
+                                  ? true
+                                  : false,
+                            );
+                          })),
                         ),
-
-                        ///================= Book Container =================
-                        //================= Build All Questions =================
-                        if (questionContainer.currentIndex.value == 0)
-                          Column(
+                      if (questionContainer.currentIndex.value == 2)
+                        Expanded(
+                          child: ListView(  
+                             padding: EdgeInsets.zero,
+                            shrinkWrap: true, 
+                            physics: BouncingScrollPhysics(),
                               children: List.generate(
                                   questionContainer.questionHistoryList.length,
                                   (index) {
@@ -145,42 +209,30 @@ class QuestionHistoryScreen extends StatelessWidget {
                               question: data.mainId?.question ?? '',
                               condition: data.mainId?.condition ?? '',
                               createAt: questionContainer.formatDate(
-                                  data.mainId?.createdAt ??
-                                      '2024-11-20T09:35:33.360Z'),
+                                data.mainId?.createdAt ??
+                                    '2024-11-20T09:35:33.360Z',
+                              ),
+                              reviewModeButton: () {
+                                questionContainer.addReviewMode(
+                                  index: index,
+                                  mainId: data.mainId?.id ?? '',
+                                  questionId: data.questionId ?? '',
+                                  isCurrect: data.isCorrect ?? false,
+                                  performAnswer: data.performAnswer ?? '',
+                                );
+                              },
+                              reviewModeCall: index ==
+                                          questionContainer
+                                              .addReviewModeIndex.value &&
+                                      questionContainer
+                                              .addReviewModeLoading.value ==
+                                          true
+                                  ? true
+                                  : false,
                             );
                           })),
-                        if (questionContainer.currentIndex.value == 1)
-                         Column(
-                              children: List.generate(
-                                  questionContainer.questionHistoryList.length,
-                                  (index) {
-                            final data =
-                                questionContainer.questionHistoryList[index];
-                            return CustomBookContainer(
-                              question: data.mainId?.question ?? '',
-                              condition: data.mainId?.condition ?? '',
-                              createAt: questionContainer.formatDate(
-                                  data.mainId?.createdAt ??
-                                      '2024-11-20T09:35:33.360Z'),
-                            );
-                          })),
-                        if (questionContainer.currentIndex.value == 2)
-                          Column(
-                              children: List.generate(
-                                  questionContainer.questionHistoryList.length,
-                                  (index) {
-                            final data =
-                                questionContainer.questionHistoryList[index];
-                            return CustomBookContainer(
-                              question: data.mainId?.question ?? '',
-                              condition: data.mainId?.condition ?? '',
-                              createAt: questionContainer.formatDate(
-                                  data.mainId?.createdAt ??
-                                      '2024-11-20T09:35:33.360Z'),
-                            );
-                          })),
-                      ],
-                    ),
+                        ),
+                    ],
                   ),
                 )
               ],

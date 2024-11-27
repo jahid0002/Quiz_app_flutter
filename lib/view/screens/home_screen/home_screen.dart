@@ -130,14 +130,20 @@ class HomeScreen extends StatelessWidget {
                       CustomHomeCard(
                         imageSrc: AppIcons.switchicon,
                         name: "1 vs 1 Match",
-                        title: "Challenge a friend to 1 vs 1",
+                        title: "Challenge a friend to 1 vs 1", 
+                         playButton: () {
+                           
+                         },
                       ),
                   
                       ///================ Review =================
                       CustomHomeCard(
                         imageSrc: AppIcons.link,
                         name: "Review mode",
-                        title: "Challenge a friend to 1 vs 1",
+                        title: "Challenge a friend to 1 vs 1", 
+                        playButton: () {
+                          Get.toNamed(AppRoutes.quizQuestionScreen);
+                        },
                       ),
                     ],
                   );
