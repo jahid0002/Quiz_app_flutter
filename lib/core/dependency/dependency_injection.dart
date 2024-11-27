@@ -8,6 +8,7 @@ import 'package:flutter_project_quiz_app/view/screens/profile_screen/profile_con
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/terms_condition_screen/terms_condition_controller/terms_condition_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/question_history_screen/question_container/question_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/quiz_question_part_screen/quiz_part_controller/quiz_part_controller.dart';
+import 'package:flutter_project_quiz_app/view/screens/quiz_question_screen/quiz_question_controller/quiz_question_controller.dart';
 import 'package:get/get.dart';
 
 class DependencyInjection extends Bindings {
@@ -26,6 +27,7 @@ class DependencyInjection extends Bindings {
     Get.lazyPut(() => TermsConditionController(), fenix: true);
  ///   Get.lazyPut(() => InvitationController(), fenix: true);
     Get.lazyPut(() => QuizController(), fenix: true);
+    Get.lazyPut(() => QuizQuestionController(), fenix: true);
    
 
   }

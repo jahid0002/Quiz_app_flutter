@@ -42,7 +42,12 @@ class ApiUrl {
    static String questionHistory({required String userId}) => "/question-history/retrive/$userId";   
    static String questionHistoryCorrectAndIncorrect({required String userId, required bool type}) => "/question-history/retrive/$userId/?isCurrect=$type";   
 
+  //==================================== Add Review Mode ================================      
+   
 
+  static String addReviewMode = "/review-mode/question/add";//add review mode    
+
+  static String getReviewModeQuestion({required String userId, required String condition}) => "/review-mode/questions/retrive/$userId?condition=$condition";
 
 
 //=============================== Home =============================
