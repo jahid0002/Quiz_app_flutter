@@ -46,9 +46,9 @@ class ApiUrl {
    
 
   static String addReviewMode = "/review-mode/question/add";//add review mode    
-
+  static String submitReviewMode = "/review-mode/question/submit";
   static String getReviewModeQuestion({required String userId, required String condition}) => "/review-mode/questions/retrive/$userId?condition=$condition";
-
+   
 
 //=============================== Home =============================
 

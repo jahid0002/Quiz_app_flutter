@@ -24,221 +24,220 @@ class QuestionHistoryScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Obx(() {
-        switch (questionContainer.rxRequestStatus.value) {
-          case Status.loading:
-            return Center(
-              child: CustomLoader(),
-            );
-          case Status.error:
-            return Center(
-              child: GeneralErrorScreen(
-                onTap: () { 
-                  questionContainer.getAllQuestionHistory();
-                },
-              ),
-            );
-          case Status.internetError:
-            return Center(
-                child: GeneralErrorScreen(
-              onTap: () { 
-                 questionContainer.getAllQuestionHistory();
-              },
-            ));
-          case Status.completed:
-            return Stack(
+      body: Stack(
+        children: [
+          SizedBox(
+            width: double.infinity,
+            height: double.infinity,
+            child: SvgPicture.asset(
+              AppImages.quizImage,
+              width: MediaQuery.of(context).size.width,
+              height: MediaQuery.of(context).size.height,
+              fit: BoxFit.cover,
+            ),
+          ),
+          //============================ App Bar =======================
+          CustomAppBar(appBarContent: AppStrings.questionHistory),
+          Padding(
+            padding: EdgeInsets.only(
+              top: 120.h,
+              left: 20,
+              right: 20,
+            ),
+            child: Column(
               children: [
+                //======================= Tab Bar =======================
+                Obx(() {
+                  return Row(
+                      children: List.generate(
+                          questionContainer.tabNamelist.length, (index) {
+                    return GestureDetector(
+                      onTap: () {
+                        questionContainer.currentIndex.value = index;
+                        questionContainer.update();
+                        questionContainer.getAllQuestionHistory();
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.only(right: 10),
+                        child: Container(
+                          padding: EdgeInsets.all(10),
+                          alignment: Alignment.center,
+                          //  height: 50.h,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.all(Radius.circular(10)),
+                            color: questionContainer.currentIndex.value == index
+                                ? AppColors.white
+                                : AppColors.primary,
+                          ),
+                          child: CustomText(
+                            text: questionContainer.tabNamelist[index],
+                            fontSize: 14.sp,
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.black,
+                          ),
+                        ),
+                      ),
+                    );
+                  }));
+                }),
                 SizedBox(
-                  width: double.infinity,
-                  height: double.infinity,
-                  child: SvgPicture.asset(
-                    AppImages.quizImage,
-                    width: MediaQuery.of(context).size.width,
-                    height: MediaQuery.of(context).size.height,
-                    fit: BoxFit.cover,
-                  ),
+                  height: 10.h,
                 ),
-                CustomAppBar(appBarContent: AppStrings.questionHistory),
-                Padding(
-                  padding: EdgeInsets.only(
-                    top: 120.h,
-                    left: 20,
-                    right: 20,
-                  ),
-                  child: Column(
-                    children: [
-                      //======================= Tab Bar =======================
-                      Row(
-                          children: List.generate(
-                              questionContainer.tabNamelist.length, (index) {
-                        return GestureDetector(
-                          onTap: () {
-                            questionContainer.currentIndex.value = index;
-                            questionContainer.update();
-                            questionContainer.getAllQuestionHistory();
-                          },
-                          child: Padding(
-                            padding: const EdgeInsets.only(right: 10),
-                            child: Container(
-                              padding: EdgeInsets.all(10),
-                              alignment: Alignment.center,
-                              //  height: 50.h,
-                              decoration: BoxDecoration(
-                                borderRadius:
-                                    BorderRadius.all(Radius.circular(10)),
-                                color: questionContainer.currentIndex.value ==
-                                        index
-                                    ? AppColors.white
-                                    : AppColors.primary,
-                              ),
-                              child: CustomText(
-                                text: questionContainer.tabNamelist[index],
-                                fontSize: 14.sp,
-                                fontWeight: FontWeight.w400,
-                                color: AppColors.black,
-                              ),
-                            ),
+
+                SizedBox(
+                  height: 10.h,
+                ),
+
+                ///================= Book Container =================
+                //================= Build All Questions =================
+                //   if (questionContainer.currentIndex.value == 0)
+                Expanded(
+                  child: Obx(() {
+                    switch (questionContainer.rxRequestStatus.value) {
+                      case Status.loading:
+                        return Center(
+                          child: CustomLoader(),
+                        );
+                      case Status.error:
+                        return Center(
+                          child: GeneralErrorScreen(
+                            onTap: () {
+                              questionContainer.getAllQuestionHistory();
+                            },
                           ),
                         );
-                      })),
-                      SizedBox(
-                        height: 10.h,
-                      ),
-                
-                      SizedBox(
-                        height: 10.h,
-                      ),
-                
-                      ///================= Book Container =================
-                      //================= Build All Questions =================
-                      if (questionContainer.currentIndex.value == 0)
-                        Expanded(
-                          child: ListView(  
-                              padding: EdgeInsets.zero,
-                            shrinkWrap: true, 
-                            physics: BouncingScrollPhysics(), 
-                                          
-                              children: List.generate(
-                                  questionContainer.questionHistoryList.length,
-                                  (index) {
-                            final data =
-                                questionContainer.questionHistoryList[index];
-                            return CustomBookContainer(
-                              question: data.mainId?.question ?? '',
-                              condition: data.mainId?.condition ?? '',
-                              createAt: questionContainer.formatDate(
-                                data.mainId?.createdAt ??
-                                    '2024-11-20T09:35:33.360Z',
-                              ),
-                              conditionColor: data.isCorrect != null
-                                  ? (data.isCorrect!
-                                      ? AppColors.green
-                                      : AppColors
-                                          .red) // Use the `!` operator after null check
-                                  : null,
-                              reviewModeButton: () {
-                                questionContainer.addReviewMode(
-                                  index: index,
-                                  mainId: data.mainId?.id ?? '',
-                                  questionId: data.questionId ?? '',
-                                  isCurrect: data.isCorrect ?? false,
-                                  performAnswer: data.performAnswer ?? '',
-                                );
-                              },
-                              reviewModeCall: index ==
-                                          questionContainer
-                                              .addReviewModeIndex.value &&
-                                      questionContainer
-                                              .addReviewModeLoading.value ==
-                                          true
-                                  ? true
-                                  : false,
-                            );
-                          })),
-                        ),
-                      if (questionContainer.currentIndex.value == 1)
-                        Expanded(
-                          child: ListView(  
-                              padding: EdgeInsets.zero,
-                            shrinkWrap: true, 
+                      case Status.internetError:
+                        return Center(child: GeneralErrorScreen(
+                          onTap: () {
+                            questionContainer.getAllQuestionHistory();
+                          },
+                        ));
+                      case Status.completed:
+                        return ListView(
+                            padding: EdgeInsets.zero,
+                            shrinkWrap: true,
                             physics: BouncingScrollPhysics(),
-                              children: List.generate(
-                                  questionContainer.questionHistoryList.length,
-                                  (index) {
-                            final data =
-                                questionContainer.questionHistoryList[index];
-                            return CustomBookContainer(
-                              question: data.mainId?.question ?? '',
-                              condition: data.mainId?.condition ?? '',
-                              createAt: questionContainer.formatDate(
+                            children: List.generate(
+                                questionContainer.questionHistoryList.length,
+                                (index) {
+                              final data =
+                                  questionContainer.questionHistoryList[index];
+                              return CustomBookContainer(
+                                question: data.mainId?.question ?? '',
+                                condition: data.mainId?.condition ?? '',
+                                createAt: questionContainer.formatDate(
                                   data.mainId?.createdAt ??
-                                      '2024-11-20T09:35:33.360Z'),
-                              conditionColor: AppColors.red,
-                              reviewModeButton: () {
-                                questionContainer.addReviewMode(
-                                  index: index,
-                                  mainId: data.mainId?.id ?? '',
-                                  questionId: data.questionId ?? '',
-                                  isCurrect: data.isCorrect ?? false,
-                                  performAnswer: data.performAnswer ?? '',
-                                );
-                              },
-                              reviewModeCall: index ==
-                                          questionContainer
-                                              .addReviewModeIndex.value &&
-                                      questionContainer
-                                              .addReviewModeLoading.value ==
-                                          true
-                                  ? true
-                                  : false,
-                            );
-                          })),
-                        ),
-                      if (questionContainer.currentIndex.value == 2)
-                        Expanded(
-                          child: ListView(  
-                             padding: EdgeInsets.zero,
-                            shrinkWrap: true, 
-                            physics: BouncingScrollPhysics(),
-                              children: List.generate(
-                                  questionContainer.questionHistoryList.length,
-                                  (index) {
-                            final data =
-                                questionContainer.questionHistoryList[index];
-                            return CustomBookContainer(
-                              question: data.mainId?.question ?? '',
-                              condition: data.mainId?.condition ?? '',
-                              createAt: questionContainer.formatDate(
-                                data.mainId?.createdAt ??
-                                    '2024-11-20T09:35:33.360Z',
-                              ),
-                              reviewModeButton: () {
-                                questionContainer.addReviewMode(
-                                  index: index,
-                                  mainId: data.mainId?.id ?? '',
-                                  questionId: data.questionId ?? '',
-                                  isCurrect: data.isCorrect ?? false,
-                                  performAnswer: data.performAnswer ?? '',
-                                );
-                              },
-                              reviewModeCall: index ==
-                                          questionContainer
-                                              .addReviewModeIndex.value &&
-                                      questionContainer
-                                              .addReviewModeLoading.value ==
-                                          true
-                                  ? true
-                                  : false,
-                            );
-                          })),
-                        ),
-                    ],
-                  ),
-                )
+                                      '2024-11-20T09:35:33.360Z',
+                                ),
+                                conditionColor: data.isCorrect != null
+                                    ? (data.isCorrect!
+                                        ? AppColors.green
+                                        : AppColors
+                                            .red) // Use the `!` operator after null check
+                                    : null,
+                                reviewModeButton: () {
+                                  questionContainer.addReviewMode(
+                                    index: index,
+                                    mainId: data.mainId?.id ?? '',
+                                    questionId: data.questionId ?? '',
+                                    isCurrect: data.isCorrect ?? false,
+                                    performAnswer: data.performAnswer ?? '',
+                                  );
+                                },
+                                reviewModeCall: index ==
+                                            questionContainer
+                                                .addReviewModeIndex.value &&
+                                        questionContainer
+                                                .addReviewModeLoading.value ==
+                                            true
+                                    ? true
+                                    : false,
+                              );
+                            }));
+                    }
+                  }),
+                ),
+                // if (questionContainer.currentIndex.value == 1)
+                //   Expanded(
+                //     child: ListView(
+                //         padding: EdgeInsets.zero,
+                //       shrinkWrap: true,
+                //       physics: BouncingScrollPhysics(),
+                //         children: List.generate(
+                //             questionContainer.questionHistoryList.length,
+                //             (index) {
+                //       final data =
+                //           questionContainer.questionHistoryList[index];
+                //       return CustomBookContainer(
+                //         question: data.mainId?.question ?? '',
+                //         condition: data.mainId?.condition ?? '',
+                //         createAt: questionContainer.formatDate(
+                //             data.mainId?.createdAt ??
+                //                 '2024-11-20T09:35:33.360Z'),
+                //         conditionColor: AppColors.red,
+                //         reviewModeButton: () {
+                //           questionContainer.addReviewMode(
+                //             index: index,
+                //             mainId: data.mainId?.id ?? '',
+                //             questionId: data.questionId ?? '',
+                //             isCurrect: data.isCorrect ?? false,
+                //             performAnswer: data.performAnswer ?? '',
+                //           );
+                //         },
+                //         reviewModeCall: index ==
+                //                     questionContainer
+                //                         .addReviewModeIndex.value &&
+                //                 questionContainer
+                //                         .addReviewModeLoading.value ==
+                //                     true
+                //             ? true
+                //             : false,
+                //       );
+                //     })),
+                //   ),
+                // if (questionContainer.currentIndex.value == 2)
+                //   Expanded(
+                //     child: ListView(
+                //        padding: EdgeInsets.zero,
+                //       shrinkWrap: true,
+                //       physics: BouncingScrollPhysics(),
+                //         children: List.generate(
+                //             questionContainer.questionHistoryList.length,
+                //             (index) {
+                //       final data =
+                //           questionContainer.questionHistoryList[index];
+                //       return CustomBookContainer(
+                //         question: data.mainId?.question ?? '',
+                //         condition: data.mainId?.condition ?? '',
+                //         createAt: questionContainer.formatDate(
+                //           data.mainId?.createdAt ??
+                //               '2024-11-20T09:35:33.360Z',
+                //         ),
+                //         reviewModeButton: () {
+                //           questionContainer.addReviewMode(
+                //             index: index,
+                //             mainId: data.mainId?.id ?? '',
+                //             questionId: data.questionId ?? '',
+                //             isCurrect: data.isCorrect ?? false,
+                //             performAnswer: data.performAnswer ?? '',
+                //           );
+                //         },
+                //         reviewModeCall: index ==
+                //                     questionContainer
+                //                         .addReviewModeIndex.value &&
+                //                 questionContainer
+                //                         .addReviewModeLoading.value ==
+                //                     true
+                //             ? true
+                //             : false,
+                //       );
+                //     })),
+                //   ),
               ],
-            );
-        }
-      }),
+            ),
+          )
+        ],
+      ),
       bottomNavigationBar: NavBar(currentIndex: 1),
     );
   }

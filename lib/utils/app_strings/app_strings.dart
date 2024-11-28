@@ -130,6 +130,7 @@ class   AppStrings {
   static const String quizQuestionTitle = "Which symptom combination most strongly suggests bacterial tonsillitis rather than\nviral?";
   static const String participantB = "Participant B";
   static const String participantA = "Participant A";
+  static const String noReviewModeFound = "No Review Mode Found";
 
   static const String playing = "Playing";
   static const String playAgain = "Play Again";
