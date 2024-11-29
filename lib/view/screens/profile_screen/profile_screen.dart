@@ -73,7 +73,7 @@ class ProfileScreen extends StatelessWidget {
                           children: [
                             GestureDetector(
                                 onTap: () {
-                                  Navigator.pop(context);
+                              Get.toNamed(AppRoutes.homeScreen);
                                 },
                                 child: Icon(
                                   Icons.arrow_back_ios,
@@ -228,7 +228,7 @@ class ProfileScreen extends StatelessWidget {
                                 // right: 0,
                                 left: MediaQuery.sizeOf(context).width / 3.2,
                                 child:
-                                    profileController.profileImage.value != null
+                                    profileController.profileModel.value.image != null
                                         ? CustomNetworkImage(
                                             imageUrl:
                                                 "${ApiUrl.imageUrl}${profileController.profileModel.value.image ?? ""}",
@@ -237,7 +237,7 @@ class ProfileScreen extends StatelessWidget {
                                             boxShape: BoxShape.circle,
                                           )
                                         : CustomNetworkImage(
-                                            imageUrl: AppConstants.profileImage,
+                                            imageUrl: AppConstants.unkown,
                                             height: 120.h,
                                             width: 120.w,
                                             boxShape: BoxShape.circle,

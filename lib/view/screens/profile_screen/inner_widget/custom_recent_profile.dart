@@ -7,14 +7,21 @@ import 'package:flutter_project_quiz_app/view/screens/profile_screen/inner_widge
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomRecentProfile extends StatelessWidget {
-  const  CustomRecentProfile({super.key, required this.myImageSrc, required this.myCountryImageSrc, required this.oppoentImageSrc, required this.oppoentCountryImageSrc, this.xp, this.xpColor}); 
+  const CustomRecentProfile(
+      {super.key,
+      required this.myImageSrc,
+      required this.myCountryImageSrc,
+      required this.oppoentImageSrc,
+      required this.oppoentCountryImageSrc,
+      this.xp,
+      this.xpColor});
 
-   final String myImageSrc; 
-   final String myCountryImageSrc; 
-   final String oppoentImageSrc; 
-   final String oppoentCountryImageSrc; 
-   final String? xp; 
-   final Color? xpColor;
+  final String myImageSrc;
+  final String myCountryImageSrc;
+  final String oppoentImageSrc;
+  final String oppoentCountryImageSrc;
+  final String? xp;
+  final Color? xpColor;
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +31,10 @@ class CustomRecentProfile extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             ///================ Recent Matches Image ================
-            CustomStackProfile( imageSrc: myImageSrc, countryFlag: myCountryImageSrc, ),
+            CustomStackProfile(
+              imageSrc: myImageSrc,
+              countryFlag: myCountryImageSrc,
+            ),
             CustomText(
               text: "VS",
               fontSize: 20,
@@ -38,12 +48,12 @@ class CustomRecentProfile extends StatelessWidget {
             Container(
               padding: EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: xpColor?? AppColors.lightGreen,
+                color: xpColor ?? AppColors.lightGreen,
                 borderRadius: BorderRadius.all(Radius.circular(8)),
               ),
               child: Center(
                 child: CustomText(
-                  text: xp??"0",
+                  text: xp ?? "0",
                   fontSize: 14,
                   fontWeight: FontWeight.w400,
                   color: AppColors.white,
@@ -55,7 +65,7 @@ class CustomRecentProfile extends StatelessWidget {
         SizedBox(height: 15.h),
         Container(
           height: 1.h,
-          width: MediaQuery.of(context).size.width,  // Corrected line
+          width: MediaQuery.of(context).size.width, // Corrected line
           color: AppColors.primary,
         ),
         SizedBox(height: 15.h),

@@ -1,6 +1,7 @@
 // ignore_for_file: prefer_const_constructors, prefer_const_literals_to_create_immutables
 
 import 'package:flutter/material.dart';
+import 'package:flutter_project_quiz_app/service/api_url.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
@@ -62,7 +63,8 @@ class CustomFriendRow extends StatelessWidget {
                     children: [
                       ///================== Profile Image ====================
                       CustomNetworkImage(
-                        imageUrl: imageUrl ?? AppConstants.profileImage,
+                        imageUrl: imageUrl != null && imageUrl!.isNotEmpty
+                            ? ApiUrl.imageUrl + imageUrl! : AppConstants.unkown,
                         height: 70.h,
                         width: 70.w,
                         boxShape: BoxShape.circle,

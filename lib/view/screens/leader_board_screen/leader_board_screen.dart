@@ -153,7 +153,8 @@ class LeaderBoardScreen extends StatelessWidget {
                   : Positioned(
                       top: -70.h,
                       left: 50.h,
-                      child: CustomScoreImage(
+                      child: CustomScoreImage( 
+                        imageSrc: controller.leaderBoardModelList[1].userId?.image ?? "",
                         name: controller
                                 .leaderBoardModelList[1].userId?.fullName ??
                             "",
@@ -169,7 +170,8 @@ class LeaderBoardScreen extends StatelessWidget {
                   : Positioned(
                       top: -40.h,
                       right: 50.h,
-                      child: CustomScoreImage(
+                      child: CustomScoreImage( 
+                        imageSrc: controller.leaderBoardModelList[2].userId?.image ?? "",
                         name: controller
                                 .leaderBoardModelList[2].userId?.fullName ??
                             "",
@@ -184,12 +186,13 @@ class LeaderBoardScreen extends StatelessWidget {
                 top: -100.h,
                 // right: 50.h,
                 left: 150.h,
-                child: CustomScoreImage(
+                child: CustomScoreImage( 
+                  imageSrc: controller.leaderBoardModelList[0].userId?.image ?? "",
                   name:
                       controller.leaderBoardModelList[0].userId?.fullName ?? "",
                   score: "${controller.leaderBoardModelList[0].xp ?? '0'} XP",
                   height: size.w,
-                  width: size.w,
+                  width: size.w, 
                 ),
               ),
             ],

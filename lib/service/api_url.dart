@@ -20,6 +20,7 @@ class ApiUrl {
   ///============= Profile Apis ===============
   static String getUserProfile({required String userId}) => "/user/$userId";
   static String updateProfile({required String userId}) => "/user/update/$userId";
+  static String updateProfileImage({required String userId}) => "/user/update/profile-picture/$userId";
   static String getReviewMode({required String userId}) => "/review-mode/user/intervals/$userId";
   static String friendSearch({required String cetagory, required String query}) => "/user/search?$cetagory=$query";
   static String getAllFriends({required String id,}) => "/friend/retrive/$id";

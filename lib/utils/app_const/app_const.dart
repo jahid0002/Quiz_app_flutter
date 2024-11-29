@@ -32,7 +32,10 @@ class AppConstants {
 
   static String profileImage = 'https://ntvb.tmsimg.com/assets/assets/866126_v9_bc.jpg';
   static String bdFlag = 'https://flagcdn.com/w320/bd.png';
-  static String pkFlag = 'https://flagcdn.com/w320/pk.png';
+  static String pkFlag = 'https://flagcdn.com/w320/pk.png'; 
+  static String unkown = 'https://b3115804.smushcdn.com/3115804/wp-content/uploads/2021/05/unknown-person-icon.png?lossy=2&strip=1&webp=1'; 
+
+
 }
 
 enum Status { loading, error, completed, internetError }
