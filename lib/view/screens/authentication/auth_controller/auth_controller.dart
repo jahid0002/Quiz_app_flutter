@@ -1,6 +1,8 @@
 // ignore_for_file: avoid_print
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'package:dio/dio.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -16,8 +18,7 @@ import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
 import 'package:get/get.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
-import 'package:http/http.dart' as http;
-import '../../../../model/country_model.dart';
+//import 'package:http/http.dart' as http;
 
 class AuthController extends GetxController {
   final FirebaseAuth auth = FirebaseAuth.instance;
@@ -112,7 +113,9 @@ class AuthController extends GetxController {
   Rx<TextEditingController> universityController = TextEditingController().obs;
   Rx<TextEditingController> professionController = TextEditingController().obs;
   Rx<TextEditingController> emailController = TextEditingController().obs;
-  Rx<TextEditingController> passwordController = TextEditingController().obs;
+  Rx<TextEditingController> passwordController = TextEditingController().obs;  
+  RxString countrySortName = "".obs; 
+  RxString countryFlagUrl = "".obs;
 
 //===========================>> SIGN UP METHOD <<=======================
 
@@ -130,8 +133,8 @@ class AuthController extends GetxController {
       "password": passwordController.value.text,
       "country": {
         "common": countryController.value.text,
-        "shortName": "BD",
-        "flagUrl": ""
+        "shortName": countrySortName.value,
+        "flagUrl": countryFlagUrl.value,
       },
     };
 
@@ -370,26 +373,71 @@ class AuthController extends GetxController {
 
   ///============================= Get Flag ===============
 
-  String countryFlag = "https://restcountries.com/v3.1/all";
 
-  RxList<CountryModel> countryList = <CountryModel>[].obs;
+RxList<Country> countriesList = <Country>[].obs;
 
-  getCountryFlag() async {
-    var response = await http.get(Uri.parse(countryFlag));
+void fetchCountries() async {
+  final Dio dio = Dio();
+  dio.options.connectTimeout = const Duration(seconds: 30);
+  dio.options.receiveTimeout = const Duration(seconds: 60);
 
-    if (response.statusCode == 200) {
-      var json = jsonDecode(response.body);
-      countryList.value =
-          (json as List).map((e) => CountryModel.fromJson(e)).toList();
-      debugPrint("Country List : ${countryList.length}");
-    } else {
-      print(response.reasonPhrase);
+  int retryAttempts = 3;
+
+  while (retryAttempts > 0) {
+    try {
+      var response = await dio.get(
+        'https://restcountries.com/v3.1/all',
+        options: Options(
+          headers: {'Accept': 'application/json'}, // Ensure correct headers
+        ),
+      );
+
+      if (response.statusCode == 200) {
+        List<dynamic> countriesJson = response.data;
+
+        // Print or process the countries
+        debugPrint("Total Countries: ${countriesJson.length}");
+        break; // Exit retry loop on success
+      } else {
+        throw Exception('HTTP Error: ${response.statusCode}');
+      }
+
+    } on DioException catch (e) {
+      debugPrint('DioException Type: ${e.type}');
+      debugPrint('Error Message: ${e.message}');
+      if (e.response != null) {
+        debugPrint('Response Data: ${e.response?.data}');
+        debugPrint('Response Headers: ${e.response?.headers}');
+      }
+
+      if (e.type == DioExceptionType.connectionError ||
+          e.type == DioExceptionType.receiveTimeout) {
+        debugPrint('Network error: ${e.message}. Retrying...');
+      } else {
+        debugPrint('Unexpected Dio error: ${e.message}');
+        break;  // Stop retrying on non-network errors
+      }
+    } catch (e, stackTrace) {
+      debugPrint('Unexpected error: $e');
+      debugPrint('Stack trace: $stackTrace');
+    }
+
+    retryAttempts--;
+    if (retryAttempts > 0) {
+      await Future.delayed(const Duration(seconds: 3)); // Retry delay
     }
   }
 
+  if (retryAttempts == 0) {
+    debugPrint('Failed to fetch countries after multiple attempts.');
+  }
+}
+
+
+
   @override
   void onInit() {
-    getCountryFlag();
+    fetchCountries();
     super.onInit();
   }
 }
@@ -402,3 +450,32 @@ class AuthModel {
     this.screenName,
   );
 }
+
+
+class Country {
+  final String name;      // Full country name
+  final String code;      // ISO Alpha-2 code
+  final String flagUrl;   // URL of the country's flag (PNG format)
+
+  Country({
+    required this.name,
+    required this.code,
+    required this.flagUrl,
+  });
+
+  // Factory constructor to create a Country object from JSON
+  factory Country.fromJson(Map<String, dynamic> json) {
+    return Country(
+      name: json['name']['common'] ?? 'Unknown', // Provide a fallback value
+      code: json['cca2'] ?? 'N/A',              // Handle missing codes
+      flagUrl: json['flags']['png'] ?? '',      // Default to empty if no flag URL
+    );
+  }
+
+  // Optional: Override the toString method for better debugging output
+  @override
+  String toString() {
+    return 'Country(name: $name, code: $code, flagUrl: $flagUrl)';
+  }
+}
+

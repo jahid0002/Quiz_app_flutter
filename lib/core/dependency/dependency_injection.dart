@@ -1,5 +1,6 @@
 import 'package:flutter_project_quiz_app/view/screens/authentication/auth_controller/auth_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/book_categorise_screen/book_categorise_controller/book_categorise_controller.dart';
+import 'package:flutter_project_quiz_app/view/screens/friend_screen/friend_controller/friend_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/info_screen/info_controller/info_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/leader_board_screen/leader_board_controller/leader_board_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/quiz_screen/quiz_controller/quiz_controller.dart';
@@ -16,7 +17,7 @@ class DependencyInjection extends Bindings {
   void dependencies() {
     ///==========================User section==================
     Get.lazyPut(() => InfoController(), fenix: true);
-  //  Get.lazyPut(() => FriendController(), fenix: true);
+    Get.lazyPut(() => FriendController(), fenix: true);
     Get.lazyPut(() => BookCategoriseController(), fenix: true);
     Get.lazyPut(() => LeaderBoardController(), fenix: true);
     Get.lazyPut(() => QuestionHistoryController(), fenix: true);

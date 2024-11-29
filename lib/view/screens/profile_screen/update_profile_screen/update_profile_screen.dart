@@ -5,7 +5,6 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_project_quiz_app/service/api_url.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
-import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
 import 'package:flutter_project_quiz_app/view/components/appbar_custom_text/black_text_appbar.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_button/custom_button.dart';
@@ -62,19 +61,7 @@ class UpdateProfileScreen extends StatelessWidget {
                                         profileController.profileImage.value ==
                                                 null
                                             ? CustomNetworkImage(
-                                                imageUrl: profileController
-                                                            .profileModel
-                                                            .value
-                                                            .userId ==
-                                                        null
-                                                    ? AppConstants.profileImage
-                                                    : profileController
-                                                            .profileModel
-                                                            .value
-                                                            .image!
-                                                            .isEmpty
-                                                        ? AppConstants.profileImage
-                                                        : "${ApiUrl.imageUrl}${profileController.profileModel.value.userId}",
+                                                imageUrl:"${ApiUrl.imageUrl}${profileController.profileModel.value.image}",
                                                 height: 130,
                                                 width: 130,
                                                 boxShape: BoxShape.circle,

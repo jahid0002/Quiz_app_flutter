@@ -3,12 +3,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_project_quiz_app/core/app_routes/app_routes.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
-import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_button/custom_button.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_from_card/custom_from_card.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_loader/custom_loader.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_netwrok_image/custom_network_image.dart';
+import 'package:flutter_project_quiz_app/view/components/custom_popupmenu_button/custom_popupmenu_button.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
 import 'package:flutter_project_quiz_app/view/screens/authentication/auth_controller/auth_controller.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -67,27 +67,37 @@ class CreateSingUpScreen extends StatelessWidget {
                   ),
 
                   ///================== Country ====================
-                  CustomFormCard(
-                    prefixIcon: CustomNetworkImage(
-                      imageUrl: AppConstants.bdFlag,
-                      height: 20,
-                      width: 20,
-                      borderRadius: BorderRadius.circular(70),
-                    ),
-                    suffixIcon: Icon(
-                      Icons.keyboard_arrow_down_outlined,
-                      color: AppColors.neutral03,
-                      size: 25,
-                    ),
-                    hintText: AppStrings.countryname,
-                    title: AppStrings.country,
-                    controller: authController.countryController.value,
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return AppStrings.fieldCantBeEmpty;
-                      }
-                      return null;
-                    },
+                  Obx(
+                  () {
+                      return CustomFormCard(
+                          readOnly: true,
+                          prefixIcon: authController.countryFlagUrl.isEmpty ? null : CustomNetworkImage(
+                            imageUrl: authController.countryFlagUrl.value,
+                            height: 20.w,
+                            width: 50.w, 
+                            boxShape: BoxShape.circle,
+                          //  borderRadius: BorderRadius.circular(70),
+                          ),
+                          hintText: AppStrings.countryname,
+                          title: AppStrings.country,
+                          controller: authController.countryController.value,
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return AppStrings.fieldCantBeEmpty;
+                            }
+                            return null;
+                          },
+                          suffixIcon: CustomPopupmenuButton2(
+                              onChanged: (value) { 
+                                authController.countryController.value.text = value.name; 
+                                authController.countrySortName.value = value.code; 
+                                authController.countryFlagUrl.value = value.flagUrl;     
+                                authController.countrySortName.refresh();
+                                authController.countryFlagUrl.refresh();  
+                                debugPrint("================>>> Country Sort Name ${authController.countrySortName.value}");
+                              },
+                              items: authController.countriesList));
+                    }
                   ),
 
                   ///================== University ====================

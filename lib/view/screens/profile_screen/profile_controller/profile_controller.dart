@@ -3,6 +3,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter_project_quiz_app/core/app_routes/app_routes.dart';
 import 'package:flutter_project_quiz_app/service/api_check.dart';
 import 'package:flutter_project_quiz_app/service/api_client.dart';
 import 'package:flutter_project_quiz_app/service/api_url.dart';
@@ -104,21 +105,24 @@ class ProfileController extends GetxController {
       "university": universityController.value.text,
       "profession": professionController.value.text,
     };
-
+  Map<String, String> body2 = {
+     
+    };
     var respons = profileImage.value == null
         ? await ApiClient.patchData(
             ApiUrl.updateProfile(userId: id), jsonEncode(body))
         : await ApiClient.patchMultipartData(
-            ApiUrl.updateProfile(userId: id), body, multipartBody: [
-            MultipartBody('profile_image', profileImage.value!)
+            ApiUrl.updateProfileImage(userId: id), body2, multipartBody: [
+            MultipartBody('image', profileImage.value!)
           ]);
 
     if (respons.statusCode == 200) {
       updateLoading.value = false;
       profileImage.value = null;
-      getUserProfile();
+      getUserProfile(); 
+      profileModel.refresh();
       refresh();
-      Get.back();
+      Get.offAllNamed(AppRoutes.profileScreen);
     } else {
       updateLoading.value = false;
       refresh();

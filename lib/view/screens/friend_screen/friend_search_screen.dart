@@ -74,7 +74,7 @@ class FriendSearchScreen extends StatelessWidget {
                                   friendController.searchFriend(
                                       searchValue: p0);
                                 } else {
-                                  friendController.searchList.clear(); 
+                                  friendController.searchList.clear();
                                 }
                                 friendController.searchController.refresh();
                               },
@@ -112,19 +112,16 @@ class FriendSearchScreen extends StatelessWidget {
                                   final data =
                                       friendController.searchList[index];
                                   return CustomFriendRow(
-                                    position: "${index + 1}",
+                                    xp: "${data.xp ?? 0} XP",
+                                    position: "${data.rank ?? 0}",
                                     name: data.fullName,
-                                    imageUrl: data.image != null
-                                        ? data.image!.isEmpty
-                                            ? AppImages.profileimage
-                                            : data.image
-                                        : AppImages.profileimage,
+                                    imageUrl: data.image,
                                     countryFlag: AppConstants.bdFlag,
                                     //  data.country?.flagUrl ?? AppIcons.flag1,
                                     playButtonOnTap: () {
-                                      
                                       friendController.playFriend(
-                                          friendId: data.id ?? '');
+                                        friendId: data.id ?? '',
+                                      );
                                     },
                                   );
                                 }),
