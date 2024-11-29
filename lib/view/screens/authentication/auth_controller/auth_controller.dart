@@ -17,7 +17,6 @@ import 'package:get/get.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:http/http.dart' as http;
-import '../../../../model/country_model.dart';
 
 class AuthController extends GetxController {
   final FirebaseAuth auth = FirebaseAuth.instance;
@@ -112,7 +111,9 @@ class AuthController extends GetxController {
   Rx<TextEditingController> universityController = TextEditingController().obs;
   Rx<TextEditingController> professionController = TextEditingController().obs;
   Rx<TextEditingController> emailController = TextEditingController().obs;
-  Rx<TextEditingController> passwordController = TextEditingController().obs;
+  Rx<TextEditingController> passwordController = TextEditingController().obs;  
+  RxString countrySortName = "".obs; 
+  RxString countryFlagUrl = "".obs;
 
 //===========================>> SIGN UP METHOD <<=======================
 
@@ -130,8 +131,8 @@ class AuthController extends GetxController {
       "password": passwordController.value.text,
       "country": {
         "common": countryController.value.text,
-        "shortName": "BD",
-        "flagUrl": ""
+        "shortName": countrySortName.value,
+        "flagUrl": countryFlagUrl.value,
       },
     };
 
@@ -370,26 +371,36 @@ class AuthController extends GetxController {
 
   ///============================= Get Flag ===============
 
-  String countryFlag = "https://restcountries.com/v3.1/all";
 
-  RxList<CountryModel> countryList = <CountryModel>[].obs;
+  RxList<Country> countriesList = <Country>[].obs;
 
-  getCountryFlag() async {
-    var response = await http.get(Uri.parse(countryFlag));
+void fetchCountries() async {
+  final response = await http.get(Uri.parse('https://restcountries.com/v3.1/all'));
+  
+  if (response.statusCode == 200) {
+    List countriesJson = json.decode(response.body);
 
-    if (response.statusCode == 200) {
-      var json = jsonDecode(response.body);
-      countryList.value =
-          (json as List).map((e) => CountryModel.fromJson(e)).toList();
-      debugPrint("Country List : ${countryList.length}");
-    } else {
-      print(response.reasonPhrase);
+   
+    List<Country> countries = countriesJson.map((json) => Country.fromJson(json)).toList();
+
+
+    countries.sort((a, b) => a.name.compareTo(b.name));
+
+  
+    for (var country in countries) { 
+      countriesList.add(country);
+      print(country);  
+      debugPrint("=====================>>>List of countries=====================${countriesList.length}");
     }
+  } else {
+    throw Exception('Failed to load country data');
   }
+}
+
 
   @override
   void onInit() {
-    getCountryFlag();
+    fetchCountries();
     super.onInit();
   }
 }
@@ -401,4 +412,28 @@ class AuthModel {
     this.email,
     this.screenName,
   );
+}
+
+
+class Country {
+  final String name;      // Full country name
+  final String code;      // Sort name (ISO Alpha-2 code)
+  final String flagUrl;   // URL of the country's flag
+
+  Country({required this.name, required this.code, required this.flagUrl});
+
+  // Factory constructor to create a Country object from JSON
+  factory Country.fromJson(Map<String, dynamic> json) {
+    return Country(
+      name: json['name']['common'],
+      code: json['cca2'],
+      flagUrl: json['flags']['png'],
+    );
+  }
+
+  // Optionally, a method to print country details
+  @override
+  String toString() {
+    return 'Country(name: $name, code: $code, flagUrl: $flagUrl)';
+  }
 }
