@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import '../../utils/app_colors/app_colors.dart';
 
@@ -11,7 +12,7 @@ class GeneralErrorScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xff364153),
+      backgroundColor: Colors.transparent,
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -22,7 +23,7 @@ class GeneralErrorScreen extends StatelessWidget {
             ),
             Text(
               "Something wrong",
-              style: TextStyle(
+              style: GoogleFonts.poppins(
                   fontWeight: FontWeight.w500,
                   fontSize: 24.sp,
                   color: Colors.white),
@@ -40,9 +41,9 @@ class GeneralErrorScreen extends StatelessWidget {
                     topRight: Radius.circular(32.r),
                     bottomLeft: Radius.circular(32.r),
                   ))),
-              child: const Text(
+              child:  Text(
                 "Try Again",
-                style: TextStyle(
+                style: GoogleFonts.poppins(
                     fontSize: 18,
                     fontWeight: FontWeight.w500,
                     color: Colors.white),

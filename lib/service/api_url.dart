@@ -1,6 +1,6 @@
 class ApiUrl {
   static const String baseUrl = "http://192.168.12.100:5005/v1";
-  static const String imageUrl = "http://192.168.12.100:5005";
+  static const String imageUrl = "http://192.168.12.100:5005/v1/";
   static  String socketUrl({required String id}) => "http://192.168.12.100:5005?userId=$id";
   // server url : http://115.127.156.14:5002/api/v1
   // local url : http://192.168.12.31:5003/api/v1
@@ -46,11 +46,13 @@ class ApiUrl {
    
 
   static String addReviewMode = "/review-mode/question/add";//add review mode    
-
+  static String submitReviewMode = "/review-mode/question/submit";
   static String getReviewModeQuestion({required String userId, required String condition}) => "/review-mode/questions/retrive/$userId?condition=$condition";
+   
+  //========================================= Cetagories ===============================     
+
+  static String getCetagories = "/speciality/retrive/all";
 
 
-//=============================== Home =============================
 
-//========================= Profile =========================
 }

@@ -1,8 +1,12 @@
+import 'dart:async';
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_project_quiz_app/helper/shared_prefe/shared_prefe.dart';
 import 'package:flutter_project_quiz_app/service/api_check.dart';
 import 'package:flutter_project_quiz_app/service/api_client.dart';
 import 'package:flutter_project_quiz_app/service/api_url.dart';
+import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/set_dafault_time_screen/review_mode_model/review_mode_model.dart';
 import 'package:get/get.dart';
@@ -16,24 +20,23 @@ class QuizQuestionController extends GetxController {
 //====================================== Get Review Mode Data =======================
   RxList<ReviewModeModel> reviewModeList = <ReviewModeModel>[].obs;
 
-  getAllReviewMode() async {
+ void getAllReviewMode() async {
     final id = await SharePrefsHelper.getString(AppConstants.userId);
 
     var response = await ApiClient.getData(ApiUrl.getReviewModeQuestion(
         userId: id, condition: tabIndex.value == 0 ? "new" : "due"));
 
-    if (response.statusCode == 200) {
+    if (response.statusCode == 200) { 
+            isAnswered.value = false;
       reviewModeList.value = List<ReviewModeModel>.from(
-          response.body["data"].map((x) => ReviewModeModel.fromJson(x))); 
-              
-       
+          response.body["data"].map((x) => ReviewModeModel.fromJson(x)));
 
-      rxRequestStatus.value = Status.completed; 
-      refresh(); 
+      rxRequestStatus.value = Status.completed;
+      refresh();
 
-         debugPrint(
-            "reviewModeList ${reviewModeList.length}",
-          );
+      debugPrint(
+        "reviewModeList ${reviewModeList.length}",
+      );
     } else {
       if (response.statusText == ApiClient.somethingWentWrong) {
         rxRequestStatus.value = Status.internetError;
@@ -42,6 +45,76 @@ class QuizQuestionController extends GetxController {
       }
       ApiChecker.checkApi(response);
       refresh();
+    }
+  }
+  //===================================== Review Mode User after answer ================
+
+  Rx<Color> optionsA = AppColors.white.obs;
+  Rx<Color> optionsB = AppColors.white.obs;
+  Rx<Color> optionsC = AppColors.white.obs;
+  Rx<Color> optionsD = AppColors.white.obs;
+  Rx<Color> optionsE = AppColors.white.obs;
+  RxBool isCorrect = false.obs;
+  RxBool isAnswered = false.obs;
+
+  void reviewModeAnswer(
+      {required String questionId,
+      required String option,
+      required String answer,
+      required String optionName}) async {
+    final userId = await SharePrefsHelper.getString(AppConstants.userId);
+
+    if (isAnswered.value == false) {
+      isAnswered.value = true;
+
+      if (option == answer) {
+        isCorrect.value = true;
+        if (optionName == "A") optionsA.value = AppColors.green;
+        if (optionName == "B") optionsB.value = AppColors.green;
+        if (optionName == "C") optionsC.value = AppColors.green;
+        if (optionName == "D") optionsD.value = AppColors.green;
+        if (optionName == "E") optionsE.value = AppColors.green;
+        refresh();
+      } else {
+        isCorrect.value = false;
+        if (optionName == "A") optionsA.value = AppColors.red;
+        if (optionName == "B") optionsB.value = AppColors.red;
+        if (optionName == "C") optionsC.value = AppColors.red;
+        if (optionName == "D") optionsD.value = AppColors.red;
+        if (optionName == "E") optionsE.value = AppColors.red;
+        refresh();
+      }
+
+      Timer(const Duration(seconds: 2), () async {
+        var body = {
+          "userId": userId,
+          "questionId": questionId,
+          "isCurrect": isCorrect.value,
+          "performAnswer": option,
+        };
+
+        var response = await ApiClient.postData(ApiUrl.submitReviewMode, jsonEncode(body));
+
+        if (response.statusCode == 200) {
+          isAnswered.value = false;
+          optionsA.value = AppColors.white;
+          optionsB.value = AppColors.white;
+          optionsC.value = AppColors.white;
+          optionsD.value = AppColors.white;
+          optionsE.value = AppColors.white; 
+
+          refresh(); 
+            getAllReviewMode();
+        } else {
+          if (response.statusText == ApiClient.somethingWentWrong) {
+            rxRequestStatus.value = Status.internetError;
+          } else {
+            rxRequestStatus.value = Status.error;
+          }
+          ApiChecker.checkApi(response);
+          refresh();
+        }
+      });
     }
   }
 
