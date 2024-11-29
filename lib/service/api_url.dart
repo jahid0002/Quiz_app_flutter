@@ -22,8 +22,9 @@ class ApiUrl {
   static String updateProfile({required String userId}) => "/user/update/$userId";
   static String getReviewMode({required String userId}) => "/review-mode/user/intervals/$userId";
   static String friendSearch({required String cetagory, required String query}) => "/user/search?$cetagory=$query";
+  static String getAllFriends({required String id,}) => "/friend/retrive/$id";
   static String playFriend = "/quiz/init-quiz/play-friend";// Play Friend     
-
+  
   //=========================== Leaderboard =========================== 
 
   static String getLeaderboard({required String period}) => "/leaderboard/retrive?period=$period";   

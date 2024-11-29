@@ -3,7 +3,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
-import 'package:flutter_project_quiz_app/utils/app_icons/app_icons.dart';
 import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_button/custom_button.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_netwrok_image/custom_network_image.dart';
@@ -74,7 +73,7 @@ class CustomFriendRow extends StatelessWidget {
                           bottom: 0,
                           right: 0,
                           child: CustomNetworkImage(
-                              imageUrl: countryFlag ?? AppIcons.flag1,
+                              imageUrl: countryFlag ?? AppConstants.bdFlag,
                               height: 20.h,
                               width: 20.w)),
                     ],
