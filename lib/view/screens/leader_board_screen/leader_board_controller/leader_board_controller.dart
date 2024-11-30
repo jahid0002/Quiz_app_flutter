@@ -15,7 +15,7 @@ class LeaderBoardController extends GetxController {
 
   Rx<Status> rxRequestStatus = Status.loading.obs;
   RxList<LeaderbordModel> leaderBoardModelList = <LeaderbordModel>[].obs; 
-
+ 
 
   //============================== Get Leader Board Data ============================== 
 

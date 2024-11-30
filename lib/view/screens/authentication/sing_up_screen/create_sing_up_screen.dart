@@ -89,9 +89,9 @@ class CreateSingUpScreen extends StatelessWidget {
                           },
                           suffixIcon: CustomPopupmenuButton2(
                               onChanged: (value) { 
-                                authController.countryController.value.text = value.name; 
-                                authController.countrySortName.value = value.code; 
-                                authController.countryFlagUrl.value = value.flagUrl;     
+                                authController.countryController.value.text = value.common??''; 
+                                authController.countrySortName.value = value.shortName??''; 
+                                authController.countryFlagUrl.value = value.flagUrl??'';     
                                 authController.countrySortName.refresh();
                                 authController.countryFlagUrl.refresh();  
                                 debugPrint("================>>> Country Sort Name ${authController.countrySortName.value}");

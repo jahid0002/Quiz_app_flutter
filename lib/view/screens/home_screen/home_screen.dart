@@ -2,7 +2,9 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_project_quiz_app/core/app_routes/app_routes.dart';
+import 'package:flutter_project_quiz_app/helper/shared_prefe/shared_prefe.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
+import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/utils/app_icons/app_icons.dart';
 import 'package:flutter_project_quiz_app/utils/app_images/app_images.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_image/custom_image.dart';
@@ -20,7 +22,7 @@ import 'package:get/get.dart';
 class HomeScreen extends StatelessWidget {
    HomeScreen({super.key});  
 
-  final QuizController quizController = Get.find<QuizController>();   
+  final QuizController quizController = Get.find<QuizController>();    
   final ProfileController profileController = Get.find<ProfileController>();
 
   @override
@@ -131,8 +133,9 @@ class HomeScreen extends StatelessWidget {
                         imageSrc: AppIcons.switchicon,
                         name: "1 vs 1 Match",
                         title: "Challenge a friend to 1 vs 1", 
-                         playButton: () {
-                           
+                         playButton: () async{  
+                          final userId = await SharePrefsHelper.getString(AppConstants.userId); 
+                           quizController.playFriend(friendId: userId, isOneVsOne: true);
                          },
                       ),
                   

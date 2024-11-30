@@ -66,7 +66,7 @@ class CustomPopupmenuButton2 extends StatelessWidget {
           onTap: () => onChanged(items[index]),
           child: CustomText(
             textAlign: TextAlign.center,
-            text: items[index].name,
+            text: items[index].common??'',
             color: AppColors.primary,
             fontSize: 14.w,
             fontWeight: FontWeight.w300,

@@ -17,41 +17,36 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
 class QuizSuccess extends StatefulWidget {
- const QuizSuccess({super.key});
+  const QuizSuccess({super.key});
 
   @override
   State<QuizSuccess> createState() => _QuizSuccessState();
 }
 
-class _QuizSuccessState extends State<QuizSuccess> { 
-    final QuizController quizController = Get.find<QuizController>();
+class _QuizSuccessState extends State<QuizSuccess> {
+  final QuizController quizController = Get.find<QuizController>();
   // final FriendController friendController = Get.find<FriendController>();
-  // final InvitationController invitationController = Get.find<InvitationController>();   
- 
+  // final InvitationController invitationController = Get.find<InvitationController>();
+
 //  @override
 //   void initState() {
-//   //  friendController.quizModel.value = QuizModel();  
-//    // invitationController.invitationModel.value = InvitationModel2();   
+//   //  friendController.quizModel.value = QuizModel();
+//    // invitationController.invitationModel.value = InvitationModel2();
 //     invitationController.listenNewNotification();
 //     super.initState();
 //   }
 
-
-
   @override
-  Widget build(BuildContext context) { 
-
-    return Obx(() {   
-
-     if (quizController.quizModel.value.participantA?.fullName != null) {
-      //=============== Retrun Participent A =================
-      return buldParticipantA(context);
-    } else {
-      //=============== Retrun Participent B =================
-      return buldParticipantB(context);
-    }
+  Widget build(BuildContext context) {
+    return Obx(() {
+      if (quizController.quizModel.value.participantA?.fullName != null) {
+        //=============== Retrun Participent A =================
+        return buldParticipantA(context);
+      } else {
+        //=============== Retrun Participent B =================
+        return buldParticipantB(context);
+      }
     });
-   
   }
 
   //======================== Retrun Participent A =================
@@ -172,7 +167,7 @@ class _QuizSuccessState extends State<QuizSuccess> {
                           ),
                           Container(
                             height: 35,
-                           // width: 100.w,
+                            // width: 100.w,
                             decoration: BoxDecoration(
                               color: AppColors.primary,
                               borderRadius:
@@ -180,7 +175,7 @@ class _QuizSuccessState extends State<QuizSuccess> {
                             ),
                             child: Center(
                               child: Padding(
-                                padding:  EdgeInsets.all(5.0.w),
+                                padding: EdgeInsets.all(5.0.w),
                                 child: CustomText(
                                   text: quizController.quizModel.value
                                           .participantB?.fullName ??
@@ -246,9 +241,10 @@ class _QuizSuccessState extends State<QuizSuccess> {
                         : AppStrings.loseGame,
                     fontSize: 38,
                     fontWeight: FontWeight.w700,
-                    color:quizController.finalResultModel.value.result ==
+                    color: quizController.finalResultModel.value.result ==
                             AppStrings.win
-                        ? AppColors.green :AppColors.red,
+                        ? AppColors.green
+                        : AppColors.red,
                     bottom: 20.h,
                   ),
                   CustomImage(imageSrc: AppIcons.congratulationicon),
@@ -262,9 +258,10 @@ class _QuizSuccessState extends State<QuizSuccess> {
                         : "${quizController.finalResultModel.value.xp ?? 0} XP",
                     fontSize: 38,
                     fontWeight: FontWeight.w700,
-                    color:quizController.finalResultModel.value.result ==
+                    color: quizController.finalResultModel.value.result ==
                             AppStrings.win
-                        ? AppColors.green :AppColors.red,
+                        ? AppColors.green
+                        : AppColors.red,
                     bottom: 20.h,
                   ),
                   Padding(
@@ -273,27 +270,55 @@ class _QuizSuccessState extends State<QuizSuccess> {
                       right: 20,
                     ),
                     child: Column(
-                      children: [   
-
+                      children: [
                         //============================= Play Again Button ===========================
-                        quizController.invitationList.isNotEmpty 
-                            ? CustomButton(
-                                height: 45.h, 
-                                width: 200.w,
-                                onTap: () {
-                                 quizController.sendEvent(data: quizController.invitationList[0]);
-                                },
-                                title: AppStrings.playAgain,
+                        quizController.invitationList.isNotEmpty
+                            ? Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceEvenly,
+                                children: [
+                                  Expanded(
+                                    child: CustomButton(
+                                      height: 45.h,
+                                      width: 200.w,
+                                      onTap: () {
+                                        quizController.sendEvent(
+                                            data: quizController
+                                                .invitationList[0]);
+                                      },
+                                      title: AppStrings.playAgain,
+                                    ),
+                                  ),
+                                  SizedBox(
+                                    width: 10.w,
+                                  ),
+                                  Expanded(
+                                    child: CustomButton(
+                                      height: 45.h,
+                                      width: 200.w,
+                                      onTap: () {
+                                        //  quizController.sendEvent(data: quizController.invitationList[0]);
+                                        quizController.delete(quizController
+                                                .invitationList[0].quizId ??
+                                            "");
+                                      },
+                                      title: AppStrings.cancel,
+                                    ),
+                                  ),
+                                ],
                               )
                             : SizedBox(),
-                                SizedBox(
+                        SizedBox(
                           height: 10.h,
                         ),
                         //============================= Rematch Button ===========================
                         CustomButton(
                           height: 45.h,
-                          onTap: () { 
-                            quizController.playFriend(friendId: quizController.quizModel.value.participantB?.id ?? '');	  
+                          onTap: () {
+                            quizController.playFriend(
+                                friendId: quizController
+                                        .quizModel.value.participantB?.id ??
+                                    '');
                           },
                           title: AppStrings.rematch,
                         ),
@@ -319,7 +344,7 @@ class _QuizSuccessState extends State<QuizSuccess> {
                           borderWidth: 1,
                           textColor: AppColors.primary,
                           onTap: () {
-                            Get.toNamed(AppRoutes.homeScreen);
+                            Get.offAllNamed(AppRoutes.homeScreen);
                           },
                           title: AppStrings.backToHome,
                         ),
@@ -391,7 +416,7 @@ class _QuizSuccessState extends State<QuizSuccess> {
                           ),
                           Container(
                             height: 35,
-                          //  width: 100.w,
+                            //  width: 100.w,
                             decoration: BoxDecoration(
                               color: AppColors.primary,
                               borderRadius:
@@ -399,9 +424,11 @@ class _QuizSuccessState extends State<QuizSuccess> {
                             ),
                             child: Center(
                               child: Padding(
-                                padding:  EdgeInsets.all(5.0.w),
+                                padding: EdgeInsets.all(5.0.w),
                                 child: CustomText(
-                                  text: quizController.invitationModel.value.quiz?.participantB?.fullName ?? "",
+                                  text: quizController.invitationModel.value
+                                          .quiz?.participantB?.fullName ??
+                                      "",
                                   fontSize: 14,
                                   fontWeight: FontWeight.w600,
                                   color: AppColors.white,
@@ -411,7 +438,8 @@ class _QuizSuccessState extends State<QuizSuccess> {
                           ),
                           CustomText(
                             top: 10.h,
-                            text: "${quizController.finalResultModel.value.playerScore ?? 0}",
+                            text:
+                                "${quizController.finalResultModel.value.playerScore ?? 0}",
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
                             color: AppColors.primary,
@@ -450,7 +478,7 @@ class _QuizSuccessState extends State<QuizSuccess> {
                           ),
                           Container(
                             height: 35,
-                           // width: 100.w,
+                            // width: 100.w,
                             decoration: BoxDecoration(
                               color: AppColors.primary,
                               borderRadius:
@@ -458,9 +486,11 @@ class _QuizSuccessState extends State<QuizSuccess> {
                             ),
                             child: Center(
                               child: Padding(
-                                padding:  EdgeInsets.all(5.0.w),
+                                padding: EdgeInsets.all(5.0.w),
                                 child: CustomText(
-                                  text: quizController.invitationModel.value.quiz?.participantA?.fullName ?? "",
+                                  text: quizController.invitationModel.value
+                                          .quiz?.participantA?.fullName ??
+                                      "",
                                   fontSize: 14,
                                   fontWeight: FontWeight.w600,
                                   color: AppColors.white,
@@ -470,7 +500,8 @@ class _QuizSuccessState extends State<QuizSuccess> {
                           ),
                           CustomText(
                             top: 10.h,
-                            text: "${quizController.finalResultModel.value.opponentScore ?? 0}",
+                            text:
+                                "${quizController.finalResultModel.value.opponentScore ?? 0}",
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
                             color: AppColors.primary,
@@ -505,29 +536,32 @@ class _QuizSuccessState extends State<QuizSuccess> {
                   ///================== Name =================
                   CustomText(
                     top: 20.h,
-                    text: quizController.invitationModel.value.quiz?.participantB?.fullName ?? "",
+                    text: quizController.invitationModel.value.quiz
+                            ?.participantB?.fullName ??
+                        "",
                     fontSize: 38,
                     fontWeight: FontWeight.w700,
                     color: AppColors.primary,
                   ),
 
                   ///================== Congratulation =================
-                    CustomText(
+                  CustomText(
                     text: quizController.finalResultModel.value.result ==
                             AppStrings.win
                         ? AppStrings.congratulation
                         : AppStrings.loseGame,
                     fontSize: 38,
                     fontWeight: FontWeight.w700,
-                    color:quizController.finalResultModel.value.result ==
+                    color: quizController.finalResultModel.value.result ==
                             AppStrings.win
-                        ? AppColors.green :AppColors.red,
+                        ? AppColors.green
+                        : AppColors.red,
                     bottom: 20.h,
                   ),
                   CustomImage(imageSrc: AppIcons.congratulationicon),
 
                   ///================== Xp =================
-                CustomText(
+                  CustomText(
                     top: 10.h,
                     text: quizController.finalResultModel.value.result ==
                             AppStrings.win
@@ -535,12 +569,12 @@ class _QuizSuccessState extends State<QuizSuccess> {
                         : "${quizController.finalResultModel.value.xp ?? 0} XP",
                     fontSize: 38,
                     fontWeight: FontWeight.w700,
-                    color:quizController.finalResultModel.value.result ==
+                    color: quizController.finalResultModel.value.result ==
                             AppStrings.win
-                        ? AppColors.green :AppColors.red,
+                        ? AppColors.green
+                        : AppColors.red,
                     bottom: 20.h,
-                  ), 
-
+                  ),
 
                   Padding(
                     padding: const EdgeInsets.only(
@@ -548,26 +582,29 @@ class _QuizSuccessState extends State<QuizSuccess> {
                       right: 20,
                     ),
                     child: Column(
-                      children: [  
-
+                      children: [
                         quizController.invitationList.isNotEmpty
                             ? CustomButton(
-                                height: 45.h, 
+                                height: 45.h,
                                 width: 200.w,
                                 onTap: () {
-                                  quizController.sendEvent(data: quizController.invitationList[0]);
+                                  quizController.sendEvent(
+                                      data: quizController.invitationList[0]);
                                 },
                                 title: AppStrings.playAgain,
                               )
                             : SizedBox(),
-                         SizedBox(
+                        SizedBox(
                           height: 10.h,
                         ),
                         //============================= Rematch Button ===========================
                         CustomButton(
                           height: 45.h,
-                          onTap: () { 
-                            quizController.playFriend(friendId: quizController.invitationModel.value.quiz?.participantA?.id ?? '');	 
+                          onTap: () {
+                            quizController.playFriend(
+                                friendId: quizController.invitationModel.value
+                                        .quiz?.participantA?.id ??
+                                    '');
                           },
                           title: AppStrings.rematch,
                         ),
@@ -599,11 +636,7 @@ class _QuizSuccessState extends State<QuizSuccess> {
                         ),
                       ],
                     ),
-                  ) 
-       
-       
-
-
+                  )
                 ],
               ),
             ),
