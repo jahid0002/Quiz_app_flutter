@@ -53,7 +53,13 @@ class ApiUrl {
    
   //========================================= Cetagories ===============================     
 
-  static String getCetagories = "/speciality/retrive/all";
+  static String getCetagories = "/speciality/retrive/all";   
+
+
+  //=================================== Get Country List =======================   
+
+
+  static String getCountryList = "/country/retrive"; 
 
 
 

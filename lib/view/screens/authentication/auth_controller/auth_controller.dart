@@ -2,7 +2,6 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'package:dio/dio.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -377,59 +376,15 @@ class AuthController extends GetxController {
 RxList<Country> countriesList = <Country>[].obs;
 
 void fetchCountries() async {
-  final Dio dio = Dio();
-  dio.options.connectTimeout = const Duration(seconds: 30);
-  dio.options.receiveTimeout = const Duration(seconds: 60);
-
-  int retryAttempts = 3;
-
-  while (retryAttempts > 0) {
-    try {
-      var response = await dio.get(
-        'https://restcountries.com/v3.1/all',
-        options: Options(
-          headers: {'Accept': 'application/json'}, // Ensure correct headers
-        ),
-      );
-
-      if (response.statusCode == 200) {
-        List<dynamic> countriesJson = response.data;
-
-        // Print or process the countries
-        debugPrint("Total Countries: ${countriesJson.length}");
-        break; // Exit retry loop on success
-      } else {
-        throw Exception('HTTP Error: ${response.statusCode}');
-      }
-
-    } on DioException catch (e) {
-      debugPrint('DioException Type: ${e.type}');
-      debugPrint('Error Message: ${e.message}');
-      if (e.response != null) {
-        debugPrint('Response Data: ${e.response?.data}');
-        debugPrint('Response Headers: ${e.response?.headers}');
-      }
-
-      if (e.type == DioExceptionType.connectionError ||
-          e.type == DioExceptionType.receiveTimeout) {
-        debugPrint('Network error: ${e.message}. Retrying...');
-      } else {
-        debugPrint('Unexpected Dio error: ${e.message}');
-        break;  // Stop retrying on non-network errors
-      }
-    } catch (e, stackTrace) {
-      debugPrint('Unexpected error: $e');
-      debugPrint('Stack trace: $stackTrace');
+  var response = await ApiClient.getData(ApiUrl.getCountryList);  
+  if (response.statusCode == 200) {
+    countriesList.value = List<Country>.from(response.body["data"].map((x) => Country.fromJson(x)));
+    refresh();
+  } else{
+    if (response.statusText == ApiClient.somethingWentWrong) {
+      showCustomSnackBar(AppStrings.checknetworkconnection, isError: false);
+      return;
     }
-
-    retryAttempts--;
-    if (retryAttempts > 0) {
-      await Future.delayed(const Duration(seconds: 3)); // Retry delay
-    }
-  }
-
-  if (retryAttempts == 0) {
-    debugPrint('Failed to fetch countries after multiple attempts.');
   }
 }
 
@@ -452,30 +407,37 @@ class AuthModel {
 }
 
 
+// To parse this JSON data, do
+//
+//     final country = countryFromJson(jsonString);
+
+
+
+Country countryFromJson(String str) => Country.fromJson(json.decode(str));
+
+String countryToJson(Country data) => json.encode(data.toJson());
+
 class Country {
-  final String name;      // Full country name
-  final String code;      // ISO Alpha-2 code
-  final String flagUrl;   // URL of the country's flag (PNG format)
+    String? common;
+    String? shortName;
+    String? flagUrl;
 
-  Country({
-    required this.name,
-    required this.code,
-    required this.flagUrl,
-  });
+    Country({
+        this.common,
+        this.shortName,
+        this.flagUrl,
+    });
 
-  // Factory constructor to create a Country object from JSON
-  factory Country.fromJson(Map<String, dynamic> json) {
-    return Country(
-      name: json['name']['common'] ?? 'Unknown', // Provide a fallback value
-      code: json['cca2'] ?? 'N/A',              // Handle missing codes
-      flagUrl: json['flags']['png'] ?? '',      // Default to empty if no flag URL
+    factory Country.fromJson(Map<String, dynamic> json) => Country(
+        common: json["common"],
+        shortName: json["shortName"],
+        flagUrl: json["flagUrl"],
     );
-  }
 
-  // Optional: Override the toString method for better debugging output
-  @override
-  String toString() {
-    return 'Country(name: $name, code: $code, flagUrl: $flagUrl)';
-  }
+    Map<String, dynamic> toJson() => {
+        "common": common,
+        "shortName": shortName,
+        "flagUrl": flagUrl,
+    };
 }
 
