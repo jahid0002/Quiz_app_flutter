@@ -24,7 +24,8 @@ class ApiUrl {
   static String getReviewMode({required String userId}) => "/review-mode/user/intervals/$userId";
   static String friendSearch({required String cetagory, required String query}) => "/user/search?$cetagory=$query";
   static String getAllFriends({required String id,}) => "/friend/retrive/$id";
-  static String playFriend = "/quiz/init-quiz/play-friend";// Play Friend     
+  static String playFriend = "/quiz/init-quiz/play-friend";// Play Friend      
+  static String playRandom = "/quiz/init-quiz/one-vs-one"; // Play Random
   
   //=========================== Leaderboard =========================== 
 

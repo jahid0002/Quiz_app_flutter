@@ -9,6 +9,7 @@ import 'package:flutter_project_quiz_app/view/components/custom_app_bar/custom_a
 import 'package:flutter_project_quiz_app/view/components/custom_loader/custom_loader.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
 import 'package:flutter_project_quiz_app/view/components/general_error.dart';
+import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/quiz_screen/quiz_controller/quiz_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/quiz_question_screen/inner_widget/custom_quiz_question_row.dart';
 import 'package:flutter_project_quiz_app/view/screens/quiz_question_screen/quiz_question_controller/quiz_question_controller.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -19,7 +20,8 @@ class QuizQuestionScreen extends StatelessWidget {
   QuizQuestionScreen({super.key});
 
   final QuizQuestionController quizQuestionController =
-      Get.find<QuizQuestionController>();
+      Get.find<QuizQuestionController>(); 
+      final QuizController quizController = Get.find<QuizController>(); 
 
   @override
   Widget build(BuildContext context) {

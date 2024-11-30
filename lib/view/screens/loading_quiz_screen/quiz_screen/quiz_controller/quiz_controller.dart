@@ -328,7 +328,7 @@ class QuizController extends GetxController {
   Rx<QuizModel> quizModel = QuizModel().obs;
   RxBool playStartLoading = false.obs;
 
-  playFriend({required String friendId}) async {
+  playFriend({required String friendId,  bool? isOneVsOne = false }) async {
     playStartLoading.value = true; 
     quizModel.value = QuizModel();
     refresh(); 
@@ -339,9 +339,15 @@ class QuizController extends GetxController {
     var body = {
       "participantA": userId,
       "participantB": friendId,
+    }; 
+
+    var body2 = {
+       "player": friendId
+     
     };
 
-    var response =
+
+    var response = isOneVsOne!? await ApiClient.postData(ApiUrl.playRandom, jsonEncode(body2)):
         await ApiClient.postData(ApiUrl.playFriend, jsonEncode(body));
 
     if (response.statusCode == 201) { 
