@@ -105,13 +105,16 @@ class ProfileController extends GetxController {
       "university": universityController.value.text,
       "profession": professionController.value.text,
     };
-    Map<String, String> body2 = {};
+  Map<String, String> body2 = {
+
+    };
     var respons = profileImage.value == null
         ? await ApiClient.patchData(
             ApiUrl.updateProfile(userId: id), jsonEncode(body))
         : await ApiClient.patchMultipartData(
-            ApiUrl.updateProfileImage(userId: id), body2,
-            multipartBody: [MultipartBody(  'image', profileImage.value!)]);
+            ApiUrl.updateProfileImage(userId: id), body2, multipartBody: [
+            MultipartBody('image', profileImage.value!)
+          ]);
 
     if (respons.statusCode == 200) {
       updateLoading.value = false;
@@ -163,7 +166,7 @@ class ProfileController extends GetxController {
     refresh();
   }
 
-  ///===================== Review Mode Get Api============ 
+  ///===================== Review Mode Get Api============
 
   final rxReviewModeStatus = Status.loading.obs;
   void setReviewModeStatus(Status value) => rxReviewModeStatus.value = value;
@@ -179,7 +182,7 @@ class ProfileController extends GetxController {
       try {
         rxReviewModeStatus.value = Status.completed;
         var data = response.body["data"];
-        reviewModeModel.value = ReviewModeModel2.fromJson(data); 
+        reviewModeModel.value = ReviewModeModel2.fromJson(data);
         refresh();
         initReviewModeTextField(reviewModeModel.value);
         //initProfileTextField(reviewModeModel.value);
@@ -201,19 +204,19 @@ class ProfileController extends GetxController {
       ApiChecker.checkApi(response);
       refresh();
     }
-  }      
+  }
 
-  
+
   void initReviewModeTextField(ReviewModeModel2 model) {
-     
-  
+
+
      set1Controller.value.text = model.intervalSettings?[0].toString()??"0";
      set2Controller.value.text = model.intervalSettings?[1].toString()??"0";
      set3Controller.value.text = model.intervalSettings?[2].toString()??"0";
      set4Controller.value.text = model.intervalSettings?[3].toString()??"0";
      set5Controller.value.text = model.intervalSettings?[4].toString()??"0";
      set6Controller.value.text = model.intervalSettings?[5].toString()??"0";
-     set7Controller.value.text = model.intervalSettings?[6].toString()??"0";  
+     set7Controller.value.text = model.intervalSettings?[6].toString()??"0";
 
      set1.value = double.parse(model.intervalSettings?[0].toString()??"0");
      set2.value = double.parse(model.intervalSettings?[1].toString()??"0");
@@ -255,7 +258,7 @@ class ProfileController extends GetxController {
         set2.value,
         set3.value,
         set4.value   ,
-        set5.value, 
+        set5.value,
         set6.value,
         set7.value,
       ]
@@ -263,11 +266,11 @@ class ProfileController extends GetxController {
     // await Future.delayed(const Duration(seconds: 2));
     var response = await ApiClient.patchData(
         ApiUrl.updateReviewMode(userId: id), jsonEncode(body));
-    if (response.statusCode == 200) { 
-      reviewModeLoading.value = false; 
+    if (response.statusCode == 200) {
+      reviewModeLoading.value = false;
       refresh();
       showCustomSnackBar(response.body['message'], isError: false);
-      //Get.offAndToNamed(AppRoutes.signInScreen);  
+      //Get.offAndToNamed(AppRoutes.signInScreen);
       getReviewMode();
       Get.back();
     } else {
