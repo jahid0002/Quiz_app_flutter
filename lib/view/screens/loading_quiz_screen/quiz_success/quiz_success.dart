@@ -584,14 +584,38 @@ class _QuizSuccessState extends State<QuizSuccess> {
                     child: Column(
                       children: [
                         quizController.invitationList.isNotEmpty
-                            ? CustomButton(
-                                height: 45.h,
-                                width: 200.w,
-                                onTap: () {
-                                  quizController.sendEvent(
-                                      data: quizController.invitationList[0]);
-                                },
-                                title: AppStrings.playAgain,
+                            ? Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceEvenly,
+                                children: [
+                                  Expanded(
+                                    child: CustomButton(
+                                      height: 45.h,
+                                      width: 200.w,
+                                      onTap: () {
+                                        quizController.sendEvent(
+                                            data: quizController
+                                                .invitationList[0]);
+                                      },
+                                      title: AppStrings.playAgain,
+                                    ),
+                                  ),
+                                  SizedBox(
+                                    width: 10.w,
+                                  ),
+                                  Expanded(
+                                    child: CustomButton(
+                                      height: 45.h,
+                                      width: 200.w,
+                                      onTap: () {
+                                        quizController.rejectInvitationEvent(id: quizController
+                                                .invitationList[0].quizId??"", quizId:quizController
+                                                .invitationList[0].quiz?.quizId??"");
+                                      },
+                                      title: AppStrings.cancel,
+                                    ),
+                                  ),
+                                ],
                               )
                             : SizedBox(),
                         SizedBox(

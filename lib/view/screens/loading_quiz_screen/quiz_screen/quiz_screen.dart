@@ -332,9 +332,9 @@ class _QuizScreenState extends State<QuizScreen> {
           if (option == "b") b = AppColors.red;
           if (option == "c") c = AppColors.red;
           if (option == "d") d = AppColors.red;
-          if (option == "e") e = AppColors.red; 
+          if (option == "e") e = AppColors.red;
 
-          //=================== Save wrong answer =================== 
+          //=================== Save wrong answer ===================
 
           final questions = quizController.quizModel.value.questions;
           WrongAnswerModel wrongAnswerModel = WrongAnswerModel(
@@ -343,11 +343,12 @@ class _QuizScreenState extends State<QuizScreen> {
             performAnswer: result,
           );
 
-          wrongAnswerList.add(wrongAnswerModel.toJson()); 
-            if(mounted){
+          wrongAnswerList.add(wrongAnswerModel.toJson());
+          if (mounted) {
             setState(() {});
-          } 
-          debugPrint("wrongAnswerList length ===========>>>>>>>>>>>>$wrongAnswerList");
+          }
+          debugPrint(
+              "wrongAnswerList length ===========>>>>>>>>>>>>$wrongAnswerList");
         }
 
         // Show the correct answer
@@ -585,10 +586,17 @@ class _QuizScreenState extends State<QuizScreen> {
                                   children: [
                                     ///================== Profile Image ====================
                                     CustomNetworkImage(
-                                      imageUrl:
-                                          // friendController.quizModel.value
-                                          //         .participantA?.image ??
-                                          AppConstants.bdFlag,
+                                      imageUrl: quizController.quizModel.value
+                                                      .participantA?.image !=
+                                                  null &&
+                                              quizController
+                                                  .quizModel
+                                                  .value
+                                                  .participantA!
+                                                  .image!
+                                                  .isNotEmpty
+                                          ? "${ApiUrl.imageUrl}${quizController.quizModel.value.participantA?.image}"
+                                          : AppConstants.unkown,
                                       height: 50.h,
                                       width: 50.w,
                                       boxShape: BoxShape.circle,
@@ -652,9 +660,17 @@ class _QuizScreenState extends State<QuizScreen> {
                                   children: [
                                     ///================== Profile Image ====================
                                     CustomNetworkImage(
-                                      imageUrl:
-                                          // friendController.quizModel.value.participantB?.image??
-                                          AppConstants.userNtr,
+                                      imageUrl: quizController.quizModel.value
+                                                      .participantB?.image !=
+                                                  null &&
+                                              quizController
+                                                  .quizModel
+                                                  .value
+                                                  .participantB!
+                                                  .image!
+                                                  .isNotEmpty
+                                          ? "${ApiUrl.imageUrl}${quizController.quizModel.value.participantB?.image}"
+                                          : AppConstants.unkown,
                                       height: 50.h,
                                       width: 50.w,
                                       boxShape: BoxShape.circle,
@@ -1073,24 +1089,24 @@ class _QuizScreenState extends State<QuizScreen> {
               _setOptionColor(option, AppColors.green);
             } else {
               // Set incorrect option color
-              _setOptionColor(option, AppColors.red); 
+              _setOptionColor(option, AppColors.red);
 
+              //=================== Save wrong answer ===================
 
-             //=================== Save wrong answer =================== 
+              final questions =
+                  quizController.invitationModel.value.quiz?.questions;
+              WrongAnswerModel wrongAnswerModel = WrongAnswerModel(
+                mainId: questions?[index].mainId ?? '',
+                questionId: questions?[index].questionId ?? '',
+                performAnswer: result,
+              );
 
-          final questions = quizController.invitationModel.value.quiz?.questions;
-          WrongAnswerModel wrongAnswerModel = WrongAnswerModel(
-            mainId: questions?[index].mainId ?? '',
-            questionId: questions?[index].questionId ?? '',
-            performAnswer: result,
-          );
-
-          wrongAnswerList.add(wrongAnswerModel.toJson()); 
-            if(mounted){
-            setState(() {});
-          } 
-          debugPrint("wrongAnswerList length ===========>>>>>>>>>>>>$wrongAnswerList");
-        
+              wrongAnswerList.add(wrongAnswerModel.toJson());
+              if (mounted) {
+                setState(() {});
+              }
+              debugPrint(
+                  "wrongAnswerList length ===========>>>>>>>>>>>>$wrongAnswerList");
             }
 
             // Show the correct answer
@@ -1323,9 +1339,24 @@ class _QuizScreenState extends State<QuizScreen> {
                                   children: [
                                     ///================== Profile Image ====================
                                     CustomNetworkImage(
-                                      imageUrl:
-                                          //  invitationController.invitationModel.value.quiz?.participantB?.image??
-                                          AppConstants.userNtr,
+                                      imageUrl: quizController
+                                                      .invitationModel
+                                                      .value
+                                                      .quiz
+                                                      ?.participantB
+                                                      ?.image !=
+                                                  null &&
+                                              quizController
+                                                  .invitationModel
+                                                  .value
+                                                  .quiz!
+                                                  .participantB!
+                                                  .image!
+                                                  .isNotEmpty
+                                          ? "${ApiUrl.imageUrl}${quizController.invitationModel.value.quiz?.participantB?.image}"
+                                          : AppConstants.unkown,
+                                      //  invitationController.invitationModel.value.quiz?.participantB?.image??
+
                                       height: 50.h,
                                       width: 50.w,
                                       boxShape: BoxShape.circle,
@@ -1383,7 +1414,9 @@ class _QuizScreenState extends State<QuizScreen> {
                             ),
 
                             ///================== VS Icon ====================
-                            CustomImage(imageSrc: AppIcons.vsIcon,), 
+                            CustomImage(
+                              imageSrc: AppIcons.vsIcon,
+                            ),
 
                             ///================== 2nd Person =================
                             Column(
@@ -1392,15 +1425,22 @@ class _QuizScreenState extends State<QuizScreen> {
                                   children: [
                                     ///================== Profile Image ====================
                                     CustomNetworkImage(
-                                      imageUrl:
-
-                                          //  invitationController
-                                          //         .invitationModel
-                                          //         .value
-                                          //         .quiz
-                                          //         ?.participantA
-                                          //         ?.image ??
-                                          AppConstants.bdFlag,
+                                      imageUrl: quizController
+                                                      .invitationModel
+                                                      .value
+                                                      .quiz
+                                                      ?.participantA
+                                                      ?.image !=
+                                                  null &&
+                                              quizController
+                                                  .invitationModel
+                                                  .value
+                                                  .quiz!
+                                                  .participantA!
+                                                  .image!
+                                                  .isNotEmpty
+                                          ? "${ApiUrl.imageUrl}${quizController.invitationModel.value.quiz?.participantA?.image}"
+                                          : AppConstants.unkown,
                                       height: 50.h,
                                       width: 50.w,
                                       boxShape: BoxShape.circle,
@@ -1787,19 +1827,23 @@ class _QuizScreenState extends State<QuizScreen> {
   }
 
   sendResult({required String quizId, required String participantId}) async {
-  var body = {
-  "_quizId": quizController.invitationModel.value.quizId?? quizController.quizModel.value.quizId ?? "", // Ensure quizId is a string
-  "participantId": participantId.toString(), // Ensure participantId is a string
-  "score": totalScore.toInt(), // Ensure score is an integer
-  "failedQuestions": wrongAnswerList.map((item) {
-    return {
-      "_mainId": item["mainId"]?.toString() ?? '', // Convert to string, fallback to empty string
-      "questionId": item["questionId"]?.toString() ?? '',
-      "performAnswer": item["performAnswer"]?.toString() ?? '',
+    var body = {
+      "_quizId": quizController.invitationModel.value.quizId ??
+          quizController.quizModel.value.quizId ??
+          "", // Ensure quizId is a string
+      "participantId":
+          participantId.toString(), // Ensure participantId is a string
+      "score": totalScore.toInt(), // Ensure score is an integer
+      "failedQuestions": wrongAnswerList.map((item) {
+        return {
+          "_mainId": item["mainId"]?.toString() ??
+              '', // Convert to string, fallback to empty string
+          "questionId": item["questionId"]?.toString() ?? '',
+          "performAnswer": item["performAnswer"]?.toString() ?? '',
+        };
+      }).toList(), // Convert the list to JSON-compatible format
     };
-  }).toList(), // Convert the list to JSON-compatible format
-};
-  
+
     var response =
         await ApiClient.postData(ApiUrl.submitQuiz, jsonEncode(body));
 
@@ -1819,7 +1863,7 @@ class _QuizScreenState extends State<QuizScreen> {
       } else {
         finishQuiz();
       }
-    }else{
+    } else {
       ApiChecker.checkApi(response);
     }
   }

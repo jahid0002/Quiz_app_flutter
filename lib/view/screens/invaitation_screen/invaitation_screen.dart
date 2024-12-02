@@ -1,6 +1,7 @@
 // ignore_for_file: prefer_const_constructors, prefer_const_literals_to_create_immutables
 
 import 'package:flutter/material.dart';
+import 'package:flutter_project_quiz_app/service/api_url.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/utils/app_images/app_images.dart';
@@ -104,13 +105,20 @@ class InvaitationScreen extends StatelessWidget {
                                           possition: "${data.quizId}",
                                           name: data.quiz?.participantA?.fullName??'',
                                           score: '100',
-                                          image: AppConstants.profileImage,
+                                          image: data.quiz?.participantA?.image !=
+                                                  null &&
+                                             
+                                                  data.quiz!.participantA!
+                                                  .image!
+                                                  .isNotEmpty
+                                          ? "${ApiUrl.imageUrl}${data.quiz?.participantA?.image}"
+                                          : AppConstants.unkown,
                                           flag: AppConstants.bdFlag,
                                           acceptInvaitationButton: () { 
                                             invitationController.sendEvent(data: data);
                                           },
                                           rejectInvaitationButton: () { 
-                                            invitationController.delete(data.quizId??"");
+                                            invitationController.rejectInvitationEvent(id: data.quizId??"", quizId: data.quiz?.quizId??"");
                                           },
                                         );
                                         }

@@ -11,6 +11,7 @@ import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text
 import 'package:flutter_project_quiz_app/view/components/general_error.dart';
 import 'package:flutter_project_quiz_app/view/screens/friend_screen/friend_controller/friend_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/friend_screen/inner_widget/custom_friend_row.dart';
+import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/quiz_screen/quiz_controller/quiz_controller.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -18,7 +19,8 @@ import 'package:get/get.dart';
 class FriendScreen extends StatelessWidget {
   FriendScreen({super.key});
 
-  final FriendController friendController = Get.find<FriendController>();
+  final FriendController friendController = Get.find<FriendController>(); 
+  final QuizController quizController = Get.find<QuizController>();
 
   @override
   Widget build(BuildContext context) {
@@ -118,7 +120,9 @@ class FriendScreen extends StatelessWidget {
                                     position: "${friend.friendId?.rank??0}",  
                                     xp: "${friend.friendId?.xp??0} XP", 
                                     playButtonOnTap: () {
-                                      
+                                       quizController.playFriend(
+                                        friendId: friend.friendId?.id ?? '',
+                                      );
                                     },
                                   );
                                 },

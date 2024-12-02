@@ -277,7 +277,9 @@ class QuizController extends GetxController {
       default:
         return "fullName";
     }
-  }
+  } 
+
+  //============================ Search Friend ============================= 
 
   Rx<TextEditingController> searchController = TextEditingController().obs;
 
@@ -421,7 +423,7 @@ class QuizController extends GetxController {
 
 
 
-//============================== Invaitation Accept Controller ================================
+//============================== Invaitation Accept Controller ================================ 
 
 
 
@@ -454,7 +456,43 @@ listenNewNotification()async {
       debugPrint("StackTrace: $stackTrace");
     }
   });
-}  
+}   
+//====================================== reject Invitation Socket ================================      
+  rejectInvitationEvent({required String id, required String quizId}) async {
+    
+    debugPrint("Reject Invitation Socket===========>>>>>>>>>>>>");   
+
+    debugPrint("Reject Invitation Socket end ===========>>>>>>>>>>$quizId>>");
+
+    var response = {"status": "reject", "quizId": quizId};  
+
+    delete(id);
+
+     SocketApi.sendEvent("reject-quiz", response);   
+    
+  } 
+    
+   rejectInvitationListener() async { 
+  debugPrint("Invitation Reject Socket ===========>>>>>>>>>>>>");
+  SocketApi.socket.on("reject-quiz", (dynamic value) async {
+    debugPrint("Invitation Reject Socket===========>>>>>>>>>>>>$value"); 
+    
+    if (value != null) {
+      // Show snackbar before navigating back
+      showCustomSnackBar("Your Friend has rejected the invitation", isError: false);
+      
+      // Add a slight delay before calling Get.back()
+      await Future.delayed(const Duration(seconds: 1));
+      
+      // Navigate back after showing the snackbar
+      Get.back();  
+    }
+    
+    // Refreshing the UI with new invitations
+    refresh(); 
+  });
+}
+
 
  //=================================== Send ACCEPT QUIZ Event Socket ================================   
     
@@ -629,7 +667,8 @@ listenNewNotification()async {
   @override
   void onInit() { 
     startQuiz();
-    listenNewNotification(); 
+    listenNewNotification();  
+     rejectInvitationListener();
     getAll();
     super.onInit();
   }
