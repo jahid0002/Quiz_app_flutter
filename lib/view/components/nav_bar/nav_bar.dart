@@ -6,6 +6,7 @@ import 'package:flutter_project_quiz_app/view/screens/book_categorise_screen/boo
 import 'package:flutter_project_quiz_app/view/screens/home_screen/home_screen.dart';
 import 'package:flutter_project_quiz_app/view/screens/invaitation_screen/invaitation_screen.dart';
 import 'package:flutter_project_quiz_app/view/screens/leader_board_screen/leader_board_screen.dart';
+import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/quiz_screen/quiz_controller/quiz_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/question_history_screen/question_history_screen.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -21,7 +22,10 @@ class NavBar extends StatefulWidget {
   State<NavBar> createState() => _UserNavBarState();
 }
 
-class _UserNavBarState extends State<NavBar> {
+class _UserNavBarState extends State<NavBar> { 
+   
+   final QuizController quizController = Get.find<QuizController>();
+
   late int bottomNavIndex;
 
   final List<String> selectedIcon = [
@@ -112,7 +116,20 @@ class _UserNavBarState extends State<NavBar> {
                                       )
                                 : index == 2
                                     ? SizedBox()
-                                    : SvgPicture.asset(
+                                    : index == 4? Obx(
+                                      () {
+                                        return Badge.count(  
+                                            count: quizController.invitationList.length,
+                                          child: SvgPicture.asset(
+                                              unselectedIcon[index],
+                                              height: 24.h,
+                                              width: 24.w,
+                                              // ignore: deprecated_member_use
+                                              color: AppColors.neutral03,
+                                            ),
+                                        );
+                                      }
+                                    ):   SvgPicture.asset(
                                         unselectedIcon[index],
                                         height: 24.h,
                                         width: 24.w,
