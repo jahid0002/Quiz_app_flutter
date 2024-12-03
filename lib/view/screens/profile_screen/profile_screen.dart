@@ -2,7 +2,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_project_quiz_app/core/app_routes/app_routes.dart';
-import 'package:flutter_project_quiz_app/service/api_url.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/utils/app_images/app_images.dart';
@@ -73,7 +72,7 @@ class ProfileScreen extends StatelessWidget {
                           children: [
                             GestureDetector(
                                 onTap: () {
-                              Get.toNamed(AppRoutes.homeScreen);
+                                  Get.toNamed(AppRoutes.homeScreen);
                                 },
                                 child: Icon(
                                   Icons.arrow_back_ios,
@@ -140,22 +139,27 @@ class ProfileScreen extends StatelessWidget {
                                         SizedBox(width: 10.w),
                                         CustomNetworkImage(
                                             imageUrl: profileController
-                                                    .profileModel
-                                                    .value
-                                                    .country!
-                                                    .flagUrl ??
-                                                AppConstants.bdFlag,
+                                                            .profileModel
+                                                            .value
+                                                            .country!
+                                                            .flagUrl !=
+                                                        null &&
+                                                    profileController
+                                                        .profileModel
+                                                        .value
+                                                        .country!
+                                                        .flagUrl!
+                                                        .isNotEmpty
+                                                ? profileController.profileModel
+                                                    .value.country!.flagUrl!
+                                                : AppConstants.bdFlag,
                                             height: 25,
                                             width: 35)
                                       ],
                                     ),
                                     SizedBox(height: 20.h),
-                                    CustromProfileScore( 
-                                      xp: "${profileController.profileModel.value
-                                              .xp
-                                               ??0}"
-                                       
-                                    ),
+                                    CustromProfileScore(
+                                        xp: "${profileController.profileModel.value.xp ?? 0}"),
                                     Expanded(
                                       child: Padding(
                                         padding: const EdgeInsets.symmetric(
@@ -227,21 +231,24 @@ class ProfileScreen extends StatelessWidget {
                                 top: -60.h,
                                 // right: 0,
                                 left: MediaQuery.sizeOf(context).width / 3.2,
-                                child:
-                                    profileController.profileModel.value.image != null
-                                        ? CustomNetworkImage(
-                                            imageUrl:
-                                                "${ApiUrl.imageUrl}${profileController.profileModel.value.image ?? ""}",
-                                            height: 120.h,
-                                            width: 120.w,
-                                            boxShape: BoxShape.circle,
-                                          )
-                                        : CustomNetworkImage(
-                                            imageUrl: AppConstants.unkown,
-                                            height: 120.h,
-                                            width: 120.w,
-                                            boxShape: BoxShape.circle,
-                                          ),
+                                child: profileController
+                                                .profileModel.value.image !=
+                                            null &&
+                                        profileController.profileModel.value
+                                            .image!.isNotEmpty
+                                    ? CustomNetworkImage(
+                                        imageUrl:
+                                            profileController.profileModel.value.image ?? "",
+                                        height: 120.h,
+                                        width: 120.w,
+                                        boxShape: BoxShape.circle,
+                                      )
+                                    : CustomNetworkImage(
+                                        imageUrl: AppConstants.unkown,
+                                        height: 120.h,
+                                        width: 120.w,
+                                        boxShape: BoxShape.circle,
+                                      ),
                               ),
                             ],
                           ),

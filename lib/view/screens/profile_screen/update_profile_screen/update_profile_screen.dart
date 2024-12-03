@@ -3,8 +3,8 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_project_quiz_app/service/api_url.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
+import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
 import 'package:flutter_project_quiz_app/view/components/appbar_custom_text/black_text_appbar.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_button/custom_button.dart';
@@ -50,7 +50,8 @@ class UpdateProfileScreen extends StatelessWidget {
                                         BoxShadow(
                                           spreadRadius: 2,
                                           blurRadius: 10,
-                                          color: AppColors.white.withOpacity(0.1),
+                                          color:
+                                              AppColors.white.withOpacity(0.1),
                                         ),
                                       ],
                                     ),
@@ -60,12 +61,24 @@ class UpdateProfileScreen extends StatelessWidget {
                                       children: [
                                         profileController.profileImage.value ==
                                                 null
-                                            ? CustomNetworkImage(
-                                                imageUrl:"${ApiUrl.imageUrl}${profileController.profileModel.value.image}",
-                                                height: 130,
-                                                width: 130,
-                                                boxShape: BoxShape.circle,
-                                              )
+                                            ? profileController
+                                                .profileModel.value.image !=
+                                            null &&
+                                        profileController.profileModel.value
+                                            .image!.isNotEmpty
+                                    ? CustomNetworkImage(
+                                        imageUrl:
+                                            profileController.profileModel.value.image ?? "",
+                                        height: 120.h,
+                                        width: 120.w,
+                                        boxShape: BoxShape.circle,
+                                      )
+                                    : CustomNetworkImage(
+                                        imageUrl: AppConstants.unkown,
+                                        height: 120.h,
+                                        width: 120.w,
+                                        boxShape: BoxShape.circle,
+                                      )
                                             : Container(
                                                 width: 130,
                                                 height: 130,

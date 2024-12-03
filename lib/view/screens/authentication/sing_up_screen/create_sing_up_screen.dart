@@ -70,7 +70,7 @@ class CreateSingUpScreen extends StatelessWidget {
                   Obx(
                   () {
                       return CustomFormCard(
-                          readOnly: true,
+                        //  readOnly: true,
                           prefixIcon: authController.countryFlagUrl.isEmpty ? null : CustomNetworkImage(
                             imageUrl: authController.countryFlagUrl.value,
                             height: 20.w,

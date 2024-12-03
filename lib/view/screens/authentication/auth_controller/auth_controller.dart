@@ -24,39 +24,51 @@ class AuthController extends GetxController {
   final GoogleSignIn googleSignIn = GoogleSignIn();
 
 //============================= Sign Up With Google ==============================
-  Future<void> signUpWithGoogle() async {
-    try {
-      final GoogleSignInAccount? googleSignInAccount =
-          await googleSignIn.signIn();
+ Future<void> signUpWithGoogle() async {
+  try {
+    // Trigger Google Sign-In
+    final GoogleSignInAccount? googleSignInAccount = await googleSignIn.signIn();
 
-      if (googleSignInAccount == null) {
-        debugPrint(
-            "============Null google sign in account================");
-        return;
-      }
-
-      final GoogleSignInAuthentication googleSignInAuthentication =
-          await googleSignInAccount.authentication;
-
-      final AuthCredential credential = GoogleAuthProvider.credential(
-          idToken: googleSignInAuthentication.idToken,
-          accessToken: googleSignInAuthentication.accessToken);
-
-      final UserCredential userCredential =
-          await auth.signInWithCredential(credential);
-
-      debugPrint(
-          "===========User credential=============${userCredential.user?.displayName.toString()}");
-
-      debugPrint(
-          "==========User credential================${userCredential.user?.email.toString()}");
-    } catch (e) {
-      if (kDebugMode) {
-        print(
-            "===========Error in google sign in==============================$e");
-      }
+    if (googleSignInAccount == null) {
+      // User canceled the sign-in process
+      debugPrint("============ User cancelled Google Sign-In ============");
+      return;
     }
+
+    // Obtain authentication details from the user
+    final GoogleSignInAuthentication googleSignInAuthentication =
+        await googleSignInAccount.authentication;
+
+    // Create a new credential for Firebase Authentication
+    final AuthCredential credential = GoogleAuthProvider.credential(
+      idToken: googleSignInAuthentication.idToken,
+      accessToken: googleSignInAuthentication.accessToken,
+    );
+
+    // Sign in the user with the credential
+    final UserCredential userCredential =
+        await auth.signInWithCredential(credential);
+
+    // Access user details
+    final user = userCredential.user;
+    debugPrint("=========== Display Name: ${user?.displayName} ===========");
+    debugPrint("=========== Email: ${user?.email} ===========");
+
+    // Handle any additional logic after successful sign-in, e.g., navigate to another screen
+  } on FirebaseAuthException catch (e) {
+    debugPrint("=========== FirebaseAuth Error: ${e.message} ===========");
+    if (e.code == 'account-exists-with-different-credential') {
+      // Handle specific error when account exists with different sign-in method
+      debugPrint("Account exists with a different credential");
+    } else {
+      debugPrint("FirebaseAuthException: ${e.code}");
+    }
+  } catch (e) {
+    // Handle other types of errors (e.g., network issues)
+    debugPrint("=========== Error in Google Sign-In: $e ===========");
   }
+}
+
 
 ///============================= Sign In With Apple ==============================
   void signIn() async {
@@ -290,17 +302,17 @@ class AuthController extends GetxController {
     validationLoading.value = true;
     refresh();
 
-    var body = {
-      "email": email,
-      "otp": otpController.value.text,
-    };
+    // var body = {
+    //   "email": email,
+    //   "otp": otpController.value.text,
+    // };
     var body2 = {
       "email": email,
       "code": otpController.value.text,
     };
     var response = screenName == AppStrings.login
         ? await ApiClient.postData(ApiUrl.userVerify, jsonEncode(body2))
-        : await ApiClient.postData(ApiUrl.otp, jsonEncode(body));
+        : await ApiClient.postData(ApiUrl.userVerify, jsonEncode(body2));
 
     if (response.statusCode == 200) {
       validationLoading.value = false;

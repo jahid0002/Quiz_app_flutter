@@ -2,7 +2,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_project_quiz_app/core/app_routes/app_routes.dart';
-import 'package:flutter_project_quiz_app/service/api_url.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
@@ -47,7 +46,7 @@ class CustomHomeAppbar extends StatelessWidget {
             Get.toNamed(AppRoutes.profileScreen);
           },
           child: CustomNetworkImage(
-            imageUrl: image.isEmpty && image == ""? AppConstants.profileImage :"${ApiUrl.imageUrl}$image",
+            imageUrl: image.isEmpty && image == ""? AppConstants.unkown :image,
             height: 56.h,
             width: 56.w,
             boxShape: BoxShape.circle,
