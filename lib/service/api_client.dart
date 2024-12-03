@@ -187,6 +187,7 @@ class ApiClient extends GetxService {
     }
   }
 
+
   static Future<Response> patchMultipartData(String uri, dynamic body,
       {List<MultipartBody>? multipartBody,
       Map<String, String>? headers}) async {

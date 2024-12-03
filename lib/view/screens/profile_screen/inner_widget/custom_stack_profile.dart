@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_project_quiz_app/service/api_url.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_netwrok_image/custom_network_image.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -20,7 +19,7 @@ class CustomStackProfile extends StatelessWidget {
         ///================== Profile Image ====================
         CustomNetworkImage(
           imageUrl: imageSrc != null && imageSrc!.isNotEmpty
-              ? ApiUrl.imageUrl + imageSrc!
+              ?imageSrc!
               : AppConstants.unkown,
           height: height ?? 70.h,
           width: width ?? 70.w,

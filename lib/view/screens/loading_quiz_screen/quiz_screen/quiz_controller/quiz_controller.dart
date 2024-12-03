@@ -67,7 +67,7 @@
 //     var response =
 //         await ApiClient.postData(ApiUrl.playFriend, jsonEncode(body));
 
-//     if (response.statusCode == 201) { 
+//     if (response.statusCode == 201) {
 //       quizModel.value = QuizModel();
 //       playStartLoading.value = false;
 //       refresh();
@@ -126,9 +126,6 @@
 
 //   //======================================== Send Accept Event =============================
 
-
-
-
 //   sendAcceptEvent({required InvitationModel2 data}) async {
 //     var response = {
 //       "quizId": data.quizId.toString(),
@@ -141,8 +138,8 @@
 
 //     debugPrint("Send Event Socket===========>>>>>>>>>>>>");
 
-//     invitationModel.value = data; 
-//     newInvitation.value = InvitationModel2(); 
+//     invitationModel.value = data;
+//     newInvitation.value = InvitationModel2();
 //     refresh();
 
 //     debugPrint(
@@ -151,11 +148,7 @@
 //     Get.to(() =>  LoadingQuizScreen());
 //   }
 
-
-
 //   //============================= Receive Accept Event ================================
-
-
 
 //   receivedAcceptEvent() async {
 //     debugPrint("Start Quiz Socket===========>>>>>>>>>>>>");
@@ -181,11 +174,9 @@
 //     super.onInit();
 //   }
 // }
- 
 
-
-
- import 'dart:convert';
+import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_project_quiz_app/helper/shared_prefe/shared_prefe.dart';
@@ -206,8 +197,7 @@ import 'package:flutter_project_quiz_app/view/screens/profile_screen/profile_mod
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class QuizController extends GetxController { 
-
+class QuizController extends GetxController {
 //=============================== Friend / Send Invitation Controller ================================
 
   final rxRequestStatus = Status.loading.obs;
@@ -226,7 +216,7 @@ class QuizController extends GetxController {
         setRxRequestStatus(Status.completed);
 
         var data = response.body["data"];
-        friendsModel.value = FriendsModel.fromJson(data);  
+        friendsModel.value = FriendsModel.fromJson(data);
 
         SharePrefsHelper.setString(AppConstants.userId, friendsModel.value.id);
         //initProfileTextField(friendsModel.value);
@@ -277,9 +267,9 @@ class QuizController extends GetxController {
       default:
         return "fullName";
     }
-  } 
+  }
 
-  //============================ Search Friend ============================= 
+  //============================ Search Friend =============================
 
   Rx<TextEditingController> searchController = TextEditingController().obs;
 
@@ -330,53 +320,48 @@ class QuizController extends GetxController {
   Rx<QuizModel> quizModel = QuizModel().obs;
   RxBool playStartLoading = false.obs;
 
-  playFriend({required String friendId,  bool? isOneVsOne = false }) async {
-    playStartLoading.value = true; 
+  playFriend({required String friendId, bool? isOneVsOne = false}) async {
+    playStartLoading.value = true;
     quizModel.value = QuizModel();
-    refresh(); 
-
+    refresh();
 
     final userId = await SharePrefsHelper.getString(AppConstants.userId);
 
     var body = {
       "participantA": userId,
       "participantB": friendId,
-    }; 
-
-    var body2 = {
-       "player": friendId
-     
     };
 
+    var body2 = {"player": friendId};
 
-    var response = isOneVsOne!? await ApiClient.postData(ApiUrl.playRandom, jsonEncode(body2)):
-        await ApiClient.postData(ApiUrl.playFriend, jsonEncode(body));
+    var response = isOneVsOne!
+        ? await ApiClient.postData(ApiUrl.playRandom, jsonEncode(body2))
+        : await ApiClient.postData(ApiUrl.playFriend, jsonEncode(body));
 
-    if (response.statusCode == 201) { 
-
-   
+    if (response.statusCode == 201) {  
+      //=================== Reject Invitation Listener =====================
+       rejectInvitationListener();
       playStartLoading.value = false;
       refresh();
       showCustomSnackBar(response.body["message"], isError: false);
       // Get.offAllNamed(AppRoutes.homeScreen);
-      quizModel.value = QuizModel.fromJson(response.body["data"]);     
+      quizModel.value = QuizModel.fromJson(response.body["data"]);
 
-      SharePrefsHelper.remove(AppConstants.quizModel); 
+      SharePrefsHelper.remove(AppConstants.quizModel);
       refresh();
 
-      SharePrefsHelper.setString(AppConstants.quizModel, jsonEncode(quizModel.value.toJson()));    
+      SharePrefsHelper.setString(
+          AppConstants.quizModel, jsonEncode(quizModel.value.toJson()));
 
       SharePrefsHelper.remove(AppConstants.invitationModel);
-
-      
-
-
 
       refresh();
       debugPrint(
           '======================================>Play Friend ${quizModel.value.toJson()}');
-      Get.to(() =>  PartnerScreen(quizModel: quizModel.value,)); 
-     // startQuiz();
+      Get.to(() => PartnerScreen(
+            quizModel: quizModel.value,
+          ));
+      // startQuiz();
       // Get.to(() => const LoadingQuizScreen(
 
       //     ));
@@ -401,7 +386,7 @@ class QuizController extends GetxController {
       if (getresponse["status"] == "ready") {
         debugPrint("Play Game===========>>>>>>>>>>>>");
         // Get.toNamed(AppRoutes.loadingQuizScreen);
-        Get.to(() =>  LoadingQuizScreen());
+        Get.to(() => LoadingQuizScreen());
         //  Get.to(()=> QuizScreen(whoAreYou: AppStrings.participantA,));
       }
       refresh();
@@ -414,130 +399,110 @@ class QuizController extends GetxController {
   //   super.onInit();
   // }
 
-
-
-
-
-
-
-
-
-
-//============================== Invaitation Accept Controller ================================ 
-
-
+//============================== Invaitation Accept Controller ================================
 
   //============================ Listen socket ================================
   RxList<InvitationModel2> invitationList = <InvitationModel2>[].obs;
-  // ignore: prefer_typing_uninitialized_variables 
+  // ignore: prefer_typing_uninitialized_variables
 
-listenNewNotification()async {
-  debugPrint("Faction Socket===========>>>>>>>>>>>>");
- SocketApi.socket.on("quiz-invitation", (dynamic value) async{
-    debugPrint("Notification Socket===========>>>>>>>>>>>>$value"); 
-    debugPrint("Notification Socket end ===========>>>>>>>>>>>>"); 
+  listenNewNotification() async {
+    debugPrint("Faction Socket===========>>>>>>>>>>>>");
+    SocketApi.socket.on("quiz-invitation", (dynamic value) async {
+      debugPrint("Notification Socket===========>>>>>>>>>>>>$value");
+      debugPrint("Notification Socket end ===========>>>>>>>>>>>>");
 
+      Map<String, dynamic> getresponse = await value;
 
-    Map<String, dynamic> getresponse = await value;
+      // Refreshing the UI with new invitations
+      refresh();
+      try {
+        debugPrint("init value ===========>>>>>>>>>>>>");
+        InvitationModel2 newInvitation = InvitationModel2.fromJson(getresponse);
+        debugPrint("init end ===========>>>>>>>>>>>>");
 
-    // Refreshing the UI with new invitations
-    refresh();
-    try {  
-       debugPrint("init value ===========>>>>>>>>>>>>"); 
-      InvitationModel2 newInvitation = InvitationModel2.fromJson(getresponse); 
-       debugPrint("init end ===========>>>>>>>>>>>>");  
+        add(newInvitation);
+        debugPrint(
+            "newInvitation q length ===========>>>>>>>>>>>>${newInvitation.quiz?.questions?.length}");
+      } catch (e, stackTrace) {
+        debugPrint("Error parsing invitation: $e");
+        debugPrint("StackTrace: $stackTrace");
+      }
+    });
+  }
 
-       
-
-      add(newInvitation); 
-      debugPrint("newInvitation q length ===========>>>>>>>>>>>>${newInvitation.quiz?.questions?.length}");
-    } catch (e, stackTrace) {
-      debugPrint("Error parsing invitation: $e");
-      debugPrint("StackTrace: $stackTrace");
-    }
-  });
-}   
-//====================================== reject Invitation Socket ================================      
-  rejectInvitationEvent({required String id, required String quizId}) async {
-    
-    debugPrint("Reject Invitation Socket===========>>>>>>>>>>>>");   
+//====================================== reject Invitation Socket ================================
+  rejectInvitationEvent({required String id, required String quizId, int? num = 1 }) async {
+    debugPrint("Reject Invitation Socket===========>>>>>>>>>>>>");
 
     debugPrint("Reject Invitation Socket end ===========>>>>>>>>>>$quizId>>");
 
-    var response = {"status": "reject", "quizId": quizId};  
+    var response = {"status": "reject", "quizId": quizId};
 
-    delete(id);
+    delete(id); 
 
-     SocketApi.sendEvent("reject-quiz", response);   
-    
-  } 
-    
-   rejectInvitationListener() async { 
-  debugPrint("Invitation Reject Socket ===========>>>>>>>>>>>>");
-  SocketApi.socket.on("reject-quiz", (dynamic value) async {
-    debugPrint("Invitation Reject Socket===========>>>>>>>>>>>>$value"); 
-    
-    if (value != null) {
-      // Show snackbar before navigating back
-      showCustomSnackBar("Your Friend has rejected the invitation", isError: false);
-      
-      // Add a slight delay before calling Get.back()
-      await Future.delayed(const Duration(seconds: 1));
-      
-      // Navigate back after showing the snackbar
-      Get.back();  
+    if(num == 1){
+      SocketApi.sendEvent("reject-quiz", response); 
+      num = 0;
     }
+
     
-    // Refreshing the UI with new invitations
-    refresh(); 
-  });
-}
-
-
- //=================================== Send ACCEPT QUIZ Event Socket ================================   
-    
-    Rx<InvitationModel2> invitationModel = InvitationModel2().obs; 
-
-
-  sendEvent( {required InvitationModel2 data}) async {  
-  
-
-  var response =  {
-    "quizId": data.quizId.toString(), 
-    "participantId": data.quiz?.participantB?.id, 
-    "quiz": data.toJson(), 
-
-
-  };
-      
-    delete( data.quizId.toString());
-    debugPrint("Send Event Socket===========>>>>>>>>>>>>");      
-      
-      invitationModel.value = data;  
-      
-
-      debugPrint("invitationModel ============>>>>>>>jjj>>>>>${invitationModel.value.toJson()}");   
-
-              SharePrefsHelper.remove(AppConstants.invitationModel);  
-
-      SharePrefsHelper.setString(AppConstants.invitationModel, jsonEncode(data.toJson())); 
-
-
-      SharePrefsHelper.remove(AppConstants.quizModel);  
-
-
-
- refresh(); 
-//====================== Net Cannected Condition ================================
-    SocketApi.sendEvent("accept-quiz", response);   
-
-  
-    Get.to(()=>   LoadingQuizScreen()); 
   }
 
+  rejectInvitationListener() async {
+    debugPrint("Invitation Reject Socket ===========>>>>>>>>>>>>");
+    SocketApi.socket.on("reject-quiz", (dynamic value) async {
+      debugPrint("Invitation Reject Socket===========>>>>>>>>>>>>$value");
 
+      if (value != null) { 
+        value = null;
+        // Show snackbar before navigating back
+        showCustomSnackBar("Your Friend has rejected the invitation",
+            isError: false);
 
+        // Add a slight delay before calling Get.back()
+        await Future.delayed(const Duration(seconds: 1));
 
+        // Navigate back after showing the snackbar
+        Get.back();
+      }
+
+      // Refreshing the UI with new invitations
+      refresh();
+    });
+  }
+
+  //=================================== Send ACCEPT QUIZ Event Socket ================================
+
+  Rx<InvitationModel2> invitationModel = InvitationModel2().obs;
+
+  sendEvent({required InvitationModel2 data}) async {
+    var response = {
+      "quizId": data.quizId.toString(),
+      "participantId": data.quiz?.participantB?.id,
+      "quiz": data.toJson(),
+    };
+
+    delete(data.quizId.toString());
+    debugPrint("Send Event Socket===========>>>>>>>>>>>>");
+
+    invitationModel.value = data;
+
+    debugPrint(
+        "invitationModel ============>>>>>>>jjj>>>>>${invitationModel.value.toJson()}");
+
+    SharePrefsHelper.remove(AppConstants.invitationModel);
+
+    SharePrefsHelper.setString(
+        AppConstants.invitationModel, jsonEncode(data.toJson()));
+
+    SharePrefsHelper.remove(AppConstants.quizModel);
+
+    refresh();
+//====================== Net Cannected Condition ================================
+    SocketApi.sendEvent("accept-quiz", response);
+
+    Get.to(() => LoadingQuizScreen());
+  }
 
 //================================ Local Storage ================================
 
@@ -565,60 +530,64 @@ listenNewNotification()async {
 
   //================================= Save Data ================================
   Future<void> add(InvitationModel2 task) async {
-    final SharedPreferences prefs = await SharedPreferences.getInstance(); 
-    debugPrint("===========================>> Save Data============ ${task.toJson()}"); 
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    debugPrint(
+        "===========================>> Save Data============ ${task.toJson()}"); 
 
+        invitationList.clear();  
+        invitationList.refresh();
+        prefs.setString(
+        key,
+        jsonEncode(List<dynamic>.from(invitationList.map(
+          (e) => e.toJson(),
+        )))); 
 
-
-    invitationList.insert(0, task); 
+    invitationList.insert(0, task);
     invitationList.refresh();
 
     prefs.setString(
         key,
         jsonEncode(List<dynamic>.from(invitationList.map(
           (e) => e.toJson(),
-        ))));
-  } 
+        )))); 
+ invitationList.refresh();
+
+  }
 
   //================================= Delete Data ================================
   Future<void> delete(String id) async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
-    // ignore: unrelated_type_equality_checks
-    invitationList.removeWhere((element) => element.quizId == id);
+    // ignore: unrelated_type_equality_checks 
+    invitationList.clear();
+   // invitationList.removeWhere((element) => element.quizId == id);
     invitationList.refresh();
     prefs.setString(
         key,
         jsonEncode(List<dynamic>.from(invitationList.map(
           (e) => e.toJson(),
         ))));
-  } 
-    
-//================================ Start Quiz Lisener ================================ 
+  }
+
+//================================ Start Quiz Lisener ================================
 
 // startQuiz()async {
 //   debugPrint("Start Quiz Socket===========>>>>>>>>>>>>");
 //  SocketApi.socket.on("quiz-start", (dynamic value) async{
-//     debugPrint("Notification Socket===========>>>>>>>>>>>>$value"); 
+//     debugPrint("Notification Socket===========>>>>>>>>>>>>$value");
 //  // ignore: unused_local_variable
-//  Map<String, dynamic> getresponse = await value;  
+//  Map<String, dynamic> getresponse = await value;
 //  if(getresponse["status"] == "ready"){
-//    debugPrint("Play Game===========>>>>>>>>>>>>"); 
+//    debugPrint("Play Game===========>>>>>>>>>>>>");
 //     Get.to(()=>  LoadingQuizScreen());
 //  }
-//   refresh(); 
+//   refresh();
 
 // });
 
-    
-
-   
- 
-// }    
-
+// }
 
 //========================== Finish Quiz Lisener ================================
-   
-  
+
   Rx<FinalResultModel> finalResultModel = FinalResultModel().obs;
 
   // finishQuiz() async {
@@ -636,45 +605,47 @@ listenNewNotification()async {
   //       Get.toNamed(AppRoutes.quizSuccess);
   //     }
 
-  //     refresh();  
+  //     refresh();
   //   });
-  // } 
-  //========================================== Data Decode ================================   
+  // }
+  //========================================== Data Decode ================================
 
+  Future<void> dataDecode() async {
+    try {
+      // Retrieve data from shared preferences
+      String? quizData =
+          await SharePrefsHelper.getString(AppConstants.quizModel);
+      String? invitationData =
+          await SharePrefsHelper.getString(AppConstants.invitationModel);
 
- Future<void> dataDecode() async {
-  try {
-    // Retrieve data from shared preferences
-    String? quizData =await SharePrefsHelper.getString(AppConstants.quizModel);
-    String? invitationData =await SharePrefsHelper.getString(AppConstants.invitationModel);
+      // Decode quiz data if available
+      if (quizData.isNotEmpty) {
+        quizModel.value = QuizModel.fromJson(jsonDecode(quizData));
+        quizModel.refresh(); // Refresh observable to update listeners
+      }
 
-    // Decode quiz data if available
-    if (quizData.isNotEmpty) {
-      quizModel.value = QuizModel.fromJson(jsonDecode(quizData));
-      quizModel.refresh(); // Refresh observable to update listeners
+      // Decode invitation data if available
+      if (invitationData.isNotEmpty) {
+        invitationModel.value =
+            InvitationModel2.fromJson(jsonDecode(invitationData));
+        invitationModel.refresh(); // Refresh observable to update listeners
+      }
+    } catch (e) {
+      debugPrint("Error decoding data: $e"); // Log any errors for debugging
     }
-
-    // Decode invitation data if available
-    if (invitationData.isNotEmpty) {
-      invitationModel.value = InvitationModel2.fromJson(jsonDecode(invitationData));
-      invitationModel.refresh(); // Refresh observable to update listeners
-    }
-  } catch (e) {
-    debugPrint("Error decoding data: $e"); // Log any errors for debugging
   }
-}
 
   @override
-  void onInit() { 
-    startQuiz();
-    listenNewNotification();  
-     rejectInvitationListener();
+  void onInit() {
+    SocketApi.init();
+
+    Timer.periodic(const Duration(seconds: 5), (timer) {
+      startQuiz();
+      listenNewNotification();
+      rejectInvitationListener();
+    });
+
     getAll();
     super.onInit();
   }
- 
-
-
-
-
 }
