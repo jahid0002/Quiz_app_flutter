@@ -20,8 +20,8 @@ class QuizQuestionScreen extends StatelessWidget {
   QuizQuestionScreen({super.key});
 
   final QuizQuestionController quizQuestionController =
-      Get.find<QuizQuestionController>(); 
-      final QuizController quizController = Get.find<QuizController>(); 
+      Get.find<QuizQuestionController>();
+  final QuizController quizController = Get.find<QuizController>();
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +37,29 @@ class QuizQuestionScreen extends StatelessWidget {
             ),
           ),
           // Custom App Bar
-          CustomAppBar(appBarContent: AppStrings.quizQuestion),
+          Obx(() {
+            return CustomAppBar(
+              appBarContent: AppStrings.quizQuestion,
+              suffixIcon: quizQuestionController.reviewModeList.isNotEmpty
+                  ? IconButton(
+                      onPressed: () {
+                        //=================== Delete pop up show hobe
+
+                        quizQuestionController.showDeletePopUp(
+                          id: quizQuestionController
+                                  .reviewModeList[0].mainId?.id ??
+                              "",
+                        );
+                      },
+                      icon: Icon(
+                        Icons.delete_outline,
+                        size: 22.w,
+                        color: AppColors.white,
+                      ),
+                    )
+                  : SizedBox(),
+            );
+          }),
 
           Positioned(
             top: 120.h,
@@ -126,164 +148,198 @@ class QuizQuestionScreen extends StatelessWidget {
                         ),
                       ),
                       child: Padding(
-                          padding: const EdgeInsets.all(20),
-                          child: quizQuestionController
-                                  .reviewModeList.isNotEmpty
-                              ? ListView(
-                                  shrinkWrap: true,
-                                  padding: EdgeInsets.zero,
-                                  children: List.generate(1, (index) {
-                                    final data = quizQuestionController
-                                        .reviewModeList[index];
-                                    return Column(
-                                      children: [
-                                        //========================= Quiz Question ==============================
-                                        CustomText(
-                                          text: data.mainId?.question ?? '',
-                                          fontSize: 16,
-                                          fontWeight: FontWeight.w600,
-                                          color: AppColors.white,
-                                          maxLines: 3,
-                                          textAlign: TextAlign.center,
-                                        ),
-                                        SizedBox(height: 20.h),
+                        padding: const EdgeInsets.all(20),
+                        child: quizQuestionController.reviewModeList.isNotEmpty
+                            ? ListView(
+                                shrinkWrap: true,
+                                padding: EdgeInsets.zero,
+                                children: List.generate(1, (index) {
+                                  final data = quizQuestionController
+                                      .reviewModeList[index];
+                                  return Column(
+                                    children: [
+                                      //========================= Quiz Question ==============================
+                                      CustomText(
+                                        text: data.mainId?.question ?? '',
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w600,
+                                        color: AppColors.white,
+                                        maxLines: 3,
+                                        textAlign: TextAlign.center,
+                                      ),
+                                      SizedBox(height: 20.h),
 
-                                        // Expanded scrollable area
-                                        Column(
-                                          children: [
-                                            //========================= Quiz Question Options ==============================
-                                            CustomQuizQuestionRow(
-                                              optionsName: "A",
-                                              optionsValue: data.mainId?.options
-                                                      ?.optionA ??
-                                                  '',
-                                              onTap: () {
-                                                quizQuestionController
-                                                    .reviewModeAnswer(
-                                                  questionId:
-                                                      data.mainId?.id ??
+                                      // Expanded scrollable area
+                                      Column(
+                                        children: [
+                                          //========================= Quiz Question Options ==============================
+                                          CustomQuizQuestionRow(
+                                            optionsName: "A",
+                                            optionsValue:
+                                                data.mainId?.options?.optionA ??
+                                                    '',
+                                            onTap: () {
+                                              quizQuestionController
+                                                  .reviewModeAnswer(
+                                                      questionId:
+                                                          data.mainId?.id ?? '',
+                                                      option: data
+                                                              .mainId
+                                                              ?.options
+                                                              ?.optionA ??
                                                           '',
-                                                  option: data.mainId?.options?.optionA ?? '',
-                                                  answer: data.mainId?.options?.answer ?? '', 
-                                                  optionName: "A"
-                                                );
-                                              },
-                                              color: quizQuestionController
-                                                  .optionsA.value,
-                                            ),
-                                            CustomQuizQuestionRow(
-                                              optionsName: "B",
-                                              optionsValue: data.mainId?.options
-                                                      ?.optionB ??
-                                                  '',
-                                              onTap: () { 
-                                                 quizQuestionController
-                                                    .reviewModeAnswer(
-                                                  questionId:
-                                                    data.mainId?.id ??
+                                                      answer: data
+                                                              .mainId
+                                                              ?.options
+                                                              ?.answer ??
                                                           '',
-                                                  option: data.mainId?.options?.optionB ?? '',
-                                                  answer: data.mainId?.options?.answer ?? '', 
-                                                  optionName: "B"
-                                                );
-                                              },
-                                              color: quizQuestionController
-                                                  .optionsB.value,
-                                            ),
-                                            CustomQuizQuestionRow(
-                                              optionsName: "C",
-                                              optionsValue: data.mainId?.options
-                                                      ?.optionC ??
-                                                  '',
-                                              onTap: () { 
-                                                 quizQuestionController
-                                                    .reviewModeAnswer(
-                                                  questionId:
-                                                     data.mainId?.id ??
+                                                      optionName: "A");
+                                            },
+                                            color: quizQuestionController
+                                                .optionsA.value,
+                                          ),
+                                          CustomQuizQuestionRow(
+                                            optionsName: "B",
+                                            optionsValue:
+                                                data.mainId?.options?.optionB ??
+                                                    '',
+                                            onTap: () {
+                                              quizQuestionController
+                                                  .reviewModeAnswer(
+                                                      questionId:
+                                                          data.mainId?.id ?? '',
+                                                      option: data
+                                                              .mainId
+                                                              ?.options
+                                                              ?.optionB ??
                                                           '',
-                                                  option: data.mainId?.options?.optionC ?? '',
-                                                  answer: data.mainId?.options?.answer ?? '', 
-                                                  optionName: "C"
-                                                );
-                                              },
-                                              color: quizQuestionController
-                                                  .optionsC.value,
-                                            ),
-                                            CustomQuizQuestionRow(
-                                              optionsName: "D",
-                                              optionsValue: data.mainId?.options
-                                                      ?.optionD ??
-                                                  '',
-                                              onTap: () { quizQuestionController
-                                                    .reviewModeAnswer(
-                                                  questionId:
-                                                      data.mainId?.id ??
+                                                      answer: data
+                                                              .mainId
+                                                              ?.options
+                                                              ?.answer ??
                                                           '',
-                                                  option: data.mainId?.options?.optionD ?? '',
-                                                  answer: data.mainId?.options?.answer ?? '', 
-                                                  optionName: "D"
-                                                );},
-                                              color: quizQuestionController
-                                                  .optionsD.value,
-                                            ),
-                                            CustomQuizQuestionRow(
-                                              optionsName: "E",
-                                              optionsValue: data.mainId?.options
-                                                      ?.optionE ??
-                                                  '',
-                                              onTap: () { quizQuestionController
-                                                    .reviewModeAnswer(
-                                                  questionId:
-                                                     data.mainId?.id ??
+                                                      optionName: "B");
+                                            },
+                                            color: quizQuestionController
+                                                .optionsB.value,
+                                          ),
+                                          CustomQuizQuestionRow(
+                                            optionsName: "C",
+                                            optionsValue:
+                                                data.mainId?.options?.optionC ??
+                                                    '',
+                                            onTap: () {
+                                              quizQuestionController
+                                                  .reviewModeAnswer(
+                                                      questionId:
+                                                          data.mainId?.id ?? '',
+                                                      option: data
+                                                              .mainId
+                                                              ?.options
+                                                              ?.optionC ??
                                                           '',
-                                                  option: data.mainId?.options?.optionE ?? '',
-                                                  answer: data.mainId?.options?.answer ?? '', 
-                                                  optionName: "E"
-                                                );},
-                                              color: quizQuestionController
-                                                  .optionsE.value,
-                                            ),
+                                                      answer: data
+                                                              .mainId
+                                                              ?.options
+                                                              ?.answer ??
+                                                          '',
+                                                      optionName: "C");
+                                            },
+                                            color: quizQuestionController
+                                                .optionsC.value,
+                                          ),
+                                          CustomQuizQuestionRow(
+                                            optionsName: "D",
+                                            optionsValue:
+                                                data.mainId?.options?.optionD ??
+                                                    '',
+                                            onTap: () {
+                                              quizQuestionController
+                                                  .reviewModeAnswer(
+                                                      questionId:
+                                                          data.mainId?.id ?? '',
+                                                      option: data
+                                                              .mainId
+                                                              ?.options
+                                                              ?.optionD ??
+                                                          '',
+                                                      answer: data
+                                                              .mainId
+                                                              ?.options
+                                                              ?.answer ??
+                                                          '',
+                                                      optionName: "D");
+                                            },
+                                            color: quizQuestionController
+                                                .optionsD.value,
+                                          ),
+                                          CustomQuizQuestionRow(
+                                            optionsName: "E",
+                                            optionsValue:
+                                                data.mainId?.options?.optionE ??
+                                                    '',
+                                            onTap: () {
+                                              quizQuestionController
+                                                  .reviewModeAnswer(
+                                                      questionId:
+                                                          data.mainId?.id ?? '',
+                                                      option: data
+                                                              .mainId
+                                                              ?.options
+                                                              ?.optionE ??
+                                                          '',
+                                                      answer: data
+                                                              .mainId
+                                                              ?.options
+                                                              ?.answer ??
+                                                          '',
+                                                      optionName: "E");
+                                            },
+                                            color: quizQuestionController
+                                                .optionsE.value,
+                                          ),
 
-                                            SizedBox(height: 20.h),
+                                          SizedBox(height: 20.h),
 
-                                            // Description Box
-                                            // Container(
-                                            //   width: double.infinity,
-                                            //   decoration: BoxDecoration(
-                                            //     color: AppColors.white,
-                                            //     borderRadius:
-                                            //         BorderRadius.circular(20),
-                                            //   ),
-                                            //   child: Padding(
-                                            //     padding:
-                                            //         const EdgeInsets.all(15.0),
-                                            //     //================ Description Text =================
-                                            //     child: CustomText(
-                                            //       text:
-                                            //           "Bacterial tonsillitis often presents with fever, sore throat, tonsillar exudates, and tender anterior cervical lymphadenopathy, whereas viral infections frequently include cough and other respiratory symptoms.",
-                                            //       fontSize: 14,
-                                            //       fontWeight: FontWeight.w400,
-                                            //       color: AppColors.neutral,
-                                            //       maxLines: 5,
-                                            //       textAlign: TextAlign.start,
-                                            //     ),
-                                            //   ),
-                                            // ),
-                                          ],
-                                        ),
-                                        SizedBox(height: 20.h),
-                                      ],
-                                    );
-                                  }),
-                                )
-                              : Center(
-                                  child: CustomText(
-                                    text: AppStrings.noReviewModeFound,
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w600,
-                                    color: AppColors.white,
-                                  ),
-                                )),
+                                          // Description Box
+                                          // Container(
+                                          //   width: double.infinity,
+                                          //   decoration: BoxDecoration(
+                                          //     color: AppColors.white,
+                                          //     borderRadius:
+                                          //         BorderRadius.circular(20),
+                                          //   ),
+                                          //   child: Padding(
+                                          //     padding:
+                                          //         const EdgeInsets.all(15.0),
+                                          //     //================ Description Text =================
+                                          //     child: CustomText(
+                                          //       text:
+                                          //           "Bacterial tonsillitis often presents with fever, sore throat, tonsillar exudates, and tender anterior cervical lymphadenopathy, whereas viral infections frequently include cough and other respiratory symptoms.",
+                                          //       fontSize: 14,
+                                          //       fontWeight: FontWeight.w400,
+                                          //       color: AppColors.neutral,
+                                          //       maxLines: 5,
+                                          //       textAlign: TextAlign.start,
+                                          //     ),
+                                          //   ),
+                                          // ),
+                                        ],
+                                      ),
+                                      SizedBox(height: 20.h),
+                                    ],
+                                  );
+                                }),
+                              )
+                            : Center(
+                                child: CustomText(
+                                  text: AppStrings.noReviewModeFound,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.white,
+                                ),
+                              ),
+                      ),
                     ),
                   );
               }
@@ -291,7 +347,6 @@ class QuizQuestionScreen extends StatelessWidget {
           ),
         ],
       ),
-      // bottomNavigationBar: NavBar(currentIndex: 3),
     );
   }
 }

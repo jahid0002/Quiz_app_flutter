@@ -6,9 +6,11 @@ import 'package:flutter_project_quiz_app/helper/shared_prefe/shared_prefe.dart';
 import 'package:flutter_project_quiz_app/service/api_check.dart';
 import 'package:flutter_project_quiz_app/service/api_client.dart';
 import 'package:flutter_project_quiz_app/service/api_url.dart';
+import 'package:flutter_project_quiz_app/utils/ToastMsg/toast_message.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
-import 'package:flutter_project_quiz_app/view/screens/profile_screen/set_dafault_time_screen/review_mode_model/review_mode_model.dart';
+import 'package:flutter_project_quiz_app/view/screens/profile_screen/review_mode_model/review_mode_model.dart';
+import 'package:flutter_project_quiz_app/view/screens/quiz_question_screen/inner_widget/delete_popup.dart';
 import 'package:get/get.dart';
 
 class QuizQuestionController extends GetxController {
@@ -17,17 +19,31 @@ class QuizQuestionController extends GetxController {
   RxInt tabIndex = 0.obs;
   Rx<Status> rxRequestStatus = Status.loading.obs;
 
+  showDeletePopUp({required String id}) { 
+    debugPrint("=============================>> id $id"); 
+    return showDialog(
+        context: Get.context!,
+        builder: (context) {
+          return AlertDialog(
+            backgroundColor: AppColors.primary,
+            content: ShowDeletePopup(
+              questionId: id,
+            ),
+          );
+        });
+  }
+
 //====================================== Get Review Mode Data =======================
   RxList<ReviewModeModel> reviewModeList = <ReviewModeModel>[].obs;
 
- void getAllReviewMode() async {
+  void getAllReviewMode() async {
     final id = await SharePrefsHelper.getString(AppConstants.userId);
 
     var response = await ApiClient.getData(ApiUrl.getReviewModeQuestion(
         userId: id, condition: tabIndex.value == 0 ? "new" : "due"));
 
-    if (response.statusCode == 200) { 
-            isAnswered.value = false;
+    if (response.statusCode == 200) {
+      isAnswered.value = false;
       reviewModeList.value = List<ReviewModeModel>.from(
           response.body["data"].map((x) => ReviewModeModel.fromJson(x)));
 
@@ -93,7 +109,8 @@ class QuizQuestionController extends GetxController {
           "performAnswer": option,
         };
 
-        var response = await ApiClient.postData(ApiUrl.submitReviewMode, jsonEncode(body));
+        var response =
+            await ApiClient.postData(ApiUrl.submitReviewMode, jsonEncode(body));
 
         if (response.statusCode == 200) {
           isAnswered.value = false;
@@ -101,10 +118,10 @@ class QuizQuestionController extends GetxController {
           optionsB.value = AppColors.white;
           optionsC.value = AppColors.white;
           optionsD.value = AppColors.white;
-          optionsE.value = AppColors.white; 
+          optionsE.value = AppColors.white;
 
-          refresh(); 
-            getAllReviewMode();
+          refresh();
+          getAllReviewMode();
         } else {
           if (response.statusText == ApiClient.somethingWentWrong) {
             rxRequestStatus.value = Status.internetError;
@@ -115,6 +132,31 @@ class QuizQuestionController extends GetxController {
           refresh();
         }
       });
+    }
+  }
+
+  //=================================== Delete Review Mode Question ================================
+
+  deleteReviewModeQuestion({required String questionId}) async {
+    final userId = await SharePrefsHelper.getString(AppConstants.userId);
+
+    var body = {"userId": userId, "_mainId": questionId};
+
+    var response = await ApiClient.deleteData(ApiUrl.deleteReviwMode,
+        body: jsonEncode(body));
+
+    if (response.statusCode == 200) {
+      getAllReviewMode();
+
+      showCustomSnackBar('Question deleted successfully', isError: false);
+    } else {
+      if (response.statusText == ApiClient.somethingWentWrong) {
+        rxRequestStatus.value = Status.internetError;
+      } else {
+        rxRequestStatus.value = Status.error;
+      }
+      ApiChecker.checkApi(response);
+      refresh();
     }
   }
 

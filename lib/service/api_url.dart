@@ -43,7 +43,10 @@ class ApiUrl {
 
 
    static String questionHistory({required String userId}) => "/question-history/retrive/$userId";   
-   static String questionHistoryCorrectAndIncorrect({required String userId, required bool type}) => "/question-history/retrive/$userId/?isCurrect=$type";   
+   static String questionHistoryCorrectAndIncorrect({required String userId, required bool type}) => "/question-history/retrive/$userId/?isCurrect=$type";      
+
+   static String deleteReviwMode = "/review-mode/user/remove-question/"; //delete review mode  
+   static String updateReviewMode({required String userId}) => "/review-mode/settings/intervals/user/$userId";// update review mode
 
   //==================================== Add Review Mode ================================      
    

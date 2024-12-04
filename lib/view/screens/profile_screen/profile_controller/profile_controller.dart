@@ -11,7 +11,7 @@ import 'package:flutter_project_quiz_app/utils/ToastMsg/toast_message.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/profile_model/profile_model.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/profile_model/resend_match_model.dart';
-import 'package:flutter_project_quiz_app/view/screens/profile_screen/set_dafault_time_screen/review_mode_model/review_mode_model.dart';
+import 'package:flutter_project_quiz_app/view/screens/profile_screen/review_mode_model/review_mode_model.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../../../helper/shared_prefe/shared_prefe.dart';
@@ -105,21 +105,18 @@ class ProfileController extends GetxController {
       "university": universityController.value.text,
       "profession": professionController.value.text,
     };
-  Map<String, String> body2 = {
-     
-    };
+    Map<String, String> body2 = {};
     var respons = profileImage.value == null
         ? await ApiClient.patchData(
             ApiUrl.updateProfile(userId: id), jsonEncode(body))
         : await ApiClient.patchMultipartData(
-            ApiUrl.updateProfileImage(userId: id), body2, multipartBody: [
-            MultipartBody('image', profileImage.value!)
-          ]);
+            ApiUrl.updateProfileImage(userId: id), body2,
+            multipartBody: [MultipartBody('image', profileImage.value!)]);
 
     if (respons.statusCode == 200) {
       updateLoading.value = false;
       profileImage.value = null;
-      getUserProfile(); 
+      getUserProfile();
       profileModel.refresh();
       refresh();
       Get.offAllNamed(AppRoutes.profileScreen);
@@ -211,21 +208,29 @@ class ProfileController extends GetxController {
   Rx<TextEditingController> set4Controller = TextEditingController().obs;
   Rx<TextEditingController> set5Controller = TextEditingController().obs;
   Rx<TextEditingController> set6Controller = TextEditingController().obs;
-  Rx<TextEditingController> set7Controller = TextEditingController().obs;
+  Rx<TextEditingController> set7Controller = TextEditingController().obs;      
+
+  RxDouble set1 = 0.0.obs;
+  RxDouble set2 = 0.0.obs;
+  RxDouble set3 = 0.0.obs;
+  RxDouble set4 = 0.0.obs;
+  RxDouble set5 = 0.0.obs;
+  RxDouble set6 = 0.0.obs;
+  RxDouble set7 = 0.0.obs;
 
   RxBool reviewModeLoading = false.obs;
-/*
 
-  Future<void> reviewModeLoading() async {
-    final id = await SharePrefsHelper.getLisOfString(AppConstants.userId);
+  Future<void> updateReviewMode() async {
+    final id = await SharePrefsHelper.getString(AppConstants.userId);
     debugPrint("===================================>${id}");
     reviewModeLoading.value = true;
     refresh();
     var body = {
-      "intervals": id,
+      "intervals": [1, 3, 7, 14, 20, 25, 30]
     };
     // await Future.delayed(const Duration(seconds: 2));
-    var response = await ApiClient.patchData(ApiUrl.reviewMode, jsonEncode(body));
+    var response = await ApiClient.patchData(
+        ApiUrl.updateReviewMode(userId: id), jsonEncode(body));
     if (response.statusCode == 200) {
       createPasswordLoading.value = false;
       refresh();
@@ -239,12 +244,8 @@ class ProfileController extends GetxController {
     }
     refresh();
   }
-*/
 
-//===================================== Get Resend Match ==========================   
-   
-   
-
+//===================================== Get Resend Match ==========================
 
   RxList<ResaendMatchModel> resendMatchList = <ResaendMatchModel>[].obs;
 
@@ -256,18 +257,19 @@ class ProfileController extends GetxController {
     if (response.statusCode == 200) {
       showCustomSnackBar(response.body['message'], isError: false);
 
-      resendMatchList.value = List<ResaendMatchModel>.from(
-          response.body["data"]["matches"].map((x) => ResaendMatchModel.fromJson(x)));
+      resendMatchList.value = List<ResaendMatchModel>.from(response.body["data"]
+              ["matches"]
+          .map((x) => ResaendMatchModel.fromJson(x)));
     } else {
-      ApiChecker.checkApi(response);  
+      ApiChecker.checkApi(response);
     }
   }
- 
+
   @override
   void onInit() {
     getUserProfile();
-    getReviewMode(); 
-      getResendMatch();
+    getReviewMode();
+    getResendMatch();
     super.onInit();
   }
 }
