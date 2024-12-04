@@ -338,9 +338,11 @@ class QuizController extends GetxController {
         ? await ApiClient.postData(ApiUrl.playRandom, jsonEncode(body2))
         : await ApiClient.postData(ApiUrl.playFriend, jsonEncode(body));
 
-    if (response.statusCode == 201) {  
-      //=================== Reject Invitation Listener =====================
-       rejectInvitationListener();
+    if (response.statusCode == 201) {
+      //=================== Reject Invitation Listener ===================== 
+      isFirstTime.value = true; 
+      refresh();
+      rejectInvitationListener();
       playStartLoading.value = false;
       refresh();
       showCustomSnackBar(response.body["message"], isError: false);
@@ -431,44 +433,53 @@ class QuizController extends GetxController {
   }
 
 //====================================== reject Invitation Socket ================================
-  rejectInvitationEvent({required String id, required String quizId, int? num = 1 }) async {
+  rejectInvitationEvent(
+      {required String id, required String quizId, int? num = 1}) async {
     debugPrint("Reject Invitation Socket===========>>>>>>>>>>>>");
 
     debugPrint("Reject Invitation Socket end ===========>>>>>>>>>>$quizId>>");
 
     var response = {"status": "reject", "quizId": quizId};
 
-    delete(id); 
+    delete(id);
 
-    if(num == 1){
-      SocketApi.sendEvent("reject-quiz", response); 
+    if (num == 1) {
+      SocketApi.sendEvent("reject-quiz", response);
       num = 0;
     }
-
-    
   }
 
+  RxBool isFirstTime = false.obs;
+
   rejectInvitationListener() async {
-    debugPrint("Invitation Reject Socket ===========>>>>>>>>>>>>");
-    SocketApi.socket.on("reject-quiz", (dynamic value) async {
-      debugPrint("Invitation Reject Socket===========>>>>>>>>>>>>$value");
 
-      if (value != null) { 
-        value = null;
-        // Show snackbar before navigating back
-        showCustomSnackBar("Your Friend has rejected the invitation",
-            isError: false);
+      debugPrint("Invitation Reject Socket ===========>>>>>>>>>>>>");
+      SocketApi.socket.on("reject-quiz", (dynamic value) async {
+        debugPrint("Invitation Reject Socket===========>>>>>>>>>>>>$value");
 
-        // Add a slight delay before calling Get.back()
-        await Future.delayed(const Duration(seconds: 1));
+   
 
-        // Navigate back after showing the snackbar
-        Get.back();
-      }
+          // Show snackbar before navigating back
+              if (isFirstTime.value) { 
+                 showCustomSnackBar("Your Friend has rejected the invitation", 
+              isError: false); 
+                isFirstTime.value = false; 
+                          refresh();
+              }
+         
 
-      // Refreshing the UI with new invitations
-      refresh();
-    });
+          // Add a slight delay before calling Get.back()
+          await Future.delayed(const Duration(seconds: 1));
+
+          // Navigate back after showing the snackbar
+        
+
+          Get.back();
+          return;
+
+        // Refreshing the UI with new invitations
+      });
+    
   }
 
   //=================================== Send ACCEPT QUIZ Event Socket ================================
@@ -532,34 +543,33 @@ class QuizController extends GetxController {
   Future<void> add(InvitationModel2 task) async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     debugPrint(
-        "===========================>> Save Data============ ${task.toJson()}"); 
+        "===========================>> Save Data============ ${task.toJson()}");
 
-        invitationList.clear();  
-        invitationList.refresh();
-        prefs.setString(
-        key,
-        jsonEncode(List<dynamic>.from(invitationList.map(
-          (e) => e.toJson(),
-        )))); 
-
-    invitationList.insert(0, task);
+    invitationList.clear();
     invitationList.refresh();
-
     prefs.setString(
         key,
         jsonEncode(List<dynamic>.from(invitationList.map(
           (e) => e.toJson(),
-        )))); 
- invitationList.refresh();
+        ))));
 
+    invitationList.insert(0, task);
+    invitationList.refresh();
+
+    prefs.setString(   
+        key,
+        jsonEncode(List<dynamic>.from(invitationList.map(
+          (e) => e.toJson(),
+        ))));
+    invitationList.refresh();
   }
 
   //================================= Delete Data ================================
   Future<void> delete(String id) async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
-    // ignore: unrelated_type_equality_checks 
+    // ignore: unrelated_type_equality_checks
     invitationList.clear();
-   // invitationList.removeWhere((element) => element.quizId == id);
+    // invitationList.removeWhere((element) => element.quizId == id);
     invitationList.refresh();
     prefs.setString(
         key,
