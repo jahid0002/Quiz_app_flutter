@@ -12,6 +12,7 @@ import 'package:flutter_project_quiz_app/view/components/general_error.dart';
 import 'package:flutter_project_quiz_app/view/components/nav_bar/nav_bar.dart';
 import 'package:flutter_project_quiz_app/view/screens/question_history_screen/inner_widget/custom_book_container.dart';
 import 'package:flutter_project_quiz_app/view/screens/question_history_screen/question_container/question_controller.dart';
+import 'package:flutter_project_quiz_app/view/screens/question_history_screen/show_question_screen.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -152,87 +153,16 @@ class QuestionHistoryScreen extends StatelessWidget {
                                             true
                                     ? true
                                     : false,
+                                arrowButton: () {
+                                  Get.to(() => ShowQuestionScreen(
+                                        data: data,
+                                      ));
+                                },
                               );
                             }));
                     }
                   }),
                 ),
-                // if (questionContainer.currentIndex.value == 1)
-                //   Expanded(
-                //     child: ListView(
-                //         padding: EdgeInsets.zero,
-                //       shrinkWrap: true,
-                //       physics: BouncingScrollPhysics(),
-                //         children: List.generate(
-                //             questionContainer.questionHistoryList.length,
-                //             (index) {
-                //       final data =
-                //           questionContainer.questionHistoryList[index];
-                //       return CustomBookContainer(
-                //         question: data.mainId?.question ?? '',
-                //         condition: data.mainId?.condition ?? '',
-                //         createAt: questionContainer.formatDate(
-                //             data.mainId?.createdAt ??
-                //                 '2024-11-20T09:35:33.360Z'),
-                //         conditionColor: AppColors.red,
-                //         reviewModeButton: () {
-                //           questionContainer.addReviewMode(
-                //             index: index,
-                //             mainId: data.mainId?.id ?? '',
-                //             questionId: data.questionId ?? '',
-                //             isCurrect: data.isCorrect ?? false,
-                //             performAnswer: data.performAnswer ?? '',
-                //           );
-                //         },
-                //         reviewModeCall: index ==
-                //                     questionContainer
-                //                         .addReviewModeIndex.value &&
-                //                 questionContainer
-                //                         .addReviewModeLoading.value ==
-                //                     true
-                //             ? true
-                //             : false,
-                //       );
-                //     })),
-                //   ),
-                // if (questionContainer.currentIndex.value == 2)
-                //   Expanded(
-                //     child: ListView(
-                //        padding: EdgeInsets.zero,
-                //       shrinkWrap: true,
-                //       physics: BouncingScrollPhysics(),
-                //         children: List.generate(
-                //             questionContainer.questionHistoryList.length,
-                //             (index) {
-                //       final data =
-                //           questionContainer.questionHistoryList[index];
-                //       return CustomBookContainer(
-                //         question: data.mainId?.question ?? '',
-                //         condition: data.mainId?.condition ?? '',
-                //         createAt: questionContainer.formatDate(
-                //           data.mainId?.createdAt ??
-                //               '2024-11-20T09:35:33.360Z',
-                //         ),
-                //         reviewModeButton: () {
-                //           questionContainer.addReviewMode(
-                //             index: index,
-                //             mainId: data.mainId?.id ?? '',
-                //             questionId: data.questionId ?? '',
-                //             isCurrect: data.isCorrect ?? false,
-                //             performAnswer: data.performAnswer ?? '',
-                //           );
-                //         },
-                //         reviewModeCall: index ==
-                //                     questionContainer
-                //                         .addReviewModeIndex.value &&
-                //                 questionContainer
-                //                         .addReviewModeLoading.value ==
-                //                     true
-                //             ? true
-                //             : false,
-                //       );
-                //     })),
-                //   ),
               ],
             ),
           )
