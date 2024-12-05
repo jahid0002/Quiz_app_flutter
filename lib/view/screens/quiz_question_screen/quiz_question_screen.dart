@@ -164,8 +164,8 @@ class QuizQuestionScreen extends StatelessWidget {
                                         fontSize: 16,
                                         fontWeight: FontWeight.w600,
                                         color: AppColors.white,
-                                        maxLines: 3,
-                                        textAlign: TextAlign.center,
+                                        maxLines: 10,
+                                        textAlign: TextAlign.justify,
                                       ),
                                       SizedBox(height: 20.h),
 

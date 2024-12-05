@@ -4,35 +4,39 @@
 
 import 'dart:convert';
 
-ReviewModeModel reviewModeModelFromJson(String str) => ReviewModeModel.fromJson(json.decode(str));
+ReviewModeModel reviewModeModelFromJson(String str) =>
+    ReviewModeModel.fromJson(json.decode(str));
 
-String reviewModeModelToJson(ReviewModeModel data) => json.encode(data.toJson());
+String reviewModeModelToJson(ReviewModeModel data) =>
+    json.encode(data.toJson());
 
 class ReviewModeModel {
-    MainId? mainId;
-    String? questionId;
-    bool? isCurrect;
-    String? performAnswer;
-    int? intervalCount;
-    bool? sleep;
-    String? condition;
-    String? id;
-    DateTime? nextAvailableDate;
+  MainId? mainId;
+  String? questionId;
+  bool? isCurrect;
+  String? performAnswer;
+  int? intervalCount;
+  bool? sleep;
+  String? condition;
+  String? id;
+  DateTime? nextAvailableDate;
 
-    ReviewModeModel({
-        this.mainId,
-        this.questionId,
-        this.isCurrect,
-        this.performAnswer,
-        this.intervalCount,
-        this.sleep,
-        this.condition,
-        this.id,
-        this.nextAvailableDate,
-    });
+  ReviewModeModel({
+    this.mainId,
+    this.questionId,
+    this.isCurrect,
+    this.performAnswer,
+    this.intervalCount,
+    this.sleep,
+    this.condition,
+    this.id,
+    this.nextAvailableDate,
+  });
 
-    factory ReviewModeModel.fromJson(Map<String, dynamic> json) => ReviewModeModel(
-        mainId: json["_mainId"] == null ? null : MainId.fromJson(json["_mainId"]),
+  factory ReviewModeModel.fromJson(Map<String, dynamic> json) =>
+      ReviewModeModel(
+        mainId:
+            json["_mainId"] == null ? null : MainId.fromJson(json["_mainId"]),
         questionId: json["questionId"],
         isCurrect: json["isCurrect"],
         performAnswer: json["performAnswer"],
@@ -40,10 +44,12 @@ class ReviewModeModel {
         sleep: json["sleep"],
         condition: json["condition"],
         id: json["_id"],
-        nextAvailableDate: json["nextAvailableDate"] == null ? null : DateTime.parse(json["nextAvailableDate"]),
-    );
+        nextAvailableDate: json["nextAvailableDate"] == null
+            ? null
+            : DateTime.parse(json["nextAvailableDate"]),
+      );
 
-    Map<String, dynamic> toJson() => {
+  Map<String, dynamic> toJson() => {
         "_mainId": mainId?.toJson(),
         "questionId": questionId,
         "isCurrect": isCurrect,
@@ -53,42 +59,43 @@ class ReviewModeModel {
         "condition": condition,
         "_id": id,
         "nextAvailableDate": nextAvailableDate?.toIso8601String(),
-    };
+      };
 }
 
 class MainId {
-    Options? options;
-    String? id;
-    String? questionId;
-    String? question;
-    String? readTime;
-    String? answerTime;
-    int? useCount;
-    String? speciality;
-    String? condition;
-    String? explanation;
-    DateTime? createdAt;
-    DateTime? updatedAt;
-    int? v;
+  Options? options;
+  String? id;
+  String? questionId;
+  String? question;
+  String? readTime;
+  String? answerTime;
+  int? useCount;
+  String? speciality;
+  String? condition;
+  String? explanation;
+  DateTime? createdAt;
+  DateTime? updatedAt;
+  int? v;
 
-    MainId({
-        this.options,
-        this.id,
-        this.questionId,
-        this.question,
-        this.readTime,
-        this.answerTime,
-        this.useCount,
-        this.speciality,
-        this.condition,
-        this.explanation,
-        this.createdAt,
-        this.updatedAt,
-        this.v,
-    });
+  MainId({
+    this.options,
+    this.id,
+    this.questionId,
+    this.question,
+    this.readTime,
+    this.answerTime,
+    this.useCount,
+    this.speciality,
+    this.condition,
+    this.explanation,
+    this.createdAt,
+    this.updatedAt,
+    this.v,
+  });
 
-    factory MainId.fromJson(Map<String, dynamic> json) => MainId(
-        options: json["options"] == null ? null : Options.fromJson(json["options"]),
+  factory MainId.fromJson(Map<String, dynamic> json) => MainId(
+        options:
+            json["options"] == null ? null : Options.fromJson(json["options"]),
         id: json["_id"],
         questionId: json["questionId"],
         question: json["question"],
@@ -98,12 +105,16 @@ class MainId {
         speciality: json["speciality"],
         condition: json["condition"],
         explanation: json["explanation"],
-        createdAt: json["createdAt"] == null ? null : DateTime.parse(json["createdAt"]),
-        updatedAt: json["updatedAt"] == null ? null : DateTime.parse(json["updatedAt"]),
+        createdAt: json["createdAt"] == null
+            ? null
+            : DateTime.parse(json["createdAt"]),
+        updatedAt: json["updatedAt"] == null
+            ? null
+            : DateTime.parse(json["updatedAt"]),
         v: json["__v"],
-    );
+      );
 
-    Map<String, dynamic> toJson() => {
+  Map<String, dynamic> toJson() => {
         "options": options?.toJson(),
         "_id": id,
         "questionId": questionId,
@@ -117,41 +128,89 @@ class MainId {
         "createdAt": createdAt?.toIso8601String(),
         "updatedAt": updatedAt?.toIso8601String(),
         "__v": v,
-    };
+      };
 }
 
 class Options {
-    String? answer;
-    String? optionA;
-    String? optionB;
-    String? optionC;
-    String? optionD;
-    String? optionE;
+  String? answer;
+  String? optionA;
+  String? optionB;
+  String? optionC;
+  String? optionD;
+  String? optionE;
 
-    Options({
-        this.answer,
-        this.optionA,
-        this.optionB,
-        this.optionC,
-        this.optionD,
-        this.optionE,
-    });
+  Options({
+    this.answer,
+    this.optionA,
+    this.optionB,
+    this.optionC,
+    this.optionD,
+    this.optionE,
+  });
 
-    factory Options.fromJson(Map<String, dynamic> json) => Options(
+  factory Options.fromJson(Map<String, dynamic> json) => Options(
         answer: json["answer"],
         optionA: json["optionA"],
         optionB: json["optionB"],
         optionC: json["optionC"],
         optionD: json["optionD"],
         optionE: json["optionE"],
-    );
+      );
 
-    Map<String, dynamic> toJson() => {
+  Map<String, dynamic> toJson() => {
         "answer": answer,
         "optionA": optionA,
         "optionB": optionB,
         "optionC": optionC,
         "optionD": optionD,
         "optionE": optionE,
-    };
+      };
+}
+
+ReviewModeModel2 reviewModeModel2FromJson(String str) =>
+    ReviewModeModel2.fromJson(json.decode(str));
+
+String reviewModeModel2ToJson(ReviewModeModel2 data) =>
+    json.encode(data.toJson());
+
+class ReviewModeModel2 {
+  String? id;
+  int? v;
+  DateTime? createdAt;
+  List<double>? intervalSettings;
+  DateTime? updatedAt;
+
+  ReviewModeModel2({
+    this.id,
+    this.v,
+    this.createdAt,
+    this.intervalSettings,
+    this.updatedAt,
+  });
+
+  factory ReviewModeModel2.fromJson(Map<String, dynamic> json) =>
+      ReviewModeModel2(
+        id: json["_id"],
+        v: json["__v"],
+        createdAt: json["createdAt"] == null
+            ? null
+            : DateTime.parse(json["createdAt"]),
+        intervalSettings: json["intervalSettings"] == null
+            ? []
+            : List<double>.from(
+                json["intervalSettings"]!.map((x) => x?.toDouble())),
+        updatedAt: json["updatedAt"] == null
+            ? null
+            : DateTime.parse(json["updatedAt"]),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "_id": id,
+        "__v": v,
+        "createdAt": createdAt?.toIso8601String(),
+        "intervalSettings": intervalSettings == null
+            ? []
+            : List<dynamic>.from(intervalSettings!.map((x) => x)),
+        "updatedAt": updatedAt?.toIso8601String(),
+      };
 }

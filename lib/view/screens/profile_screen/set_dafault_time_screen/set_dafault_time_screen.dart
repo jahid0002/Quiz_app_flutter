@@ -180,7 +180,9 @@ class SetDafaultTimeScreen extends StatelessWidget {
                             : CustomButton(
                           onTap: () {
                             if (formKey.currentState!.validate()) {
-                              //profileController.reviewModeLoading();
+                             debugPrint("===================================>${profileController.set1.value}"); 
+
+                              profileController.updateReviewMode();
                             }
                           },
                           title: AppStrings.update,

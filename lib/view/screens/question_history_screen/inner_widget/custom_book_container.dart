@@ -19,7 +19,7 @@ class CustomBookContainer extends StatelessWidget {
     this.conditionColor,
     this.reviewModeButton,
     this.reviewModeCall = false,
-    this.arrowButton,
+    this.arrowButton, this.conditionButton,
   });
 
   final String question;
@@ -30,6 +30,7 @@ class CustomBookContainer extends StatelessWidget {
   final VoidCallback? reviewModeButton;
   final bool? reviewModeCall;
   final VoidCallback? arrowButton;
+  final VoidCallback? conditionButton;
 
   @override
   Widget build(BuildContext context) {
@@ -111,18 +112,21 @@ class CustomBookContainer extends StatelessWidget {
                       Flexible(
                         //fit: FlexFit.tight,
                         flex: 3,
-                        child: Container(
-                          padding:
-                              EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                          decoration: BoxDecoration(
-                            color: conditionColor ?? AppColors.green,
-                            borderRadius: BorderRadius.all(Radius.circular(8)),
-                          ),
-                          child: CustomText(
-                            text: condition,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w400,
-                            color: AppColors.white,
+                        child: GestureDetector( 
+                          onTap: conditionButton,
+                          child: Container(
+                            padding:
+                                EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                            decoration: BoxDecoration(
+                              color: conditionColor ?? AppColors.green,
+                              borderRadius: BorderRadius.all(Radius.circular(8)),
+                            ),
+                            child: CustomText(
+                              text: condition,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w400,
+                              color: AppColors.white,
+                            ),
                           ),
                         ),
                       ),

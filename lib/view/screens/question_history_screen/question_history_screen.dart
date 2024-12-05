@@ -10,6 +10,7 @@ import 'package:flutter_project_quiz_app/view/components/custom_loader/custom_lo
 import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
 import 'package:flutter_project_quiz_app/view/components/general_error.dart';
 import 'package:flutter_project_quiz_app/view/components/nav_bar/nav_bar.dart';
+import 'package:flutter_project_quiz_app/view/screens/book_categorise_screen/book_categorise_controller/book_categorise_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/question_history_screen/inner_widget/custom_book_container.dart';
 import 'package:flutter_project_quiz_app/view/screens/question_history_screen/question_container/question_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/question_history_screen/show_question_screen.dart';
@@ -20,7 +21,9 @@ import 'package:get/get.dart';
 class QuestionHistoryScreen extends StatelessWidget {
   QuestionHistoryScreen({super.key});
   final QuestionHistoryController questionContainer =
-      Get.find<QuestionHistoryController>();
+      Get.find<QuestionHistoryController>(); 
+
+      final BookCategoriseController bookCategoriseController = Get.find<BookCategoriseController>();
 
   @override
   Widget build(BuildContext context) {
@@ -158,6 +161,10 @@ class QuestionHistoryScreen extends StatelessWidget {
                                         data: data,
                                       ));
                                 },
+                                conditionButton: (){ 
+                                  bookCategoriseController.searchConditionPdf(condition: data.mainId?.condition ?? '');
+                                },
+                             
                               );
                             }));
                     }
