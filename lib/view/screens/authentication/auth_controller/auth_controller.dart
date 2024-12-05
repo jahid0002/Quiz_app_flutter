@@ -398,7 +398,39 @@ void fetchCountries() async {
       return;
     }
   }
-}
+} 
+//============================================== Search Versicity ================================         
+    
+    RxList<VersityNameModel> univercityList = <VersityNameModel>[].obs;        
+       
+ searchUnivercity()async{ 
+ 
+  var response = await ApiClient.getData(ApiUrl.getVersityList(query: universityController.value.text));
+     
+     
+
+
+  if (response.statusCode == 200) {
+    univercityList.value = List<VersityNameModel>.from(response.body["data"].map((x) => VersityNameModel.fromJson(x)));
+    refresh();
+  } else{
+    if (response.statusText == ApiClient.somethingWentWrong) {
+      showCustomSnackBar(AppStrings.checknetworkconnection, isError: false);
+      return;
+    } 
+    
+  } 
+
+
+ }             
+
+
+      
+
+
+
+
+
 
 
 
@@ -453,3 +485,32 @@ class Country {
     };
 }
 
+// To parse this JSON data, do
+//
+//     final versityNameModel = versityNameModelFromJson(jsonString);
+
+
+
+VersityNameModel versityNameModelFromJson(String str) => VersityNameModel.fromJson(json.decode(str));
+
+String versityNameModelToJson(VersityNameModel data) => json.encode(data.toJson());
+
+class VersityNameModel {
+    String? id;
+    String? name;
+
+    VersityNameModel({
+        this.id,
+        this.name,
+    });
+
+    factory VersityNameModel.fromJson(Map<String, dynamic> json) => VersityNameModel(
+        id: json["_id"],
+        name: json["name"],
+    );
+
+    Map<String, dynamic> toJson() => {
+        "_id": id,
+        "name": name,
+    };
+}

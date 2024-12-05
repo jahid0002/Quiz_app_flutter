@@ -63,8 +63,10 @@ class ApiUrl {
   //=================================== Get Country List =======================   
 
 
-  static String getCountryList = "/country/retrive"; 
+  static String getCountryList = "/country/retrive";  
 
+  //=================================== Get versity List =======================
 
+  static String getVersityList({required String query}) => "/university/search?query=$query";
 
 }
