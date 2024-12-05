@@ -7,6 +7,7 @@ import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/view/screens/book_categorise_screen/cetagories_model/cetagories_model.dart';
 import 'package:flutter_project_quiz_app/view/screens/book_categorise_screen/inner_widget/book_categorise_popup.dart';
+import 'package:flutter_project_quiz_app/view/screens/book_categorise_screen/inner_widget/pdf_screen/pdf_screen.dart';
 import 'package:get/get.dart';
 class BookCategoriseController extends GetxController {
   RxBool firstValue = false.obs;
@@ -53,7 +54,32 @@ class BookCategoriseController extends GetxController {
       }
       ApiChecker.checkApi(response);
     }
-  }
+  } 
+//==================================== Search Condition ================================    
+
+searchConditionPdf( {required String condition})async{  
+
+  debugPrint("condition ===========>>>>>>>>>>>>$condition");
+
+  
+  for(int i=0;i<cetagoriesModelList.length;i++){
+
+    if(cetagoriesModelList[i].condition1?.name==condition){ 
+        Get.to(()=> PdfScreen(pdfUrl: cetagoriesModelList[i].condition1?.pdf ?? "",title: condition)); 
+      //  return;
+    } else if(cetagoriesModelList[i].condition2?.name==condition){
+        Get.to(()=> PdfScreen(pdfUrl: cetagoriesModelList[i].condition2?.pdf ?? "", title: condition,)); 
+       // return;
+    } else if(cetagoriesModelList[i].condition3?.name==condition){
+        Get.to(()=> PdfScreen(pdfUrl: cetagoriesModelList[i].condition3?.pdf ?? "", title: condition,)); 
+       // return;
+    }else{
+    //  continue;
+    }
+
+
+}
+}
 
 
 

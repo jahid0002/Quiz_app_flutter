@@ -48,7 +48,8 @@ class SetDafaultTimeScreen extends StatelessWidget {
                       children: [
 
                         ///================== interval ====================
-                        CustomFormCard(
+                        CustomFormCard( 
+                          keyboardType: TextInputType.number,
                           hintText: AppStrings.ex7d,
                           title: "Set 1st interval time",
                           controller:
@@ -56,13 +57,17 @@ class SetDafaultTimeScreen extends StatelessWidget {
                           validator: (value) {
                             if (value!.isEmpty || value == null) {
                               return AppStrings.fieldCantBeEmpty;
+                            } else {
+                               profileController.set1.value = double.parse(value); 
+                              profileController.set1.refresh();
                             }
                             return null;
                           },
                         ),
 
                         ///================== interval ====================
-                        CustomFormCard(
+                        CustomFormCard(  
+                           keyboardType: TextInputType.number,
                           hintText: AppStrings.ex7d,
                           title: "Set 2nd interval time",
                           controller:
@@ -70,13 +75,17 @@ class SetDafaultTimeScreen extends StatelessWidget {
                           validator: (value) {
                             if (value!.isEmpty || value == null) {
                               return AppStrings.fieldCantBeEmpty;
+                            } else{
+                               profileController.set2.value = double.parse(value); 
+                              profileController.set2.refresh();
                             }
                             return null;
                           },
                         ),
 
                         ///================== interval ====================
-                        CustomFormCard(
+                        CustomFormCard( 
+                           keyboardType: TextInputType.number,
                           hintText: AppStrings.ex7d,
                           title: "Set 3rd interval time",
                           controller:
@@ -84,13 +93,17 @@ class SetDafaultTimeScreen extends StatelessWidget {
                           validator: (value) {
                             if (value!.isEmpty || value == null) {
                               return AppStrings.fieldCantBeEmpty;
+                            }else{
+                               profileController.set3.value = double.parse(value); 
+                              profileController.set3.refresh();
                             }
                             return null;
                           },
                         ),
 
                         ///================== interval ====================
-                        CustomFormCard(
+                        CustomFormCard( 
+                           keyboardType: TextInputType.number,
                           hintText: AppStrings.ex7d,
                           title: "Set 4th interval time",
                           controller:
@@ -98,13 +111,17 @@ class SetDafaultTimeScreen extends StatelessWidget {
                           validator: (value) {
                             if (value!.isEmpty || value == null) {
                               return AppStrings.fieldCantBeEmpty;
+                            }else{
+                               profileController.set4.value = double.parse(value); 
+                              profileController.set4.refresh();
                             }
                             return null;
                           },
                         ),
 
                         ///================== interval ====================
-                        CustomFormCard(
+                        CustomFormCard( 
+                           keyboardType: TextInputType.number,
                           hintText: AppStrings.ex7d,
                           title: "Set 5th interval time",
                           controller:
@@ -112,13 +129,17 @@ class SetDafaultTimeScreen extends StatelessWidget {
                           validator: (value) {
                             if (value!.isEmpty || value == null) {
                               return AppStrings.fieldCantBeEmpty;
+                            } else{
+                               profileController.set5.value = double.parse(value); 
+                              profileController.set5.refresh();
                             }
                             return null;
                           },
                         ),
 
                         ///================== interval ====================
-                        CustomFormCard(
+                        CustomFormCard( 
+                           keyboardType: TextInputType.number,
                           hintText: AppStrings.ex7d,
                           title: "Set 6th interval time",
                           controller:
@@ -126,11 +147,15 @@ class SetDafaultTimeScreen extends StatelessWidget {
                           validator: (value) {
                             if (value!.isEmpty || value == null) {
                               return AppStrings.fieldCantBeEmpty;
+                            } else{
+                               profileController.set6.value = double.parse(value); 
+                              profileController.set6.refresh();
                             }
                             return null;
                           },
                         ),
-                        CustomFormCard(
+                        CustomFormCard( 
+                          
                           keyboardType: TextInputType.number,
                           hintText: AppStrings.ex7d,
                           title: "Set 7th interval time",
@@ -139,6 +164,9 @@ class SetDafaultTimeScreen extends StatelessWidget {
                           validator: (value) {
                             if (value!.isEmpty || value == null) {
                               return AppStrings.fieldCantBeEmpty;
+                            }else{
+                               profileController.set7.value = double.parse(value); 
+                              profileController.set7.refresh();
                             }
                             return null;
                           },
@@ -152,7 +180,9 @@ class SetDafaultTimeScreen extends StatelessWidget {
                             : CustomButton(
                           onTap: () {
                             if (formKey.currentState!.validate()) {
-                              //profileController.reviewModeLoading();
+                             debugPrint("===================================>${profileController.set1.value}"); 
+
+                              profileController.updateReviewMode();
                             }
                           },
                           title: AppStrings.update,

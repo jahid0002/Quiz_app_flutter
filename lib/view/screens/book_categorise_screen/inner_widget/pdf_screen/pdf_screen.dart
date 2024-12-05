@@ -5,16 +5,17 @@ import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
 class PdfScreen extends StatelessWidget {
-  const PdfScreen({super.key, required this.pdfUrl});
+  const PdfScreen({super.key, required this.pdfUrl, required this.title});
 
-  final String pdfUrl;
+  final String pdfUrl; 
+  final String title;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.primary,
       appBar: AppBar(
-        title: const Text('PDF Viewer'),
+        title:  Text(title),
   backgroundColor: AppColors.primary
       ),
       body: Container( 

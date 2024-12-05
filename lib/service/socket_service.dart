@@ -55,7 +55,7 @@ class SocketApi {
       final QuizController quizController = Get.find<QuizController>();
       quizController.startQuiz();
       quizController.listenNewNotification();  
-     // quizController.rejectInvitationListener();
+     //  quizController.rejectInvitationListener();
     });
 
     socket.onDisconnect((_) {

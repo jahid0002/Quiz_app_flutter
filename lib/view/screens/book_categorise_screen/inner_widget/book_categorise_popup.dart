@@ -18,12 +18,15 @@ class BookCategorisePopup extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.center,
       mainAxisSize: MainAxisSize.min,
-      children: [ 
+      children: [
         //==================== Condition 1 ====================
         CustomButton(
           onTap: () {
-            Navigator.pop(context); 
-            Get.to(()=> PdfScreen(pdfUrl: cetagoriesModel.condition1?.pdf ?? ""));
+            Navigator.pop(context);
+            Get.to(() => PdfScreen(
+                  pdfUrl: cetagoriesModel.condition1?.pdf ?? "",
+                  title: cetagoriesModel.condition1?.name ?? "",
+                ));
           },
           borderRadius: 4,
           isBorder: true,
@@ -34,32 +37,38 @@ class BookCategorisePopup extends StatelessWidget {
         ),
         SizedBox(
           height: 10.h,
-        ), 
+        ),
         //============================ Condition 2 ===========================
         CustomButton(
           onTap: () {
-            Navigator.pop(context); 
-             Get.to(()=> PdfScreen(pdfUrl: cetagoriesModel.condition2?.pdf ?? ""));
+            Navigator.pop(context);
+            Get.to(() => PdfScreen(
+                  pdfUrl: cetagoriesModel.condition2?.pdf ?? "",
+                  title: cetagoriesModel.condition2?.name ?? "",
+                ));
           },
           borderRadius: 4,
           isBorder: true,
-          title:cetagoriesModel.condition2?.name ?? "",
+          title: cetagoriesModel.condition2?.name ?? "",
           fillColor: AppColors.primary,
           textColor: AppColors.white,
           fontSize: 12.w,
         ),
         SizedBox(
           height: 10.h,
-        ), 
+        ),
         //====================== Condition 3 ===========================
         CustomButton(
           onTap: () {
-            Navigator.pop(context); 
-             Get.to(()=> PdfScreen(pdfUrl: cetagoriesModel.condition3?.pdf ?? ""));
+            Navigator.pop(context);
+            Get.to(() => PdfScreen(
+                  pdfUrl: cetagoriesModel.condition3?.pdf ?? "",
+                  title: cetagoriesModel.condition3?.name ?? "",
+                ));
           },
           borderRadius: 4,
           isBorder: true,
-          title:cetagoriesModel.condition3?.name ?? "",
+          title: cetagoriesModel.condition3?.name ?? "",
           fillColor: AppColors.primary,
           textColor: AppColors.white,
           fontSize: 12.w,
