@@ -67,6 +67,12 @@ class ApiUrl {
 
   //=================================== Get versity List =======================
 
-  static String getVersityList({required String query}) => "/university/search?query=$query";
+  static String getVersityList({required String query}) => "/university/search?query=$query";   
+
+
+  //=============================== Exit the user =============================   
+
+
+  static String exitUser({required String userId}) => "/user/update/$userId";
 
 }
