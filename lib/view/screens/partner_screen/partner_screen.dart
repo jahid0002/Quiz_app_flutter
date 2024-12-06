@@ -1,7 +1,6 @@
 // ignore_for_file: prefer_const_constructors, prefer_const_literals_to_create_immutables
 
 import 'package:flutter/material.dart';
-import 'package:flutter_project_quiz_app/service/api_url.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/utils/app_images/app_images.dart';
@@ -63,7 +62,7 @@ class _PartnerScreenState extends State<PartnerScreen> {
                         imageUrl: widget.quizModel.participantA?.image !=
                                     null &&
                                 widget.quizModel.participantA!.image!.isNotEmpty
-                            ? "${ApiUrl.imageUrl}${widget.quizModel.participantA?.image}"
+                            ? "${widget.quizModel.participantA?.image}"
                             : AppConstants.unkown,
                         height: 120.h,
                         width: 120.w,
@@ -129,7 +128,7 @@ class _PartnerScreenState extends State<PartnerScreen> {
                         imageUrl: widget.quizModel.participantB?.image !=
                                     null &&
                                 widget.quizModel.participantB!.image!.isNotEmpty
-                            ? "${ApiUrl.imageUrl}${widget.quizModel.participantB?.image}"
+                            ? "${widget.quizModel.participantB?.image}"
                             : AppConstants.unkown,
                         height: 120.h,
                         width: 120.w,

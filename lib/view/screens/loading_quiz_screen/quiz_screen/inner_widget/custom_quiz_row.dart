@@ -24,7 +24,7 @@ class CustomQuizRow extends StatelessWidget {
       child: GestureDetector( 
         onTap: onTap,
         child: Container(
-          height: 50.h,
+        //  height: 50.h,
           width: MediaQuery.sizeOf(context).width,
           decoration: BoxDecoration(
               color:color ?? AppColors.green,
@@ -32,7 +32,8 @@ class CustomQuizRow extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.only(left: 10, right: 10),
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween, 
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 ///================== A =================
                 Container(
@@ -59,7 +60,8 @@ class CustomQuizRow extends StatelessWidget {
                   text: option,
                   fontSize: optionSize??14.w,
                   fontWeight: FontWeight.w600,
-                  color: AppColors.white,
+                  color: AppColors.white, 
+                  maxLines: 3,
                 ), 
                 SizedBox(),
                 // GestureDetector( 

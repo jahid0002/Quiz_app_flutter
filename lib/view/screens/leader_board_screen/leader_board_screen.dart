@@ -155,7 +155,8 @@ class LeaderBoardScreen extends StatelessWidget {
                   : Positioned(
                       top: -70.h,
                       left: 50.h,
-                      child: CustomScoreImage( 
+                      child: CustomScoreImage(  
+                       /// countryFlag: ,
                         imageSrc: controller.leaderBoardModelList[1].userId?.image ?? "",
                         name: controller
                                 .leaderBoardModelList[1].userId?.fullName ??
@@ -163,7 +164,8 @@ class LeaderBoardScreen extends StatelessWidget {
                         score:
                             "${controller.leaderBoardModelList[1].xp ?? '0'} XP",
                         height: size.w,
-                        width: size.w,
+                        width: size.w, 
+                        
                       ),
                     ),
               //================ 3rd Possition ===================

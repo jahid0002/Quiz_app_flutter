@@ -25,16 +25,7 @@ class QuizSuccess extends StatefulWidget {
 
 class _QuizSuccessState extends State<QuizSuccess> {
   final QuizController quizController = Get.find<QuizController>();
-  // final FriendController friendController = Get.find<FriendController>();
-  // final InvitationController invitationController = Get.find<InvitationController>();
-
-//  @override
-//   void initState() {
-//   //  friendController.quizModel.value = QuizModel();
-//    // invitationController.invitationModel.value = InvitationModel2();
-//     invitationController.listenNewNotification();
-//     super.initState();
-//   }
+ 
 
   @override
   Widget build(BuildContext context) {
@@ -84,7 +75,8 @@ class _QuizSuccessState extends State<QuizSuccess> {
                             children: [
                               ///================== Profile Image ====================
                               CustomNetworkImage(
-                                imageUrl: AppConstants.profileImage,
+                                imageUrl: quizController.quizModel.value
+                                          .participantA?.image?? AppConstants.unkown,
                                 height: 50.h,
                                 width: 50.w,
                                 boxShape: BoxShape.circle,
@@ -146,7 +138,8 @@ class _QuizSuccessState extends State<QuizSuccess> {
                             children: [
                               ///================== Profile Image ====================
                               CustomNetworkImage(
-                                imageUrl: AppConstants.profileImage,
+                                imageUrl: quizController.quizModel.value
+                                          .participantB?.image?? AppConstants.unkown,
                                 height: 50.h,
                                 width: 50.w,
                                 boxShape: BoxShape.circle,
@@ -325,18 +318,7 @@ class _QuizSuccessState extends State<QuizSuccess> {
                         SizedBox(
                           height: 10.h,
                         ),
-                        CustomButton(
-                          height: 45.h,
-                          fillColor: Colors.transparent,
-                          isBorder: true,
-                          borderWidth: 1,
-                          textColor: AppColors.primary,
-                          onTap: () {},
-                          title: AppStrings.findOpponent,
-                        ),
-                        SizedBox(
-                          height: 10.h,
-                        ),
+                       
                         CustomButton(
                           height: 45.h,
                           fillColor: Colors.transparent,
@@ -395,7 +377,8 @@ class _QuizSuccessState extends State<QuizSuccess> {
                             children: [
                               ///================== Profile Image ====================
                               CustomNetworkImage(
-                                imageUrl: AppConstants.profileImage,
+                                imageUrl: quizController.invitationModel.value
+                                          .quiz?.participantB?.image ?? AppConstants.unkown,
                                 height: 50.h,
                                 width: 50.w,
                                 boxShape: BoxShape.circle,
@@ -457,7 +440,8 @@ class _QuizSuccessState extends State<QuizSuccess> {
                             children: [
                               ///================== Profile Image ====================
                               CustomNetworkImage(
-                                imageUrl: AppConstants.profileImage,
+                                imageUrl:quizController.invitationModel.value
+                                          .quiz?.participantA?.image ?? AppConstants.unkown,
                                 height: 50.h,
                                 width: 50.w,
                                 boxShape: BoxShape.circle,
@@ -635,18 +619,18 @@ class _QuizSuccessState extends State<QuizSuccess> {
                         SizedBox(
                           height: 10.h,
                         ),
-                        CustomButton(
-                          height: 45.h,
-                          fillColor: Colors.transparent,
-                          isBorder: true,
-                          borderWidth: 1,
-                          textColor: AppColors.primary,
-                          onTap: () {},
-                          title: AppStrings.findOpponent,
-                        ),
-                        SizedBox(
-                          height: 10.h,
-                        ),
+                        // CustomButton(
+                        //   height: 45.h,
+                        //   fillColor: Colors.transparent,
+                        //   isBorder: true,
+                        //   borderWidth: 1,
+                        //   textColor: AppColors.primary,
+                        //   onTap: () {},
+                        //   title: AppStrings.findOpponent,
+                        // ),
+                        // SizedBox(
+                        //   height: 10.h,
+                        // ),
                         CustomButton(
                           height: 45.h,
                           fillColor: Colors.transparent,
