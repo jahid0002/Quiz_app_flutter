@@ -15,12 +15,13 @@ import 'package:flutter_project_quiz_app/view/screens/leader_board_screen/leader
 import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/quiz_screen/quiz_controller/quiz_controller.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:html/parser.dart' as html;
 
 class LeaderBoardScreen extends StatelessWidget {
   LeaderBoardScreen({super.key});
 
-  final LeaderBoardController controller = Get.find<LeaderBoardController>(); 
-  final QuizController quizController = Get.find<QuizController>(); 
+  final LeaderBoardController controller = Get.find<LeaderBoardController>();
+  final QuizController quizController = Get.find<QuizController>();
   final ScrollController scrollController = ScrollController();
 
   @override
@@ -155,17 +156,18 @@ class LeaderBoardScreen extends StatelessWidget {
                   : Positioned(
                       top: -70.h,
                       left: 50.h,
-                      child: CustomScoreImage(  
-                       /// countryFlag: ,
-                        imageSrc: controller.leaderBoardModelList[1].userId?.image ?? "",
+                      child: CustomScoreImage(
+                        /// countryFlag: ,
+                        imageSrc:
+                            controller.leaderBoardModelList[1].userId?.image ??
+                                "",
                         name: controller
                                 .leaderBoardModelList[1].userId?.fullName ??
                             "",
                         score:
                             "${controller.leaderBoardModelList[1].xp ?? '0'} XP",
                         height: size.w,
-                        width: size.w, 
-                        
+                        width: size.w,
                       ),
                     ),
               //================ 3rd Possition ===================
@@ -174,8 +176,10 @@ class LeaderBoardScreen extends StatelessWidget {
                   : Positioned(
                       top: -40.h,
                       right: 50.h,
-                      child: CustomScoreImage( 
-                        imageSrc: controller.leaderBoardModelList[2].userId?.image ?? "",
+                      child: CustomScoreImage(
+                        imageSrc:
+                            controller.leaderBoardModelList[2].userId?.image ??
+                                "",
                         name: controller
                                 .leaderBoardModelList[2].userId?.fullName ??
                             "",
@@ -190,13 +194,14 @@ class LeaderBoardScreen extends StatelessWidget {
                 top: -100.h,
                 // right: 50.h,
                 left: 150.h,
-                child: CustomScoreImage( 
-                  imageSrc: controller.leaderBoardModelList[0].userId?.image ?? "",
+                child: CustomScoreImage(
+                  imageSrc:
+                      controller.leaderBoardModelList[0].userId?.image ?? "",
                   name:
                       controller.leaderBoardModelList[0].userId?.fullName ?? "",
                   score: "${controller.leaderBoardModelList[0].xp ?? '0'} XP",
                   height: size.w,
-                  width: size.w, 
+                  width: size.w,
                 ),
               ),
             ],
@@ -214,18 +219,18 @@ class LeaderBoardScreen extends StatelessWidget {
                     padding:
                         EdgeInsets.symmetric(horizontal: 10, vertical: 20.h),
                     child: Column(
-                      children: List.generate(controller.leaderBoardModelList.length -3,
-                  (index) { 
-                    int i = index + 3;
-                final data = controller.leaderBoardModelList[i];
-                return CustomLeaderRow(
-                  image: data.userId?.image ?? "",
-                  name: data.userId?.fullName ?? '',
-                  xp: '${data.xp ?? '0'} XP',
-                  rank: '${data.rank}',
-                  countryImage: data.userId?.country?.flagUrl ?? '',
-                );
-              }),
+                      children: List.generate(
+                          controller.leaderBoardModelList.length - 3, (index) {
+                        int i = index + 3;
+                        final data = controller.leaderBoardModelList[i];
+                        return CustomLeaderRow(
+                          image: data.userId?.image ?? "",
+                          name: data.userId?.fullName ?? '',
+                          xp: '${data.xp ?? '0'} XP',
+                          rank: '${data.rank}',
+                          countryImage: data.userId?.country?.flagUrl ?? '',
+                        );
+                      }),
                     ),
                   ),
                 ),
@@ -255,26 +260,42 @@ class LeaderBoardScreen extends StatelessWidget {
           ),
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 10, vertical: 20.h),
-            child: ListView(
-              physics: AlwaysScrollableScrollPhysics(),
-              controller: scrollController,
-              shrinkWrap: true,
-              children: List.generate(controller.leaderBoardModelList.length,
-                  (index) {
-                final data = controller.leaderBoardModelList[index];
-                return CustomLeaderRow(
-                  image: data.userId?.image ?? "",
-                  name: data.userId?.fullName ?? '',
-                  xp: '${data.xp ?? '0'} XP',
-                  rank: '${data.rank}',
-                  countryImage: data.userId?.country?.flagUrl ?? '',
-                );
-              }),
-            ),
+            child: controller.isFirstDayOfMonth.value
+                ? showLeaderboardMessage()
+                : ListView(
+                    physics: AlwaysScrollableScrollPhysics(),
+                    controller: scrollController,
+                    shrinkWrap: true,
+                    children: List.generate(
+                        controller.leaderBoardModelList.length, (index) {
+                      final data = controller.leaderBoardModelList[index];
+                      return CustomLeaderRow(
+                        image: data.userId?.image ?? "",
+                        name: data.userId?.fullName ?? '',
+                        xp: '${data.xp ?? '0'} XP',
+                        rank: '${data.rank}',
+                        countryImage: data.userId?.country?.flagUrl ?? '',
+                      );
+                    }),
+                  ),
           ),
         ),
         SizedBox(height: 220.h),
       ],
     );
+  }
+
+  showLeaderboardMessage() {
+    String htmlContent =controller.leaderBroadMessageModel.value.message ?? '';
+    String textContent = html.parse(htmlContent).body?.text ?? '';
+    return Center(
+        child: CustomText( 
+          maxLines: 10,
+      text: textContent,
+      fontSize: 14,
+      fontWeight: FontWeight.w500,
+      color: AppColors.neutral, 
+      textAlign: TextAlign.justify,
+    ));
   }
 }
