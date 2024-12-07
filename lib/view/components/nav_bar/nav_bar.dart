@@ -6,7 +6,7 @@ import 'package:flutter_project_quiz_app/view/screens/book_categorise_screen/boo
 import 'package:flutter_project_quiz_app/view/screens/home_screen/home_screen.dart';
 import 'package:flutter_project_quiz_app/view/screens/invaitation_screen/invaitation_screen.dart';
 import 'package:flutter_project_quiz_app/view/screens/leader_board_screen/leader_board_screen.dart';
-import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/quiz_screen/quiz_controller/quiz_controller.dart';
+import 'package:flutter_project_quiz_app/view/screens/quiz_screen/quiz_controller/quiz_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/question_history_screen/question_history_screen.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';

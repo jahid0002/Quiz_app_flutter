@@ -9,7 +9,7 @@ import 'package:flutter_project_quiz_app/view/components/custom_app_bar/custom_a
 import 'package:flutter_project_quiz_app/view/components/custom_loader/custom_loader.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
 import 'package:flutter_project_quiz_app/view/components/general_error.dart';
-import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/quiz_screen/quiz_controller/quiz_controller.dart';
+import 'package:flutter_project_quiz_app/view/screens/quiz_screen/quiz_controller/quiz_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/quiz_question_screen/inner_widget/custom_quiz_question_row.dart';
 import 'package:flutter_project_quiz_app/view/screens/quiz_question_screen/quiz_question_controller/quiz_question_controller.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -302,28 +302,35 @@ class QuizQuestionScreen extends StatelessWidget {
                                           SizedBox(height: 20.h),
 
                                           // Description Box
-                                          // Container(
-                                          //   width: double.infinity,
-                                          //   decoration: BoxDecoration(
-                                          //     color: AppColors.white,
-                                          //     borderRadius:
-                                          //         BorderRadius.circular(20),
-                                          //   ),
-                                          //   child: Padding(
-                                          //     padding:
-                                          //         const EdgeInsets.all(15.0),
-                                          //     //================ Description Text =================
-                                          //     child: CustomText(
-                                          //       text:
-                                          //           "Bacterial tonsillitis often presents with fever, sore throat, tonsillar exudates, and tender anterior cervical lymphadenopathy, whereas viral infections frequently include cough and other respiratory symptoms.",
-                                          //       fontSize: 14,
-                                          //       fontWeight: FontWeight.w400,
-                                          //       color: AppColors.neutral,
-                                          //       maxLines: 5,
-                                          //       textAlign: TextAlign.start,
-                                          //     ),
-                                          //   ),
-                                          // ),
+                                          data.mainId?.explanation != null
+                                              ? Container(
+                                                  width: double.infinity,
+                                                  decoration: BoxDecoration(
+                                                    color: AppColors.white,
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            20),
+                                                  ),
+                                                  child: Padding(
+                                                    padding:
+                                                        const EdgeInsets.all(
+                                                            15.0),
+                                                    //================ Description Text =================
+                                                    child: CustomText(
+                                                      text: data.mainId
+                                                              ?.explanation ??
+                                                          "",
+                                                      fontSize: 14,
+                                                      fontWeight:
+                                                          FontWeight.w400,
+                                                      color: AppColors.neutral,
+                                                      maxLines: 10,
+                                                      textAlign:
+                                                          TextAlign.start,
+                                                    ),
+                                                  ),
+                                                )
+                                              : SizedBox(),
                                         ],
                                       ),
                                       SizedBox(height: 20.h),

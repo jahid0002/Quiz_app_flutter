@@ -134,28 +134,29 @@ class ShowQuestionScreen extends StatelessWidget {
                                   SizedBox(height: 20.h),
 
                                   // Description Box
-                                  // Container(
-                                  //   width: double.infinity,
-                                  //   decoration: BoxDecoration(
-                                  //     color: AppColors.white,
-                                  //     borderRadius:
-                                  //         BorderRadius.circular(20),
-                                  //   ),
-                                  //   child: Padding(
-                                  //     padding:
-                                  //         const EdgeInsets.all(15.0),
-                                  //     //================ Description Text =================
-                                  //     child: CustomText(
-                                  //       text:
-                                  //           "Bacterial tonsillitis often presents with fever, sore throat, tonsillar exudates, and tender anterior cervical lymphadenopathy, whereas viral infections frequently include cough and other respiratory symptoms.",
-                                  //       fontSize: 14,
-                                  //       fontWeight: FontWeight.w400,
-                                  //       color: AppColors.neutral,
-                                  //       maxLines: 5,
-                                  //       textAlign: TextAlign.start,
-                                  //     ),
-                                  //   ),
-                                  // ),
+                                  data.mainId?.explanation != null
+                                      ? Container(
+                                          width: double.infinity,
+                                          decoration: BoxDecoration(
+                                            color: AppColors.white,
+                                            borderRadius:
+                                                BorderRadius.circular(20),
+                                          ),
+                                          child: Padding(
+                                            padding: const EdgeInsets.all(15.0),
+                                            //================ Description Text =================
+                                            child: CustomText(
+                                              text: data.mainId?.explanation ??
+                                                  '',
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.w400,
+                                              color: AppColors.neutral,
+                                              maxLines: 10,
+                                              textAlign: TextAlign.start,
+                                            ),
+                                          ),
+                                        )
+                                      : SizedBox(),
                                 ],
                               ),
                               SizedBox(height: 20.h),

@@ -67,38 +67,42 @@ class CreateSingUpScreen extends StatelessWidget {
                   ),
 
                   ///================== Country ====================
-                  Obx(
-                  () {
-                      return CustomFormCard(
+                  Obx(() {
+                    return CustomFormCard(
                         //  readOnly: true,
-                          prefixIcon: authController.countryFlagUrl.isEmpty ? null : CustomNetworkImage(
-                            imageUrl: authController.countryFlagUrl.value,
-                            height: 20.w,
-                            width: 50.w, 
-                            boxShape: BoxShape.circle,
-                          //  borderRadius: BorderRadius.circular(70),
-                          ),
-                          hintText: AppStrings.countryname,
-                          title: AppStrings.country,
-                          controller: authController.countryController.value,
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return AppStrings.fieldCantBeEmpty;
-                            }
-                            return null;
-                          },
-                          suffixIcon: CustomPopupmenuButton2(
-                              onChanged: (value) { 
-                                authController.countryController.value.text = value.common??''; 
-                                authController.countrySortName.value = value.shortName??''; 
-                                authController.countryFlagUrl.value = value.flagUrl??'';     
-                                authController.countrySortName.refresh();
-                                authController.countryFlagUrl.refresh();  
-                                debugPrint("================>>> Country Sort Name ${authController.countrySortName.value}");
-                              },
-                              items: authController.countriesList));
-                    }
-                  ),
+                        prefixIcon: authController.countryFlagUrl.isEmpty
+                            ? null
+                            : CustomNetworkImage(
+                                imageUrl: authController.countryFlagUrl.value,
+                                height: 20.w,
+                                width: 50.w,
+                                boxShape: BoxShape.circle,
+                                //  borderRadius: BorderRadius.circular(70),
+                              ),
+                        hintText: AppStrings.countryname,
+                        title: AppStrings.country,
+                        controller: authController.countryController.value,
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return AppStrings.fieldCantBeEmpty;
+                          }
+                          return null;
+                        },
+                        suffixIcon: CustomPopupmenuButton2(
+                            onChanged: (value) {
+                              authController.countryController.value.text =
+                                  value.common ?? '';
+                              authController.countrySortName.value =
+                                  value.shortName ?? '';
+                              authController.countryFlagUrl.value =
+                                  value.flagUrl ?? '';
+                              authController.countrySortName.refresh();
+                              authController.countryFlagUrl.refresh();
+                              debugPrint(
+                                  "================>>> Country Sort Name ${authController.countrySortName.value}");
+                            },
+                            items: authController.countriesList));
+                  }),
 
                   ///================== University ====================
                   CustomFormCard(
@@ -111,7 +115,57 @@ class CreateSingUpScreen extends StatelessWidget {
                       }
                       return null;
                     },
+                    onChanged: (value) {
+                      if (value.isNotEmpty) {
+                        authController.searchUnivercity();
+                      } else {
+                        authController.univercityList.clear();
+                        authController.universityController.value.clear();
+                        authController.univercityList.refresh();
+                        authController.universityController.refresh();
+                      }
+                    },
                   ),
+                  if (authController.univercityList.isNotEmpty &&
+                      authController.universityController.value.text.isNotEmpty)
+                    Container(
+                      height: 80, // Adjust based on your UI design
+                      decoration: BoxDecoration(
+                        color: AppColors.white,
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(color: AppColors.black_60),
+                      ),
+                      child: ListView.builder(
+                        padding: EdgeInsets.zero,
+                        physics: BouncingScrollPhysics(),
+                        itemCount: authController.univercityList.length,
+                        itemBuilder: (context, index) {
+                          final university =
+                              authController.univercityList[index];
+                          return GestureDetector(
+                            onTap: () {
+                              authController.universityController.value.text =
+                                  university.name ?? '';
+                              authController.univercityList.clear();
+                              authController.universityController.refresh();
+                              authController.univercityList.refresh();
+                            },
+                            child: Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: CustomText(
+                                textAlign: TextAlign.start,
+                                text: university.name ?? '',
+                                overflow: TextOverflow.ellipsis,
+                                maxLines: 1,
+                                color: AppColors.black,
+                                fontSize: 10.w,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
 
                   ///================== profession ====================
                   CustomFormCard(
@@ -156,10 +210,13 @@ class CreateSingUpScreen extends StatelessWidget {
                   CustomFormCard(
                     hintText: AppStrings.password,
                     title: AppStrings.confirmPassword,
-                    controller: authController.passwordController.value,
+                    controller: authController.confirmPasswordController.value,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
                         return AppStrings.fieldCantBeEmpty;
+                      } else if (value !=
+                          authController.passwordController.value.text) {
+                        return AppStrings.passwordNotMatch;
                       }
                       return null;
                     },

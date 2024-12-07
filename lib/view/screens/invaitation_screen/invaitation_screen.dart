@@ -1,7 +1,6 @@
 // ignore_for_file: prefer_const_constructors, prefer_const_literals_to_create_immutables
 
 import 'package:flutter/material.dart';
-import 'package:flutter_project_quiz_app/service/api_url.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/utils/app_images/app_images.dart';
@@ -9,7 +8,7 @@ import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
 import 'package:flutter_project_quiz_app/view/components/nav_bar/nav_bar.dart';
 import 'package:flutter_project_quiz_app/view/screens/invaitation_screen/inner_widget/invaitation_card.dart';
-import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/quiz_screen/quiz_controller/quiz_controller.dart';
+import 'package:flutter_project_quiz_app/view/screens/quiz_screen/quiz_controller/quiz_controller.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -111,7 +110,7 @@ class InvaitationScreen extends StatelessWidget {
                                                   data.quiz!.participantA!
                                                   .image!
                                                   .isNotEmpty
-                                          ? "${ApiUrl.imageUrl}${data.quiz?.participantA?.image}"
+                                          ? "${data.quiz?.participantA?.image}"
                                           : AppConstants.unkown,
                                           flag: AppConstants.bdFlag,
                                           acceptInvaitationButton: () { 

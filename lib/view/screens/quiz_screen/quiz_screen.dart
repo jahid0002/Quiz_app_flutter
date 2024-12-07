@@ -20,10 +20,10 @@ import 'package:flutter_project_quiz_app/view/components/custom_image/custom_ima
 import 'package:flutter_project_quiz_app/view/components/custom_netwrok_image/custom_network_image.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_slider/custom_slider.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
-import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/quiz_screen/inner_widget/custom_quiz_row.dart';
-import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/quiz_screen/quiz_controller/quiz_controller.dart';
-import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/quiz_screen/quiz_model/quiz_model.dart';
-import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/quiz_screen/quiz_model/worng_answer_model.dart';
+import 'package:flutter_project_quiz_app/view/screens/quiz_screen/inner_widget/custom_quiz_row.dart';
+import 'package:flutter_project_quiz_app/view/screens/quiz_screen/quiz_controller/quiz_controller.dart';
+import 'package:flutter_project_quiz_app/view/screens/quiz_screen/quiz_model/quiz_model.dart';
+import 'package:flutter_project_quiz_app/view/screens/quiz_screen/quiz_model/worng_answer_model.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -56,8 +56,7 @@ class _QuizScreenState extends State<QuizScreen> {
   }
 
   String? userId;
-// final InvitationController invitationController = Get.find<InvitationController>();
-// final FriendController friendController = Get.find<FriendController>();
+
   final QuizController quizController = Get.find<QuizController>();
 
 //============================== Right Function =======================
@@ -99,48 +98,7 @@ class _QuizScreenState extends State<QuizScreen> {
     // }
   }
 
-//   void initState() {
-//     super.initState();
 
-//     listenEvent();
-//     selected();
-//   }
-
-//   final InvitationController invitationController =
-//       Get.find<InvitationController>();
-
-//   final FriendController friendController = Get.find<FriendController>();
-//   final QuizController quizController = Get.find<QuizController>();
-
-// //============================== Right Function =======================
-//   selected() {
-//     if (friendController.quizModel.value.participantA?.fullName != null) {
-//       quizController.quizModel.value = friendController.quizModel.value;
-//       quizController.quizModel.refresh();
-//     //  friendController.quizModel.value = QuizModel();
-//       timeScoreA();
-//       return;
-//     } else if (invitationController
-//             .invitationModel.value.quiz?.participantA?.fullName !=
-//         null) {
-//       quizController.invitationModel.value =
-//           invitationController.invitationModel.value;
-//       quizController.invitationModel.refresh();
-//       //invitationController.invitationModel.value = InvitationModel2();
-//       timeScoreB();
-//       return;
-//     } else if (quizController
-//             .invitationModel.value.quiz?.participantA?.fullName !=
-//         null) {
-//       timeScoreB();
-//       return;
-//     } else if (quizController.quizModel.value.participantA?.fullName != null) {
-//       timeScoreA();
-//       return;
-//     } else {
-//       return;
-//     }
-//   }
 
   //============================== Worng Answer List =======================
 
@@ -237,65 +195,7 @@ class _QuizScreenState extends State<QuizScreen> {
     super.dispose();
   }
 
-  // void timeScoreA() {
-  //   //bool firstTime = true;
-
-  //   if (firstTime) {
-  //     firstTime = false;
-  //     readTime = DateConverter.parseTime(
-  //         quizController.quizModel.value.questions![index].readTime!);
-  //     answerTime = DateConverter.parseTime(
-  //         quizController.quizModel.value.questions![index].answerTime!);
-  //     if (mounted) {
-  //       setState(() {});
-  //     }
-  //   }
-
-  //   if (isReadTime) {
-  //     Future.delayed(Duration(seconds: 1), () {
-  //       if (readTime == 0) {
-  //         isReadTime = false;
-  //       }
-  //       readTime -= 1;
-  //       if (mounted) {
-  //         setState(() {});
-  //       }
-  //       timeScoreA();
-  //     });
-  //   } else {
-  //     Future.delayed(Duration(seconds: 1), () {
-  //       if (mounted) {
-  //         setState(() {
-  //           if (answerTime == 0) {
-  //             if (index <
-  //                 quizController.quizModel.value.questions!.length - 1) {
-  //               index += 1;
-  //               isSubmit = false;
-  //               isReadTime = true;
-  //               readTime = DateConverter.parseTime(
-  //                   quizController.quizModel.value.questions![index].readTime!);
-  //               answerTime = DateConverter.parseTime(quizController
-  //                   .quizModel.value.questions![index].answerTime!);
-  //             } else {
-  //               //  Get.toNamed(AppRoutes.quizSuccess);
-  //               sendEvent(
-  //                   quizId: quizController.quizModel.value.quizId ?? "",
-  //                   participantId:
-  //                       quizController.quizModel.value.participantA?.id ?? "",
-  //                   score: totalScore,
-  //                   index: index,
-  //                   questionLength:
-  //                       quizController.quizModel.value.questions?.length ?? 0);
-  //               return;
-  //             }
-  //           }
-  //           answerTime -= 1;
-  //           timeScoreA();
-  //         });
-  //       }
-  //     });
-  //   }
-  // }
+ 
 
   //======================= Participant A =======================
   void submitProcessPartA({
@@ -395,118 +295,7 @@ class _QuizScreenState extends State<QuizScreen> {
     }
   }
 
-  // void submitProcessPartA(
-  //     {required String result,
-  //     required String option,
-  //     required String answer}) {
-  //   if (!isSubmit) {
-  //     isSubmit = true;
-  //     if (mounted) {
-  //       setState(() {});
-  //     }
-  //     debugPrint("========================>> $result");
-
-  //     if (result == answer) {
-  //       // ====================== Total Score ======================
-
-  //       double time = DateConverter.parseTime(
-  //           quizController.quizModel.value.questions![index].answerTime!);
-
-  //       double onTime = time - answerTime;
-  //       double score = 20 - onTime;
-
-  //       totalScore += score;
-
-  //       if (option == "a") {
-  //         a = AppColors.green;
-  //       } else if (option == "b") {
-  //         b = AppColors.green;
-  //       } else if (option == "c") {
-  //         c = AppColors.green;
-  //       } else if (option == "d") {
-  //         d = AppColors.green;
-  //       } else if (option == "e") {
-  //         e = AppColors.green;
-  //       }
-  //     } else {
-  //       if (option == "a") {
-  //         a = AppColors.red;
-  //       } else if (option == "b") {
-  //         b = AppColors.red;
-  //       } else if (option == "c") {
-  //         c = AppColors.red;
-  //       } else if (option == "d") {
-  //         d = AppColors.red;
-  //       } else if (option == "e") {
-  //         e = AppColors.red;
-  //       }
-  //     }
-
-  //     //===========================  Show Right Answer   =======================
-  //     if (quizController.quizModel.value.questions != null) {
-  //       String? dataA =
-  //           quizController.quizModel.value.questions![index].options?.optionA;
-  //       String? dataB =
-  //           quizController.quizModel.value.questions![index].options?.optionB;
-  //       String? dataC =
-  //           quizController.quizModel.value.questions![index].options?.optionC;
-  //       String? dataD =
-  //           quizController.quizModel.value.questions![index].options?.optionD;
-  //       String? dataE =
-  //           quizController.quizModel.value.questions![index].options?.optionE;
-
-  //       if (answer == dataA) {
-  //         a = AppColors.green;
-  //       } else if (answer == dataB) {
-  //         b = AppColors.green;
-  //       } else if (answer == dataC) {
-  //         c = AppColors.green;
-  //       } else if (answer == dataD) {
-  //         d = AppColors.green;
-  //       } else if (answer == dataE) {
-  //         e = AppColors.green;
-  //       }
-  //     }
-
-  //     if (mounted) {
-  //       setState(() {});
-  //     }
-
-  //     sendEvent(
-  //         quizId: friendController.quizModel.value.quizId ?? "",
-  //         participantId:
-  //             friendController.quizModel.value.participantA?.id ?? "",
-  //         score: totalScore,
-  //         index: index,
-  //         questionLength:
-  //             friendController.quizModel.value.questions?.length ?? 0);
-
-  //     if (index < quizController.quizModel.value.questions!.length - 1) {
-  //       Future.delayed(Duration(seconds: 1), () {
-  //         index++;
-
-  //         a = AppColors.primary;
-  //         b = AppColors.primary;
-  //         c = AppColors.primary;
-  //         d = AppColors.primary;
-  //         e = AppColors.primary;
-  //         isSubmit = false;
-  //         isReadTime = true;
-  //         readTime = DateConverter.parseTime(
-  //             quizController.quizModel.value.questions![index].readTime!);
-  //         answerTime = DateConverter.parseTime(
-  //             quizController.quizModel.value.questions![index].answerTime!);
-  //         // timeScore();
-
-  //         if (mounted) {
-  //           setState(() {});
-  //         }
-  //       });
-  //     } else {
-  //       // Get.toNamed(AppRoutes.resultScreen);
-  //     }
-  //   }
-  // }
+  
 
   @override
   Widget build(BuildContext context) {
@@ -595,7 +384,7 @@ class _QuizScreenState extends State<QuizScreen> {
                                                   .participantA!
                                                   .image!
                                                   .isNotEmpty
-                                          ? "${ApiUrl.imageUrl}${quizController.quizModel.value.participantA?.image}"
+                                          ? "${quizController.quizModel.value.participantA?.image}"
                                           : AppConstants.unkown,
                                       height: 50.h,
                                       width: 50.w,
@@ -669,7 +458,7 @@ class _QuizScreenState extends State<QuizScreen> {
                                                   .participantB!
                                                   .image!
                                                   .isNotEmpty
-                                          ? "${ApiUrl.imageUrl}${quizController.quizModel.value.participantB?.image}"
+                                          ? "${quizController.quizModel.value.participantB?.image}"
                                           : AppConstants.unkown,
                                       height: 50.h,
                                       width: 50.w,
@@ -821,7 +610,7 @@ class _QuizScreenState extends State<QuizScreen> {
                           "",
                       fontSize: 16.w,
                       fontWeight: FontWeight.w600,
-                      maxLines: 4,
+                      maxLines: 10,
                       textAlign: TextAlign.justify,
                       color: AppColors.neutral,
                       bottom: 30.h,
@@ -997,69 +786,7 @@ class _QuizScreenState extends State<QuizScreen> {
     }
   }
 
-  // void timeScoreB() {
-  //   //bool firstTime = true;
-
-  //   if (firstTime) {
-  //     firstTime = false;
-  //     readTime = DateConverter.parseTime(quizController
-  //         .invitationModel.value.quiz!.questions![index].readTime!);
-  //     answerTime = DateConverter.parseTime(quizController
-  //         .invitationModel.value.quiz!.questions![index].answerTime!);
-  //     if (mounted) {
-  //       setState(() {});
-  //     }
-  //   }
-
-  //   if (isReadTime) {
-  //     Future.delayed(Duration(seconds: 1), () {
-  //       if (readTime == 0) {
-  //         isReadTime = false;
-  //       }
-  //       readTime -= 1;
-  //       if (mounted) {
-  //         setState(() {});
-  //       }
-  //       timeScoreB();
-  //     });
-  //   } else {
-  //     Future.delayed(Duration(seconds: 1), () {
-  //       if (mounted) {
-  //         setState(() {
-  //           if (answerTime == 0) {
-  //             if (index <
-  //                 quizController.invitationModel.value.quiz!.questions!.length -
-  //                     1) {
-  //               index += 1;
-  //               isSubmit = false;
-  //               isReadTime = true;
-  //               readTime = DateConverter.parseTime(quizController
-  //                   .invitationModel.value.quiz!.questions![index].readTime!);
-  //               answerTime = DateConverter.parseTime(quizController
-  //                   .invitationModel.value.quiz!.questions![index].answerTime!);
-  //             } else {
-  //               // Get.toNamed(AppRoutes.quizSuccess);
-  //               sendEvent(
-  //                   quizId: quizController.invitationModel.value.quizId ?? "",
-  //                   participantId: quizController
-  //                           .invitationModel.value.quiz?.participantB?.id ??
-  //                       "",
-  //                   score: totalScore,
-  //                   index: index,
-  //                   questionLength: quizController
-  //                           .invitationModel.value.quiz?.questions?.length ??
-  //                       0);
-
-  //               return;
-  //             }
-  //           }
-  //           answerTime -= 1;
-  //           timeScoreB();
-  //         });
-  //       }
-  //     });
-  //   }
-  // }
+ 
 
 //================================== PARTICIPANT B Point & Option ================================
   void submitProcessPartB({
@@ -1181,121 +908,7 @@ class _QuizScreenState extends State<QuizScreen> {
     e = AppColors.primary;
   }
 
-  // void submitProcessPartB(
-  //     {required String result,
-  //     required String option,
-  //     required String answer}) {
-  //   if (!isSubmit) {
-  //     isSubmit = true;
-  //     if (mounted) {
-  //       setState(() {});
-  //     }
-  //     debugPrint("========================>> $result");
-
-  //     if (result == answer) {
-  //       // ====================== Total Score ======================
-
-  //       double time = DateConverter.parseTime(invitationController
-  //           .invitationModel.value.quiz!.questions![index].answerTime!);
-
-  //       double onTime = time - answerTime;
-  //       double score = 20 - onTime;
-
-  //       totalScore += score;
-
-  //       if (option == "a") {
-  //         a = AppColors.green;
-  //       } else if (option == "b") {
-  //         b = AppColors.green;
-  //       } else if (option == "c") {
-  //         c = AppColors.green;
-  //       } else if (option == "d") {
-  //         d = AppColors.green;
-  //       } else if (option == "e") {
-  //         e = AppColors.green;
-  //       }
-  //     } else {
-  //       if (option == "a") {
-  //         a = AppColors.red;
-  //       } else if (option == "b") {
-  //         b = AppColors.red;
-  //       } else if (option == "c") {
-  //         c = AppColors.red;
-  //       } else if (option == "d") {
-  //         d = AppColors.red;
-  //       } else if (option == "e") {
-  //         e = AppColors.red;
-  //       }
-  //     }
-
-  //     //===========================  Show Right Answer   =======================
-  //     if (invitationController.invitationModel.value.quiz!.questions != null) {
-  //       String? dataA = invitationController
-  //           .invitationModel.value.quiz!.questions![index].options?.optionA;
-  //       String? dataB = invitationController
-  //           .invitationModel.value.quiz!.questions![index].options?.optionB;
-  //       String? dataC = invitationController
-  //           .invitationModel.value.quiz!.questions![index].options?.optionC;
-  //       String? dataD = invitationController
-  //           .invitationModel.value.quiz!.questions![index].options?.optionD;
-  //       String? dataE = invitationController
-  //           .invitationModel.value.quiz!.questions![index].options?.optionE;
-
-  //       if (answer == dataA) {
-  //         a = AppColors.green;
-  //       } else if (answer == dataB) {
-  //         b = AppColors.green;
-  //       } else if (answer == dataC) {
-  //         c = AppColors.green;
-  //       } else if (answer == dataD) {
-  //         d = AppColors.green;
-  //       } else if (answer == dataE) {
-  //         e = AppColors.green;
-  //       }
-  //     }
-
-  //     if (mounted) {
-  //       setState(() {});
-  //     }
-  //     sendEvent(
-  //         quizId: invitationController.invitationModel.value.quizId ?? "",
-  //         participantId: invitationController
-  //                 .invitationModel.value.quiz?.participantB?.id ??
-  //             "",
-  //         score: totalScore,
-  //         index: index,
-  //         questionLength: invitationController
-  //                 .invitationModel.value.quiz?.questions?.length ??
-  //             0);
-
-  //     if (index <
-  //         invitationController.invitationModel.value.quiz!.questions!.length -
-  //             1) {
-  //       Future.delayed(Duration(seconds: 1), () {
-  //         index++;
-
-  //         a = AppColors.primary;
-  //         b = AppColors.primary;
-  //         c = AppColors.primary;
-  //         d = AppColors.primary;
-  //         e = AppColors.primary;
-  //         isSubmit = false;
-  //         isReadTime = true;
-  //         readTime = DateConverter.parseTime(invitationController
-  //             .invitationModel.value.quiz!.questions![index].readTime!);
-  //         answerTime = DateConverter.parseTime(invitationController
-  //             .invitationModel.value.quiz!.questions![index].answerTime!);
-  //         // timeScore();
-
-  //         if (mounted) {
-  //           setState(() {});
-  //         }
-  //       });
-  //     } else {
-  //       // Get.toNamed(AppRoutes.resultScreen);
-  //     }
-  //   }
-  // }
+ 
 
   buldParticipantB(context) {
     return Scaffold(
@@ -1353,7 +966,7 @@ class _QuizScreenState extends State<QuizScreen> {
                                                   .participantB!
                                                   .image!
                                                   .isNotEmpty
-                                          ? "${ApiUrl.imageUrl}${quizController.invitationModel.value.quiz?.participantB?.image}"
+                                          ? "${quizController.invitationModel.value.quiz?.participantB?.image}"
                                           : AppConstants.unkown,
                                       //  invitationController.invitationModel.value.quiz?.participantB?.image??
 
@@ -1439,7 +1052,7 @@ class _QuizScreenState extends State<QuizScreen> {
                                                   .participantA!
                                                   .image!
                                                   .isNotEmpty
-                                          ? "${ApiUrl.imageUrl}${quizController.invitationModel.value.quiz?.participantA?.image}"
+                                          ? "${quizController.invitationModel.value.quiz?.participantA?.image}"
                                           : AppConstants.unkown,
                                       height: 50.h,
                                       width: 50.w,
@@ -1593,7 +1206,7 @@ class _QuizScreenState extends State<QuizScreen> {
                           "",
                       fontSize: 16.w,
                       fontWeight: FontWeight.w600,
-                      maxLines: 4,
+                      maxLines: 10,
                       textAlign: TextAlign.justify,
                       color: AppColors.neutral,
                       bottom: 30.h,

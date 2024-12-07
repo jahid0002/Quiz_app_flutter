@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_project_quiz_app/helper/shared_prefe/shared_prefe.dart';
 import 'package:flutter_project_quiz_app/service/api_url.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
-import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/quiz_screen/quiz_controller/quiz_controller.dart';
+import 'package:flutter_project_quiz_app/view/screens/quiz_screen/quiz_controller/quiz_controller.dart';
 import 'package:get/get.dart';
 import 'package:socket_io_client/socket_io_client.dart' as io;
 
@@ -50,9 +50,11 @@ class SocketApi {
   static void _setupListeners() {
     socket.onConnect((_) {
       debugPrint('Socket connected successfully.');
-      
+       
       // Get the controller and call methods
-      final QuizController quizController = Get.find<QuizController>();
+      final QuizController quizController = Get.find<QuizController>(); 
+      quizController.isSocketConnected.value = true; 
+      quizController.isSocketConnected.refresh();
       quizController.startQuiz();
       quizController.listenNewNotification();  
      //  quizController.rejectInvitationListener();

@@ -1,14 +1,13 @@
 // ignore_for_file: prefer_const_constructors, prefer_const_literals_to_create_immutables
 
 import 'package:flutter/material.dart';
-import 'package:flutter_project_quiz_app/service/api_url.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/utils/app_images/app_images.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_netwrok_image/custom_network_image.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
 import 'package:flutter_project_quiz_app/view/screens/friend_screen/friend_model/quiz_model.dart';
-import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/quiz_screen/quiz_controller/quiz_controller.dart';
+import 'package:flutter_project_quiz_app/view/screens/quiz_screen/quiz_controller/quiz_controller.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -63,7 +62,7 @@ class _PartnerScreenState extends State<PartnerScreen> {
                         imageUrl: widget.quizModel.participantA?.image !=
                                     null &&
                                 widget.quizModel.participantA!.image!.isNotEmpty
-                            ? "${ApiUrl.imageUrl}${widget.quizModel.participantA?.image}"
+                            ? "${widget.quizModel.participantA?.image}"
                             : AppConstants.unkown,
                         height: 120.h,
                         width: 120.w,
@@ -129,7 +128,7 @@ class _PartnerScreenState extends State<PartnerScreen> {
                         imageUrl: widget.quizModel.participantB?.image !=
                                     null &&
                                 widget.quizModel.participantB!.image!.isNotEmpty
-                            ? "${ApiUrl.imageUrl}${widget.quizModel.participantB?.image}"
+                            ? "${widget.quizModel.participantB?.image}"
                             : AppConstants.unkown,
                         height: 120.h,
                         width: 120.w,

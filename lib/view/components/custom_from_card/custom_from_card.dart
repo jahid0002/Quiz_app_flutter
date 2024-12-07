@@ -23,7 +23,8 @@ class CustomFormCard extends StatelessWidget {
   final int? maxLine;
   final double? fontSize;
   final Color? titleColor;
-  final TextInputType? keyboardType;
+  final TextInputType? keyboardType; 
+  final Function(String)? onChanged;
 
   const CustomFormCard({
     super.key,
@@ -41,7 +42,7 @@ class CustomFormCard extends StatelessWidget {
     this.maxLine,
     this.fontSize,
     this.titleColor,
-    this.prefixIcon, this.keyboardType,
+    this.prefixIcon, this.keyboardType, this.onChanged,
   });
 
   @override
@@ -57,7 +58,8 @@ class CustomFormCard extends StatelessWidget {
           bottom: 12.h,
           maxLines: 2,
         ),
-        CustomTextField(
+        CustomTextField( 
+          onChanged: onChanged,
           prefixIcon: prefixIcon,
           validator: validator,
           readOnly: readOnly,

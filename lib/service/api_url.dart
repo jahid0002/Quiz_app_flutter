@@ -29,7 +29,8 @@ class ApiUrl {
   
   //=========================== Leaderboard =========================== 
 
-  static String getLeaderboard({required String period}) => "/leaderboard/retrive?period=$period";   
+  static String getLeaderboard({required String period}) => "/leaderboard/retrive?period=$period";   // get Leaderboard   
+  static String getLeaderboardMessage = "/leaderboard/message/retrive";
 
   //============================== Submit Quiz ============================== 
 
@@ -63,8 +64,16 @@ class ApiUrl {
   //=================================== Get Country List =======================   
 
 
-  static String getCountryList = "/country/retrive"; 
+  static String getCountryList = "/country/retrive";  
+
+  //=================================== Get versity List =======================
+
+  static String getVersityList({required String query}) => "/university/search?query=$query";   
 
 
+  //=============================== Exit the user =============================   
+
+
+  static String exitUser({required String userId}) => "/user/update/$userId";
 
 }

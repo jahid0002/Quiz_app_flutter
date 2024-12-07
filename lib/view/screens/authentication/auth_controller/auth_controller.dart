@@ -14,6 +14,7 @@ import 'package:flutter_project_quiz_app/service/socket_service.dart';
 import 'package:flutter_project_quiz_app/utils/ToastMsg/toast_message.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
+import 'package:flutter_project_quiz_app/view/screens/authentication/sing_up_screen/google_signup_screen.dart';
 import 'package:get/get.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
@@ -24,53 +25,55 @@ class AuthController extends GetxController {
   final GoogleSignIn googleSignIn = GoogleSignIn();
 
 //============================= Sign Up With Google ==============================
- Future<void> signUpWithGoogle() async {
-  try {
-    // Trigger Google Sign-In
-    final GoogleSignInAccount? googleSignInAccount = await googleSignIn.signIn();
+  Future<void> signUpWithGoogle() async {
+    try {
+      // Trigger Google Sign-In
+      final GoogleSignInAccount? googleSignInAccount =
+          await googleSignIn.signIn();
 
-    if (googleSignInAccount == null) {
-      // User canceled the sign-in process
-      debugPrint("============ User cancelled Google Sign-In ============");
-      return;
+      if (googleSignInAccount == null) {
+        // User canceled the sign-in process
+        debugPrint("============ User cancelled Google Sign-In ============");
+        return;
+      }
+
+      // Obtain authentication details from the user
+      final GoogleSignInAuthentication googleSignInAuthentication =
+          await googleSignInAccount.authentication;
+
+      // Create a new credential for Firebase Authentication
+      final AuthCredential credential = GoogleAuthProvider.credential(
+        idToken: googleSignInAuthentication.idToken,
+        accessToken: googleSignInAuthentication.accessToken,
+      );
+
+      // Sign in the user with the credential
+      final UserCredential userCredential =
+          await auth.signInWithCredential(credential);
+
+      // Access user details
+      final user = userCredential.user;
+      debugPrint("=========== Display Name: ${user?.displayName} ===========");
+      debugPrint("=========== Email: ${user?.email} ===========");
+
+      if (user != null) Get.to(() => GoogleSignupScreen());
+
+      // Handle any additional logic after successful sign-in, e.g., navigate to another screen
+    } on FirebaseAuthException catch (e) {
+      debugPrint("=========== FirebaseAuth Error: ${e.message} ===========");
+      if (e.code == 'account-exists-with-different-credential') {
+        // Handle specific error when account exists with different sign-in method
+        debugPrint("Account exists with a different credential");
+      } else {
+        debugPrint("FirebaseAuthException: ${e.code}");
+      }
+    } catch (e) {
+      // Handle other types of errors (e.g., network issues)
+      debugPrint("=========== Error in Google Sign-In: $e ===========");
     }
-
-    // Obtain authentication details from the user
-    final GoogleSignInAuthentication googleSignInAuthentication =
-        await googleSignInAccount.authentication;
-
-    // Create a new credential for Firebase Authentication
-    final AuthCredential credential = GoogleAuthProvider.credential(
-      idToken: googleSignInAuthentication.idToken,
-      accessToken: googleSignInAuthentication.accessToken,
-    );
-
-    // Sign in the user with the credential
-    final UserCredential userCredential =
-        await auth.signInWithCredential(credential);
-
-    // Access user details
-    final user = userCredential.user;
-    debugPrint("=========== Display Name: ${user?.displayName} ===========");
-    debugPrint("=========== Email: ${user?.email} ===========");
-
-    // Handle any additional logic after successful sign-in, e.g., navigate to another screen
-  } on FirebaseAuthException catch (e) {
-    debugPrint("=========== FirebaseAuth Error: ${e.message} ===========");
-    if (e.code == 'account-exists-with-different-credential') {
-      // Handle specific error when account exists with different sign-in method
-      debugPrint("Account exists with a different credential");
-    } else {
-      debugPrint("FirebaseAuthException: ${e.code}");
-    }
-  } catch (e) {
-    // Handle other types of errors (e.g., network issues)
-    debugPrint("=========== Error in Google Sign-In: $e ===========");
   }
-}
 
-
-///============================= Sign In With Apple ==============================
+  ///============================= Sign In With Apple ==============================
   void signIn() async {
     User? user = await signInWithApple();
     if (user != null) {
@@ -124,8 +127,10 @@ class AuthController extends GetxController {
   Rx<TextEditingController> universityController = TextEditingController().obs;
   Rx<TextEditingController> professionController = TextEditingController().obs;
   Rx<TextEditingController> emailController = TextEditingController().obs;
-  Rx<TextEditingController> passwordController = TextEditingController().obs;  
-  RxString countrySortName = "".obs; 
+  Rx<TextEditingController> passwordController = TextEditingController().obs; 
+  Rx<TextEditingController> confirmPasswordController = TextEditingController().obs; 
+
+  RxString countrySortName = "".obs;
   RxString countryFlagUrl = "".obs;
 
 //===========================>> SIGN UP METHOD <<=======================
@@ -147,6 +152,8 @@ class AuthController extends GetxController {
         "shortName": countrySortName.value,
         "flagUrl": countryFlagUrl.value,
       },
+      "isSocial": false,
+      "fcmToken": ""
     };
 
     var response = await ApiClient.postData(ApiUrl.signUp, jsonEncode(body));
@@ -213,8 +220,8 @@ class AuthController extends GetxController {
       SharePrefsHelper.setString(
           AppConstants.bearerToken, response.body["data"]["accessToken"]);
       SharePrefsHelper.setString(
-          AppConstants.userId, response.body["data"]["_id"]);  
-            SocketApi.init();
+          AppConstants.userId, response.body["data"]["_id"]);
+      SocketApi.init();
       if (response.body["data"]["isEmailVerified"] == false) {
         forgetPassword(
             isForgot: false, email: signInEmailController.value.text);
@@ -224,15 +231,15 @@ class AuthController extends GetxController {
     } else {
       debugPrint(
           "===========response status code ${response.body["error"]}===============${response.body}");
-      
+
       if (response.statusText == ApiClient.somethingWentWrong) {
-        showCustomSnackBar(AppStrings.checknetworkconnection, isError: true); 
+        showCustomSnackBar(AppStrings.checknetworkconnection, isError: true);
         signInLoading.value = false;
-      refresh();
+        refresh();
         return;
-      } else { 
-          signInLoading.value = false;
-      refresh();
+      } else {
+        signInLoading.value = false;
+        refresh();
         ApiChecker.checkApi(response);
         return;
       }
@@ -384,23 +391,40 @@ class AuthController extends GetxController {
 
   ///============================= Get Flag ===============
 
+  RxList<Country> countriesList = <Country>[].obs;
 
-RxList<Country> countriesList = <Country>[].obs;
-
-void fetchCountries() async {
-  var response = await ApiClient.getData(ApiUrl.getCountryList);  
-  if (response.statusCode == 200) {
-    countriesList.value = List<Country>.from(response.body["data"].map((x) => Country.fromJson(x)));
-    refresh();
-  } else{
-    if (response.statusText == ApiClient.somethingWentWrong) {
-      showCustomSnackBar(AppStrings.checknetworkconnection, isError: false);
-      return;
+  void fetchCountries() async {
+    var response = await ApiClient.getData(ApiUrl.getCountryList);
+    if (response.statusCode == 200) {
+      countriesList.value = List<Country>.from(
+          response.body["data"].map((x) => Country.fromJson(x)));
+      refresh();
+    } else {
+      if (response.statusText == ApiClient.somethingWentWrong) {
+        showCustomSnackBar(AppStrings.checknetworkconnection, isError: false);
+        return;
+      }
     }
   }
-}
+//============================================== Search Versicity ================================
 
+  RxList<VersityNameModel> univercityList = <VersityNameModel>[].obs;
 
+  searchUnivercity() async {
+    var response = await ApiClient.getData(
+        ApiUrl.getVersityList(query: universityController.value.text));
+
+    if (response.statusCode == 200) {
+      univercityList.value = List<VersityNameModel>.from(
+          response.body["data"].map((x) => VersityNameModel.fromJson(x)));
+      refresh();
+    } else {
+      if (response.statusText == ApiClient.somethingWentWrong) {
+        showCustomSnackBar(AppStrings.checknetworkconnection, isError: false);
+        return;
+      }
+    }
+  }
 
   @override
   void onInit() {
@@ -418,38 +442,65 @@ class AuthModel {
   );
 }
 
-
 // To parse this JSON data, do
 //
 //     final country = countryFromJson(jsonString);
-
-
 
 Country countryFromJson(String str) => Country.fromJson(json.decode(str));
 
 String countryToJson(Country data) => json.encode(data.toJson());
 
 class Country {
-    String? common;
-    String? shortName;
-    String? flagUrl;
+  String? common;
+  String? shortName;
+  String? flagUrl;
 
-    Country({
-        this.common,
-        this.shortName,
-        this.flagUrl,
-    });
+  Country({
+    this.common,
+    this.shortName,
+    this.flagUrl,
+  });
 
-    factory Country.fromJson(Map<String, dynamic> json) => Country(
+  factory Country.fromJson(Map<String, dynamic> json) => Country(
         common: json["common"],
         shortName: json["shortName"],
         flagUrl: json["flagUrl"],
-    );
+      );
 
-    Map<String, dynamic> toJson() => {
+  Map<String, dynamic> toJson() => {
         "common": common,
         "shortName": shortName,
         "flagUrl": flagUrl,
-    };
+      };
 }
 
+// To parse this JSON data, do
+//
+//     final versityNameModel = versityNameModelFromJson(jsonString);
+
+VersityNameModel versityNameModelFromJson(String str) =>
+    VersityNameModel.fromJson(json.decode(str));
+
+String versityNameModelToJson(VersityNameModel data) =>
+    json.encode(data.toJson());
+
+class VersityNameModel {
+  String? id;
+  String? name;
+
+  VersityNameModel({
+    this.id,
+    this.name,
+  });
+
+  factory VersityNameModel.fromJson(Map<String, dynamic> json) =>
+      VersityNameModel(
+        id: json["_id"],
+        name: json["name"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "_id": id,
+        "name": name,
+      };
+}

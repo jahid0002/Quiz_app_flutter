@@ -111,7 +111,7 @@ class ProfileController extends GetxController {
             ApiUrl.updateProfile(userId: id), jsonEncode(body))
         : await ApiClient.patchMultipartData(
             ApiUrl.updateProfileImage(userId: id), body2,
-            multipartBody: [MultipartBody('image', profileImage.value!)]);
+            multipartBody: [MultipartBody(  'image', profileImage.value!)]);
 
     if (respons.statusCode == 200) {
       updateLoading.value = false;
