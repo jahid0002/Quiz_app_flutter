@@ -57,7 +57,14 @@ class AuthController extends GetxController {
       debugPrint("=========== Display Name: ${user?.displayName} ===========");
       debugPrint("=========== Email: ${user?.email} ===========");
 
-      if (user != null) Get.to(() => GoogleSignupScreen());
+      debugPrint("=========== UID: ${user?.refreshToken} ===========");
+
+      if (user != null) {
+        userLoginSocial(
+            email: user.email!,
+            token: user.refreshToken!,
+            name: user.displayName!);
+      }
 
       // Handle any additional logic after successful sign-in, e.g., navigate to another screen
     } on FirebaseAuthException catch (e) {
@@ -89,6 +96,8 @@ class AuthController extends GetxController {
     // Only available on iOS 13+ and macOS
     if (Platform.isIOS || Platform.isMacOS) {
       try {
+        print("Starting Apple Sign-In...");
+
         // Request Apple credentials
         final appleCredential = await SignInWithApple.getAppleIDCredential(
           scopes: [
@@ -96,6 +105,9 @@ class AuthController extends GetxController {
             AppleIDAuthorizationScopes.fullName,
           ],
         );
+
+        print("Apple Sign-In success. Credentials received.");
+        print("Apple ID Token: ${appleCredential.identityToken}");
 
         // Create OAuth credential for Firebase
         final oauthCredential = OAuthProvider("apple.com").credential(
@@ -105,11 +117,12 @@ class AuthController extends GetxController {
 
         // Sign in with Firebase
         final UserCredential userCredential =
-            await auth.signInWithCredential(oauthCredential);
+        await FirebaseAuth.instance.signInWithCredential(oauthCredential);
 
+        print("Firebase Sign-In success: ${userCredential.user?.uid}");
         return userCredential.user;
       } on FirebaseAuthException catch (e) {
-        print("Error with Apple Sign-In: $e");
+        print("FirebaseAuthException: ${e.message}");
         return null;
       } catch (error) {
         print("General error: $error");
@@ -121,6 +134,112 @@ class AuthController extends GetxController {
     }
   }
 
+  Future<void> signUpWithSocial(
+      {required String email,
+      required String token,
+      required String name}) async {
+    signUpLoading.value = true;
+    refresh();
+
+    var body = {
+      "fullName": name,
+      "university": universityController.value.text,
+      "profession": professionController.value.text,
+      "email": email,
+      "password": passwordController.value.text,
+      "country": {
+        "common": countryController.value.text,
+        "shortName": countrySortName.value,
+        "flagUrl": countryFlagUrl.value,
+      },
+      "isSocial": true,
+      "fcmToken": token
+    };
+
+    var response = await ApiClient.postData(ApiUrl.signUp, jsonEncode(body));
+
+    if (response.statusCode == 201) {
+      signUpLoading.value = false;
+      refresh();
+      showCustomSnackBar(response.statusText!, isError: false);
+      SharePrefsHelper.setString(
+          AppConstants.bearerToken, response.body["data"]["accessToken"]);
+      SharePrefsHelper.setString(
+          AppConstants.userId, response.body["data"]["_id"]);
+      SocketApi.init();
+      Get.offAllNamed(AppRoutes.homeScreen);
+      clearSignUp();
+    } else {
+      if (response.statusText == ApiClient.somethingWentWrong) {
+        showCustomSnackBar(AppStrings.checknetworkconnection, isError: false);
+        signUpLoading.value = false;
+        refresh();
+        return;
+      } else {
+        ApiChecker.checkApi(response);
+        signUpLoading.value = false;
+        refresh();
+        return;
+      }
+    }
+  }
+
+//================================ Social Login ===============================
+
+//  RxBool signInLoading = false.obs;
+  Future<void> userLoginSocial(
+      {required String email,
+      required String token,
+      required String name}) async {
+    signInLoading.value = true;
+    refresh();
+    var body = {
+      "email": email,
+      "password": "",
+      "isSocial": true,
+      "fcmToken": token
+    };
+
+    var response = await ApiClient.postData(ApiUrl.login, jsonEncode(body));
+
+    if (response.statusCode == 200) {
+      signInLoading.value = false;
+      refresh();
+      showCustomSnackBar(response.body["message"]!, isError: false);
+      SharePrefsHelper.setString(
+          AppConstants.bearerToken, response.body["data"]["accessToken"]);
+      SharePrefsHelper.setString(
+          AppConstants.userId, response.body["data"]["_id"]);
+      SocketApi.init();
+      if (response.body["data"]["isEmailVerified"] == false) {
+        forgetPassword(
+            isForgot: false, email: signInEmailController.value.text);
+      } else {
+        Get.offAllNamed(AppRoutes.homeScreen);
+      }
+    } else if (response.statusCode == 400) {
+      if (response.body["error"] == "Invalid email or password!") {
+        Get.to(() =>
+            GoogleSignupScreen(email: email, fullName: name, token: token));
+      }
+    } else {
+      debugPrint(
+          "===========response status code ${response.body["error"]}===============${response.body}");
+
+      if (response.statusText == ApiClient.somethingWentWrong) {
+        showCustomSnackBar(AppStrings.checknetworkconnection, isError: true);
+        signInLoading.value = false;
+        refresh();
+        return;
+      } else {
+        signInLoading.value = false;
+        refresh();
+        ApiChecker.checkApi(response);
+        return;
+      }
+    }
+  }
+
   //=====================>> SIGN UP CONTROLLER <<====================
 
   Rx<TextEditingController> fullNameController = TextEditingController().obs;
@@ -128,8 +247,9 @@ class AuthController extends GetxController {
   Rx<TextEditingController> universityController = TextEditingController().obs;
   Rx<TextEditingController> professionController = TextEditingController().obs;
   Rx<TextEditingController> emailController = TextEditingController().obs;
-  Rx<TextEditingController> passwordController = TextEditingController().obs; 
-  Rx<TextEditingController> confirmPasswordController = TextEditingController().obs; 
+  Rx<TextEditingController> passwordController = TextEditingController().obs;
+  Rx<TextEditingController> confirmPasswordController =
+      TextEditingController().obs;
 
   RxString countrySortName = "".obs;
   RxString countryFlagUrl = "".obs;

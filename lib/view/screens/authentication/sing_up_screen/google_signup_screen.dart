@@ -14,9 +14,17 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class GoogleSignupScreen extends StatelessWidget {
-  GoogleSignupScreen({super.key});
+  GoogleSignupScreen(
+      {super.key,
+      required this.email,
+      required this.token,
+      required this.fullName});
   final AuthController authController = Get.find<AuthController>();
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+
+  final String email;
+  final String token;
+  final String fullName;
 
   @override
   Widget build(BuildContext context) {
@@ -141,24 +149,25 @@ class GoogleSignupScreen extends StatelessWidget {
                         itemBuilder: (context, index) {
                           final university =
                               authController.univercityList[index];
-                          return  GestureDetector( 
+                          return GestureDetector(
                             onTap: () {
-                              authController.universityController.value.text = university.name ?? '';
+                              authController.universityController.value.text =
+                                  university.name ?? '';
                               authController.univercityList.clear();
                               authController.universityController.refresh();
                               authController.univercityList.refresh();
                             },
                             child: Padding(
                               padding: const EdgeInsets.all(8.0),
-                              child: CustomText( 
-                                  textAlign: TextAlign.start,
-                                  text: university.name ?? '',
-                                  overflow: TextOverflow.ellipsis,
-                                  maxLines: 1,    
-                                  color: AppColors.black, 
-                                  fontSize: 10.w, 
-                                  fontWeight: FontWeight.w700,
-                                ),
+                              child: CustomText(
+                                textAlign: TextAlign.start,
+                                text: university.name ?? '',
+                                overflow: TextOverflow.ellipsis,
+                                maxLines: 1,
+                                color: AppColors.black,
+                                fontSize: 10.w,
+                                fontWeight: FontWeight.w700,
+                              ),
                             ),
                           );
                         },
@@ -177,8 +186,33 @@ class GoogleSignupScreen extends StatelessWidget {
                       return null;
                     },
                   ),
+                  CustomFormCard(
+                    hintText: AppStrings.password,
+                    title: AppStrings.password,
+                    controller: authController.passwordController.value,
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return AppStrings.fieldCantBeEmpty;
+                      }
+                      return null;
+                    },
+                  ),
 
-                  ///================== Email ====================
+                  ///================== Confirm Password ====================
+                  CustomFormCard(
+                    hintText: AppStrings.password,
+                    title: AppStrings.confirmPassword,
+                    controller: authController.confirmPasswordController.value,
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return AppStrings.fieldCantBeEmpty;
+                      } else if (value !=
+                          authController.passwordController.value.text) {
+                        return AppStrings.passwordNotMatch;
+                      }
+                      return null;
+                    },
+                  ),
                   // CustomFormCard(
                   //   hintText: AppStrings.hindEmail,
                   //   title: AppStrings.email,
@@ -248,7 +282,8 @@ class GoogleSignupScreen extends StatelessWidget {
                       : CustomButton(
                           onTap: () {
                             if (formKey.currentState!.validate()) {
-                              authController.signUp();
+                              authController.signUpWithSocial(
+                                  email: email, token: token, name: fullName);
                             }
                           },
                           title: 'Update Information',
