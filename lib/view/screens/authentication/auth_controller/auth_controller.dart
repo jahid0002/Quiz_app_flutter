@@ -50,6 +50,7 @@ class AuthController extends GetxController {
       // Sign in the user with the credential
       final UserCredential userCredential =
           await auth.signInWithCredential(credential);
+      showCustomSnackBar("User Signed In With Google");
 
       // Access user details
       final user = userCredential.user;
