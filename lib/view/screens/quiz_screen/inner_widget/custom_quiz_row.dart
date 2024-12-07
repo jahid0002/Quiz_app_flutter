@@ -56,12 +56,16 @@ class CustomQuizRow extends StatelessWidget {
                 ),
         
                 ///================== 36.1°C - 37.2°C =================
-                CustomText(
-                  text: option,
-                  fontSize: optionSize??14.w,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.white, 
-                  maxLines: 3,
+                SizedBox( 
+                  width: 200.w,
+                  child: CustomText(
+                    text: option,
+                    fontSize: optionSize??14.w,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.white, 
+                    maxLines: 3, 
+                    textAlign: TextAlign.justify,
+                  ),
                 ), 
                 SizedBox(),
                 // GestureDetector( 

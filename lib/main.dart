@@ -57,16 +57,13 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.detached) {
-      // App is being terminated
       handleAppClose();
     }
   }
 
   Future<void> handleAppClose() async {
     try {
-      // Perform necessary cleanup or API call
       await confirmUserOffline();
-      // Close socket connection
     } catch (e) {
       debugPrint("Error during app close handling: $e");
     }
@@ -77,9 +74,6 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
 
     if (userId.isEmpty) return;
     try {
-      // Example API call to mark user offline
-      // Use your actual API service
-
       var body = {"isActive": false};
 
       var response = await ApiClient.patchData(

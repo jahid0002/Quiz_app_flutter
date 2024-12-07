@@ -51,17 +51,17 @@ class OtpVerifyScreen extends StatelessWidget {
               ///================== Pin Code ====================
               CustomPinCode(controller: authController.otpController.value),
               SizedBox(
-                height: 50.h,
+                height: 100.h,
               ),
 
               ///================== Resend Code Time ====================
-              CustomText(
-                text: AppStrings.resendCode,
-                fontSize: 18,
-                fontWeight: FontWeight.w500,
-                color: AppColors.neutral,
-                bottom: 50.h,
-              ),
+              // CustomText(
+              //   text: AppStrings.resendCode,
+              //   fontSize: 18,
+              //   fontWeight: FontWeight.w500,
+              //   color: AppColors.neutral,
+              //   bottom: 50.h,
+              // ),
 
               ///================== confirm Button ====================
               Padding(

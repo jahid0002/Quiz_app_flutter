@@ -142,24 +142,25 @@ class CreateSingUpScreen extends StatelessWidget {
                         itemBuilder: (context, index) {
                           final university =
                               authController.univercityList[index];
-                          return  GestureDetector( 
+                          return GestureDetector(
                             onTap: () {
-                              authController.universityController.value.text = university.name ?? '';
+                              authController.universityController.value.text =
+                                  university.name ?? '';
                               authController.univercityList.clear();
                               authController.universityController.refresh();
                               authController.univercityList.refresh();
                             },
                             child: Padding(
                               padding: const EdgeInsets.all(8.0),
-                              child: CustomText( 
-                                  textAlign: TextAlign.start,
-                                  text: university.name ?? '',
-                                  overflow: TextOverflow.ellipsis,
-                                  maxLines: 1,    
-                                  color: AppColors.black, 
-                                  fontSize: 10.w, 
-                                  fontWeight: FontWeight.w700,
-                                ),
+                              child: CustomText(
+                                textAlign: TextAlign.start,
+                                text: university.name ?? '',
+                                overflow: TextOverflow.ellipsis,
+                                maxLines: 1,
+                                color: AppColors.black,
+                                fontSize: 10.w,
+                                fontWeight: FontWeight.w700,
+                              ),
                             ),
                           );
                         },
@@ -209,10 +210,13 @@ class CreateSingUpScreen extends StatelessWidget {
                   CustomFormCard(
                     hintText: AppStrings.password,
                     title: AppStrings.confirmPassword,
-                    controller: authController.passwordController.value,
+                    controller: authController.confirmPasswordController.value,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
                         return AppStrings.fieldCantBeEmpty;
+                      } else if (value !=
+                          authController.passwordController.value.text) {
+                        return AppStrings.passwordNotMatch;
                       }
                       return null;
                     },

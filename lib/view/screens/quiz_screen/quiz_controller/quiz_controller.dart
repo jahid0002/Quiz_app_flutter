@@ -191,7 +191,7 @@ import 'package:flutter_project_quiz_app/view/screens/friend_screen/friend_model
 import 'package:flutter_project_quiz_app/view/screens/friend_screen/friend_model/quiz_model.dart';
 import 'package:flutter_project_quiz_app/view/screens/invaitation_screen/invitation_model/invitation_model2.dart';
 import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/loading_quiz_screen.dart';
-import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/quiz_screen/quiz_model/quiz_model.dart';
+import 'package:flutter_project_quiz_app/view/screens/quiz_screen/quiz_model/quiz_model.dart';
 import 'package:flutter_project_quiz_app/view/screens/partner_screen/partner_screen.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/profile_model/profile_model.dart';
 import 'package:get/get.dart';
@@ -339,8 +339,8 @@ class QuizController extends GetxController {
         : await ApiClient.postData(ApiUrl.playFriend, jsonEncode(body));
 
     if (response.statusCode == 201) {
-      //=================== Reject Invitation Listener ===================== 
-      isFirstTime.value = true; 
+      //=================== Reject Invitation Listener =====================
+      isFirstTime.value = true;
       refresh();
       rejectInvitationListener();
       playStartLoading.value = false;
@@ -452,34 +452,28 @@ class QuizController extends GetxController {
   RxBool isFirstTime = false.obs;
 
   rejectInvitationListener() async {
+    debugPrint("Invitation Reject Socket ===========>>>>>>>>>>>>");
+    SocketApi.socket.on("reject-quiz", (dynamic value) async {
+      debugPrint("Invitation Reject Socket===========>>>>>>>>>>>>$value");
 
-      debugPrint("Invitation Reject Socket ===========>>>>>>>>>>>>");
-      SocketApi.socket.on("reject-quiz", (dynamic value) async {
-        debugPrint("Invitation Reject Socket===========>>>>>>>>>>>>$value");
+      // Show snackbar before navigating back
+      if (isFirstTime.value) {
+        showCustomSnackBar("Your Friend has rejected the invitation",
+            isError: false);
+        isFirstTime.value = false;
+        refresh();
+      }
 
-   
+      // Add a slight delay before calling Get.back()
+      await Future.delayed(const Duration(seconds: 1));
 
-          // Show snackbar before navigating back
-              if (isFirstTime.value) { 
-                 showCustomSnackBar("Your Friend has rejected the invitation", 
-              isError: false); 
-                isFirstTime.value = false; 
-                          refresh();
-              }
-         
+      // Navigate back after showing the snackbar
 
-          // Add a slight delay before calling Get.back()
-          await Future.delayed(const Duration(seconds: 1));
+      Get.back();
+      return;
 
-          // Navigate back after showing the snackbar
-        
-
-          Get.back();
-          return;
-
-        // Refreshing the UI with new invitations
-      });
-    
+      // Refreshing the UI with new invitations
+    });
   }
 
   //=================================== Send ACCEPT QUIZ Event Socket ================================
@@ -556,7 +550,7 @@ class QuizController extends GetxController {
     invitationList.insert(0, task);
     invitationList.refresh();
 
-    prefs.setString(   
+    prefs.setString(
         key,
         jsonEncode(List<dynamic>.from(invitationList.map(
           (e) => e.toJson(),
@@ -643,17 +637,24 @@ class QuizController extends GetxController {
     } catch (e) {
       debugPrint("Error decoding data: $e"); // Log any errors for debugging
     }
-  }
+  } 
+
+ RxBool isSocketConnected = false.obs;
+
 
   @override
-  void onInit() {
-    SocketApi.init();
+  void onInit() { 
+          SocketApi.init();
+  
 
-    Timer.periodic(const Duration(seconds: 5), (timer) {
+       Timer.periodic(const Duration(seconds: 5), (timer) {
+   
       startQuiz();
       listenNewNotification();
       rejectInvitationListener();
     });
+    
+   
 
     getAll();
     super.onInit();

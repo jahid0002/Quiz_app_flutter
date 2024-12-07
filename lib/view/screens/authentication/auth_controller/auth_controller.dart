@@ -54,9 +54,7 @@ class AuthController extends GetxController {
       // Access user details
       final user = userCredential.user;
       debugPrint("=========== Display Name: ${user?.displayName} ===========");
-      debugPrint("=========== Email: ${user?.email} ===========");    
-
-      
+      debugPrint("=========== Email: ${user?.email} ===========");
 
       if (user != null) Get.to(() => GoogleSignupScreen());
 
@@ -129,7 +127,9 @@ class AuthController extends GetxController {
   Rx<TextEditingController> universityController = TextEditingController().obs;
   Rx<TextEditingController> professionController = TextEditingController().obs;
   Rx<TextEditingController> emailController = TextEditingController().obs;
-  Rx<TextEditingController> passwordController = TextEditingController().obs;
+  Rx<TextEditingController> passwordController = TextEditingController().obs; 
+  Rx<TextEditingController> confirmPasswordController = TextEditingController().obs; 
+
   RxString countrySortName = "".obs;
   RxString countryFlagUrl = "".obs;
 
@@ -152,6 +152,8 @@ class AuthController extends GetxController {
         "shortName": countrySortName.value,
         "flagUrl": countryFlagUrl.value,
       },
+      "isSocial": false,
+      "fcmToken": ""
     };
 
     var response = await ApiClient.postData(ApiUrl.signUp, jsonEncode(body));
