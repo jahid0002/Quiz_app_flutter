@@ -8,9 +8,11 @@ import 'package:flutter_project_quiz_app/view/components/custom_app_bar/custom_a
 import 'package:flutter_project_quiz_app/view/components/custom_button/custom_button.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_image/custom_image.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_loader/custom_loader.dart';
+import 'package:flutter_project_quiz_app/view/components/custom_netwrok_image/custom_network_image.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
 import 'package:flutter_project_quiz_app/view/components/general_error.dart';
 import 'package:flutter_project_quiz_app/view/screens/info_screen/info_controller/info_controller.dart';
+import 'package:flutter_project_quiz_app/view/screens/profile_screen/profile_controller/profile_controller.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -18,6 +20,7 @@ import 'package:get/get.dart';
 class InfoScreen extends StatelessWidget {
   InfoScreen({super.key});
   final InfoController infoController = Get.find<InfoController>();
+  final ProfileController profileController = Get.find<ProfileController>();
 
   @override
   Widget build(BuildContext context) {
@@ -61,101 +64,115 @@ class InfoScreen extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          // CustomHomeAppbar(
-                          //   name: AppStrings.nahid,
-                          //   image: AppConstants.profileImage,
-                          // ),
                           CustomAppBar(
                             appBarContent: "Info",
 
                             // onTap: () {},
                           ),
-                          // SizedBox(
-                          //   height: 20.h,
-                          // ),
 
-                          ///================== Home Row ====================
-                          // CustomHomeRow(
-                          //   rank: "22",
-                          //   xp: "45",
-                          // ),
                           SizedBox(
                             height: 20.h,
                           ),
 
                           ///================== Banner ====================
-                          CustomImage(
-                              width: MediaQuery.sizeOf(context).width,
-                              boxFit: BoxFit.cover,
-                              imageSrc: AppImages.banner3), 
-
-                              SizedBox(
+                          profileController.sponserModel.value.image != null
+                              ? CustomNetworkImage(
+                                  imageUrl: profileController
+                                          .sponserModel.value.image ??
+                                      '',
+                                  height: 180.h,
+                                  width: MediaQuery.sizeOf(context).width,
+                                  borderRadius:
+                                      BorderRadius.all(Radius.circular(8)),
+                                )
+                              : CustomImage(
+                                  // height: 150.h,
+                                  width: MediaQuery.sizeOf(context).width,
+                                  boxFit: BoxFit.cover,
+                                  imageSrc: AppImages.banner3,
+                                ),
+                          SizedBox(
                             height: 140.h,
                           ),
-                          CustomText(
-                            top: 30.h,
-                            text: infoController
-                                    .infoModel[
-                                        infoController.currentIndex.value]
-                                    .title ??
-                                "",
-                            color: AppColors.neutral,
-                            fontSize: 34.sp,
-                            fontWeight: FontWeight.w700,
-                            bottom: 10,
+                          infoController.infoModel.isNotEmpty
+                              ? CustomText(
+                                  top: 30.h,
+                                  text: infoController
+                                          .infoModel[
+                                              infoController.currentIndex.value]
+                                          .title ??
+                                      "",
+                                  color: AppColors.neutral,
+                                  fontSize: 34.sp,
+                                  fontWeight: FontWeight.w700,
+                                  bottom: 10,
+                                )
+                              : SizedBox(),
+                          infoController.infoModel.isNotEmpty
+                              ? CustomText(
+                                  top: 20.h,
+                                  text: infoController
+                                          .infoModel[
+                                              infoController.currentIndex.value]
+                                          .subTitle ??
+                                      "",
+                                  color: AppColors.neutral03,
+                                  fontSize: 16.sp,
+                                  maxLines: 2,
+                                  textAlign: TextAlign.start,
+                                  fontWeight: FontWeight.w500,
+                                  bottom: 30.h,
+                                )
+                              : SizedBox(),
+                          // Spacer(),
+                          SizedBox(
+                            height: MediaQuery.of(context).size.height * 0.1,
                           ),
-                          CustomText(
-                            top: 20.h,
-                            text: infoController
-                                    .infoModel[
-                                        infoController.currentIndex.value]
-                                    .subTitle ??
-                                "",
-                            color: AppColors.neutral03,
-                            fontSize: 16.sp,
-                            maxLines: 2,
-                            textAlign: TextAlign.start,
-                            fontWeight: FontWeight.w500,
-                            bottom: 30.h,
-                          ),
-                          // Spacer(), 
-                          SizedBox(height: MediaQuery.of(context).size.height * 0.1,),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: List.generate(
-                                  infoController.infoModel.length,
-                                  (index) => buildDot(index, context),
-                                ),
-                              ),
-                              CustomButton(
-                                height: 45.h,
-                                width: 90.w,
-                                onTap: () {
-                                  if (infoController.currentIndex.value <
-                                      infoController.infoModel.length - 1) {
-                                    infoController.currentIndex.value =
-                                        infoController.currentIndex.value + 1;
-                                  } else {
-                                   // Get.offAllNamed(AppRoutes.homeScreen); 
-                                   Get.back();
-                                  }
-                                },
-                                title: infoController.currentIndex.value >=
-                                        infoController.infoModel.length - 1
-                                    ? 'Back'
-                                    : AppStrings.next,
-                                fillColor: AppColors.primary,
-                                isBorder: true,
-                                borderWidth: 1,
-                                textColor: AppColors.white,
-                                borderRadius: 5,
-                                fontSize: 16,
-                              ),
-                            ],
-                          ),
+                          infoController.infoModel.isNotEmpty
+                              ? Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: List.generate(
+                                        infoController.infoModel.length,
+                                        (index) => buildDot(index, context),
+                                      ),
+                                    ),
+                                    CustomButton(
+                                      height: 45.h,
+                                      width: 90.w,
+                                      onTap: () {
+                                        if (infoController.currentIndex.value <
+                                            infoController.infoModel.length -
+                                                1) {
+                                          infoController.currentIndex.value =
+                                              infoController
+                                                      .currentIndex.value +
+                                                  1;
+                                        } else {
+                                          // Get.offAllNamed(AppRoutes.homeScreen);
+                                          Get.back();
+                                        }
+                                      },
+                                      title: infoController
+                                                  .currentIndex.value >=
+                                              infoController.infoModel.length -
+                                                  1
+                                          ? 'Back'
+                                          : AppStrings.next,
+                                      fillColor: AppColors.primary,
+                                      isBorder: true,
+                                      borderWidth: 1,
+                                      textColor: AppColors.white,
+                                      borderRadius: 5,
+                                      fontSize: 16,
+                                    ),
+                                  ],
+                                )
+                              : SizedBox(),
                         ],
                       ),
                     ),

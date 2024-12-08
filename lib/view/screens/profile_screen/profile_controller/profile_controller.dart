@@ -9,6 +9,8 @@ import 'package:flutter_project_quiz_app/service/api_client.dart';
 import 'package:flutter_project_quiz_app/service/api_url.dart';
 import 'package:flutter_project_quiz_app/utils/ToastMsg/toast_message.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
+import 'package:flutter_project_quiz_app/view/screens/home_screen/home_model/ads_model.dart';
+import 'package:flutter_project_quiz_app/view/screens/home_screen/home_model/sponser_model.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/profile_model/profile_model.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/profile_model/resend_match_model.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/review_mode_model/review_mode_model.dart';
@@ -300,13 +302,51 @@ class ProfileController extends GetxController {
     } else {
       ApiChecker.checkApi(response);
     }
+  } 
+  //=================================================== Get Sponser And Ads ================================= 
+    
+
+    Rx<SponserModel> sponserModel = SponserModel().obs;
+
+  getSponser() async {  
+
+    final userId = await SharePrefsHelper.getString(AppConstants.userId);
+
+    var response = await ApiClient.getData(ApiUrl.getSponsor(userId: userId));
+    if (response.statusCode == 200) {
+      sponserModel.value = SponserModel.fromJson(response.body["data"]);
+    } else {
+      ApiChecker.checkApi(response);
+    }
   }
+
+  Rx<AdsModel> adsModel = AdsModel().obs;
+
+  getAds() async {  
+
+    final userId = await SharePrefsHelper.getString(AppConstants.userId);
+
+    var response = await ApiClient.getData(ApiUrl.getAdds(userId: userId));
+    if (response.statusCode == 200) {
+      adsModel.value = AdsModel.fromJson(response.body["data"]);
+    } else {
+      ApiChecker.checkApi(response);
+    }
+  }
+
+
+
+
+
+
 
   @override
   void onInit() {
     getUserProfile();
     getReviewMode();
-    getResendMatch();
+    getResendMatch(); 
+    getSponser();
+    getAds();
     super.onInit();
   }
 }
