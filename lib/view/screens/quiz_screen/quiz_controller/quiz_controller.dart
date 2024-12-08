@@ -338,24 +338,25 @@ class QuizController extends GetxController {
         ? await ApiClient.postData(ApiUrl.playRandom, jsonEncode(body2))
         : await ApiClient.postData(ApiUrl.playFriend, jsonEncode(body));
 
-    if (response.statusCode == 201) {
+    if (response.statusCode == 201) { 
+       SharePrefsHelper.remove(AppConstants.invitationModel);  
+       invitationModel.value = InvitationModel2();
       //=================== Reject Invitation Listener =====================
       isFirstTime.value = true;
-      refresh();
-      rejectInvitationListener();
+     rejectInvitationListener();
       playStartLoading.value = false;
-      refresh();
+
       showCustomSnackBar(response.body["message"], isError: false);
       // Get.offAllNamed(AppRoutes.homeScreen);
       quizModel.value = QuizModel.fromJson(response.body["data"]);
 
       SharePrefsHelper.remove(AppConstants.quizModel);
-      refresh();
+
 
       SharePrefsHelper.setString(
           AppConstants.quizModel, jsonEncode(quizModel.value.toJson()));
 
-      SharePrefsHelper.remove(AppConstants.invitationModel);
+     
 
       refresh();
       debugPrint(
@@ -653,9 +654,6 @@ class QuizController extends GetxController {
       listenNewNotification();
       rejectInvitationListener();
     });
-    
-   
-
     getAll();
     super.onInit();
   }

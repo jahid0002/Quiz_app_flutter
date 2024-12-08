@@ -328,7 +328,7 @@ class _QuizSuccessState extends State<QuizSuccess> {
                           onTap: () {
                             Get.offAllNamed(AppRoutes.homeScreen);
                           },
-                          title: AppStrings.backToHome,
+                          title: AppStrings.backToHome, 
                         ),
                       ],
                     ),
