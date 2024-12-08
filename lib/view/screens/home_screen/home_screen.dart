@@ -8,6 +8,7 @@ import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/utils/app_icons/app_icons.dart';
 import 'package:flutter_project_quiz_app/utils/app_images/app_images.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_image/custom_image.dart';
+import 'package:flutter_project_quiz_app/view/components/custom_netwrok_image/custom_network_image.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
 import 'package:flutter_project_quiz_app/view/components/nav_bar/nav_bar.dart';
 import 'package:flutter_project_quiz_app/view/screens/home_screen/inner_widget/custom_home_appbar.dart';
@@ -20,9 +21,9 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
 class HomeScreen extends StatelessWidget {
-   HomeScreen({super.key});  
+  HomeScreen({super.key});
 
-  final QuizController quizController = Get.find<QuizController>();    
+  final QuizController quizController = Get.find<QuizController>();
   final ProfileController profileController = Get.find<ProfileController>();
 
   @override
@@ -49,109 +50,123 @@ class HomeScreen extends StatelessWidget {
                 top: 80,
                 bottom: 20,
               ),
-              child: Obx(
-               () {
-                  return Column(
-                    children: [
-                      CustomHomeAppbar( 
-                        name: profileController.profileModel.value.fullName??'Your Name', 
-                        image: profileController.profileModel.value.image??'',
-                      ),
-                      SizedBox(height: 20.h),
-                  
-                      ///================== Home Row ====================
-                      CustomHomeRow( 
-                        rank: "${profileController.profileModel.value.rank??'New'}", 
-                        xp: "${profileController.profileModel.value.xp??'0'}",
-                      ),
-                      SizedBox(height: 20.h),
-                  
-                      ///================== Banner ====================
-                      CustomImage(
-                        width: MediaQuery.sizeOf(context).width,
-                        boxFit: BoxFit.cover,
-                        imageSrc: AppImages.banner3,
-                      ),
-                      SizedBox(height: 20.h),
-                  
-                      ///============== Play Friend ================
-                      GestureDetector(
-                        onTap: () {
-                          Get.toNamed(AppRoutes.friendScreen);
-                        },
-                        child: Container(
-                          width: MediaQuery.sizeOf(context).width,
-                          padding: EdgeInsets.all(15.h),
-                          decoration: BoxDecoration(
-                            color: AppColors.white,
+              child: Obx(() {
+                return Column(
+                  children: [
+                    CustomHomeAppbar(
+                      name: profileController.profileModel.value.fullName ??
+                          'Your Name',
+                      image: profileController.profileModel.value.image ?? '',
+                    ),
+                    SizedBox(height: 20.h),
+
+                    ///================== Home Row ====================
+                    CustomHomeRow(
+                      rank:
+                          "${profileController.profileModel.value.rank ?? 'New'}",
+                      xp: "${profileController.profileModel.value.xp ?? '0'}",
+                    ),
+                    SizedBox(height: 20.h),
+
+                    ///================== Banner ====================
+                    profileController.sponserModel.value.image != null
+                        ? CustomNetworkImage(
+                            imageUrl:
+                                profileController.sponserModel.value.image ??
+                                    '',
+                            height: 180.h,
+                            width: MediaQuery.sizeOf(context).width, 
                             borderRadius: BorderRadius.all(Radius.circular(8)),
-                            border: Border.all(color: AppColors.primary, width: 2),
+                          )
+                        : CustomImage(
+                            // height: 150.h,
+                            width: MediaQuery.sizeOf(context).width,
+                            boxFit: BoxFit.cover,
+                            imageSrc: AppImages.banner3,
                           ),
-                          child: Row(
-                            children: [
-                              Container(
-                                height: 50.h,
-                                width: 50.w,
-                                decoration: BoxDecoration(
-                                  color: AppColors.primary,
-                                  borderRadius: BorderRadius.all(Radius.circular(8)),
-                                ),
-                                child: Padding(
-                                  padding: const EdgeInsets.all(10.0),
-                                  child: CustomImage(
-                                    imageSrc: AppIcons.users,
-                                  ),
+                    SizedBox(height: 20.h),
+
+                    ///============== Play Friend ================
+                    GestureDetector(
+                      onTap: () {
+                        Get.toNamed(AppRoutes.friendScreen);
+                      },
+                      child: Container(
+                        width: MediaQuery.sizeOf(context).width,
+                        padding: EdgeInsets.all(15.h),
+                        decoration: BoxDecoration(
+                          color: AppColors.white,
+                          borderRadius: BorderRadius.all(Radius.circular(8)),
+                          border:
+                              Border.all(color: AppColors.primary, width: 2),
+                        ),
+                        child: Row(
+                          children: [
+                            Container(
+                              height: 50.h,
+                              width: 50.w,
+                              decoration: BoxDecoration(
+                                color: AppColors.primary,
+                                borderRadius:
+                                    BorderRadius.all(Radius.circular(8)),
+                              ),
+                              child: Padding(
+                                padding: const EdgeInsets.all(10.0),
+                                child: CustomImage(
+                                  imageSrc: AppIcons.users,
                                 ),
                               ),
-                              SizedBox(width: 20.w),
-                              Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  CustomText(
-                                    text: "Play Friend",
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.w600,
-                                    color: AppColors.neutral,
-                                  ),
-                                  CustomText(
-                                    text: "Challenge a friend to 1 vs 1",
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w400,
-                                    color: AppColors.neutral03,
-                                  ),
-                                ],
-                              )
-                            ],
-                          ),
+                            ),
+                            SizedBox(width: 20.w),
+                            Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                CustomText(
+                                  text: "Play Friend",
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.neutral,
+                                ),
+                                CustomText(
+                                  text: "Challenge a friend to 1 vs 1",
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w400,
+                                  color: AppColors.neutral03,
+                                ),
+                              ],
+                            )
+                          ],
                         ),
                       ),
-                      SizedBox(height: 10.h),
-                  
-                      ///================ Match =================
-                      CustomHomeCard(
-                        imageSrc: AppIcons.switchicon,
-                        name: "1 vs 1 Match",
-                        title: "Challenge a random player", 
-                         playButton: () async{  
-                          final userId = await SharePrefsHelper.getString(AppConstants.userId); 
-                           quizController.playFriend(friendId: userId, isOneVsOne: true);
-                         },
-                      ),
-                  
-                      ///================ Review =================
-                      CustomHomeCard(
-                        imageSrc: AppIcons.link,
-                        name: "Review mode",
-                        title: "Review your progress", 
-                        playButton: () {
-                          Get.toNamed(AppRoutes.quizQuestionScreen);
-                        },
-                      ),
-                    ],
-                  );
-                }
-              ),
+                    ),
+                    SizedBox(height: 10.h),
+
+                    ///================ Match =================
+                    CustomHomeCard(
+                      imageSrc: AppIcons.switchicon,
+                      name: "1 vs 1 Match",
+                      title: "Challenge a random player",
+                      playButton: () async {
+                        final userId = await SharePrefsHelper.getString(
+                            AppConstants.userId);
+                        quizController.playFriend(
+                            friendId: userId, isOneVsOne: true);
+                      },
+                    ),
+
+                    ///================ Review =================
+                    CustomHomeCard(
+                      imageSrc: AppIcons.link,
+                      name: "Review mode",
+                      title: "Review your progress",
+                      playButton: () {
+                        Get.toNamed(AppRoutes.quizQuestionScreen);
+                      },
+                    ),
+                  ],
+                );
+              }),
             ),
           ),
         ],

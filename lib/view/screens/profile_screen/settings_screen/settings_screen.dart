@@ -117,9 +117,12 @@ class SettingsScreen extends StatelessWidget {
 
       if (response.statusCode == 200) {
         debugPrint("User offline confirmed successfully"); 
-        showCustomSnackBar('Logged out successfully', isError: false);
+        showCustomSnackBar('Logged out successfully', isError: false); 
 
+
+         
         SharePrefsHelper.remove(AppConstants.bearerToken);
+        SharePrefsHelper.remove(AppConstants.userId);
         Get.offAllNamed(AppRoutes.loginScreen);
       }
     } catch (e) {
