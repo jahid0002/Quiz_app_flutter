@@ -63,7 +63,7 @@ class CustomHomeCard extends StatelessWidget {
                 ),
                 CustomText(
                   text: title,
-                  fontSize: 14,
+                  fontSize: 12.w,
                   fontWeight: FontWeight.w400,
                   color: AppColors.neutral03,
                 ),
@@ -75,7 +75,7 @@ class CustomHomeCard extends StatelessWidget {
                     CustomButton(
                       height: 45.w,
                       width: 80.w,
-                      fontSize: 16,
+                      fontSize: 16.w,
                       marginHorizontal: 0,
                       marginVertical: 0,
                       onTap: () {
@@ -89,7 +89,7 @@ class CustomHomeCard extends StatelessWidget {
                     CustomButton(
                       height: 45.w,
                       width: 80.w,
-                      fontSize: 16,
+                      fontSize: 16.w,
                       marginHorizontal: 0,
                       marginVertical: 0,
                       onTap: () {

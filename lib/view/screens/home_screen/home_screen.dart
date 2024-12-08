@@ -61,7 +61,7 @@ class HomeScreen extends StatelessWidget {
                   
                       ///================== Home Row ====================
                       CustomHomeRow( 
-                        rank: "${profileController.profileModel.value.rank??'0'}", 
+                        rank: "${profileController.profileModel.value.rank??'New'}", 
                         xp: "${profileController.profileModel.value.xp??'0'}",
                       ),
                       SizedBox(height: 20.h),
@@ -132,7 +132,7 @@ class HomeScreen extends StatelessWidget {
                       CustomHomeCard(
                         imageSrc: AppIcons.switchicon,
                         name: "1 vs 1 Match",
-                        title: "Challenge a friend to 1 vs 1", 
+                        title: "Challenge a random player", 
                          playButton: () async{  
                           final userId = await SharePrefsHelper.getString(AppConstants.userId); 
                            quizController.playFriend(friendId: userId, isOneVsOne: true);
@@ -143,7 +143,7 @@ class HomeScreen extends StatelessWidget {
                       CustomHomeCard(
                         imageSrc: AppIcons.link,
                         name: "Review mode",
-                        title: "Challenge a friend to 1 vs 1", 
+                        title: "Review your progress", 
                         playButton: () {
                           Get.toNamed(AppRoutes.quizQuestionScreen);
                         },
