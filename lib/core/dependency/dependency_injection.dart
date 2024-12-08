@@ -7,7 +7,7 @@ import 'package:flutter_project_quiz_app/view/screens/quiz_screen/quiz_controlle
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/privacy_policy_screen/privacy_controller/privacy_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/profile_controller/profile_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/terms_condition_screen/terms_condition_controller/terms_condition_controller.dart';
-import 'package:flutter_project_quiz_app/view/screens/question_history_screen/question_container/question_controller.dart';
+import 'package:flutter_project_quiz_app/view/screens/question_history_screen/question_controller/question_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/quiz_question_part_screen/quiz_part_controller/quiz_part_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/quiz_question_screen/quiz_question_controller/quiz_question_controller.dart';
 import 'package:get/get.dart';
