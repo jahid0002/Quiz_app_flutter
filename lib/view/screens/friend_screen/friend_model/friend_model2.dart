@@ -1,4 +1,3 @@
-
 // To parse this JSON data, do
 //
 //     final friendModel2 = friendModel2FromJson(jsonString);
@@ -15,7 +14,7 @@ class FriendModel2 {
     String? id;
 
     FriendModel2({
-        this.friendId, 
+        this.friendId,
         this.playingAt,
         this.id,
     });
@@ -36,6 +35,7 @@ class FriendModel2 {
 class FriendId {
     Country? country;
     Verification? verification;
+    dynamic fcmToken;
     String? id;
     int? userId;
     String? fullName;
@@ -47,16 +47,17 @@ class FriendId {
     String? role;
     String? status;
     String? image;
+    bool? isActive;
     DateTime? createdAt;
     DateTime? updatedAt;
     int? v;
-    bool? isActive;
     int? rank;
     int? xp;
 
     FriendId({
         this.country,
         this.verification,
+        this.fcmToken,
         this.id,
         this.userId,
         this.fullName,
@@ -68,10 +69,10 @@ class FriendId {
         this.role,
         this.status,
         this.image,
+        this.isActive,
         this.createdAt,
         this.updatedAt,
         this.v,
-        this.isActive,
         this.rank,
         this.xp,
     });
@@ -79,6 +80,7 @@ class FriendId {
     factory FriendId.fromJson(Map<String, dynamic> json) => FriendId(
         country: json["country"] == null ? null : Country.fromJson(json["country"]),
         verification: json["verification"] == null ? null : Verification.fromJson(json["verification"]),
+        fcmToken: json["fcmToken"],
         id: json["_id"],
         userId: json["userId"],
         fullName: json["fullName"],
@@ -90,10 +92,10 @@ class FriendId {
         role: json["role"],
         status: json["status"],
         image: json["image"],
+        isActive: json["isActive"],
         createdAt: json["createdAt"] == null ? null : DateTime.parse(json["createdAt"]),
         updatedAt: json["updatedAt"] == null ? null : DateTime.parse(json["updatedAt"]),
         v: json["__v"],
-        isActive: json["isActive"],
         rank: json["rank"],
         xp: json["xp"],
     );
@@ -101,6 +103,7 @@ class FriendId {
     Map<String, dynamic> toJson() => {
         "country": country?.toJson(),
         "verification": verification?.toJson(),
+        "fcmToken": fcmToken,
         "_id": id,
         "userId": userId,
         "fullName": fullName,
@@ -112,10 +115,10 @@ class FriendId {
         "role": role,
         "status": status,
         "image": image,
+        "isActive": isActive,
         "createdAt": createdAt?.toIso8601String(),
         "updatedAt": updatedAt?.toIso8601String(),
         "__v": v,
-        "isActive": isActive,
         "rank": rank,
         "xp": xp,
     };
@@ -124,20 +127,24 @@ class FriendId {
 class Country {
     String? common;
     String? shortName;
+    String? flagUrl;
 
     Country({
         this.common,
         this.shortName,
+        this.flagUrl,
     });
 
     factory Country.fromJson(Map<String, dynamic> json) => Country(
         common: json["common"],
         shortName: json["shortName"],
+        flagUrl: json["flagUrl"],
     );
 
     Map<String, dynamic> toJson() => {
         "common": common,
         "shortName": shortName,
+        "flagUrl": flagUrl,
     };
 }
 

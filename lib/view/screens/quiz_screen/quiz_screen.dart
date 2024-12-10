@@ -396,7 +396,7 @@ class _QuizScreenState extends State<QuizScreen> {
                                       bottom: 0,
                                       right: 0,
                                       child: CustomNetworkImage(
-                                        imageUrl: AppConstants.bdFlag,
+                                        imageUrl: quizController.quizModel.value.participantA?.country?.flagUrl ?? AppConstants.bdFlag,
                                         height: 20.h,
                                         width: 20.w,
                                       ),
@@ -470,7 +470,7 @@ class _QuizScreenState extends State<QuizScreen> {
                                       bottom: 0,
                                       right: 0,
                                       child: CustomNetworkImage(
-                                        imageUrl: AppConstants.pkFlag,
+                                        imageUrl: quizController.quizModel.value.participantB?.country?.flagUrl ?? AppConstants.bdFlag,
                                         height: 20.h,
                                         width: 20.w,
                                       ),
@@ -980,7 +980,7 @@ class _QuizScreenState extends State<QuizScreen> {
                                       bottom: 0,
                                       right: 0,
                                       child: CustomNetworkImage(
-                                        imageUrl: AppConstants.pkFlag,
+                                        imageUrl: quizController.invitationModel.value.quiz?.participantB?.country?.flagUrl??AppConstants.bdFlag,
                                         height: 20.h,
                                         width: 20.w,
                                       ),
@@ -1064,7 +1064,7 @@ class _QuizScreenState extends State<QuizScreen> {
                                       bottom: 0,
                                       right: 0,
                                       child: CustomNetworkImage(
-                                        imageUrl: AppConstants.bdFlag,
+                                        imageUrl:quizController.invitationModel.value.quiz?.participantA?.country?.flagUrl??AppConstants.bdFlag,
                                         height: 20.h,
                                         width: 20.w,
                                       ),

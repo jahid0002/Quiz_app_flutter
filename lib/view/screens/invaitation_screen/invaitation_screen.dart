@@ -112,7 +112,7 @@ class InvaitationScreen extends StatelessWidget {
                                                   .isNotEmpty
                                           ? "${data.quiz?.participantA?.image}"
                                           : AppConstants.unkown,
-                                          flag: AppConstants.bdFlag,
+                                          flag: data.quiz?.participantA?.country?.flagUrl ?? AppConstants.bdFlag,
                                           acceptInvaitationButton: () { 
                                             invitationController.sendEvent(data: data);
                                           },

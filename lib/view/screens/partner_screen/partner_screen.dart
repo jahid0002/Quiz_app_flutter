@@ -74,7 +74,8 @@ class _PartnerScreenState extends State<PartnerScreen> {
                         bottom: 0,
                         right: 0,
                         child: CustomNetworkImage(
-                          imageUrl: AppConstants.bdFlag,
+                          imageUrl: widget
+                                      .quizModel.participantA?.country?.flagUrl?? AppConstants.bdFlag ,
                           height: 40.h,
                           width: 40.w,
                         ),
@@ -140,7 +141,7 @@ class _PartnerScreenState extends State<PartnerScreen> {
                         bottom: 0,
                         right: 0,
                         child: CustomNetworkImage(
-                          imageUrl: AppConstants.bdFlag,
+                          imageUrl: widget.quizModel.participantB?.country?.flagUrl ?? AppConstants.bdFlag,
                           height: 40.h,
                           width: 40.w,
                         ),

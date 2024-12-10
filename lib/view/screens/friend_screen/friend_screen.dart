@@ -114,7 +114,8 @@ class FriendScreen extends StatelessWidget {
                                 friendController.friendList.length,
                                 (index) { 
                                   final friend = friendController.friendList[index];
-                                  return CustomFriendRow( 
+                                  return CustomFriendRow(  
+                                    countryFlag: friend.friendId?.country?.flagUrl,
                                     imageUrl: friend.friendId?.image??AppConstants.unkown,  
                                     name: friend.friendId?.fullName??'',  
                                     position: "${friend.friendId?.rank??0}",  

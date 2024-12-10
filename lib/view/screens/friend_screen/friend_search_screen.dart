@@ -2,7 +2,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
-import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/utils/app_images/app_images.dart';
 import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_app_bar/custom_app_bar.dart';
@@ -111,12 +110,13 @@ class FriendSearchScreen extends StatelessWidget {
                                     (index) {
                                   final data =
                                       friendController.searchList[index];
-                                  return CustomFriendRow(
+                                  return CustomFriendRow( 
+                                      countryFlag: data.country?.flagUrl,
                                     xp: "${data.xp ?? 0} XP",
                                     position: "${data.rank ?? 0}",
                                     name: data.fullName,
                                     imageUrl: data.image,
-                                    countryFlag: AppConstants.bdFlag,
+                                  //  countryFlag: AppConstants.bdFlag,
                                     //  data.country?.flagUrl ?? AppIcons.flag1,
                                     playButtonOnTap: () {
                                       friendController.playFriend(
