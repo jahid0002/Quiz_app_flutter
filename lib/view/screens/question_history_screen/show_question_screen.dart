@@ -66,7 +66,7 @@ class ShowQuestionScreen extends StatelessWidget {
                                 fontWeight: FontWeight.w600,
                                 color: AppColors.white,
                                 maxLines: 20,
-                                textAlign: TextAlign.justify,
+                                textAlign: TextAlign.start,
                               ),
                               SizedBox(height: 20.h),
 
@@ -151,7 +151,7 @@ class ShowQuestionScreen extends StatelessWidget {
                                               fontSize: 14,
                                               fontWeight: FontWeight.w400,
                                               color: AppColors.neutral,
-                                              maxLines: 10,
+                                              maxLines: 50,
                                               textAlign: TextAlign.start,
                                             ),
                                           ),

@@ -69,7 +69,7 @@ class HomeScreen extends StatelessWidget {
                     SizedBox(height: 20.h),
 
                     ///================== Banner ====================
-                    profileController.sponserModel.value.image != null
+                    profileController.sponserModel.value.image != null && profileController.sponserModel.value.image!.isNotEmpty
                         ? CustomNetworkImage(
                             imageUrl:
                                 profileController.sponserModel.value.image ??
@@ -143,9 +143,10 @@ class HomeScreen extends StatelessWidget {
                     SizedBox(height: 10.h),
 
                     ///================ Match =================
-                    CustomHomeCard(
+                    CustomHomeCard( 
+                      isLoading: quizController.playStartLoading.value,
                       imageSrc: AppIcons.switchicon,
-                      name: "1 vs 1 Match",
+                      name: "Find 1 vs 1 Match",
                       title: "Challenge a random player",
                       playButton: () async {
                         final userId = await SharePrefsHelper.getString(

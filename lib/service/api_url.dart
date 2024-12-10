@@ -1,7 +1,7 @@
 class ApiUrl {
-  static const String baseUrl = "http://13.60.145.81:5005/v1";
-  static const String imageUrl = "http://13.60.145.81:5005/v1";
-  static  String socketUrl({required String id}) => "http://13.60.145.81:5005?userId=$id";
+  static const String baseUrl = "http://192.168.12.100:5005/v1";
+  static const String imageUrl = "http://192.168.12.100:5005/v1";
+  static  String socketUrl({required String id}) => "http://192.168.12.100:5005?userId=$id";
   // server url : http://13.60.145.81:5005/v1
   // local url : http://192.168.12.100:5005/v1
 //========================= Authentication =========================

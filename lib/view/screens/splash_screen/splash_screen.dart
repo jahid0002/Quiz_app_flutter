@@ -25,8 +25,9 @@ class _SplashScreenState extends State<SplashScreen> {
       Future.delayed(const Duration(seconds: 3), () async {
         final token =
             await SharePrefsHelper.getString(AppConstants.bearerToken);
-        final userId = await SharePrefsHelper.getString(AppConstants.userId);
-        if (token.isNotEmpty && userId.isNotEmpty) {
+        final userId = await SharePrefsHelper.getString(AppConstants.userId); 
+        final isVarify = await SharePrefsHelper.getBool(AppConstants.isVarify);
+        if (token.isNotEmpty && userId.isNotEmpty && isVarify == true) {
           Get.offAllNamed(AppRoutes.homeScreen);
         } else {
           Get.offAllNamed(AppRoutes.onboardingScreenOne);

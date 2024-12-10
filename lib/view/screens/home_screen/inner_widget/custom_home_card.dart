@@ -4,6 +4,7 @@ import 'package:flutter_project_quiz_app/core/app_routes/app_routes.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_button/custom_button.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_image/custom_image.dart';
+import 'package:flutter_project_quiz_app/view/components/custom_loader/custom_loader.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -12,13 +13,15 @@ class CustomHomeCard extends StatelessWidget {
   final String imageSrc;
   final String name;
   final String title;
-  final VoidCallback playButton;
+  final VoidCallback playButton;  
+  final bool? isLoading;
+
   const CustomHomeCard({
     super.key,
     required this.imageSrc,
     required this.name,
     required this.title,
-    required this.playButton,
+    required this.playButton, this.isLoading = false,
   });
 
   @override
@@ -72,7 +75,7 @@ class CustomHomeCard extends StatelessWidget {
                 ),
                 Row(
                   children: [
-                    CustomButton(
+                  isLoading!? CustomLoader(): CustomButton(
                       height: 45.w,
                       width: 80.w,
                       fontSize: 16.w,

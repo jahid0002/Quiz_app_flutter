@@ -364,10 +364,7 @@ class QuizController extends GetxController {
       Get.to(() => PartnerScreen(
             quizModel: quizModel.value,
           ));
-      // startQuiz();
-      // Get.to(() => const LoadingQuizScreen(
-
-      //     ));
+     
     } else {
       if (response.statusText == ApiClient.somethingWentWrong) {
         playStartLoading.value = false;
