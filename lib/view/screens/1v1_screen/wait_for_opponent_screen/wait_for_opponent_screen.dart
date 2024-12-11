@@ -6,7 +6,7 @@ import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/utils/app_images/app_images.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_netwrok_image/custom_network_image.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
-import 'package:flutter_project_quiz_app/view/screens/quiz_screen/quiz_controller/quiz_controller.dart';
+import 'package:flutter_project_quiz_app/view/screens/1v1_screen/one_vs_one_controller/one_vs_one_controller.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -16,25 +16,32 @@ class WaitForOpponentScreen extends StatefulWidget {
     super.key,
     this.myImageUrl,
     this.myFlagUrl,
-    this.myName,
+    this.myName, 
+
   });
 
   final String? myImageUrl;
   final String? myFlagUrl;
-  final String? myName;
+  final String? myName;  
+
+  
 
   @override
   State<WaitForOpponentScreen> createState() => _PartnerScreenState();
 }
 
 class _PartnerScreenState extends State<WaitForOpponentScreen> {
-  final QuizController quizController = Get.find<QuizController>();
+  final OneVOneController quizController = Get.find<OneVOneController>();
 
-  // @override
-  // void initState() {
-  //   quizController.onReady();
-  //   super.initState();
-  // }
+  @override
+  void initState() {
+   
+    Future.delayed(Duration(seconds: 3), () async {
+       quizController.playFriend();
+    });
+
+    super.initState();
+  }
 
   // final FriendController friendController = Get.find<FriendController>();
   @override

@@ -1,3 +1,4 @@
+import 'package:flutter_project_quiz_app/view/screens/1v1_screen/one_vs_one_controller/one_vs_one_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/authentication/auth_controller/auth_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/book_categorise_screen/book_categorise_controller/book_categorise_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/friend_screen/friend_controller/friend_controller.dart';
@@ -28,7 +29,8 @@ class DependencyInjection extends Bindings {
     Get.lazyPut(() => TermsConditionController(), fenix: true);
  ///   Get.lazyPut(() => InvitationController(), fenix: true);
     Get.lazyPut(() => QuizController(), fenix: true);
-    Get.lazyPut(() => QuizQuestionController(), fenix: true);
+    Get.lazyPut(() => QuizQuestionController(), fenix: true); 
+    Get.lazyPut(() => OneVOneController(), fenix: true); 
    
 
   }

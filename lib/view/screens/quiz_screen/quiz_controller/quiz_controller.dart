@@ -377,21 +377,21 @@ class QuizController extends GetxController {
     }
   }
 
-  startQuiz() async {
-    debugPrint("Start Quiz Socket===========>>>>>>>>>>>>");
-    SocketApi.socket.on("quiz-start", (dynamic value) async {
-      debugPrint("Notification Socket===========>>>>>>>>>>>>$value");
-      // ignore: unused_local_variable
-      Map<String, dynamic> getresponse = await value;
-      if (getresponse["status"] == "ready") {
-        debugPrint("Play Game===========>>>>>>>>>>>>");
-        // Get.toNamed(AppRoutes.loadingQuizScreen);
-        Get.to(() => LoadingQuizScreen());
-        //  Get.to(()=> QuizScreen(whoAreYou: AppStrings.participantA,));
-      }
-      refresh();
-    });
-  }
+  // startQuiz() async {
+  //   debugPrint("Start Quiz Socket===========>>>>>>>>>>>>");
+  //   SocketApi.socket.on("quiz-start", (dynamic value) async {
+  //     debugPrint("Notification Socket===========>>>>>>>>>>>>$value");
+  //     // ignore: unused_local_variable
+  //     Map<String, dynamic> getresponse = await value;
+  //     if (getresponse["status"] == "ready") {
+  //       debugPrint("Play Game===========>>>>>>>>>>>>");
+  //       // Get.toNamed(AppRoutes.loadingQuizScreen);
+  //       Get.to(() => LoadingQuizScreen());
+  //       //  Get.to(()=> QuizScreen(whoAreYou: AppStrings.participantA,));
+  //     }
+  //     refresh();
+  //   });
+  // }
 
   // @override
   // void onInit() {
@@ -572,21 +572,21 @@ class QuizController extends GetxController {
 
 //================================ Start Quiz Lisener ================================
 
-// startQuiz()async {
-//   debugPrint("Start Quiz Socket===========>>>>>>>>>>>>");
-//  SocketApi.socket.on("quiz-start", (dynamic value) async{
-//     debugPrint("Notification Socket===========>>>>>>>>>>>>$value");
-//  // ignore: unused_local_variable
-//  Map<String, dynamic> getresponse = await value;
-//  if(getresponse["status"] == "ready"){
-//    debugPrint("Play Game===========>>>>>>>>>>>>");
-//     Get.to(()=>  LoadingQuizScreen());
-//  }
-//   refresh();
+startQuiz()async {
+  debugPrint("Start Quiz Socket===========>>>>>>>>>>>>");
+ SocketApi.socket.on("quiz-start", (dynamic value) async{
+    debugPrint("Notification Socket===========>>>>>>>>>>>>$value");
+ // ignore: unused_local_variable
+ Map<String, dynamic> getresponse = await value;
+ if(getresponse["status"] == "ready"){
+   debugPrint("Play Game===========>>>>>>>>>>>>");
+    Get.to(()=>  LoadingQuizScreen());
+ }
+  refresh();
 
-// });
+});
 
-// }
+}
 
 //========================== Finish Quiz Lisener ================================
 
@@ -647,9 +647,9 @@ class QuizController extends GetxController {
 
        Timer.periodic(const Duration(seconds: 5), (timer) {
    
-      startQuiz();
-      listenNewNotification();
-      rejectInvitationListener();
+      // startQuiz();
+      // listenNewNotification();
+      // rejectInvitationListener();
     });
     getAll();
     super.onInit();

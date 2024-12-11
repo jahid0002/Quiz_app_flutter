@@ -14,7 +14,7 @@ import 'package:flutter_project_quiz_app/view/screens/home_screen/inner_widget/c
 import 'package:flutter_project_quiz_app/view/screens/home_screen/inner_widget/custom_home_row.dart';
 import 'package:flutter_project_quiz_app/view/screens/quiz_screen/quiz_controller/quiz_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/profile_controller/profile_controller.dart';
-import 'package:flutter_project_quiz_app/view/screens/wait_for_opponent_screen/wait_for_opponent_screen.dart';
+import 'package:flutter_project_quiz_app/view/screens/1v1_screen/wait_for_opponent_screen/wait_for_opponent_screen.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -154,7 +154,11 @@ class HomeScreen extends StatelessWidget {
                         //     friendId: userId, isOneVsOne: true);   
 
 
-                        Get.to(()=> WaitForOpponentScreen());
+                        Get.to(()=> WaitForOpponentScreen( 
+                          myFlagUrl: profileController.profileModel.value.country?.flagUrl ?? '', 
+                          myImageUrl: profileController.profileModel.value.image ?? '', 
+                          myName: profileController.profileModel.value.fullName ?? '',
+                        ));
 
                       },
                     ),
