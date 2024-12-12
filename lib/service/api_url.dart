@@ -26,7 +26,8 @@ class ApiUrl {
   static String getAllFriends({required String id,}) => "/friend/retrive/$id";
   static String playFriend = "/quiz/init-quiz/play-friend";// Play Friend      
   static String playRandom = "/quiz/init-quiz/one-vs-one"; // Play Random 
-  static String playRandomRematch = "/quiz/init-rematch/one-vs-one"; // Play Random rematch
+  static String playRandomRematch = "/quiz/init-rematch/one-vs-one"; // Play Random rematch 
+  static String endQuiz = "/quiz/back-to-home"; //back to home 
 
   
   //=========================== Leaderboard =========================== 

@@ -1463,7 +1463,8 @@ class _QuizScreenState extends State<OneVOneScreen> {
 
 
     var body = {
-      "_quizId": quizId,
+      "_quizId": quizId, 
+      "isOneVsOne": true,
       "participantId": userId,
       "score": totalScore.toInt(),
       "failedQuestions": wrongAnswerList.map((item) {

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_project_quiz_app/core/app_routes/app_routes.dart';
 import 'package:flutter_project_quiz_app/helper/shared_prefe/shared_prefe.dart';
 import 'package:flutter_project_quiz_app/service/api_check.dart';
 import 'package:flutter_project_quiz_app/service/api_client.dart';
@@ -16,10 +17,11 @@ import 'package:flutter_project_quiz_app/view/screens/quiz_screen/quiz_model/qui
 import 'package:get/get.dart';
 
 class OneVOneController extends GetxController {
-  Rx<InvitationModel2> invitationModel = InvitationModel2().obs;//Quiz Screen 
-  Rx<InvitationModel2> invitationModelSucessScreen = InvitationModel2().obs;// SucssesScreen 
-  Rx<QuizModel> quizModel = QuizModel().obs;//Quiz Screen 
-  Rx<QuizModel> quizModelSuccessScreen = QuizModel().obs;// SucssesScreen
+  Rx<InvitationModel2> invitationModel = InvitationModel2().obs; //Quiz Screen
+  Rx<InvitationModel2> invitationModelSucessScreen =
+      InvitationModel2().obs; // SucssesScreen
+  Rx<QuizModel> quizModel = QuizModel().obs; //Quiz Screen
+  Rx<QuizModel> quizModelSuccessScreen = QuizModel().obs; // SucssesScreen
 
   //============================================ Play Friend ================================
 
@@ -32,29 +34,25 @@ class OneVOneController extends GetxController {
 
     final userId = await SharePrefsHelper.getString(AppConstants.userId);
 
-    var body = {"player": userId};    
+    var body = {"player": userId};
 
     var body2 = {
-    "playerId": userId,
-    "opponentId": opponentId,
-};
+      "playerId": userId,
+      "opponentId": opponentId,
+    };
 
-    var response = isRematch?  await ApiClient.postData(ApiUrl.playRandomRematch, jsonEncode(body2)):
-        await ApiClient.postData(ApiUrl.playRandom, jsonEncode(body));
+    var response = isRematch
+        ? await ApiClient.postData(ApiUrl.playRandomRematch, jsonEncode(body2))
+        : await ApiClient.postData(ApiUrl.playRandom, jsonEncode(body));
 
-    if (response.statusCode == 201 ) { 
-
-    //===================== Play =====================
-
-
-     
+    if (response.statusCode == 201) {
+      //===================== Play =====================
 
       SharePrefsHelper.remove(AppConstants.invitationModel);
       invitationModel.value = InvitationModel2();
 
       //=================== Reject Invitation Listener =====================
 
-   
       playStartLoading.value = false;
 
       showCustomSnackBar(response.body["message"], isError: false);
@@ -68,15 +66,11 @@ class OneVOneController extends GetxController {
           AppConstants.quizModel, jsonEncode(quizModel.value.toJson()));
 
       refresh();
-          Get.offAll(()=> const OneVOneScreen());
-     
-    } else if(response.statusCode == 200){
+      Get.offAll(() => const OneVOneScreen());
+    } else if (response.statusCode == 200) {
       //====================== wait for opponent ======================]
-            listenNewNotification();
-    }
-    
-    
-     else {
+      listenNewNotification();
+    } else {
       if (response.statusText == ApiClient.somethingWentWrong) {
         playStartLoading.value = false;
         refresh();
@@ -87,17 +81,17 @@ class OneVOneController extends GetxController {
       ApiChecker.checkApi(response);
     }
   }
+//========================================= Re Match Listen =======================
+  RxString reMatchRequest = "".obs;
 
   reMatchStart() async {
-    debugPrint("Start Quiz Socket===========>>>>>>>>>>>>");
-    SocketApi.socket.on("quiz-start", (dynamic value) async {
-      debugPrint("Notification Socket===========>>>>>>>>>>>>$value");
-      // ignore: unused_local_variable
+    debugPrint("ReMatch Start Quiz Socket===========>>>>>>>>>>>>");
+    SocketApi.socket.on("rematch-request", (dynamic value) async {
+      debugPrint(" ReMatch Notification Socket===========>>>>>>>>>>>>$value");
+
       Map<String, dynamic> getresponse = await value;
-      if (getresponse["status"] == "ready") {
-        debugPrint("Play Game===========>>>>>>>>>>>>");
-      
-      }
+
+      reMatchRequest.value = getresponse["message"];
       refresh();
     });
   }
@@ -106,7 +100,7 @@ class OneVOneController extends GetxController {
 
   //============================ Listen socket ================================
   RxList<InvitationModel2> invitationList = <InvitationModel2>[].obs;
- // ignore: prefer_typing_uninitialized_variables
+  // ignore: prefer_typing_uninitialized_variables
 
   listenNewNotification() async {
     debugPrint("Faction Socket 1v1 ===========>>>>>>>>>>>>");
@@ -123,21 +117,14 @@ class OneVOneController extends GetxController {
         InvitationModel2 newInvitation = InvitationModel2.fromJson(getresponse);
         debugPrint("init end ===========>>>>>>>>>>>>");
 
-    
         debugPrint(
-            "newInvitation q length ===========>>>>>>>>>>>>${newInvitation.quiz?.questions?.length}"); 
+            "newInvitation q length ===========>>>>>>>>>>>>${newInvitation.quiz?.questions?.length}");
 
+        SharePrefsHelper.setString(
+            AppConstants.invitationModel, jsonEncode(newInvitation.toJson()));
 
-
-         SharePrefsHelper.setString(
-         AppConstants.invitationModel, jsonEncode(newInvitation.toJson()));
-
-
-
-         // Get.offAllNamed(AppRoutes.quizScreen);
-          Get.offAll(()=> const OneVOneScreen());
-
-
+        // Get.offAllNamed(AppRoutes.quizScreen);
+        Get.offAll(() => const OneVOneScreen());
       } catch (e, stackTrace) {
         debugPrint("Error parsing invitation: $e");
         debugPrint("StackTrace: $stackTrace");
@@ -145,180 +132,31 @@ class OneVOneController extends GetxController {
     });
   }
 
+  //====================================  Data Accanges ================================
 
+  datachanges() async {
+    var response =
+        await SharePrefsHelper.getString(AppConstants.invitationModel);
 
- //====================================  Data Accanges ================================    
-  
-   
-    
-     datachanges ()async{ 
+    if (response.isNotEmpty) {
+      invitationModelSucessScreen.value =
+          InvitationModel2.fromJson(jsonDecode(response));
+    }
 
-       var response = await SharePrefsHelper.getString(AppConstants.invitationModel); 
+    var response2 = await SharePrefsHelper.getString(AppConstants.quizModel);
 
-       if(response.isNotEmpty){
-         invitationModelSucessScreen.value = InvitationModel2.fromJson(jsonDecode(response));   
-       } 
+    if (response2.isNotEmpty) {
+      quizModelSuccessScreen.value = QuizModel.fromJson(jsonDecode(response2));
+    }
 
-
-       var response2 = await SharePrefsHelper.getString(AppConstants.quizModel); 
-
-       if(response2.isNotEmpty){
-         quizModelSuccessScreen.value = QuizModel.fromJson(jsonDecode(response2));
-       } 
-
-       
-
-
-       quizModel.value = QuizModel(); 
-       invitationModel.value = InvitationModel2(); 
-          refresh();
-
-     }
-
-
-
-
-
-
-
-
-// //====================================== reject Invitation Socket ================================
-//   rejectInvitationEvent(
-//       {required String id, required String quizId, int? num = 1}) async {
-//     debugPrint("Reject Invitation Socket===========>>>>>>>>>>>>");
-
-//     debugPrint("Reject Invitation Socket end ===========>>>>>>>>>>$quizId>>");
-
-//     var response = {"status": "reject", "quizId": quizId};
-
-//     delete(id);
-
-//     if (num == 1) {
-//       SocketApi.sendEvent("reject-quiz", response);
-//       num = 0;
-//     }
-//   }
-
-  // RxBool isFirstTime = false.obs;
-
-  // rejectInvitationListener() async {
-  //   debugPrint("Invitation Reject Socket ===========>>>>>>>>>>>>");
-  //   SocketApi.socket.on("reject-quiz", (dynamic value) async {
-  //     debugPrint("Invitation Reject Socket===========>>>>>>>>>>>>$value");
-
-  //     // Show snackbar before navigating back
-  //     if (isFirstTime.value) {
-  //       // showCustomSnackBar("Your Friend has rejected the invitation",
-  //       // isError: false);
-  //       isFirstTime.value = false;
-  //       refresh();
-  //     }
-
-  //     // Add a slight delay before calling Get.back()
-  //     await Future.delayed(const Duration(seconds: 1));
-
-  //     // Navigate back after showing the snackbar
-
-  //     Get.back();
-  //     return;
-
-  //     // Refreshing the UI with new invitations
-  //   });
-  // }
-
-  //=================================== Send ACCEPT QUIZ Event Socket ================================
-
-//   sendEvent({required InvitationModel2 data}) async {
-//     var response = {
-//       "quizId": data.quizId.toString(),
-//       "participantId": data.quiz?.participantB?.id,
-//       "quiz": data.toJson(),
-//     };
-
-//     delete(data.quizId.toString());
-//     debugPrint("Send Event Socket===========>>>>>>>>>>>>");
-
-//     invitationModel.value = data;
-
-//     debugPrint(
-//         "invitationModel ============>>>>>>>jjj>>>>>${invitationModel.value.toJson()}");
-
-//     SharePrefsHelper.remove(AppConstants.invitationModel);
-
-//     SharePrefsHelper.setString(
-//         AppConstants.invitationModel, jsonEncode(data.toJson()));
-
-//     SharePrefsHelper.remove(AppConstants.quizModel);
-
-//     refresh();
-// //====================== Net Cannected Condition ================================
-//     SocketApi.sendEvent("accept-quiz", response);
-
-//     // Get.to(() => LoadingQuizScreen());
-//   }
+    quizModel.value = QuizModel();
+    invitationModel.value = InvitationModel2();
+    refresh();
+  }
 
 //================================ Local Storage ================================
 
   final String key = 'invitationList';
-
-  //===================================== Get Data ================================
-
-  // Future<void> getAll() async {
-  //   final SharedPreferences prefs = await SharedPreferences.getInstance();
-
-  //   try {
-  //     var str = prefs.getString(key);
-
-  //     invitationList.value = str == null
-  //         ? []
-  //         : (jsonDecode(str) as List)
-  //             .map(
-  //               (e) => InvitationModel2.fromJson(e),
-  //             )
-  //             .toList();
-  //   } catch (e) {
-  //     debugPrint("Parsing error: $e");
-  //   }
-  // }
-
-  // //================================= Save Data ================================
-  // Future<void> add(InvitationModel2 task) async {
-  //   final SharedPreferences prefs = await SharedPreferences.getInstance();
-  //   debugPrint(
-  //       "===========================>> Save Data============ ${task.toJson()}");
-
-  //   invitationList.clear();
-  //   invitationList.refresh();
-  //   prefs.setString(
-  //       key,
-  //       jsonEncode(List<dynamic>.from(invitationList.map(
-  //         (e) => e.toJson(),
-  //       ))));
-
-  //   invitationList.insert(0, task);
-  //   invitationList.refresh();
-
-  //   prefs.setString(
-  //       key,
-  //       jsonEncode(List<dynamic>.from(invitationList.map(
-  //         (e) => e.toJson(),
-  //       ))));
-  //   invitationList.refresh();
-  // }
-
-  // //================================= Delete Data ================================
-  // Future<void> delete(String id) async {
-  //   final SharedPreferences prefs = await SharedPreferences.getInstance();
-  //   // ignore: unrelated_type_equality_checks
-  //   invitationList.clear();
-  //   // invitationList.removeWhere((element) => element.quizId == id);
-  //   invitationList.refresh();
-  //   prefs.setString(
-  //       key,
-  //       jsonEncode(List<dynamic>.from(invitationList.map(
-  //         (e) => e.toJson(),
-  //       ))));
-  // }
 
 //========================== Finish Quiz Lisener ================================
 
@@ -349,13 +187,65 @@ class OneVOneController extends GetxController {
     }
   }
 
-  RxBool isSocketConnected = false.obs;  
+  RxBool isSocketConnected = false.obs;
+
+  // ============================= Back To Home ================================
+
+  backToHomeAction({required String opponentId}) async {
+    final userId = await SharePrefsHelper.getString(AppConstants.userId);
+
+    var body = {
+      "playerId": userId,
+      "opponentId": opponentId,
+    };   
+     
+
+     var response = await ApiClient.postData(ApiUrl.endQuiz, jsonEncode(body));  
+
+     if(response.statusCode == 200){
+        Get.offAllNamed(AppRoutes.homeScreen);
+     }else{
+
+     }
 
 
 
+  } 
+
+  //========================= Back to Home listen =================== 
+
+
+ backToHomeActionListen() async {
+  debugPrint("Back to home Quiz Socket===========>>>>>>>>>>>>");
+
+  SocketApi.socket.on("back-to-home", (dynamic value) async {
+    debugPrint("Back to home Quiz Socket ===========>>>>>>>>>>>>$value");
+
+    if (value != null) {
+      Map<String, dynamic> getresponse = await value;  
+
+       reMatchRequest.value = getresponse["message"]; 
+        Get.back();
+
+      // Show the snackbar
+    //  showCustomSnackBar(getresponse["message"], isError: false); 
+
+      // Navigate to the home screen
+     // Get.offAllNamed(AppRoutes.homeScreen);
+
+      // Remove the listener after it has been triggered once
+     //SocketApi.socket.off("back-to-home");
+
+      //value = null;
+    }
+
+    refresh();
+  });
+}
 
 
 
+    
 
 
   @override
@@ -363,11 +253,12 @@ class OneVOneController extends GetxController {
     SocketApi.init();
 
     Timer.periodic(const Duration(seconds: 5), (timer) {
-     // startQuiz();
+      reMatchStart();
+      // startQuiz();
       //listenNewNotification();
-     // rejectInvitationListener();
+      // rejectInvitationListener();
     });
-   // getAll();
+    // getAll();
     super.onInit();
   }
 }

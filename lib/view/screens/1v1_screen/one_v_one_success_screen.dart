@@ -1,7 +1,7 @@
 // ignore_for_file: prefer_const_constructors, prefer_const_literals_to_create_immutables
 
 import 'package:flutter/material.dart';
-import 'package:flutter_project_quiz_app/core/app_routes/app_routes.dart';
+import 'package:flutter_project_quiz_app/helper/shared_prefe/shared_prefe.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/utils/app_icons/app_icons.dart';
@@ -12,6 +12,7 @@ import 'package:flutter_project_quiz_app/view/components/custom_image/custom_ima
 import 'package:flutter_project_quiz_app/view/components/custom_netwrok_image/custom_network_image.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
 import 'package:flutter_project_quiz_app/view/screens/1v1_screen/one_vs_one_controller/one_vs_one_controller.dart';
+import 'package:flutter_project_quiz_app/view/screens/1v1_screen/wait_for_opponent_screen/wait_for_opponent_screen.dart';
 import 'package:flutter_project_quiz_app/view/screens/quiz_screen/quiz_model/quiz_model.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -32,6 +33,8 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
   @override
   void initState() {
     quizController.datachanges();
+    quizController.reMatchStart(); 
+    quizController.backToHomeActionListen();
     super.initState();
   }
 
@@ -267,6 +270,18 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                     ),
                     child: Column(
                       children: [
+                        quizController.reMatchRequest.isNotEmpty
+                            ? CustomText(
+                                text: quizController.reMatchRequest.value,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.white,
+                              )
+                            : SizedBox(),
+                        SizedBox(
+                          height: 10.h,
+                        ),
+
                         //============================= Play Again Button ===========================
                         // quizController.invitationList.isNotEmpty
                         //     ? Row(
@@ -310,10 +325,73 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                         //============================= Rematch Button ===========================
                         CustomButton(
                           height: 45.h,
-                          onTap: () { 
-                             quizController.playFriend(
-                                isRematch: true,
-                                opponentId: quizController.quizModelSuccessScreen.value.participantA?.id ?? "");
+                          onTap: () async {
+                            final userId = await SharePrefsHelper.getString(
+                                AppConstants.userId);
+
+                            if (userId ==
+                                quizController.quizModelSuccessScreen.value
+                                    .participantA?.id) {
+                              Get.to(
+                                () => WaitForOpponentScreen(
+                                  myFlagUrl: quizController
+                                          .quizModelSuccessScreen
+                                          .value
+                                          .participantA
+                                          ?.country
+                                          ?.flagUrl ??
+                                      "",
+                                  myImageUrl: quizController
+                                          .quizModelSuccessScreen
+                                          .value
+                                          .participantA
+                                          ?.image ??
+                                      "",
+                                  myName: quizController.quizModelSuccessScreen
+                                          .value.participantA?.fullName ??
+                                      "",
+                                  isRematch: true,
+                                  opponetId: quizController
+                                          .quizModelSuccessScreen
+                                          .value
+                                          .participantB
+                                          ?.id ??
+                                      "",
+                                ),
+                              );
+                            } else {
+                              Get.to(() => WaitForOpponentScreen(
+                                    myFlagUrl: quizController
+                                            .quizModelSuccessScreen
+                                            .value
+                                            .participantB
+                                            ?.country
+                                            ?.flagUrl ??
+                                        "",
+                                    myImageUrl: quizController
+                                            .quizModelSuccessScreen
+                                            .value
+                                            .participantB
+                                            ?.image ??
+                                        "",
+                                    myName: quizController
+                                            .quizModelSuccessScreen
+                                            .value
+                                            .participantB
+                                            ?.fullName ??
+                                        "",
+                                    isRematch: true,
+                                    opponetId: quizController
+                                            .quizModelSuccessScreen
+                                            .value
+                                            .participantA
+                                            ?.id ??
+                                        "",
+                                  ),);
+                            }
+                            //  quizController.playFriend(
+                            //     isRematch: true,
+                            //     opponentId: quizController.quizModelSuccessScreen.value.participantA?.id ?? "");
                           },
                           title: AppStrings.rematch,
                         ),
@@ -327,8 +405,20 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                           isBorder: true,
                           borderWidth: 1,
                           textColor: AppColors.primary,
-                          onTap: () {
-                            Get.offAllNamed(AppRoutes.homeScreen);
+                          onTap: () async{  
+
+                              final userId = await SharePrefsHelper.getString(
+                                AppConstants.userId);
+
+                            if (userId ==
+                                quizController.quizModelSuccessScreen.value
+                                    .participantA?.id) {
+                                 quizController.backToHomeAction(opponentId: quizController.quizModelSuccessScreen.value.participantB?.id??"");
+                            } else {
+                              quizController.backToHomeAction(opponentId: quizController.quizModelSuccessScreen.value.participantA?.id??"");
+                            }
+
+                            // Get.offAllNamed(AppRoutes.homeScreen);
                           },
                           title: AppStrings.backToHome,
                         ),
@@ -600,6 +690,17 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                     ),
                     child: Column(
                       children: [
+                        quizController.reMatchRequest.isNotEmpty
+                            ? CustomText(
+                                text: quizController.reMatchRequest.value,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.white,
+                              )
+                            : SizedBox(),
+                        SizedBox(
+                          height: 10.h,
+                        ),
                         // quizController.invitationList.isNotEmpty
                         //     ? Row(
                         //         mainAxisAlignment:
@@ -647,16 +748,92 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                         //============================= Rematch Button ===========================
                         CustomButton(
                           height: 45.h,
-                          onTap: () {
-                            quizController.playFriend(
+                          onTap: () async{ 
+
+                          final userId = await SharePrefsHelper.getString(AppConstants.userId);
+
+                            if(userId == quizController.invitationModelSucessScreen.value.quiz?.participantA?.id){
+                               Get.to(
+                              () => WaitForOpponentScreen(
+                                myFlagUrl: quizController
+                                        .invitationModelSucessScreen
+                                        .value
+                                        .quiz
+                                        ?.participantA
+                                        ?.country
+                                        ?.flagUrl ??
+                                    "",
+                                myImageUrl: quizController
+                                        .invitationModelSucessScreen
+                                        .value
+                                        .quiz
+                                        ?.participantA
+                                        ?.image ??
+                                    "",
+                                myName: quizController
+                                        .invitationModelSucessScreen
+                                        .value
+                                        .quiz
+                                        ?.participantA
+                                        ?.fullName ??
+                                    "",
                                 isRematch: true,
-                                opponentId: quizController
+                                opponetId: quizController
                                         .invitationModelSucessScreen
                                         .value
                                         .quiz
                                         ?.participantB
                                         ?.id ??
-                                    "");
+                                    "",
+                              ),
+                            );
+                            }else {
+                              Get.to(
+                              () => WaitForOpponentScreen(
+                                myFlagUrl: quizController
+                                        .invitationModelSucessScreen
+                                        .value
+                                        .quiz
+                                        ?.participantB
+                                        ?.country
+                                        ?.flagUrl ??
+                                    "",
+                                myImageUrl: quizController
+                                        .invitationModelSucessScreen
+                                        .value
+                                        .quiz
+                                        ?.participantB
+                                        ?.image ??
+                                    "",
+                                myName: quizController
+                                        .invitationModelSucessScreen
+                                        .value
+                                        .quiz
+                                        ?.participantB
+                                        ?.fullName ??
+                                    "",
+                                isRematch: true,
+                                opponetId: quizController
+                                        .invitationModelSucessScreen
+                                        .value
+                                        .quiz
+                                        ?.participantA
+                                        ?.id ??
+                                    "",
+                              ),
+                            );
+                            }
+                        
+                            
+                            // quizController.playFriend(
+                            //     isRematch: true,
+                            //     opponentId: quizController
+                            //             .invitationModelSucessScreen
+                            //             .value
+                            //             .quiz
+                            //             ?.participantB
+                            //             ?.id ??
+                            //         "");
                           },
                           title: AppStrings.rematch,
                         ),
@@ -681,8 +858,17 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                           isBorder: true,
                           borderWidth: 1,
                           textColor: AppColors.primary,
-                          onTap: () {
-                            Get.offAllNamed(AppRoutes.homeScreen);
+                          onTap: () async { 
+                             final userId = await SharePrefsHelper.getString(
+                                AppConstants.userId);
+
+                            if (userId ==
+                                quizController.invitationModelSucessScreen.value.quiz?.participantA?.id) {
+                                 quizController.backToHomeAction(opponentId: quizController.invitationModelSucessScreen.value.quiz?.participantB?.id??"");
+                            } else {
+                              quizController.backToHomeAction(opponentId: quizController.invitationModelSucessScreen.value.quiz?.participantA?.id??"");
+                            }
+                           // Get.offAllNamed(AppRoutes.homeScreen);
                           },
                           title: AppStrings.backToHome,
                         ),

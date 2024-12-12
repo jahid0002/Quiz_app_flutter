@@ -1443,7 +1443,8 @@ class _QuizScreenState extends State<QuizScreen> {
     var body = {
       "_quizId": quizController.invitationModel.value.quizId ??
           quizController.quizModel.value.quizId ??
-          "", // Ensure quizId is a string
+          "", // Ensure quizId is a string 
+          "isOneVsOne": false,
       "participantId":
           participantId.toString(), // Ensure participantId is a string
       "score": totalScore.toInt(), // Ensure score is an integer

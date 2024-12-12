@@ -16,15 +16,17 @@ class WaitForOpponentScreen extends StatefulWidget {
     super.key,
     this.myImageUrl,
     this.myFlagUrl,
-    this.myName, 
-
+    this.myName,
+    this.isRematch = false,
+    this.opponetId,
   });
 
   final String? myImageUrl;
   final String? myFlagUrl;
-  final String? myName;  
+  final String? myName;
 
-  
+  final bool? isRematch;
+  final String? opponetId;
 
   @override
   State<WaitForOpponentScreen> createState() => _PartnerScreenState();
@@ -35,9 +37,13 @@ class _PartnerScreenState extends State<WaitForOpponentScreen> {
 
   @override
   void initState() {
-   
     Future.delayed(Duration(seconds: 3), () async {
-       quizController.playFriend();
+      if (widget.isRematch!) {
+        quizController.playFriend(
+            isRematch: true, opponentId: widget.opponetId ?? '');
+      } else {
+        quizController.playFriend();
+      }
     });
 
     super.initState();
@@ -132,7 +138,7 @@ class _PartnerScreenState extends State<WaitForOpponentScreen> {
                 children: [
                   Image.asset(
                     AppImages.loading2,
-                   // color: AppColors.red,
+                    // color: AppColors.red,
                   ),
 
                   // Stack(
@@ -161,7 +167,7 @@ class _PartnerScreenState extends State<WaitForOpponentScreen> {
                   //     ),
                   //   ],
                   // ),
-                 
+
                   // Image.asset(
                   //   AppImages.loading,
                   //   width: 100.w,
@@ -175,16 +181,14 @@ class _PartnerScreenState extends State<WaitForOpponentScreen> {
                       color: AppColors.primary,
                       borderRadius: BorderRadius.all(Radius.circular(10)),
                     ),
-                    child:
-
-                    CustomText(
-                      text:'Loading...',
+                    child: CustomText(
+                      text: 'Loading...',
                       fontSize: 14,
                       fontWeight: FontWeight.w500,
                       color: AppColors.white,
                     ),
-                   ), 
-                    SizedBox(
+                  ),
+                  SizedBox(
                     height: 15.h,
                   ),
 
