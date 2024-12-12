@@ -28,20 +28,31 @@ class OneVOneSuccessScreen extends StatefulWidget {
 }
 
 class _QuizSuccessState extends State<OneVOneSuccessScreen> {
-  final OneVOneController quizController = Get.find<OneVOneController>();
+  final OneVOneController oneVOneController = Get.find<OneVOneController>();
 
   @override
   void initState() {
-    quizController.datachanges();
-    quizController.reMatchStart(); 
-    quizController.backToHomeActionListen();
+    oneVOneController.datachanges();
+    oneVOneController.reMatchStart();
+    oneVOneController.backToHomeActionListen();
+    getUserId();
     super.initState();
+  }
+
+  String? userId;
+
+  getUserId() async {
+    userId = await SharePrefsHelper.getString(AppConstants.userId);
+    setState(() {
+      debugPrint("=========User Id ==========================>$userId");
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     return Obx(() {
-      if (quizController.quizModelSuccessScreen.value.participantA?.fullName !=
+      if (oneVOneController
+              .quizModelSuccessScreen.value.participantA?.fullName !=
           null) {
         //=============== Retrun Participent A =================
         return buldParticipantA(context);
@@ -76,165 +87,353 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
               ),
               child: Column(
                 children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      ///================== 1st Person =================
-                      Column(
-                        children: [
-                          Stack(
-                            children: [
-                              ///================== Profile Image ====================
-                              CustomNetworkImage(
-                                imageUrl: quizController.quizModelSuccessScreen
-                                        .value.participantB?.image ??
-                                    AppConstants.unkown,
-                                height: 50.h,
-                                width: 50.w,
-                                boxShape: BoxShape.circle,
-                              ),
+                  //================================= Start =================================
+                  oneVOneController
+                              .quizModelSuccessScreen.value.participantB?.id ==
+                          userId
+                      ? Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            ///================== 1st Person =================
+                            Column(
+                              children: [
+                                Stack(
+                                  children: [
+                                    ///================== Profile Image ====================
+                                    CustomNetworkImage(
+                                      imageUrl: oneVOneController
+                                              .quizModelSuccessScreen
+                                              .value
+                                              .participantB
+                                              ?.image ??
+                                          AppConstants.unkown,
+                                      height: 50.h,
+                                      width: 50.w,
+                                      boxShape: BoxShape.circle,
+                                    ),
 
-                              ///================== Flag Image ====================
-                              Positioned(
-                                bottom: 0,
-                                right: 0,
-                                child: CustomNetworkImage(
-                                  imageUrl: quizController
-                                          .quizModelSuccessScreen
-                                          .value
-                                          .participantB
-                                          ?.country
-                                          ?.flagUrl ??
-                                      AppConstants.bdFlag,
-                                  height: 20.h,
-                                  width: 20.w,
+                                    ///================== Flag Image ====================
+                                    Positioned(
+                                      bottom: 0,
+                                      right: 0,
+                                      child: CustomNetworkImage(
+                                        imageUrl: oneVOneController
+                                                .quizModelSuccessScreen
+                                                .value
+                                                .participantB
+                                                ?.country
+                                                ?.flagUrl ??
+                                            AppConstants.bdFlag,
+                                        height: 20.h,
+                                        width: 20.w,
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                              ),
-                            ],
-                          ),
-                          SizedBox(
-                            height: 10.h,
-                          ),
-                          Container(
-                            height: 35,
-                            // width: 100.w,
-                            decoration: BoxDecoration(
-                              color: AppColors.primary,
-                              borderRadius:
-                                  BorderRadius.all(Radius.circular(10)),
-                            ),
-                            child: Center(
-                              child: Padding(
-                                padding: EdgeInsets.all(5.0.w),
-                                child: CustomText(
-                                  text: quizController.quizModelSuccessScreen
-                                          .value.participantB?.fullName ??
-                                      '',
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w600,
-                                  color: AppColors.white,
+                                SizedBox(
+                                  height: 10.h,
                                 ),
-                              ),
+                                Container(
+                                  height: 35,
+                                  // width: 100.w,
+                                  decoration: BoxDecoration(
+                                    color: AppColors.primary,
+                                    borderRadius:
+                                        BorderRadius.all(Radius.circular(10)),
+                                  ),
+                                  child: Center(
+                                    child: Padding(
+                                      padding: EdgeInsets.all(5.0.w),
+                                      child: CustomText(
+                                        text: oneVOneController
+                                                .quizModelSuccessScreen
+                                                .value
+                                                .participantB
+                                                ?.fullName ??
+                                            '',
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w600,
+                                        color: AppColors.white,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                CustomText(
+                                  top: 10.h,
+                                  text:
+                                      "${widget.finalResultModel.playerScore ?? 0}",
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppColors.primary,
+                                ),
+                              ],
                             ),
-                          ),
-                          CustomText(
-                            top: 10.h,
-                            text: "${widget.finalResultModel.playerScore ?? 0}",
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.primary,
-                          ),
-                        ],
-                      ),
 
-                      ///================== VS Icon ====================
-                      CustomImage(imageSrc: AppIcons.vsIcon),
+                            ///================== VS Icon ====================
+                            CustomImage(imageSrc: AppIcons.vsIcon),
 
-                      ///================== 2nd Person =================
-                      Column(
-                        children: [
-                          Stack(
-                            children: [
-                              ///================== Profile Image ====================
-                              CustomNetworkImage(
-                                imageUrl: quizController.quizModelSuccessScreen
-                                        .value.participantA?.image ??
-                                    AppConstants.unkown,
-                                height: 50.h,
-                                width: 50.w,
-                                boxShape: BoxShape.circle,
-                              ),
+                            ///================== 2nd Person =================
+                            Column(
+                              children: [
+                                Stack(
+                                  children: [
+                                    ///================== Profile Image ====================
+                                    CustomNetworkImage(
+                                      imageUrl: oneVOneController
+                                              .quizModelSuccessScreen
+                                              .value
+                                              .participantA
+                                              ?.image ??
+                                          AppConstants.unkown,
+                                      height: 50.h,
+                                      width: 50.w,
+                                      boxShape: BoxShape.circle,
+                                    ),
 
-                              ///================== Flag Image ====================
-                              Positioned(
-                                bottom: 0,
-                                right: 0,
-                                child: CustomNetworkImage(
-                                  imageUrl: quizController
-                                          .quizModelSuccessScreen
-                                          .value
-                                          .participantA
-                                          ?.country
-                                          ?.flagUrl ??
-                                      AppConstants.bdFlag,
-                                  height: 20.h,
-                                  width: 20.w,
+                                    ///================== Flag Image ====================
+                                    Positioned(
+                                      bottom: 0,
+                                      right: 0,
+                                      child: CustomNetworkImage(
+                                        imageUrl: oneVOneController
+                                                .quizModelSuccessScreen
+                                                .value
+                                                .participantA
+                                                ?.country
+                                                ?.flagUrl ??
+                                            AppConstants.bdFlag,
+                                        height: 20.h,
+                                        width: 20.w,
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                              ),
-                            ],
-                          ),
-                          SizedBox(
-                            height: 10.h,
-                          ),
-                          Container(
-                            height: 35,
-                            // width: 100.w,
-                            decoration: BoxDecoration(
-                              color: AppColors.primary,
-                              borderRadius:
-                                  BorderRadius.all(Radius.circular(10)),
-                            ),
-                            child: Center(
-                              child: Padding(
-                                padding: EdgeInsets.all(5.0.w),
-                                child: CustomText(
-                                  text: quizController.quizModelSuccessScreen
-                                          .value.participantA?.fullName ??
-                                      '',
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w600,
-                                  color: AppColors.white,
+                                SizedBox(
+                                  height: 10.h,
                                 ),
-                              ),
+                                Container(
+                                  height: 35,
+                                  // width: 100.w,
+                                  decoration: BoxDecoration(
+                                    color: AppColors.primary,
+                                    borderRadius:
+                                        BorderRadius.all(Radius.circular(10)),
+                                  ),
+                                  child: Center(
+                                    child: Padding(
+                                      padding: EdgeInsets.all(5.0.w),
+                                      child: CustomText(
+                                        text: oneVOneController
+                                                .quizModelSuccessScreen
+                                                .value
+                                                .participantA
+                                                ?.fullName ??
+                                            '',
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w600,
+                                        color: AppColors.white,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                CustomText(
+                                  top: 10.h,
+                                  text:
+                                      "${widget.finalResultModel.opponentScore ?? 0}",
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppColors.primary,
+                                ),
+                              ],
                             ),
-                          ),
-                          CustomText(
-                            top: 10.h,
-                            text:
-                                "${widget.finalResultModel.opponentScore ?? 0}",
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.primary,
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
+                          ],
+                        )
+                      : Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            ///================== 1st Person =================
+                            Column(
+                              children: [
+                                Stack(
+                                  children: [
+                                    ///================== Profile Image ====================
+                                    CustomNetworkImage(
+                                      imageUrl: oneVOneController
+                                              .quizModelSuccessScreen
+                                              .value
+                                              .participantA
+                                              ?.image ??
+                                          AppConstants.unkown,
+                                      height: 50.h,
+                                      width: 50.w,
+                                      boxShape: BoxShape.circle,
+                                    ),
+
+                                    ///================== Flag Image ====================
+                                    Positioned(
+                                      bottom: 0,
+                                      right: 0,
+                                      child: CustomNetworkImage(
+                                        imageUrl: oneVOneController
+                                                .quizModelSuccessScreen
+                                                .value
+                                                .participantA
+                                                ?.country
+                                                ?.flagUrl ??
+                                            AppConstants.bdFlag,
+                                        height: 20.h,
+                                        width: 20.w,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                SizedBox(
+                                  height: 10.h,
+                                ),
+                                Container(
+                                  height: 35,
+                                  // width: 100.w,
+                                  decoration: BoxDecoration(
+                                    color: AppColors.primary,
+                                    borderRadius:
+                                        BorderRadius.all(Radius.circular(10)),
+                                  ),
+                                  child: Center(
+                                    child: Padding(
+                                      padding: EdgeInsets.all(5.0.w),
+                                      child: CustomText(
+                                        text: oneVOneController
+                                                .quizModelSuccessScreen
+                                                .value
+                                                .participantA
+                                                ?.fullName ??
+                                            '',
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w600,
+                                        color: AppColors.white,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                CustomText(
+                                  top: 10.h,
+                                  text:
+                                      "${widget.finalResultModel.playerScore ?? 0}",
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppColors.primary,
+                                ),
+                              ],
+                            ),
+
+                            ///================== VS Icon ====================
+                            CustomImage(imageSrc: AppIcons.vsIcon),
+
+                            ///================== 2nd Person =================
+                            Column(
+                              children: [
+                                Stack(
+                                  children: [
+                                    ///================== Profile Image ====================
+                                    CustomNetworkImage(
+                                      imageUrl: oneVOneController
+                                              .quizModelSuccessScreen
+                                              .value
+                                              .participantB
+                                              ?.image ??
+                                          AppConstants.unkown,
+                                      height: 50.h,
+                                      width: 50.w,
+                                      boxShape: BoxShape.circle,
+                                    ),
+
+                                    ///================== Flag Image ====================
+                                    Positioned(
+                                      bottom: 0,
+                                      right: 0,
+                                      child: CustomNetworkImage(
+                                        imageUrl: oneVOneController
+                                                .quizModelSuccessScreen
+                                                .value
+                                                .participantB
+                                                ?.country
+                                                ?.flagUrl ??
+                                            AppConstants.bdFlag,
+                                        height: 20.h,
+                                        width: 20.w,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                SizedBox(
+                                  height: 10.h,
+                                ),
+                                Container(
+                                  height: 35,
+                                  // width: 100.w,
+                                  decoration: BoxDecoration(
+                                    color: AppColors.primary,
+                                    borderRadius:
+                                        BorderRadius.all(Radius.circular(10)),
+                                  ),
+                                  child: Center(
+                                    child: Padding(
+                                      padding: EdgeInsets.all(5.0.w),
+                                      child: CustomText(
+                                        text: oneVOneController
+                                                .quizModelSuccessScreen
+                                                .value
+                                                .participantB
+                                                ?.fullName ??
+                                            '',
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w600,
+                                        color: AppColors.white,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                CustomText(
+                                  top: 10.h,
+                                  text:
+                                      "${widget.finalResultModel.opponentScore ?? 0}",
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppColors.primary,
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                  //=================================== End of Player Score Section ===============================
                   SizedBox(
                     height: 10.h,
                   ),
 
                   ///================== Name =================
-                  CustomText(
+                  oneVOneController
+                              .quizModelSuccessScreen.value.participantB?.id ==
+                          userId
+                      ? CustomText(
+                          top: 20.h,
+                          text: oneVOneController.quizModelSuccessScreen.value
+                                  .participantB?.fullName ??
+                              '',
+                          fontSize: 38,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.primary,
+                        )
+                      : CustomText(
                     top: 20.h,
-                    text: quizController.quizModelSuccessScreen.value
-                            .participantB?.fullName ??
+                    text: oneVOneController.quizModelSuccessScreen.value
+                            .participantA?.fullName ??
                         '',
                     fontSize: 38,
                     fontWeight: FontWeight.w700,
                     color: AppColors.primary,
-                  ),
+                ),
 
                   ///================== Congratulation =================
                   CustomText(
@@ -270,9 +469,9 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                     ),
                     child: Column(
                       children: [
-                        quizController.reMatchRequest.isNotEmpty
+                        oneVOneController.reMatchRequest.isNotEmpty
                             ? CustomText(
-                                text: quizController.reMatchRequest.value,
+                                text: oneVOneController.reMatchRequest.value,
                                 fontSize: 16,
                                 fontWeight: FontWeight.w600,
                                 color: AppColors.white,
@@ -283,7 +482,7 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                         ),
 
                         //============================= Play Again Button ===========================
-                        // quizController.invitationList.isNotEmpty
+                        // oneVOneController.invitationList.isNotEmpty
                         //     ? Row(
                         //         mainAxisAlignment:
                         //             MainAxisAlignment.spaceEvenly,
@@ -293,8 +492,8 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                         //               height: 45.h,
                         //               width: 200.w,
                         //               onTap: () {
-                        //                 quizController.sendEvent(
-                        //                     data: quizController
+                        //                 oneVOneController.sendEvent(
+                        //                     data: oneVOneController
                         //                         .invitationList[0]);
                         //               },
                         //               title: AppStrings.playAgain,
@@ -308,8 +507,8 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                         //               height: 45.h,
                         //               width: 200.w,
                         //               onTap: () {
-                        //                 //  quizController.sendEvent(data: quizController.invitationList[0]);
-                        //                 quizController.delete(quizController
+                        //                 //  oneVOneController.sendEvent(data: oneVOneController.invitationList[0]);
+                        //                 oneVOneController.delete(oneVOneController
                         //                         .invitationList[0].quizId ??
                         //                     "");
                         //               },
@@ -330,28 +529,31 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                                 AppConstants.userId);
 
                             if (userId ==
-                                quizController.quizModelSuccessScreen.value
+                                oneVOneController.quizModelSuccessScreen.value
                                     .participantA?.id) {
                               Get.to(
                                 () => WaitForOpponentScreen(
-                                  myFlagUrl: quizController
+                                  myFlagUrl: oneVOneController
                                           .quizModelSuccessScreen
                                           .value
                                           .participantA
                                           ?.country
                                           ?.flagUrl ??
                                       "",
-                                  myImageUrl: quizController
+                                  myImageUrl: oneVOneController
                                           .quizModelSuccessScreen
                                           .value
                                           .participantA
                                           ?.image ??
                                       "",
-                                  myName: quizController.quizModelSuccessScreen
-                                          .value.participantA?.fullName ??
+                                  myName: oneVOneController
+                                          .quizModelSuccessScreen
+                                          .value
+                                          .participantA
+                                          ?.fullName ??
                                       "",
                                   isRematch: true,
-                                  opponetId: quizController
+                                  opponetId: oneVOneController
                                           .quizModelSuccessScreen
                                           .value
                                           .participantB
@@ -360,38 +562,40 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                                 ),
                               );
                             } else {
-                              Get.to(() => WaitForOpponentScreen(
-                                    myFlagUrl: quizController
-                                            .quizModelSuccessScreen
-                                            .value
-                                            .participantB
-                                            ?.country
-                                            ?.flagUrl ??
-                                        "",
-                                    myImageUrl: quizController
-                                            .quizModelSuccessScreen
-                                            .value
-                                            .participantB
-                                            ?.image ??
-                                        "",
-                                    myName: quizController
-                                            .quizModelSuccessScreen
-                                            .value
-                                            .participantB
-                                            ?.fullName ??
-                                        "",
-                                    isRematch: true,
-                                    opponetId: quizController
-                                            .quizModelSuccessScreen
-                                            .value
-                                            .participantA
-                                            ?.id ??
-                                        "",
-                                  ),);
+                              Get.to(
+                                () => WaitForOpponentScreen(
+                                  myFlagUrl: oneVOneController
+                                          .quizModelSuccessScreen
+                                          .value
+                                          .participantB
+                                          ?.country
+                                          ?.flagUrl ??
+                                      "",
+                                  myImageUrl: oneVOneController
+                                          .quizModelSuccessScreen
+                                          .value
+                                          .participantB
+                                          ?.image ??
+                                      "",
+                                  myName: oneVOneController
+                                          .quizModelSuccessScreen
+                                          .value
+                                          .participantB
+                                          ?.fullName ??
+                                      "",
+                                  isRematch: true,
+                                  opponetId: oneVOneController
+                                          .quizModelSuccessScreen
+                                          .value
+                                          .participantA
+                                          ?.id ??
+                                      "",
+                                ),
+                              );
                             }
-                            //  quizController.playFriend(
+                            //  oneVOneController.playFriend(
                             //     isRematch: true,
-                            //     opponentId: quizController.quizModelSuccessScreen.value.participantA?.id ?? "");
+                            //     opponentId: oneVOneController.quizModelSuccessScreen.value.participantA?.id ?? "");
                           },
                           title: AppStrings.rematch,
                         ),
@@ -405,17 +609,28 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                           isBorder: true,
                           borderWidth: 1,
                           textColor: AppColors.primary,
-                          onTap: () async{  
-
-                              final userId = await SharePrefsHelper.getString(
+                          onTap: () async {
+                            final userId = await SharePrefsHelper.getString(
                                 AppConstants.userId);
 
                             if (userId ==
-                                quizController.quizModelSuccessScreen.value
+                                oneVOneController.quizModelSuccessScreen.value
                                     .participantA?.id) {
-                                 quizController.backToHomeAction(opponentId: quizController.quizModelSuccessScreen.value.participantB?.id??"");
+                              oneVOneController.backToHomeAction(
+                                  opponentId: oneVOneController
+                                          .quizModelSuccessScreen
+                                          .value
+                                          .participantB
+                                          ?.id ??
+                                      "");
                             } else {
-                              quizController.backToHomeAction(opponentId: quizController.quizModelSuccessScreen.value.participantA?.id??"");
+                              oneVOneController.backToHomeAction(
+                                  opponentId: oneVOneController
+                                          .quizModelSuccessScreen
+                                          .value
+                                          .participantA
+                                          ?.id ??
+                                      "");
                             }
 
                             // Get.offAllNamed(AppRoutes.homeScreen);
@@ -457,8 +672,11 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                 right: 0,
               ),
               child: Column(
-                children: [
-                  Row(
+                children: [ 
+                  //=========================== Start ========================================= 
+
+
+               oneVOneController.invitationModelSucessScreen.value.quiz?.participantA?.id == userId ?   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
@@ -469,7 +687,7 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                             children: [
                               ///================== Profile Image ====================
                               CustomNetworkImage(
-                                imageUrl: quizController
+                                imageUrl: oneVOneController
                                         .invitationModelSucessScreen
                                         .value
                                         .quiz
@@ -486,7 +704,7 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                                 bottom: 0,
                                 right: 0,
                                 child: CustomNetworkImage(
-                                  imageUrl: quizController
+                                  imageUrl: oneVOneController
                                           .invitationModelSucessScreen
                                           .value
                                           .quiz
@@ -515,7 +733,7 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                               child: Padding(
                                 padding: EdgeInsets.all(5.0.w),
                                 child: CustomText(
-                                  text: quizController
+                                  text: oneVOneController
                                           .invitationModelSucessScreen
                                           .value
                                           .quiz
@@ -549,7 +767,7 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                             children: [
                               ///================== Profile Image ====================
                               CustomNetworkImage(
-                                imageUrl: quizController
+                                imageUrl: oneVOneController
                                         .invitationModelSucessScreen
                                         .value
                                         .quiz
@@ -566,7 +784,7 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                                 bottom: 0,
                                 right: 0,
                                 child: CustomNetworkImage(
-                                  imageUrl: quizController
+                                  imageUrl: oneVOneController
                                           .invitationModelSucessScreen
                                           .value
                                           .quiz
@@ -595,7 +813,7 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                               child: Padding(
                                 padding: EdgeInsets.all(5.0.w),
                                 child: CustomText(
-                                  text: quizController
+                                  text: oneVOneController
                                           .invitationModelSucessScreen
                                           .value
                                           .quiz
@@ -620,7 +838,171 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                         ],
                       ),
                     ],
-                  ),
+                  ): Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      ///================== 1st Person =================
+                      Column(
+                        children: [
+                          Stack(
+                            children: [
+                              ///================== Profile Image ====================
+                              CustomNetworkImage(
+                                imageUrl: oneVOneController
+                                        .invitationModelSucessScreen
+                                        .value
+                                        .quiz
+                                        ?.participantB
+
+                                        ?.image ??
+                                    AppConstants.unkown,
+                                height: 50.h,
+                                width: 50.w,
+                                boxShape: BoxShape.circle,
+                              ),
+
+                              ///================== Flag Image ====================
+                              Positioned(
+                                bottom: 0,
+                                right: 0,
+                                child: CustomNetworkImage(
+                                  imageUrl: oneVOneController
+                                          .invitationModelSucessScreen
+                                          .value
+                                          .quiz
+                                          ?.participantB
+                                          ?.country
+                                          ?.flagUrl ??
+                                      AppConstants.bdFlag,
+                                  height: 20.h,
+                                  width: 20.w,
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(
+                            height: 10.h,
+                          ),
+                          Container(
+                            height: 35,
+                            //  width: 100.w,
+                            decoration: BoxDecoration(
+                              color: AppColors.primary,
+                              borderRadius:
+                                  BorderRadius.all(Radius.circular(10)),
+                            ),
+                            child: Center(
+                              child: Padding(
+                                padding: EdgeInsets.all(5.0.w),
+                                child: CustomText(
+                                  text: oneVOneController
+                                          .invitationModelSucessScreen
+                                          .value
+                                          .quiz
+                                          ?.participantB
+                                          ?.fullName ??
+                                      "",
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.white,
+                                ),
+                              ),
+                            ),
+                          ),
+                          CustomText(
+                            top: 10.h,
+                            text: "${widget.finalResultModel.playerScore ?? 0}",
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.primary,
+                          ),
+                        ],
+                      ),
+
+                      ///================== VS Icon ====================
+                      CustomImage(imageSrc: AppIcons.vsIcon),
+
+                      ///================== 2nd Person =================
+                      Column(
+                        children: [
+                          Stack(
+                            children: [
+                              ///================== Profile Image ====================
+                              CustomNetworkImage(
+                                imageUrl: oneVOneController
+                                        .invitationModelSucessScreen
+                                        .value
+                                        .quiz
+                                        ?.participantA
+                                        ?.image ??
+                                    AppConstants.unkown,
+                                height: 50.h,
+                                width: 50.w,
+                                boxShape: BoxShape.circle,
+                              ),
+
+                              ///================== Flag Image ====================
+                              Positioned(
+                                bottom: 0,
+                                right: 0,
+                                child: CustomNetworkImage(
+                                  imageUrl: oneVOneController
+                                          .invitationModelSucessScreen
+                                          .value
+                                          .quiz
+                                          ?.participantA
+                                          ?.country
+                                          ?.flagUrl ??
+                                      AppConstants.bdFlag,
+                                  height: 20.h,
+                                  width: 20.w,
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(
+                            height: 10.h,
+                          ),
+                          Container(
+                            height: 35,
+                            // width: 100.w,
+                            decoration: BoxDecoration(
+                              color: AppColors.primary,
+                              borderRadius:
+                                  BorderRadius.all(Radius.circular(10)),
+                            ),
+                            child: Center(
+                              child: Padding(
+                                padding: EdgeInsets.all(5.0.w),
+                                child: CustomText(
+                                  text: oneVOneController
+                                          .invitationModelSucessScreen
+                                          .value
+                                          .quiz
+                                          ?.participantA
+                                          ?.fullName ??
+                                      "",
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.white,
+                                ),
+                              ),
+                            ),
+                          ),
+                          CustomText(
+                            top: 10.h,
+                            text:
+                                "${widget.finalResultModel.opponentScore ?? 0}",
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.primary,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ), 
+                  //================================ End  ================================ 
                   SizedBox(
                     height: 10.h,
                   ),
@@ -645,10 +1027,18 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                   // ),
 
                   ///================== Name =================
-                  CustomText(
+               oneVOneController.invitationModelSucessScreen.value.quiz?.participantA?.id == userId ?    CustomText(
                     top: 20.h,
-                    text: quizController.invitationModelSucessScreen.value.quiz
-                            ?.participantA?.fullName ??
+                    text: oneVOneController.invitationModelSucessScreen.value
+                            .quiz?.participantA?.fullName ??
+                        "",
+                    fontSize: 38,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.primary,
+                  ): CustomText(
+                    top: 20.h,
+                    text: oneVOneController.invitationModelSucessScreen.value
+                            .quiz?.participantB?.fullName ??
                         "",
                     fontSize: 38,
                     fontWeight: FontWeight.w700,
@@ -690,9 +1080,9 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                     ),
                     child: Column(
                       children: [
-                        quizController.reMatchRequest.isNotEmpty
+                        oneVOneController.reMatchRequest.isNotEmpty
                             ? CustomText(
-                                text: quizController.reMatchRequest.value,
+                                text: oneVOneController.reMatchRequest.value,
                                 fontSize: 16,
                                 fontWeight: FontWeight.w600,
                                 color: AppColors.white,
@@ -701,7 +1091,7 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                         SizedBox(
                           height: 10.h,
                         ),
-                        // quizController.invitationList.isNotEmpty
+                        // oneVOneController.invitationList.isNotEmpty
                         //     ? Row(
                         //         mainAxisAlignment:
                         //             MainAxisAlignment.spaceEvenly,
@@ -711,8 +1101,8 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                         //               height: 45.h,
                         //               width: 200.w,
                         //               onTap: () {
-                        //                 quizController.sendEvent(
-                        //                     data: quizController
+                        //                 oneVOneController.sendEvent(
+                        //                     data: oneVOneController
                         //                         .invitationList[0]);
                         //               },
                         //               title: AppStrings.playAgain,
@@ -726,11 +1116,11 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                         //               height: 45.h,
                         //               width: 200.w,
                         //               onTap: () {
-                        //                 quizController.rejectInvitationEvent(
-                        //                     id: quizController
+                        //                 oneVOneController.rejectInvitationEvent(
+                        //                     id: oneVOneController
                         //                             .invitationList[0].quizId ??
                         //                         "",
-                        //                     quizId: quizController
+                        //                     quizId: oneVOneController
                         //                             .invitationList[0]
                         //                             .quiz
                         //                             ?.quizId ??
@@ -748,86 +1138,87 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                         //============================= Rematch Button ===========================
                         CustomButton(
                           height: 45.h,
-                          onTap: () async{ 
+                          onTap: () async {
+                            final userId = await SharePrefsHelper.getString(
+                                AppConstants.userId);
 
-                          final userId = await SharePrefsHelper.getString(AppConstants.userId);
-
-                            if(userId == quizController.invitationModelSucessScreen.value.quiz?.participantA?.id){
-                               Get.to(
-                              () => WaitForOpponentScreen(
-                                myFlagUrl: quizController
-                                        .invitationModelSucessScreen
-                                        .value
-                                        .quiz
-                                        ?.participantA
-                                        ?.country
-                                        ?.flagUrl ??
-                                    "",
-                                myImageUrl: quizController
-                                        .invitationModelSucessScreen
-                                        .value
-                                        .quiz
-                                        ?.participantA
-                                        ?.image ??
-                                    "",
-                                myName: quizController
-                                        .invitationModelSucessScreen
-                                        .value
-                                        .quiz
-                                        ?.participantA
-                                        ?.fullName ??
-                                    "",
-                                isRematch: true,
-                                opponetId: quizController
-                                        .invitationModelSucessScreen
-                                        .value
-                                        .quiz
-                                        ?.participantB
-                                        ?.id ??
-                                    "",
-                              ),
-                            );
-                            }else {
+                            if (userId ==
+                                oneVOneController.invitationModelSucessScreen
+                                    .value.quiz?.participantA?.id) {
                               Get.to(
-                              () => WaitForOpponentScreen(
-                                myFlagUrl: quizController
-                                        .invitationModelSucessScreen
-                                        .value
-                                        .quiz
-                                        ?.participantB
-                                        ?.country
-                                        ?.flagUrl ??
-                                    "",
-                                myImageUrl: quizController
-                                        .invitationModelSucessScreen
-                                        .value
-                                        .quiz
-                                        ?.participantB
-                                        ?.image ??
-                                    "",
-                                myName: quizController
-                                        .invitationModelSucessScreen
-                                        .value
-                                        .quiz
-                                        ?.participantB
-                                        ?.fullName ??
-                                    "",
-                                isRematch: true,
-                                opponetId: quizController
-                                        .invitationModelSucessScreen
-                                        .value
-                                        .quiz
-                                        ?.participantA
-                                        ?.id ??
-                                    "",
-                              ),
-                            );
+                                () => WaitForOpponentScreen(
+                                  myFlagUrl: oneVOneController
+                                          .invitationModelSucessScreen
+                                          .value
+                                          .quiz
+                                          ?.participantA
+                                          ?.country
+                                          ?.flagUrl ??
+                                      "",
+                                  myImageUrl: oneVOneController
+                                          .invitationModelSucessScreen
+                                          .value
+                                          .quiz
+                                          ?.participantA
+                                          ?.image ??
+                                      "",
+                                  myName: oneVOneController
+                                          .invitationModelSucessScreen
+                                          .value
+                                          .quiz
+                                          ?.participantA
+                                          ?.fullName ??
+                                      "",
+                                  isRematch: true,
+                                  opponetId: oneVOneController
+                                          .invitationModelSucessScreen
+                                          .value
+                                          .quiz
+                                          ?.participantB
+                                          ?.id ??
+                                      "",
+                                ),
+                              );
+                            } else {
+                              Get.to(
+                                () => WaitForOpponentScreen(
+                                  myFlagUrl: oneVOneController
+                                          .invitationModelSucessScreen
+                                          .value
+                                          .quiz
+                                          ?.participantB
+                                          ?.country
+                                          ?.flagUrl ??
+                                      "",
+                                  myImageUrl: oneVOneController
+                                          .invitationModelSucessScreen
+                                          .value
+                                          .quiz
+                                          ?.participantB
+                                          ?.image ??
+                                      "",
+                                  myName: oneVOneController
+                                          .invitationModelSucessScreen
+                                          .value
+                                          .quiz
+                                          ?.participantB
+                                          ?.fullName ??
+                                      "",
+                                  isRematch: true,
+                                  opponetId: oneVOneController
+                                          .invitationModelSucessScreen
+                                          .value
+                                          .quiz
+                                          ?.participantA
+                                          ?.id ??
+                                      "",
+                                ),
+                              );
                             }
-                        
-                            
-                            // quizController.playFriend(
+
+                            // oneVOneController.playFriend(
                             //     isRematch: true,
-                            //     opponentId: quizController
+                            //     opponentId: oneVOneController
                             //             .invitationModelSucessScreen
                             //             .value
                             //             .quiz
@@ -858,17 +1249,32 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                           isBorder: true,
                           borderWidth: 1,
                           textColor: AppColors.primary,
-                          onTap: () async { 
-                             final userId = await SharePrefsHelper.getString(
+                          onTap: () async {
+                            final userId = await SharePrefsHelper.getString(
                                 AppConstants.userId);
 
                             if (userId ==
-                                quizController.invitationModelSucessScreen.value.quiz?.participantA?.id) {
-                                 quizController.backToHomeAction(opponentId: quizController.invitationModelSucessScreen.value.quiz?.participantB?.id??"");
+                                oneVOneController.invitationModelSucessScreen
+                                    .value.quiz?.participantA?.id) {
+                              oneVOneController.backToHomeAction(
+                                  opponentId: oneVOneController
+                                          .invitationModelSucessScreen
+                                          .value
+                                          .quiz
+                                          ?.participantB
+                                          ?.id ??
+                                      "");
                             } else {
-                              quizController.backToHomeAction(opponentId: quizController.invitationModelSucessScreen.value.quiz?.participantA?.id??"");
+                              oneVOneController.backToHomeAction(
+                                  opponentId: oneVOneController
+                                          .invitationModelSucessScreen
+                                          .value
+                                          .quiz
+                                          ?.participantA
+                                          ?.id ??
+                                      "");
                             }
-                           // Get.offAllNamed(AppRoutes.homeScreen);
+                            // Get.offAllNamed(AppRoutes.homeScreen);
                           },
                           title: AppStrings.backToHome,
                         ),

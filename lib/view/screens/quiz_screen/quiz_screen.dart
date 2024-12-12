@@ -1485,9 +1485,9 @@ class _QuizScreenState extends State<QuizScreen> {
   //========================== Finish Quiz Lisener ================================
 
   finishQuiz() async {
-    debugPrint("Final Result Socket===========>>>>>>>>>>>>");
+    debugPrint("Final Result Socket invaitation ===========>>>>>>>>>>>>");
     SocketApi.socket.on("get-result", (dynamic value) async {
-      debugPrint("Final Result Socket===========>>>>>>>>>>>>$value");
+      debugPrint("Final Result Socket Invitation ===========>>>>>>>>>>>>$value");
 
       Map<String, dynamic> getresponse = await value;
 

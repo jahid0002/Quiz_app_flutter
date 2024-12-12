@@ -318,9 +318,10 @@ class _QuizSuccessState extends State<QuizSuccess> {
                           height: 45.h,
                           onTap: () {
                             quizController.playFriend(
-                                friendId: quizController
-                                        .quizModel.value.participantB?.id ??
-                                    '');
+                              friendId: quizController
+                                      .quizModel.value.participantB?.id ??
+                                  '',
+                            );
                           },
                           title: AppStrings.rematch,
                         ),
@@ -471,7 +472,7 @@ class _QuizSuccessState extends State<QuizSuccess> {
                               Positioned(
                                 bottom: 0,
                                 right: 0,
-                                child:  CustomNetworkImage(
+                                child: CustomNetworkImage(
                                   imageUrl: quizController
                                           .invitationModel
                                           .value

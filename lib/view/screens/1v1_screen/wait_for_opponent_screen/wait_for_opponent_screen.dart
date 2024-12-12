@@ -2,7 +2,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
-import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/utils/app_images/app_images.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_netwrok_image/custom_network_image.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
@@ -14,16 +13,16 @@ import 'package:get/get.dart';
 class WaitForOpponentScreen extends StatefulWidget {
   const WaitForOpponentScreen({
     super.key,
-    this.myImageUrl,
-    this.myFlagUrl,
-    this.myName,
+   required this.myImageUrl,
+   required this.myFlagUrl,
+   required this.myName,
     this.isRematch = false,
     this.opponetId,
   });
 
-  final String? myImageUrl;
-  final String? myFlagUrl;
-  final String? myName;
+  final String myImageUrl;
+  final String myFlagUrl;
+  final String myName;
 
   final bool? isRematch;
   final String? opponetId;
@@ -39,10 +38,10 @@ class _PartnerScreenState extends State<WaitForOpponentScreen> {
   void initState() {
     Future.delayed(Duration(seconds: 3), () async {
       if (widget.isRematch!) {
-        quizController.playFriend(
+        quizController.playFriend1v1(
             isRematch: true, opponentId: widget.opponetId ?? '');
       } else {
-        quizController.playFriend();
+        quizController.playFriend1v1();
       }
     });
 
@@ -78,7 +77,7 @@ class _PartnerScreenState extends State<WaitForOpponentScreen> {
                     children: [
                       ///================== Profile Image ====================
                       CustomNetworkImage(
-                        imageUrl: widget.myImageUrl ?? AppConstants.unkown,
+                        imageUrl: widget.myImageUrl ,
                         height: 120.h,
                         width: 120.w,
                         boxShape: BoxShape.circle,
@@ -89,7 +88,7 @@ class _PartnerScreenState extends State<WaitForOpponentScreen> {
                         bottom: 0,
                         right: 0,
                         child: CustomNetworkImage(
-                          imageUrl: widget.myFlagUrl ?? AppConstants.bdFlag,
+                          imageUrl: widget.myFlagUrl ,
                           height: 40.h,
                           width: 40.w,
                         ),
@@ -108,7 +107,7 @@ class _PartnerScreenState extends State<WaitForOpponentScreen> {
                       borderRadius: BorderRadius.all(Radius.circular(10)),
                     ),
                     child: CustomText(
-                      text: widget.myName ?? '',
+                      text: widget.myName ,
                       fontSize: 14,
                       fontWeight: FontWeight.w500,
                       color: AppColors.white,

@@ -27,7 +27,7 @@ class OneVOneController extends GetxController {
 
   RxBool playStartLoading = false.obs;
 
-  playFriend({bool isRematch = false, String opponentId = ""}) async {
+  playFriend1v1({bool isRematch = false, String opponentId = ""}) async {
     playStartLoading.value = true;
     quizModel.value = QuizModel();
     refresh();

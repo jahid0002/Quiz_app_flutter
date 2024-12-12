@@ -101,9 +101,9 @@ class InvaitationScreen extends StatelessWidget {
                                           final data = invitationController
                                               .invitationList[index];
                                           return CustomInvaitationCard(
-                                          possition: "${data.quizId}",
+                                          possition: "",
                                           name: data.quiz?.participantA?.fullName??'',
-                                          score: '100',
+                                          score: "100",
                                           image: data.quiz?.participantA?.image !=
                                                   null &&
                                              
