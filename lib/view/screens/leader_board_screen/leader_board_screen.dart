@@ -220,16 +220,19 @@ class LeaderBoardScreen extends StatelessWidget {
                         EdgeInsets.symmetric(horizontal: 10, vertical: 20.h),
                     child: Column(
                       children: List.generate(
-                          controller.leaderBoardModelList.length - 3, (index) {
-                        int i = index + 3;
-                        final data = controller.leaderBoardModelList[i];
-                        return CustomLeaderRow(
-                          image: data.userId?.image ?? "",
-                          name: data.userId?.fullName ?? '',
-                          xp: '${data.xp ?? '0'} XP',
-                          rank: '${data.rank}',
-                          countryImage: data.userId?.country?.flagUrl ?? '',
-                        );
+                          controller.leaderBoardModelList.length, (index) {
+                        //  int i = index + 3;
+                        final data = controller.leaderBoardModelList[index];
+                        return index == 0 || index == 1 || index == 2
+                            ? SizedBox()
+                            : CustomLeaderRow(
+                                image: data.userId?.image ?? "",
+                                name: data.userId?.fullName ?? '',
+                                xp: '${data.xp ?? '0'} XP',
+                                rank: "${index + 1}", // '${data.rank}',
+                                countryImage:
+                                    data.userId?.country?.flagUrl ?? '',
+                              );
                       }),
                     ),
                   ),
@@ -286,15 +289,15 @@ class LeaderBoardScreen extends StatelessWidget {
   }
 
   showLeaderboardMessage() {
-    String htmlContent =controller.leaderBroadMessageModel.value.message ?? '';
+    String htmlContent = controller.leaderBroadMessageModel.value.message ?? '';
     String textContent = html.parse(htmlContent).body?.text ?? '';
     return Center(
-        child: CustomText( 
-          maxLines: 10,
+        child: CustomText(
+      maxLines: 10,
       text: textContent,
       fontSize: 14,
       fontWeight: FontWeight.w500,
-      color: AppColors.neutral, 
+      color: AppColors.neutral,
       textAlign: TextAlign.justify,
     ));
   }

@@ -1,5 +1,6 @@
 // ignore_for_file: prefer_const_constructors
 import 'package:flutter/material.dart';
+import 'package:flutter_project_quiz_app/service/api_url.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/utils/app_images/app_images.dart';
@@ -80,9 +81,8 @@ class InfoScreen extends StatelessWidget {
                           children: [
                             profileController.sponserModel.value.image != null
                                 ? CustomNetworkImage(
-                                    imageUrl: profileController
-                                            .sponserModel.value.image ??
-                                        '',
+                                    imageUrl: "${ApiUrl.imageUrl}${profileController.sponserModel.value.image ??
+                                    ''}",
                                     height: 180.h,
                                     width: MediaQuery.sizeOf(context).width,
                                     borderRadius:

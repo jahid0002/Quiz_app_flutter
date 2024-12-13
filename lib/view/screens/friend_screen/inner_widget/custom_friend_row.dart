@@ -5,6 +5,7 @@ import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_button/custom_button.dart';
+import 'package:flutter_project_quiz_app/view/components/custom_loader/custom_loader.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_netwrok_image/custom_network_image.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -16,15 +17,20 @@ class CustomFriendRow extends StatelessWidget {
     this.imageUrl,
     this.name,
     this.xp,
-    this.countryFlag, this.playButtonOnTap,
+    this.countryFlag,
+    this.playButtonOnTap,
+    this.isPlayFriend = true,
+    this.loadingAddFriend = false,
   });
 
   final String? position;
   final String? imageUrl;
   final String? name;
   final String? xp;
-  final String? countryFlag; 
+  final String? countryFlag;
   final VoidCallback? playButtonOnTap;
+  final bool? isPlayFriend;
+  final bool? loadingAddFriend;
 
   @override
   Widget build(BuildContext context) {
@@ -92,7 +98,7 @@ class CustomFriendRow extends StatelessWidget {
                         color: AppColors.neutral,
                       ),
                       CustomText(
-                        text: xp ?? "950 XP",
+                        text: xp ?? "50 XP",
                         fontSize: 12.w,
                         fontWeight: FontWeight.w400,
                         color: AppColors.neutral03,
@@ -101,13 +107,21 @@ class CustomFriendRow extends StatelessWidget {
                   ),
                 ],
               ),
-              CustomButton(
-                onTap: playButtonOnTap??(){},
-                title: AppStrings.play,
-                height: 40.h,
-                width: 80.w,
-                fontSize: 14.w,
-              ),
+              isPlayFriend!
+                  ? CustomButton(
+                      onTap: playButtonOnTap ?? () {},
+                      title: AppStrings.play,
+                      height: 40.h,
+                      width: 80.w,
+                      fontSize: 14.w,
+                    )
+                  : loadingAddFriend!? CustomLoader(): CustomButton(
+                      onTap: playButtonOnTap ?? () {},
+                      title: AppStrings.add,
+                      height: 40.h,
+                      width: 80.w,
+                      fontSize: 14.w,
+                    ),
             ],
           ),
         ),

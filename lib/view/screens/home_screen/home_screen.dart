@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_project_quiz_app/core/app_routes/app_routes.dart';
+import 'package:flutter_project_quiz_app/service/api_url.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
 import 'package:flutter_project_quiz_app/utils/app_icons/app_icons.dart';
 import 'package:flutter_project_quiz_app/utils/app_images/app_images.dart';
@@ -71,8 +72,8 @@ class HomeScreen extends StatelessWidget {
                     profileController.sponserModel.value.image != null && profileController.sponserModel.value.image!.isNotEmpty
                         ? CustomNetworkImage(
                             imageUrl:
-                                profileController.sponserModel.value.image ??
-                                    '',
+                                "${ApiUrl.imageUrl}${profileController.sponserModel.value.image ??
+                                    ''}",
                             height: 180.h,
                             width: MediaQuery.sizeOf(context).width, 
                             borderRadius: BorderRadius.all(Radius.circular(8)),

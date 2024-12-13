@@ -635,9 +635,9 @@ class QuizController extends GetxController {
     SocketApi.init();
 
     Timer.periodic(const Duration(seconds: 15), (timer) {
-     startQuiz();
-     listenNewNotification();
-     rejectInvitationListener();
+      startQuiz();
+      listenNewNotification();
+      rejectInvitationListener();
     });
     getAll();
     super.onInit();

@@ -32,6 +32,7 @@ class   AppStrings {
   static const String verify = "Verify";
   static const String confirm = "Confirm";
   static const String play = "Play";
+  static const String add = "Add";
   static const String createAccount = "Create an account";
   static const String joinMedroyale = "Join Medroyale!";
   static const String createAccountTitle = "Create An Account.";
