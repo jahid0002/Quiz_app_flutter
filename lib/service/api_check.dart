@@ -1,7 +1,7 @@
+import 'package:flutter_project_quiz_app/utils/ToastMsg/toast_message.dart';
 import 'package:get/get.dart';
 import '../core/app_routes/app_routes.dart';
 import '../helper/shared_prefe/shared_prefe.dart';
-import '../utils/ToastMsg/toast_message.dart';
 import '../utils/app_const/app_const.dart';
 
 class ApiChecker {

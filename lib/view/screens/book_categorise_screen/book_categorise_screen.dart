@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
-import 'package:flutter_project_quiz_app/view/components/custom_app_bar/custom_app_bar.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_loader/custom_loader.dart';
+import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
 import 'package:flutter_project_quiz_app/view/components/nav_bar/nav_bar.dart';
 import 'package:flutter_project_quiz_app/view/screens/book_categorise_screen/book_categorise_controller/book_categorise_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/book_categorise_screen/inner_widget/custom_book_container.dart';
@@ -20,12 +20,11 @@ class BookCategoriseScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.primary,
-      appBar: CustomAppBar(
-        appBarContent: AppStrings.categories,
-       
-        onTap: () {},
-      ),
+      backgroundColor: AppColors.primary, 
+      appBar: AppBar( 
+        title: CustomText(text: AppStrings.categories,fontSize: 20.w,fontWeight: FontWeight.w600, color: AppColors.white,), 
+        centerTitle: true, 
+        backgroundColor: AppColors.primary,),
       body: Padding(
         padding: const EdgeInsets.only(left: 10, right: 10, top: 30),
         child: Column(

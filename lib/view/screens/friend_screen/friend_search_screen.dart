@@ -2,12 +2,12 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
-import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/utils/app_images/app_images.dart';
 import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_app_bar/custom_app_bar.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_text_field/custom_text_field.dart';
+import 'package:flutter_project_quiz_app/view/screens/friend_screen/friend_controller/friend_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/friend_screen/inner_widget/custom_drop.dart';
 import 'package:flutter_project_quiz_app/view/screens/friend_screen/inner_widget/custom_friend_row.dart';
 import 'package:flutter_project_quiz_app/view/screens/quiz_screen/quiz_controller/quiz_controller.dart';
@@ -17,7 +17,8 @@ import 'package:get/get.dart';
 
 class FriendSearchScreen extends StatelessWidget {
   FriendSearchScreen({super.key});
-  final QuizController friendController = Get.find<QuizController>();
+  final QuizController friendController = Get.find<QuizController>(); 
+    final FriendController controller = Get.find<FriendController>();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -111,19 +112,33 @@ class FriendSearchScreen extends StatelessWidget {
                                     (index) {
                                   final data =
                                       friendController.searchList[index];
-                                  return CustomFriendRow(
+                                  return controller.currentIndex.value == index && controller.isLoading.value ? CustomFriendRow(  
+                                    loadingAddFriend:  true,
+                                      countryFlag: data.country?.flagUrl,
                                     xp: "${data.xp ?? 0} XP",
                                     position: "${data.rank ?? 0}",
                                     name: data.fullName,
-                                    imageUrl: data.image,
-                                    countryFlag: AppConstants.bdFlag,
+                                    imageUrl: data.image, 
+                                    isPlayFriend: false,
+                                  //  countryFlag: AppConstants.bdFlag,
                                     //  data.country?.flagUrl ?? AppIcons.flag1,
                                     playButtonOnTap: () {
-                                      friendController.playFriend(
-                                        friendId: data.id ?? '',
-                                      );
+                                      controller.addFriend(friendId: data.id ?? "" , index: index);
                                     },
-                                  );
+                                  ): CustomFriendRow(  
+                                    loadingAddFriend:  false,
+                                      countryFlag: data.country?.flagUrl,
+                                    xp: "${data.xp ?? 0} XP",
+                                    position: "${data.rank ?? 0}",
+                                    name: data.fullName,
+                                    imageUrl: data.image, 
+                                    isPlayFriend: false,
+                                  //  countryFlag: AppConstants.bdFlag,
+                                    //  data.country?.flagUrl ?? AppIcons.flag1,
+                                    playButtonOnTap: () {
+                                      controller.addFriend(friendId: data.id ?? "" , index: index);
+                                    },
+                                  ) ;
                                 }),
                               )
                             : friendController

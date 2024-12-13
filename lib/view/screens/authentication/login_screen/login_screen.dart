@@ -2,12 +2,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_project_quiz_app/core/app_routes/app_routes.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
-import 'package:flutter_project_quiz_app/utils/app_icons/app_icons.dart';
-import 'package:flutter_project_quiz_app/utils/app_images/app_images.dart';
 import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_button/custom_button.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_from_card/custom_from_card.dart';
-import 'package:flutter_project_quiz_app/view/components/custom_image/custom_image.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_loader/custom_loader.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
 import 'package:flutter_project_quiz_app/view/screens/authentication/auth_controller/auth_controller.dart';
@@ -61,12 +58,13 @@ class LoginScreen extends StatelessWidget {
                           return null;
                         },
                         ),
-                    ///================== Email Address ====================
+                    ///================== Password ====================
                     SizedBox(
                       child: CustomFormCard(
                           hintText: AppStrings.password,
                           title: AppStrings.password,
-                          controller: authController.signInPasswordController.value,
+                          controller: authController.signInPasswordController.value, 
+                          isPassword: true,
                         validator: (value){
                           if (value == null || value.isEmpty) {
                             return AppStrings.passwordFieldCantBeEmpty;
@@ -113,15 +111,15 @@ class LoginScreen extends StatelessWidget {
                       color: AppColors.neutral03,
                       bottom: 20.h,
                     ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        CustomImage(imageSrc: AppIcons.google3, height: 40,width: 40,),
-                        SizedBox(width: 20.w,),
-                        CustomImage(imageSrc: AppImages.appleICon,height: 40,width: 40,),
-                      ],
-                    ),
-                    SizedBox(height: 20.h,),
+                    // Row(
+                    //   mainAxisAlignment: MainAxisAlignment.center,
+                    //   children: [
+                    //     CustomImage(imageSrc: AppIcons.google3, height: 40,width: 40,),
+                    //     SizedBox(width: 20.w,),
+                    //     CustomImage(imageSrc: AppImages.appleICon,height: 40,width: 40,),
+                    //   ],
+                    // ),
+                    // SizedBox(height: 20.h,),
                     ///================== Sing Up ====================
                     GestureDetector(
                       onTap: () {

@@ -3,7 +3,8 @@ class AppConstants {
   static String refreshToken = "RefreshToken";
   static String userId = "UserId";
   static String quizModel = "quizModel";
-  static String invitationModel = "invitationModel";
+  static String invitationModel = "invitationModel";  
+  static String isVarify = "isVarify";
 
   static String onBoard = "Onboard";
 

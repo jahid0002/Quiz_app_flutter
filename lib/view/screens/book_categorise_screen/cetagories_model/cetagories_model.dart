@@ -1,5 +1,3 @@
-
-
 // To parse this JSON data, do
 //
 //     final cetagoriesModel = cetagoriesModelFromJson(jsonString);
@@ -11,11 +9,9 @@ CetagoriesModel cetagoriesModelFromJson(String str) => CetagoriesModel.fromJson(
 String cetagoriesModelToJson(CetagoriesModel data) => json.encode(data.toJson());
 
 class CetagoriesModel {
-    Condition? condition1;
-    Condition? condition2;
-    Condition? condition3;
     String? id;
     String? name;
+    List<Condition>? conditions;
     String? status;
     String? image;
     DateTime? createdAt;
@@ -23,11 +19,9 @@ class CetagoriesModel {
     int? v;
 
     CetagoriesModel({
-        this.condition1,
-        this.condition2,
-        this.condition3,
         this.id,
         this.name,
+        this.conditions,
         this.status,
         this.image,
         this.createdAt,
@@ -36,11 +30,9 @@ class CetagoriesModel {
     });
 
     factory CetagoriesModel.fromJson(Map<String, dynamic> json) => CetagoriesModel(
-        condition1: json["condition1"] == null ? null : Condition.fromJson(json["condition1"]),
-        condition2: json["condition2"] == null ? null : Condition.fromJson(json["condition2"]),
-        condition3: json["condition3"] == null ? null : Condition.fromJson(json["condition3"]),
         id: json["_id"],
         name: json["name"],
+        conditions: json["conditions"] == null ? [] : List<Condition>.from(json["conditions"]!.map((x) => Condition.fromJson(x))),
         status: json["status"],
         image: json["image"],
         createdAt: json["createdAt"] == null ? null : DateTime.parse(json["createdAt"]),
@@ -49,11 +41,9 @@ class CetagoriesModel {
     );
 
     Map<String, dynamic> toJson() => {
-        "condition1": condition1?.toJson(),
-        "condition2": condition2?.toJson(),
-        "condition3": condition3?.toJson(),
         "_id": id,
         "name": name,
+        "conditions": conditions == null ? [] : List<dynamic>.from(conditions!.map((x) => x.toJson())),
         "status": status,
         "image": image,
         "createdAt": createdAt?.toIso8601String(),
@@ -63,21 +53,41 @@ class CetagoriesModel {
 }
 
 class Condition {
+    String? id;
+    String? specialityId;
     String? name;
     String? pdf;
+    DateTime? createdAt;
+    DateTime? updatedAt;
+    int? v;
 
     Condition({
+        this.id,
+        this.specialityId,
         this.name,
         this.pdf,
+        this.createdAt,
+        this.updatedAt,
+        this.v,
     });
 
     factory Condition.fromJson(Map<String, dynamic> json) => Condition(
+        id: json["_id"],
+        specialityId: json["specialityId"],
         name: json["name"],
         pdf: json["pdf"],
+        createdAt: json["createdAt"] == null ? null : DateTime.parse(json["createdAt"]),
+        updatedAt: json["updatedAt"] == null ? null : DateTime.parse(json["updatedAt"]),
+        v: json["__v"],
     );
 
     Map<String, dynamic> toJson() => {
+        "_id": id,
+        "specialityId": specialityId,
         "name": name,
         "pdf": pdf,
+        "createdAt": createdAt?.toIso8601String(),
+        "updatedAt": updatedAt?.toIso8601String(),
+        "__v": v,
     };
 }

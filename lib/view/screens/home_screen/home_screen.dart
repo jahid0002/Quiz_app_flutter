@@ -2,9 +2,8 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_project_quiz_app/core/app_routes/app_routes.dart';
-import 'package:flutter_project_quiz_app/helper/shared_prefe/shared_prefe.dart';
+import 'package:flutter_project_quiz_app/service/api_url.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
-import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/utils/app_icons/app_icons.dart';
 import 'package:flutter_project_quiz_app/utils/app_images/app_images.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_image/custom_image.dart';
@@ -16,6 +15,7 @@ import 'package:flutter_project_quiz_app/view/screens/home_screen/inner_widget/c
 import 'package:flutter_project_quiz_app/view/screens/home_screen/inner_widget/custom_home_row.dart';
 import 'package:flutter_project_quiz_app/view/screens/quiz_screen/quiz_controller/quiz_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/profile_controller/profile_controller.dart';
+import 'package:flutter_project_quiz_app/view/screens/1v1_screen/wait_for_opponent_screen/wait_for_opponent_screen.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -69,11 +69,11 @@ class HomeScreen extends StatelessWidget {
                     SizedBox(height: 20.h),
 
                     ///================== Banner ====================
-                    profileController.sponserModel.value.image != null
+                    profileController.sponserModel.value.image != null && profileController.sponserModel.value.image!.isNotEmpty
                         ? CustomNetworkImage(
                             imageUrl:
-                                profileController.sponserModel.value.image ??
-                                    '',
+                                "${ApiUrl.imageUrl}${profileController.sponserModel.value.image ??
+                                    ''}",
                             height: 180.h,
                             width: MediaQuery.sizeOf(context).width, 
                             borderRadius: BorderRadius.all(Radius.circular(8)),
@@ -123,13 +123,13 @@ class HomeScreen extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 CustomText(
-                                  text: "Play Friend",
+                                  text: "Play friend",
                                   fontSize: 18,
                                   fontWeight: FontWeight.w600,
                                   color: AppColors.neutral,
                                 ),
                                 CustomText(
-                                  text: "Challenge a friend to 1 vs 1",
+                                  text: "Challenge a friend to 1v1",
                                   fontSize: 14,
                                   fontWeight: FontWeight.w400,
                                   color: AppColors.neutral03,
@@ -139,19 +139,28 @@ class HomeScreen extends StatelessWidget {
                           ],
                         ),
                       ),
-                    ),
+                    ),      
                     SizedBox(height: 10.h),
 
                     ///================ Match =================
-                    CustomHomeCard(
+                    CustomHomeCard( 
+                      isLoading: quizController.playStartLoading.value,
                       imageSrc: AppIcons.switchicon,
-                      name: "1 vs 1 Match",
+                      name: "Find 1v1 match",
                       title: "Challenge a random player",
                       playButton: () async {
-                        final userId = await SharePrefsHelper.getString(
-                            AppConstants.userId);
-                        quizController.playFriend(
-                            friendId: userId, isOneVsOne: true);
+                        // final userId = await SharePrefsHelper.getString(
+                        //     AppConstants.userId);
+                        // quizController.playFriend(
+                        //     friendId: userId, isOneVsOne: true);   
+
+
+                        Get.to(()=> WaitForOpponentScreen( 
+                          myFlagUrl: profileController.profileModel.value.country?.flagUrl ?? '', 
+                          myImageUrl: profileController.profileModel.value.image ?? '', 
+                          myName: profileController.profileModel.value.fullName ?? '',
+                        ));
+
                       },
                     ),
 

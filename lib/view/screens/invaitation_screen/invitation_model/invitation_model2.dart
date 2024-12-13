@@ -124,15 +124,21 @@ class ParticipantA {
 
 class ParticipantACountry {
   String? common;
+  String? shortName;
+  String? flagUrl;
 
-  ParticipantACountry({this.common});
+  ParticipantACountry({this.common, this.shortName, this.flagUrl});
 
   factory ParticipantACountry.fromJson(Map<String, dynamic> json) => ParticipantACountry(
     common: json["common"],
+    shortName: json["shortName"],
+    flagUrl: json["flagUrl"],
   );
 
   Map<String, dynamic> toJson() => {
     "common": common,
+    "shortName": shortName,
+    "flagUrl": flagUrl,
   };
 }
 

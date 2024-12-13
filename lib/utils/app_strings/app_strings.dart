@@ -14,7 +14,7 @@ class   AppStrings {
 
   ///====================== Onboarding Strings =========================
   static const String loginOrSignUp = "Login or Sign Up";
-  static const String login = "Login";
+  static const String login = "Sign In";
   static const String save = "Save Changes";
   static const String signUp = "Sign Up";
   static const String signUpForFree = "Sign up for free";
@@ -32,6 +32,7 @@ class   AppStrings {
   static const String verify = "Verify";
   static const String confirm = "Confirm";
   static const String play = "Play";
+  static const String add = "Add";
   static const String createAccount = "Create an account";
   static const String joinMedroyale = "Join Medroyale!";
   static const String createAccountTitle = "Create An Account.";

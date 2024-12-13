@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_project_quiz_app/view/screens/authentication/auth_controller/auth_controller.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../utils/app_colors/app_colors.dart';
 import '../custom_text/custom_text.dart';
@@ -75,4 +74,29 @@ class CustomPopupmenuButton2 extends StatelessWidget {
       }),
     );
   }
+}
+ 
+
+ class Country {
+  String? common;
+  String? shortName;
+  String? flagUrl;
+
+  Country({
+    this.common,
+    this.shortName,
+    this.flagUrl,
+  });
+
+  factory Country.fromJson(Map<String, dynamic> json) => Country(
+    common: json["common"],
+    shortName: json["shortName"],
+    flagUrl: json["flagUrl"],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "common": common,
+    "shortName": shortName,
+    "flagUrl": flagUrl,
+  };
 }

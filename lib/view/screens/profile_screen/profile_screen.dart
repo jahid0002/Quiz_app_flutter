@@ -2,6 +2,10 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_project_quiz_app/core/app_routes/app_routes.dart';
+import 'package:flutter_project_quiz_app/helper/shared_prefe/shared_prefe.dart';
+import 'package:flutter_project_quiz_app/service/api_check.dart';
+import 'package:flutter_project_quiz_app/service/api_client.dart';
+import 'package:flutter_project_quiz_app/service/api_url.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/utils/app_images/app_images.dart';
@@ -13,14 +17,50 @@ import 'package:flutter_project_quiz_app/view/components/general_error.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/inner_widget/custom_recent_profile.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/inner_widget/custrom_profile_score.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/profile_controller/profile_controller.dart';
+import 'package:flutter_project_quiz_app/view/screens/profile_screen/profile_model/resend_match_model.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
-class ProfileScreen extends StatelessWidget {
+class ProfileScreen extends StatefulWidget {
   ProfileScreen({super.key});
+
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {  
+
+
+
+  
+    RxList<ResaendMatchModel> resendMatchList = <ResaendMatchModel>[].obs;
+
+  getResendMatch() async {
+    final id = await SharePrefsHelper.getString(AppConstants.userId);
+
+    var response = await ApiClient.getData(ApiUrl.resendMatch(userId: id));
+
+    if (response.statusCode == 200) {
+     // showCustomSnackBar(response.body['message'], isError: false);
+
+      resendMatchList.value = List<ResaendMatchModel>.from(response.body["data"]
+              ["matches"]
+          .map((x) => ResaendMatchModel.fromJson(x)));
+    } else {
+      ApiChecker.checkApi(response);
+    }
+  }
   final ProfileController profileController = Get.find<ProfileController>();
-  final ScrollController scrollController = ScrollController();
+
+  final ScrollController scrollController = ScrollController();   
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    getResendMatch();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -184,11 +224,11 @@ class ProfileScreen extends StatelessWidget {
                                               shrinkWrap: true,
                                               physics: BouncingScrollPhysics(),
                                               children: List.generate(
-                                                  profileController
-                                                      .resendMatchList
+                                            
+                                                      resendMatchList
                                                       .length, (index) {
-                                                final item = profileController
-                                                    .resendMatchList[index];
+                                                final item = 
+                                                    resendMatchList[index];
                                                 return CustomRecentProfile(
                                                   myImageSrc: profileController
                                                           .profileModel

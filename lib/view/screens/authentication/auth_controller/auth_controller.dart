@@ -14,6 +14,7 @@ import 'package:flutter_project_quiz_app/service/socket_service.dart';
 import 'package:flutter_project_quiz_app/utils/ToastMsg/toast_message.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
+import 'package:flutter_project_quiz_app/view/components/custom_popupmenu_button/custom_popupmenu_button.dart';
 import 'package:flutter_project_quiz_app/view/screens/authentication/sing_up_screen/google_signup_screen.dart';
 import 'package:get/get.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -337,16 +338,21 @@ class AuthController extends GetxController {
     if (response.statusCode == 200) {
       signInLoading.value = false;
       refresh();
-      showCustomSnackBar(response.body["message"]!, isError: false);
-      SharePrefsHelper.setString(
+      showCustomSnackBar(response.body["message"]!, isError: false); 
+        SharePrefsHelper.setString(
           AppConstants.bearerToken, response.body["data"]["accessToken"]);
       SharePrefsHelper.setString(
-          AppConstants.userId, response.body["data"]["_id"]);
-      SocketApi.init();
+          AppConstants.userId, response.body["data"]["_id"]);  
+
+          SharePrefsHelper.setBool(AppConstants.isVarify, response.body["data"]["isEmailVerified"]);
+    
+      SocketApi.init(); 
+
       if (response.body["data"]["isEmailVerified"] == false) {
         forgetPassword(
             isForgot: false, email: signInEmailController.value.text);
-      } else {
+      } else { 
+        SharePrefsHelper.setBool(AppConstants.isVarify, true);
         Get.offAllNamed(AppRoutes.homeScreen);
       }
     } else {
@@ -451,7 +457,8 @@ class AuthController extends GetxController {
         Get.offAllNamed(AppRoutes.createNewPassword);
       } else if (screenName == AppStrings.signUp) {
         Get.offAllNamed(AppRoutes.loginScreen);
-      } else {
+      } else { 
+         SharePrefsHelper.setBool(AppConstants.isVarify, true);
         Get.offAllNamed(AppRoutes.homeScreen);
       }
     } else {
@@ -567,33 +574,7 @@ class AuthModel {
 //
 //     final country = countryFromJson(jsonString);
 
-Country countryFromJson(String str) => Country.fromJson(json.decode(str));
 
-String countryToJson(Country data) => json.encode(data.toJson());
-
-class Country {
-  String? common;
-  String? shortName;
-  String? flagUrl;
-
-  Country({
-    this.common,
-    this.shortName,
-    this.flagUrl,
-  });
-
-  factory Country.fromJson(Map<String, dynamic> json) => Country(
-        common: json["common"],
-        shortName: json["shortName"],
-        flagUrl: json["flagUrl"],
-      );
-
-  Map<String, dynamic> toJson() => {
-        "common": common,
-        "shortName": shortName,
-        "flagUrl": flagUrl,
-      };
-}
 
 // To parse this JSON data, do
 //
@@ -625,3 +606,26 @@ class VersityNameModel {
         "name": name,
       };
 }
+//  class Country {
+//   String? common;
+//   String? shortName;
+//   String? flagUrl;
+
+//   Country({
+//     this.common,
+//     this.shortName,
+//     this.flagUrl,
+//   });
+
+//   factory Country.fromJson(Map<String, dynamic> json) => Country(
+//     common: json["common"],
+//     shortName: json["shortName"],
+//     flagUrl: json["flagUrl"],
+//   );
+
+//   Map<String, dynamic> toJson() => {
+//     "common": common,
+//     "shortName": shortName,
+//     "flagUrl": flagUrl,
+//   };
+// }

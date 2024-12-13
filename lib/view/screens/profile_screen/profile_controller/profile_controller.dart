@@ -8,12 +8,17 @@ import 'package:flutter_project_quiz_app/service/api_check.dart';
 import 'package:flutter_project_quiz_app/service/api_client.dart';
 import 'package:flutter_project_quiz_app/service/api_url.dart';
 import 'package:flutter_project_quiz_app/utils/ToastMsg/toast_message.dart';
+import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
+import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
+import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
+import 'package:flutter_project_quiz_app/view/screens/authentication/auth_controller/auth_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/home_screen/home_model/ads_model.dart';
 import 'package:flutter_project_quiz_app/view/screens/home_screen/home_model/sponser_model.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/profile_model/profile_model.dart';
-import 'package:flutter_project_quiz_app/view/screens/profile_screen/profile_model/resend_match_model.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/review_mode_model/review_mode_model.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart'; 
+
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../../../helper/shared_prefe/shared_prefe.dart';
@@ -79,13 +84,19 @@ class ProfileController extends GetxController {
   Rx<TextEditingController> fullNameController = TextEditingController().obs;
   Rx<TextEditingController> countryController = TextEditingController().obs;
   Rx<TextEditingController> universityController = TextEditingController().obs;
-  Rx<TextEditingController> professionController = TextEditingController().obs;
+  Rx<TextEditingController> professionController = TextEditingController().obs;   
+
+  RxString countrySortName = "".obs;
+  RxString countryFlagUrl = "".obs;
 
   initProfileTextField(ProfileModel model) {
     fullNameController.value.text = model.fullName ?? '';
     countryController.value.text = model.country?.common ?? '';
     universityController.value.text = model.university ?? '';
-    professionController.value.text = model.profession ?? '';
+    professionController.value.text = model.profession ?? '';   
+
+    countrySortName.value = model.country?.shortName ?? ''; 
+    countryFlagUrl.value = model.country?.flagUrl ?? '';            
   }
 
   //======================================== Update Profile ==============================
@@ -101,8 +112,8 @@ class ProfileController extends GetxController {
       "fullName": fullNameController.value.text,
       "country": {
         "common": countryController.value.text,
-        "shortName": "BD",
-        // "flagUrl": ""
+        "shortName": countrySortName.value,
+         "flagUrl": countryFlagUrl.value,
       },
       "university": universityController.value.text,
       "profession": professionController.value.text,
@@ -118,7 +129,7 @@ class ProfileController extends GetxController {
             MultipartBody('image', profileImage.value!)
           ]);
 
-    if (respons.statusCode == 200) {
+    if (respons.statusCode == 200) { 
       updateLoading.value = false;
       profileImage.value = null;
       getUserProfile();
@@ -271,7 +282,7 @@ class ProfileController extends GetxController {
     if (response.statusCode == 200) {
       reviewModeLoading.value = false;
       refresh();
-      showCustomSnackBar(response.body['message'], isError: false);
+     // showCustomSnackBar(response.body['message'], isError: false);
       //Get.offAndToNamed(AppRoutes.signInScreen);
       getReviewMode();
       Get.back();
@@ -286,23 +297,7 @@ class ProfileController extends GetxController {
 
 //===================================== Get Resend Match ==========================
 
-  RxList<ResaendMatchModel> resendMatchList = <ResaendMatchModel>[].obs;
-
-  getResendMatch() async {
-    final id = await SharePrefsHelper.getString(AppConstants.userId);
-
-    var response = await ApiClient.getData(ApiUrl.resendMatch(userId: id));
-
-    if (response.statusCode == 200) {
-      showCustomSnackBar(response.body['message'], isError: false);
-
-      resendMatchList.value = List<ResaendMatchModel>.from(response.body["data"]
-              ["matches"]
-          .map((x) => ResaendMatchModel.fromJson(x)));
-    } else {
-      ApiChecker.checkApi(response);
-    }
-  } 
+ 
   //=================================================== Get Sponser And Ads ================================= 
     
 
@@ -332,9 +327,45 @@ class ProfileController extends GetxController {
     } else {
       ApiChecker.checkApi(response);
     }
+  } 
+  //=================================================== find univercity ================================
+
+
+   RxList<VersityNameModel> univercityList = <VersityNameModel>[].obs;
+   searchUnivercity() async {
+    var response = await ApiClient.getData(
+        ApiUrl.getVersityList(query: universityController.value.text));
+
+    if (response.statusCode == 200) {
+      univercityList.value = List<VersityNameModel>.from(
+          response.body["data"].map((x) => VersityNameModel.fromJson(x)));
+      refresh();
+    } else {
+      if (response.statusText == ApiClient.somethingWentWrong) {
+        showCustomSnackBar(AppStrings.checknetworkconnection, isError: false);
+        return;
+      }
+    }
   }
 
+ //=================================================== find univercity ================================   
 
+
+  RxList<Country> countriesList = <Country>[].obs;
+
+  void fetchCountries() async {
+    var response = await ApiClient.getData(ApiUrl.getCountryList);
+    if (response.statusCode == 200) {
+      countriesList.value = List<Country>.from(
+          response.body["data"].map((x) => Country.fromJson(x)));
+      refresh();
+    } else {
+      if (response.statusText == ApiClient.somethingWentWrong) {
+        showCustomSnackBar(AppStrings.checknetworkconnection, isError: false);
+        return;
+      }
+    }
+  }
 
 
 
@@ -344,9 +375,71 @@ class ProfileController extends GetxController {
   void onInit() {
     getUserProfile();
     getReviewMode();
-    getResendMatch(); 
+ 
     getSponser();
-    getAds();
+    getAds(); 
+    fetchCountries();
     super.onInit();
+  }
+}
+
+class Country {
+  String? common;
+  String? shortName;
+  String? flagUrl;
+
+  Country({
+    this.common,
+    this.shortName,
+    this.flagUrl,
+  });
+
+  factory Country.fromJson(Map<String, dynamic> json) => Country(
+    common: json["common"],
+    shortName: json["shortName"],
+    flagUrl: json["flagUrl"],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "common": common,
+    "shortName": shortName,
+    "flagUrl": flagUrl,
+  };
+}
+
+
+class CustomPopupmenuButton2 extends StatelessWidget {
+  const CustomPopupmenuButton2({
+    super.key,
+    required this.onChanged,
+    this.icons,
+    required this.items,
+  }); 
+
+  final List<Country> items;
+  final ValueChanged<Country> onChanged;
+  final IconData? icons;
+
+  @override
+  Widget build(BuildContext context) {
+    return PopupMenuButton(
+      color: AppColors.white,
+      icon: Icon(
+        icons ?? Icons.arrow_drop_down,
+        color: AppColors.primary,
+      ),
+      itemBuilder: (context) => List.generate(items.length, (index) {
+        return PopupMenuItem(
+          onTap: () => onChanged(items[index]),
+          child: CustomText(
+            textAlign: TextAlign.center,
+            text: items[index].common??'',
+            color: AppColors.primary,
+            fontSize: 14.w,
+            fontWeight: FontWeight.w300,
+          ),
+        );
+      }),
+    );
   }
 }

@@ -1,7 +1,7 @@
 class ApiUrl {
-  static const String baseUrl = "http://13.60.145.81:5005/v1";
-  static const String imageUrl = "http://13.60.145.81:5005/v1";
-  static  String socketUrl({required String id}) => "http://13.60.145.81:5005?userId=$id";
+  static const String baseUrl = "http://192.168.12.100:5005/v1";
+  static const String imageUrl = "http://192.168.12.100:5005/v1/";
+  static  String socketUrl({required String id}) => "http://192.168.12.100:5005?userId=$id";
   // server url : http://13.60.145.81:5005/v1
   // local url : http://192.168.12.100:5005/v1
 //========================= Authentication =========================
@@ -21,11 +21,17 @@ class ApiUrl {
   static String getUserProfile({required String userId}) => "/user/$userId";
   static String updateProfile({required String userId}) => "/user/update/$userId";
   static String updateProfileImage({required String userId}) => "/user/update/profile-picture/$userId";
-  static String getReviewMode({required String userId}) => "/review-mode/user/intervals/$userId";
+  static String getReviewMode({required String userId}) => "/review-mode/user/intervals/$userId"; 
+  //================================ Friend Apis ================================
   static String friendSearch({required String cetagory, required String query}) => "/user/search?$cetagory=$query";
-  static String getAllFriends({required String id,}) => "/friend/retrive/$id";
+  static String getAllFriends({required String id,}) => "/friend/retrive/$id";  
+  static String addFriend = "/friend/add"; //add friend
+  //================================== Quiz Apis ================================
   static String playFriend = "/quiz/init-quiz/play-friend";// Play Friend      
-  static String playRandom = "/quiz/init-quiz/one-vs-one"; // Play Random
+  static String playRandom = "/quiz/init-quiz/one-vs-one"; // Play Random 
+  static String playRandomRematch = "/quiz/init-rematch/one-vs-one"; // Play Random rematch 
+  static String endQuiz = "/quiz/back-to-home"; //back to home 
+
   
   //=========================== Leaderboard =========================== 
 

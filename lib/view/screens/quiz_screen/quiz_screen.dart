@@ -396,7 +396,7 @@ class _QuizScreenState extends State<QuizScreen> {
                                       bottom: 0,
                                       right: 0,
                                       child: CustomNetworkImage(
-                                        imageUrl: AppConstants.bdFlag,
+                                        imageUrl: quizController.quizModel.value.participantA?.country?.flagUrl ?? AppConstants.bdFlag,
                                         height: 20.h,
                                         width: 20.w,
                                       ),
@@ -470,7 +470,7 @@ class _QuizScreenState extends State<QuizScreen> {
                                       bottom: 0,
                                       right: 0,
                                       child: CustomNetworkImage(
-                                        imageUrl: AppConstants.pkFlag,
+                                        imageUrl: quizController.quizModel.value.participantB?.country?.flagUrl ?? AppConstants.bdFlag,
                                         height: 20.h,
                                         width: 20.w,
                                       ),
@@ -980,7 +980,7 @@ class _QuizScreenState extends State<QuizScreen> {
                                       bottom: 0,
                                       right: 0,
                                       child: CustomNetworkImage(
-                                        imageUrl: AppConstants.pkFlag,
+                                        imageUrl: quizController.invitationModel.value.quiz?.participantB?.country?.flagUrl??AppConstants.bdFlag,
                                         height: 20.h,
                                         width: 20.w,
                                       ),
@@ -1064,7 +1064,7 @@ class _QuizScreenState extends State<QuizScreen> {
                                       bottom: 0,
                                       right: 0,
                                       child: CustomNetworkImage(
-                                        imageUrl: AppConstants.bdFlag,
+                                        imageUrl:quizController.invitationModel.value.quiz?.participantA?.country?.flagUrl??AppConstants.bdFlag,
                                         height: 20.h,
                                         width: 20.w,
                                       ),
@@ -1443,7 +1443,8 @@ class _QuizScreenState extends State<QuizScreen> {
     var body = {
       "_quizId": quizController.invitationModel.value.quizId ??
           quizController.quizModel.value.quizId ??
-          "", // Ensure quizId is a string
+          "", // Ensure quizId is a string 
+          "isOneVsOne": false,
       "participantId":
           participantId.toString(), // Ensure participantId is a string
       "score": totalScore.toInt(), // Ensure score is an integer
@@ -1484,9 +1485,9 @@ class _QuizScreenState extends State<QuizScreen> {
   //========================== Finish Quiz Lisener ================================
 
   finishQuiz() async {
-    debugPrint("Final Result Socket===========>>>>>>>>>>>>");
+    debugPrint("Final Result Socket invaitation ===========>>>>>>>>>>>>");
     SocketApi.socket.on("get-result", (dynamic value) async {
-      debugPrint("Final Result Socket===========>>>>>>>>>>>>$value");
+      debugPrint("Final Result Socket Invitation ===========>>>>>>>>>>>>$value");
 
       Map<String, dynamic> getresponse = await value;
 

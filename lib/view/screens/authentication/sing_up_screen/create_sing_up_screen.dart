@@ -69,39 +69,41 @@ class CreateSingUpScreen extends StatelessWidget {
                   ///================== Country ====================
                   Obx(() {
                     return CustomFormCard(
-                        //  readOnly: true,
-                        prefixIcon: authController.countryFlagUrl.isEmpty
-                            ? null
-                            : CustomNetworkImage(
-                                imageUrl: authController.countryFlagUrl.value,
-                                height: 20.w,
-                                width: 50.w,
-                                boxShape: BoxShape.circle,
-                                //  borderRadius: BorderRadius.circular(70),
-                              ),
-                        hintText: AppStrings.countryname,
-                        title: AppStrings.country,
-                        controller: authController.countryController.value,
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return AppStrings.fieldCantBeEmpty;
-                          }
-                          return null;
+                      //  readOnly: true,
+                      prefixIcon: authController.countryFlagUrl.isEmpty
+                          ? null
+                          : CustomNetworkImage(
+                              imageUrl: authController.countryFlagUrl.value,
+                              height: 20.w,
+                              width: 50.w,
+                              boxShape: BoxShape.circle,
+                              //  borderRadius: BorderRadius.circular(70),
+                            ),
+                      hintText: AppStrings.countryname,
+                      title: AppStrings.country,
+                      controller: authController.countryController.value,
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return AppStrings.fieldCantBeEmpty;
+                        }
+                        return null;
+                      },
+                      suffixIcon: CustomPopupmenuButton2(
+                        onChanged: (value) {
+                          authController.countryController.value.text =
+                              value.common ?? '';
+                          authController.countrySortName.value =
+                              value.shortName ?? '';
+                          authController.countryFlagUrl.value =
+                              value.flagUrl ?? '';
+                          authController.countrySortName.refresh();
+                          authController.countryFlagUrl.refresh();
+                          debugPrint(
+                              "================>>> Country Sort Name ${authController.countrySortName.value}");
                         },
-                        suffixIcon: CustomPopupmenuButton2(
-                            onChanged: (value) {
-                              authController.countryController.value.text =
-                                  value.common ?? '';
-                              authController.countrySortName.value =
-                                  value.shortName ?? '';
-                              authController.countryFlagUrl.value =
-                                  value.flagUrl ?? '';
-                              authController.countrySortName.refresh();
-                              authController.countryFlagUrl.refresh();
-                              debugPrint(
-                                  "================>>> Country Sort Name ${authController.countrySortName.value}");
-                            },
-                            items: authController.countriesList));
+                        items: authController.countriesList,
+                      ),
+                    );
                   }),
 
                   ///================== University ====================
@@ -193,8 +195,9 @@ class CreateSingUpScreen extends StatelessWidget {
                     },
                   ),
 
-                  ///================== Password ====================
+                  ///================= = Password ====================
                   CustomFormCard(
+                    isPassword: true,
                     hintText: AppStrings.password,
                     title: AppStrings.password,
                     controller: authController.passwordController.value,
@@ -208,6 +211,7 @@ class CreateSingUpScreen extends StatelessWidget {
 
                   ///================== Confirm Password ====================
                   CustomFormCard(
+                    isPassword: true,
                     hintText: AppStrings.password,
                     title: AppStrings.confirmPassword,
                     controller: authController.confirmPasswordController.value,

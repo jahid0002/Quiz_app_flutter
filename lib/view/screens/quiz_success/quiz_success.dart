@@ -25,7 +25,6 @@ class QuizSuccess extends StatefulWidget {
 
 class _QuizSuccessState extends State<QuizSuccess> {
   final QuizController quizController = Get.find<QuizController>();
- 
 
   @override
   Widget build(BuildContext context) {
@@ -75,8 +74,9 @@ class _QuizSuccessState extends State<QuizSuccess> {
                             children: [
                               ///================== Profile Image ====================
                               CustomNetworkImage(
-                                imageUrl: quizController.quizModel.value
-                                          .participantA?.image?? AppConstants.unkown,
+                                imageUrl: quizController
+                                        .quizModel.value.participantA?.image ??
+                                    AppConstants.unkown,
                                 height: 50.h,
                                 width: 50.w,
                                 boxShape: BoxShape.circle,
@@ -84,12 +84,16 @@ class _QuizSuccessState extends State<QuizSuccess> {
 
                               ///================== Flag Image ====================
                               Positioned(
-                                  bottom: 0,
-                                  right: 0,
-                                  child: CustomImage(
-                                      imageSrc: AppIcons.flag1,
-                                      height: 20.h,
-                                      width: 20.w)),
+                                bottom: 0,
+                                right: 0,
+                                child: CustomNetworkImage(
+                                  imageUrl: quizController.quizModel.value
+                                          .participantA?.country?.flagUrl ??
+                                      AppConstants.bdFlag,
+                                  height: 20.h,
+                                  width: 20.w,
+                                ),
+                              ),
                             ],
                           ),
                           SizedBox(
@@ -138,8 +142,9 @@ class _QuizSuccessState extends State<QuizSuccess> {
                             children: [
                               ///================== Profile Image ====================
                               CustomNetworkImage(
-                                imageUrl: quizController.quizModel.value
-                                          .participantB?.image?? AppConstants.unkown,
+                                imageUrl: quizController
+                                        .quizModel.value.participantB?.image ??
+                                    AppConstants.unkown,
                                 height: 50.h,
                                 width: 50.w,
                                 boxShape: BoxShape.circle,
@@ -147,12 +152,16 @@ class _QuizSuccessState extends State<QuizSuccess> {
 
                               ///================== Flag Image ====================
                               Positioned(
-                                  bottom: 0,
-                                  right: 0,
-                                  child: CustomImage(
-                                      imageSrc: AppIcons.flag1,
-                                      height: 20.h,
-                                      width: 20.w)),
+                                bottom: 0,
+                                right: 0,
+                                child: CustomNetworkImage(
+                                  imageUrl: quizController.quizModel.value
+                                          .participantB?.country?.flagUrl ??
+                                      AppConstants.bdFlag,
+                                  height: 20.h,
+                                  width: 20.w,
+                                ),
+                              ),
                             ],
                           ),
                           SizedBox(
@@ -309,16 +318,17 @@ class _QuizSuccessState extends State<QuizSuccess> {
                           height: 45.h,
                           onTap: () {
                             quizController.playFriend(
-                                friendId: quizController
-                                        .quizModel.value.participantB?.id ??
-                                    '');
+                              friendId: quizController
+                                      .quizModel.value.participantB?.id ??
+                                  '',
+                            );
                           },
                           title: AppStrings.rematch,
                         ),
                         SizedBox(
                           height: 10.h,
                         ),
-                       
+
                         CustomButton(
                           height: 45.h,
                           fillColor: Colors.transparent,
@@ -328,7 +338,7 @@ class _QuizSuccessState extends State<QuizSuccess> {
                           onTap: () {
                             Get.offAllNamed(AppRoutes.homeScreen);
                           },
-                          title: AppStrings.backToHome, 
+                          title: AppStrings.backToHome,
                         ),
                       ],
                     ),
@@ -378,7 +388,8 @@ class _QuizSuccessState extends State<QuizSuccess> {
                               ///================== Profile Image ====================
                               CustomNetworkImage(
                                 imageUrl: quizController.invitationModel.value
-                                          .quiz?.participantB?.image ?? AppConstants.unkown,
+                                        .quiz?.participantB?.image ??
+                                    AppConstants.unkown,
                                 height: 50.h,
                                 width: 50.w,
                                 boxShape: BoxShape.circle,
@@ -386,12 +397,21 @@ class _QuizSuccessState extends State<QuizSuccess> {
 
                               ///================== Flag Image ====================
                               Positioned(
-                                  bottom: 0,
-                                  right: 0,
-                                  child: CustomImage(
-                                      imageSrc: AppIcons.flag1,
-                                      height: 20.h,
-                                      width: 20.w)),
+                                bottom: 0,
+                                right: 0,
+                                child: CustomNetworkImage(
+                                  imageUrl: quizController
+                                          .invitationModel
+                                          .value
+                                          .quiz
+                                          ?.participantB
+                                          ?.country
+                                          ?.flagUrl ??
+                                      AppConstants.bdFlag,
+                                  height: 20.h,
+                                  width: 20.w,
+                                ),
+                              ),
                             ],
                           ),
                           SizedBox(
@@ -440,8 +460,9 @@ class _QuizSuccessState extends State<QuizSuccess> {
                             children: [
                               ///================== Profile Image ====================
                               CustomNetworkImage(
-                                imageUrl:quizController.invitationModel.value
-                                          .quiz?.participantA?.image ?? AppConstants.unkown,
+                                imageUrl: quizController.invitationModel.value
+                                        .quiz?.participantA?.image ??
+                                    AppConstants.unkown,
                                 height: 50.h,
                                 width: 50.w,
                                 boxShape: BoxShape.circle,
@@ -449,12 +470,21 @@ class _QuizSuccessState extends State<QuizSuccess> {
 
                               ///================== Flag Image ====================
                               Positioned(
-                                  bottom: 0,
-                                  right: 0,
-                                  child: CustomImage(
-                                      imageSrc: AppIcons.flag1,
-                                      height: 20.h,
-                                      width: 20.w)),
+                                bottom: 0,
+                                right: 0,
+                                child: CustomNetworkImage(
+                                  imageUrl: quizController
+                                          .invitationModel
+                                          .value
+                                          .quiz
+                                          ?.participantA
+                                          ?.country
+                                          ?.flagUrl ??
+                                      AppConstants.bdFlag,
+                                  height: 20.h,
+                                  width: 20.w,
+                                ),
+                              ),
                             ],
                           ),
                           SizedBox(
@@ -592,9 +622,15 @@ class _QuizSuccessState extends State<QuizSuccess> {
                                       height: 45.h,
                                       width: 200.w,
                                       onTap: () {
-                                        quizController.rejectInvitationEvent(id: quizController
-                                                .invitationList[0].quizId??"", quizId:quizController
-                                                .invitationList[0].quiz?.quizId??"");
+                                        quizController.rejectInvitationEvent(
+                                            id: quizController
+                                                    .invitationList[0].quizId ??
+                                                "",
+                                            quizId: quizController
+                                                    .invitationList[0]
+                                                    .quiz
+                                                    ?.quizId ??
+                                                "");
                                       },
                                       title: AppStrings.cancel,
                                     ),
@@ -638,7 +674,7 @@ class _QuizSuccessState extends State<QuizSuccess> {
                           borderWidth: 1,
                           textColor: AppColors.primary,
                           onTap: () {
-                            Get.toNamed(AppRoutes.homeScreen);
+                            Get.offAllNamed(AppRoutes.homeScreen);
                           },
                           title: AppStrings.backToHome,
                         ),

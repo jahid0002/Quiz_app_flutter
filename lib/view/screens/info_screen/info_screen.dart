@@ -1,5 +1,6 @@
 // ignore_for_file: prefer_const_constructors
 import 'package:flutter/material.dart';
+import 'package:flutter_project_quiz_app/service/api_url.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/utils/app_images/app_images.dart';
@@ -74,13 +75,14 @@ class InfoScreen extends StatelessWidget {
                         return GeneralErrorScreen(
                             onTap: () => infoController.getInfoRetrieve());
                       case Status.completed:
-                        return Column(
+                        return ListView( 
+                          shrinkWrap: true, 
+                          physics: BouncingScrollPhysics(),
                           children: [
                             profileController.sponserModel.value.image != null
                                 ? CustomNetworkImage(
-                                    imageUrl: profileController
-                                            .sponserModel.value.image ??
-                                        '',
+                                    imageUrl: "${ApiUrl.imageUrl}${profileController.sponserModel.value.image ??
+                                    ''}",
                                     height: 180.h,
                                     width: MediaQuery.sizeOf(context).width,
                                     borderRadius:
@@ -96,34 +98,40 @@ class InfoScreen extends StatelessWidget {
                               height: 140.h,
                             ),
                             infoController.infoModel.isNotEmpty
-                                ? CustomText(
-                                    top: 30.h,
-                                    text: infoController
-                                            .infoModel[infoController
-                                                .currentIndex.value]
-                                            .title ??
-                                        "",
-                                    color: AppColors.neutral,
-                                    fontSize: 34.sp,
-                                    fontWeight: FontWeight.w700,
-                                    bottom: 10,
-                                  )
+                                ? Align( 
+                                    alignment: Alignment.centerLeft,
+                                  child: CustomText(
+                                      top: 30.h,
+                                      text: infoController
+                                              .infoModel[infoController
+                                                  .currentIndex.value]
+                                              .title ??
+                                          "",
+                                      color: AppColors.neutral,
+                                      fontSize: 34.sp,
+                                      fontWeight: FontWeight.w700,
+                                      bottom: 10,
+                                    ),
+                                )
                                 : SizedBox(),
                             infoController.infoModel.isNotEmpty
-                                ? CustomText(
-                                    top: 20.h,
-                                    text: infoController
-                                            .infoModel[infoController
-                                                .currentIndex.value]
-                                            .subTitle ??
-                                        "",
-                                    color: AppColors.neutral03,
-                                    fontSize: 16.sp,
-                                    maxLines: 2,
-                                    textAlign: TextAlign.start,
-                                    fontWeight: FontWeight.w500,
-                                    bottom: 30.h,
-                                  )
+                                ? Align( 
+                                    alignment: Alignment.centerLeft,
+                                  child: CustomText(
+                                      top: 20.h,
+                                      text: infoController
+                                              .infoModel[infoController
+                                                  .currentIndex.value]
+                                              .subTitle ??
+                                          "",
+                                      color: AppColors.neutral03,
+                                      fontSize: 16.sp,
+                                      maxLines: 100,
+                                      textAlign: TextAlign.start,
+                                      fontWeight: FontWeight.w500,
+                                      bottom: 30.h,
+                                    ),
+                                )
                                 : SizedBox(),
                             // Spacer(),
                             SizedBox(
