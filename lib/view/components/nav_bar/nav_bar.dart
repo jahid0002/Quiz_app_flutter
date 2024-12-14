@@ -22,9 +22,8 @@ class NavBar extends StatefulWidget {
   State<NavBar> createState() => _UserNavBarState();
 }
 
-class _UserNavBarState extends State<NavBar> { 
-   
-   final QuizController quizController = Get.find<QuizController>();
+class _UserNavBarState extends State<NavBar> {
+  final QuizController quizController = Get.find<QuizController>();
 
   late int bottomNavIndex;
 
@@ -116,26 +115,27 @@ class _UserNavBarState extends State<NavBar> {
                                       )
                                 : index == 2
                                     ? SizedBox()
-                                    : index == 4? Obx(
-                                      () {
-                                        return Badge.count(  
-                                            count: quizController.invitationList.length,
-                                          child: SvgPicture.asset(
-                                              unselectedIcon[index],
-                                              height: 24.h,
-                                              width: 24.w,
-                                              // ignore: deprecated_member_use
-                                              color: AppColors.neutral03,
-                                            ),
-                                        );
-                                      }
-                                    ):   SvgPicture.asset(
-                                        unselectedIcon[index],
-                                        height: 24.h,
-                                        width: 24.w,
-                                        // ignore: deprecated_member_use
-                                        color: AppColors.neutral03,
-                                      ),
+                                    : index == 4
+                                        ? Obx(() {
+                                            return Badge.count(
+                                              count: quizController
+                                                  .invitationList.length,
+                                              child: SvgPicture.asset(
+                                                unselectedIcon[index],
+                                                height: 24.h,
+                                                width: 24.w,
+                                                // ignore: deprecated_member_use
+                                                color: AppColors.neutral03,
+                                              ),
+                                            );
+                                          })
+                                        : SvgPicture.asset(
+                                            unselectedIcon[index],
+                                            height: 24.h,
+                                            width: 24.w,
+                                            // ignore: deprecated_member_use
+                                            color: AppColors.neutral03,
+                                          ),
                             /* SizedBox(height: 4.h),
                             index == bottomNavIndex
                                 ? const SizedBox()
@@ -157,46 +157,51 @@ class _UserNavBarState extends State<NavBar> {
           ),
         ),
         Positioned(
-          top: -40.h,
+          top: -30.h,
           left: 0,
           right: 0,
-          child: Column(
-            children: [
-              Stack(
-                children: [
-                  GestureDetector(
-                    onTap: () {
-                      Get.toNamed(AppRoutes.homeScreen);
-                    },
-                    child: Container(
-                      // padding: EdgeInsets.symmetric(horizontal: 20.w),
-                      height: 70.w,
-                      width: 70.w,
-                      decoration: BoxDecoration(
-                          color: widget.currentIndex == 2
-                              ? AppColors.primary
-                              : AppColors.white,
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: Color(0xffEEF6FF),
-                            width: 6,
-                          )),
-                      child: GestureDetector(
-                        onTap: () {
-                          Get.toNamed(AppRoutes.homeScreen);
-                        },
-                        child: Icon(
-                          Icons.home,
-                          color: widget.currentIndex == 2
-                              ? AppColors.white
-                              : AppColors.primary,
+          child: GestureDetector(
+            onTap: () {
+              Get.toNamed(AppRoutes.homeScreen);
+            },
+            child: Column(
+              children: [
+                Stack(
+                  children: [
+                    GestureDetector(
+                      onTap: () {
+                        Get.toNamed(AppRoutes.homeScreen);
+                      },
+                      child: Container(
+                        // padding: EdgeInsets.symmetric(horizontal: 20.w),
+                        height: 70.w,
+                        width: 70.w,
+                        decoration: BoxDecoration(
+                            color: widget.currentIndex == 2
+                                ? AppColors.primary
+                                : AppColors.white,
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: Color(0xffEEF6FF),
+                              width: 6,
+                            )),
+                        child: GestureDetector(
+                          onTap: () {
+                            Get.toNamed(AppRoutes.homeScreen);
+                          },
+                          child: Icon(
+                            Icons.home,
+                            color: widget.currentIndex == 2
+                                ? AppColors.white
+                                : AppColors.primary,
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                ],
-              ),
-            ],
+                  ],
+                ),
+              ],
+            ),
           ),
         )
       ],

@@ -8,7 +8,6 @@ import 'package:flutter_project_quiz_app/service/api_check.dart';
 import 'package:flutter_project_quiz_app/service/api_client.dart';
 import 'package:flutter_project_quiz_app/service/api_url.dart';
 import 'package:flutter_project_quiz_app/service/socket_service.dart';
-import 'package:flutter_project_quiz_app/utils/ToastMsg/toast_message.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/view/screens/1v1_screen/one_v_one_screen.dart';
 import 'package:flutter_project_quiz_app/view/screens/friend_screen/friend_model/quiz_model.dart';
@@ -44,20 +43,17 @@ class OneVOneController extends GetxController {
     var response = isRematch
         ? await ApiClient.postData(ApiUrl.playRandomRematch, jsonEncode(body2))
         : await ApiClient.postData(ApiUrl.playRandom, jsonEncode(body));
-
+//================================== Go to 1v1 ================================
     if (response.statusCode == 201) {
-      //===================== Play =====================
+
 
       SharePrefsHelper.remove(AppConstants.invitationModel);
       invitationModel.value = InvitationModel2();
 
-      //=================== Reject Invitation Listener =====================
+
 
       playStartLoading.value = false;
 
-      showCustomSnackBar(response.body["message"], isError: false);
-
-      // Get.offAllNamed(AppRoutes.homeScreen);
       quizModel.value = QuizModel.fromJson(response.body["data"]);
 
       SharePrefsHelper.remove(AppConstants.quizModel);
@@ -66,9 +62,12 @@ class OneVOneController extends GetxController {
           AppConstants.quizModel, jsonEncode(quizModel.value.toJson()));
 
       refresh();
-      Get.offAll(() => const OneVOneScreen());
+      Future.delayed(const Duration(seconds: 3), () async {
+        Get.offAll(() => const OneVOneScreen());
+      }); 
+      //================================ Wait for opponent ================================
     } else if (response.statusCode == 200) {
-      //====================== wait for opponent ======================]
+    
       listenNewNotification();
     } else {
       if (response.statusText == ApiClient.somethingWentWrong) {
@@ -81,6 +80,7 @@ class OneVOneController extends GetxController {
       ApiChecker.checkApi(response);
     }
   }
+
 //========================================= Re Match Listen =======================
   RxString reMatchRequest = "".obs;
 
@@ -120,11 +120,19 @@ class OneVOneController extends GetxController {
         debugPrint(
             "newInvitation q length ===========>>>>>>>>>>>>${newInvitation.quiz?.questions?.length}");
 
+        invitationModel.value = newInvitation;
+
         SharePrefsHelper.setString(
             AppConstants.invitationModel, jsonEncode(newInvitation.toJson()));
 
+        refresh();
+
         // Get.offAllNamed(AppRoutes.quizScreen);
-        Get.offAll(() => const OneVOneScreen());
+        //   Get.offAll(() => const OneVOneScreen());
+
+        Future.delayed(const Duration(seconds: 3), () async {
+          Get.offAll(() => const OneVOneScreen());
+        });
       } catch (e, stackTrace) {
         debugPrint("Error parsing invitation: $e");
         debugPrint("StackTrace: $stackTrace");
@@ -197,56 +205,44 @@ class OneVOneController extends GetxController {
     var body = {
       "playerId": userId,
       "opponentId": opponentId,
-    };   
-     
+    };
 
-     var response = await ApiClient.postData(ApiUrl.endQuiz, jsonEncode(body));  
+    var response = await ApiClient.postData(ApiUrl.endQuiz, jsonEncode(body));
 
-     if(response.statusCode == 200){
-        Get.offAllNamed(AppRoutes.homeScreen);
-     }else{
+    if (response.statusCode == 200) {
+      Get.offAllNamed(AppRoutes.homeScreen);
+    } else {}
+  }
 
-     }
+  //========================= Back to Home listen ===================
 
+  backToHomeActionListen() async {
+    debugPrint("Back to home Quiz Socket===========>>>>>>>>>>>>");
 
+    SocketApi.socket.on("back-to-home", (dynamic value) async {
+      debugPrint("Back to home Quiz Socket ===========>>>>>>>>>>>>$value");
 
-  } 
+      if (value != null) {
+        Map<String, dynamic> getresponse = await value;
 
-  //========================= Back to Home listen =================== 
-
-
- backToHomeActionListen() async {
-  debugPrint("Back to home Quiz Socket===========>>>>>>>>>>>>");
-
-  SocketApi.socket.on("back-to-home", (dynamic value) async {
-    debugPrint("Back to home Quiz Socket ===========>>>>>>>>>>>>$value");
-
-    if (value != null) {
-      Map<String, dynamic> getresponse = await value;  
-
-       reMatchRequest.value = getresponse["message"]; 
+        reMatchRequest.value = getresponse["message"];
         Get.back();
 
-      // Show the snackbar
-    //  showCustomSnackBar(getresponse["message"], isError: false); 
+        // Show the snackbar
+        //  showCustomSnackBar(getresponse["message"], isError: false);
 
-      // Navigate to the home screen
-     // Get.offAllNamed(AppRoutes.homeScreen);
+        // Navigate to the home screen
+        // Get.offAllNamed(AppRoutes.homeScreen);
 
-      // Remove the listener after it has been triggered once
-     //SocketApi.socket.off("back-to-home");
+        // Remove the listener after it has been triggered once
+        //SocketApi.socket.off("back-to-home");
 
-      //value = null;
-    }
+        //value = null;
+      }
 
-    refresh();
-  });
-}
-
-
-
-    
-
+      refresh();
+    });
+  }
 
   @override
   void onInit() {
@@ -254,6 +250,7 @@ class OneVOneController extends GetxController {
 
     Timer.periodic(const Duration(seconds: 5), (timer) {
       reMatchStart();
+      // dataDecode();
       // startQuiz();
       //listenNewNotification();
       // rejectInvitationListener();
