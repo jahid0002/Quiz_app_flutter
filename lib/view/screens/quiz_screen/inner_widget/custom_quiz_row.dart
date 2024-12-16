@@ -64,7 +64,7 @@ class CustomQuizRow extends StatelessWidget {
                     fontWeight: FontWeight.w600,
                     color: AppColors.white, 
                     maxLines: 3, 
-                    textAlign: TextAlign.justify,
+                    textAlign: TextAlign.start,
                   ),
                 ), 
                 SizedBox(),

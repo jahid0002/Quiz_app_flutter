@@ -49,7 +49,13 @@ class QuestionHistoryController extends GetxController {
       }
 
       rxRequestStatus.value = Status.completed;
-    } else {
+    }else if(response.statusCode == 404){
+      rxRequestStatus.value = Status.completed; 
+      questionHistoryList.value = []; 
+      return;
+    }
+    
+     else {
       if (response.statusText == ApiClient.somethingWentWrong) {
         rxRequestStatus.value = Status.internetError;
       } else {

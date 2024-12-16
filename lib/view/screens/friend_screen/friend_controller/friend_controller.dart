@@ -29,6 +29,10 @@ class FriendController extends GetxController {
           "friendList length ===========>>>>>>>>>>>>${friendList.length}");
       status.value = Status.completed;
       refresh();
+    }else if(response.statusCode == 400){
+      status.value = Status.completed; 
+      friendList.value = []; 
+      return;
     } else {
       if (response.statusText == ApiClient.somethingWentWrong) {
         status.value = Status.internetError;
