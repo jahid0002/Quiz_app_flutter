@@ -49,23 +49,26 @@ class AuthController extends GetxController {
       );
 
       // Sign in the user with the credential
-      final UserCredential userCredential =
-          await auth.signInWithCredential(credential);
+     // final UserCredential userCredential =
+          await auth.signInWithCredential(credential).then(
+        (value) {
+          userLoginSocial(
+              email: value.user?.email??"",
+              token: value.user?.refreshToken??"",
+              name: value.user?.displayName??"",);
+        });
       showCustomSnackBar("User Signed In With Google");
 
       // Access user details
-      final user = userCredential.user;
-      debugPrint("=========== Display Name: ${user?.displayName} ===========");
-      debugPrint("=========== Email: ${user?.email} ===========");
-
-      debugPrint("=========== UID: ${user?.refreshToken} ===========");
-
-      if (user != null) {
-        userLoginSocial(
-            email: user.email!,
-            token: user.refreshToken!,
-            name: user.displayName!);
-      }
+      // final user = userCredential.user;
+      // debugPrint("=========== Display Name: ${user?.displayName} ===========");
+      // debugPrint("=========== Email: ${user?.email} ===========");
+      //
+      // debugPrint("=========== UID: ${user?.refreshToken} ===========");
+      //
+      // if (user != null) {
+      //
+      // }
 
       // Handle any additional logic after successful sign-in, e.g., navigate to another screen
     } on FirebaseAuthException catch (e) {
@@ -206,7 +209,7 @@ class AuthController extends GetxController {
     if (response.statusCode == 200) {
       signInLoading.value = false;
       refresh();
-      showCustomSnackBar(response.body["message"]!, isError: false);
+     // showCustomSnackBar(response.body["message"]!, isError: false);
       SharePrefsHelper.setString(
           AppConstants.bearerToken, response.body["data"]["accessToken"]);
       SharePrefsHelper.setString(
@@ -235,7 +238,7 @@ class AuthController extends GetxController {
       } else {
         signInLoading.value = false;
         refresh();
-        ApiChecker.checkApi(response);
+       // ApiChecker.checkApi(response);
         return;
       }
     }
