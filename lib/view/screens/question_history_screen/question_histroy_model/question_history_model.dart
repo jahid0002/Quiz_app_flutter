@@ -1,93 +1,96 @@
+// To parse this JSON data, do
+//
+//     final questionHistoryModel = questionHistoryModelFromJson(jsonString);
+
 import 'dart:convert';
 
-QuestionHistoryModel questionHistoryModelFromJson(String str) =>
-    QuestionHistoryModel.fromJson(json.decode(str));
+QuestionHistoryModel questionHistoryModelFromJson(String str) => QuestionHistoryModel.fromJson(json.decode(str));
 
-String questionHistoryModelToJson(QuestionHistoryModel data) =>
-    json.encode(data.toJson());
+String questionHistoryModelToJson(QuestionHistoryModel data) => json.encode(data.toJson());
 
 class QuestionHistoryModel {
-  MainId? mainId;
-  String? questionId;
-  bool? isCorrect;  // Corrected typo from 'isCurrect'
-  String? performAnswer;
-  String? id;
+    MainId? mainId;
+    String? questionId;
+    bool? isCurrect;
+    String? performAnswer;
+    String? id;
 
-  QuestionHistoryModel({
-    this.mainId,
-    this.questionId,
-    this.isCorrect,
-    this.performAnswer,
-    this.id,
-  });
+    QuestionHistoryModel({
+        this.mainId,
+        this.questionId,
+        this.isCurrect,
+        this.performAnswer,
+        this.id,
+    });
 
-  factory QuestionHistoryModel.fromJson(Map<String, dynamic> json) {
-    return QuestionHistoryModel(
-      mainId: json["_mainId"] != null ? MainId.fromJson(json["_mainId"]) : null,
-      questionId: json["questionId"] as String?,
-      isCorrect: json["isCurrect"] as bool?,  // Typo fixed to match JSON field
-      performAnswer: json["performAnswer"] as String?,
-      id: json["_id"] as String?,
+    factory QuestionHistoryModel.fromJson(Map<String, dynamic> json) => QuestionHistoryModel(
+        mainId: json["_mainId"] == null ? null : MainId.fromJson(json["_mainId"]),
+        questionId: json["questionId"],
+        isCurrect: json["isCurrect"],
+        performAnswer: json["performAnswer"],
+        id: json["_id"],
     );
-  }
 
-  Map<String, dynamic> toJson() => {
+    Map<String, dynamic> toJson() => {
         "_mainId": mainId?.toJson(),
         "questionId": questionId,
-        "isCurrect": isCorrect,
+        "isCurrect": isCurrect,
         "performAnswer": performAnswer,
         "_id": id,
-      };
+    };
 }
 
 class MainId {
-  Options? options;
-  String? id;
-  String? questionId;
-  String? question;
-  String? readTime;
-  String? answerTime;
-  int? useCount;
-  String? speciality;
-  String? condition;
-  String? explanation;
-  String? createdAt;
-  String? updatedAt;
-  int? v;
+    Options? options;
+    String? id;
+    String? questionId;
+    String? question;
+    String? readTime;
+    String? answerTime;
+    int? useCount;
+    Speciality? speciality;
+    Condition? condition;
+    String? explanation;
+    String? createdAt;
+    DateTime? updatedAt;
+    int? v;
+    int? importanceLavel;
 
-  MainId({
-    this.options,
-    this.id,
-    this.questionId,
-    this.question,
-    this.readTime,
-    this.answerTime,
-    this.useCount,
-    this.speciality,
-    this.condition,
-    this.explanation,
-    this.createdAt,
-    this.updatedAt,
-    this.v,
-  });
+    MainId({
+        this.options,
+        this.id,
+        this.questionId,
+        this.question,
+        this.readTime,
+        this.answerTime,
+        this.useCount,
+        this.speciality,
+        this.condition,
+        this.explanation,
+        this.createdAt,
+        this.updatedAt,
+        this.v,
+        this.importanceLavel,
+    });
 
-  factory MainId.fromJson(Map<String, dynamic> json) => MainId(
-        options: json["options"] != null ? Options.fromJson(json["options"]) : null,
-        id: json["_id"] as String?,
-        questionId: json["questionId"] as String?,
-        question: json["question"] as String?,
-        readTime: json["readTime"] as String?,
-        answerTime: json["answerTime"] as String?,
-        useCount: json["useCount"] != null ? int.tryParse(json["useCount"].toString()) : null,
-        speciality: json["speciality"] as String?,
-        condition: json["condition"] as String?,
-        explanation: json["explanation"] as String?,
-        createdAt: json["createdAt"] as String?,
-        updatedAt: json["updatedAt"] as String?,
-        v: json["__v"] != null ? int.tryParse(json["__v"].toString()) : null,
-      );
+    factory MainId.fromJson(Map<String, dynamic> json) => MainId(
+        options: json["options"] == null ? null : Options.fromJson(json["options"]),
+        id: json["_id"],
+        questionId: json["questionId"],
+        question: json["question"],
+        readTime: json["readTime"],
+        answerTime: json["answerTime"],
+        useCount: json["useCount"],
+        speciality: json["speciality"] == null ? null : Speciality.fromJson(json["speciality"]),
+        condition: json["condition"] == null ? null : Condition.fromJson(json["condition"]),
+        explanation: json["explanation"],
+        createdAt: json["createdAt"],
+        updatedAt: json["updatedAt"] == null ? null : DateTime.parse(json["updatedAt"]),
+        v: json["__v"],
+        importanceLavel: json["importanceLavel"],
+    );
 
-  Map<String, dynamic> toJson() => {
+    Map<String, dynamic> toJson() => {
         "options": options?.toJson(),
         "_id": id,
         "questionId": questionId,
@@ -95,47 +98,132 @@ class MainId {
         "readTime": readTime,
         "answerTime": answerTime,
         "useCount": useCount,
-        "speciality": speciality,
-        "condition": condition,
+        "speciality": speciality?.toJson(),
+        "condition": condition?.toJson(),
         "explanation": explanation,
         "createdAt": createdAt,
-        "updatedAt": updatedAt,
+        "updatedAt": updatedAt?.toIso8601String(),
         "__v": v,
-      };
+        "importanceLavel": importanceLavel,
+    };
+}
+
+class Condition {
+    String? id;
+    String? specialityId;
+    String? name;
+    String? pdf;
+    DateTime? createdAt;
+    DateTime? updatedAt;
+    int? v;
+
+    Condition({
+        this.id,
+        this.specialityId,
+        this.name,
+        this.pdf,
+        this.createdAt,
+        this.updatedAt,
+        this.v,
+    });
+
+    factory Condition.fromJson(Map<String, dynamic> json) => Condition(
+        id: json["_id"],
+        specialityId: json["specialityId"],
+        name: json["name"],
+        pdf: json["pdf"],
+        createdAt: json["createdAt"] == null ? null : DateTime.parse(json["createdAt"]),
+        updatedAt: json["updatedAt"] == null ? null : DateTime.parse(json["updatedAt"]),
+        v: json["__v"],
+    );
+
+    Map<String, dynamic> toJson() => {
+        "_id": id,
+        "specialityId": specialityId,
+        "name": name,
+        "pdf": pdf,
+        "createdAt": createdAt?.toIso8601String(),
+        "updatedAt": updatedAt?.toIso8601String(),
+        "__v": v,
+    };
 }
 
 class Options {
-  String? answer;
-  String? optionA;
-  String? optionB;
-  String? optionC;
-  String? optionD;
-  String? optionE;
+    String? optionA;
+    String? optionB;
+    String? optionC;
+    String? optionD;
+    String? optionE;
+    String? answer;
 
-  Options({
-    this.answer,
-    this.optionA,
-    this.optionB,
-    this.optionC,
-    this.optionD,
-    this.optionE,
-  });
+    Options({
+        this.optionA,
+        this.optionB,
+        this.optionC,
+        this.optionD,
+        this.optionE,
+        this.answer,
+    });
 
-  factory Options.fromJson(Map<String, dynamic> json) => Options(
-        answer: json["answer"] as String?,
-        optionA: json["optionA"] as String?,
-        optionB: json["optionB"] as String?,
-        optionC: json["optionC"] as String?,
-        optionD: json["optionD"] as String?,
-        optionE: json["optionE"] as String?,
-      );
+    factory Options.fromJson(Map<String, dynamic> json) => Options(
+        optionA: json["optionA"],
+        optionB: json["optionB"],
+        optionC: json["optionC"],
+        optionD: json["optionD"],
+        optionE: json["optionE"],
+        answer: json["answer"],
+    );
 
-  Map<String, dynamic> toJson() => {
-        "answer": answer,
+    Map<String, dynamic> toJson() => {
         "optionA": optionA,
         "optionB": optionB,
         "optionC": optionC,
         "optionD": optionD,
         "optionE": optionE,
-      };
+        "answer": answer,
+    };
+}
+
+class Speciality {
+    String? id;
+    String? name;
+    List<String>? conditions;
+    String? status;
+    String? image;
+    DateTime? createdAt;
+    DateTime? updatedAt;
+    int? v;
+
+    Speciality({
+        this.id,
+        this.name,
+        this.conditions,
+        this.status,
+        this.image,
+        this.createdAt,
+        this.updatedAt,
+        this.v,
+    });
+
+    factory Speciality.fromJson(Map<String, dynamic> json) => Speciality(
+        id: json["_id"],
+        name: json["name"],
+        conditions: json["conditions"] == null ? [] : List<String>.from(json["conditions"]!.map((x) => x)),
+        status: json["status"],
+        image: json["image"],
+        createdAt: json["createdAt"] == null ? null : DateTime.parse(json["createdAt"]),
+        updatedAt: json["updatedAt"] == null ? null : DateTime.parse(json["updatedAt"]),
+        v: json["__v"],
+    );
+
+    Map<String, dynamic> toJson() => {
+        "_id": id,
+        "name": name,
+        "conditions": conditions == null ? [] : List<dynamic>.from(conditions!.map((x) => x)),
+        "status": status,
+        "image": image,
+        "createdAt": createdAt?.toIso8601String(),
+        "updatedAt": updatedAt?.toIso8601String(),
+        "__v": v,
+    };
 }
