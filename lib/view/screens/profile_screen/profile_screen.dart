@@ -47,6 +47,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
       resendMatchList.value = List<ResaendMatchModel>.from(response.body["data"]
               ["matches"]
           .map((x) => ResaendMatchModel.fromJson(x)));
+    }else if(response.statusCode == 400){
+     // rxRequestStatus.value = Status.completed; 
+      resendMatchList.value = []; 
+      return;
     } else {
       ApiChecker.checkApi(response);
     }
