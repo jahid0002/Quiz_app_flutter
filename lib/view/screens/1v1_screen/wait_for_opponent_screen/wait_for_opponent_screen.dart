@@ -408,7 +408,7 @@ class _PartnerScreenState extends State<WaitForOpponentScreen> {
                               color: AppColors.primary,
                               borderRadius:
                                   BorderRadius.all(Radius.circular(10)),
-                            ),
+                            ), 
                             child: CustomText(
                               text: 'Wait for opponent...',
                               fontSize: 14,
