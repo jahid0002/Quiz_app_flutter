@@ -11,6 +11,7 @@ import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text
 import 'package:flutter_project_quiz_app/view/components/general_error.dart';
 import 'package:flutter_project_quiz_app/view/components/nav_bar/nav_bar.dart';
 import 'package:flutter_project_quiz_app/view/screens/book_categorise_screen/book_categorise_controller/book_categorise_controller.dart';
+import 'package:flutter_project_quiz_app/view/screens/book_categorise_screen/inner_widget/pdf_screen/pdf_screen.dart';
 import 'package:flutter_project_quiz_app/view/screens/question_history_screen/inner_widget/custom_book_container.dart';
 import 'package:flutter_project_quiz_app/view/screens/question_history_screen/question_controller/question_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/question_history_screen/show_question_screen.dart';
@@ -21,9 +22,10 @@ import 'package:get/get.dart';
 class QuestionHistoryScreen extends StatelessWidget {
   QuestionHistoryScreen({super.key});
   final QuestionHistoryController questionContainer =
-      Get.find<QuestionHistoryController>(); 
+      Get.find<QuestionHistoryController>();
 
-      final BookCategoriseController bookCategoriseController = Get.find<BookCategoriseController>();
+  final BookCategoriseController bookCategoriseController =
+      Get.find<BookCategoriseController>();
 
   @override
   Widget build(BuildContext context) {
@@ -128,13 +130,13 @@ class QuestionHistoryScreen extends StatelessWidget {
                                   questionContainer.questionHistoryList[index];
                               return CustomBookContainer(
                                 question: data.mainId?.question ?? '',
-                                condition: data.mainId?.condition ?? '',
+                                condition: data.mainId?.condition?.name ?? '',
                                 createAt: questionContainer.formatDate(
                                   data.mainId?.createdAt ??
                                       '2024-11-20T09:35:33.360Z',
                                 ),
-                                conditionColor: data.isCorrect != null
-                                    ? (data.isCorrect!
+                                conditionColor: data.isCurrect != null
+                                    ? (data.isCurrect!
                                         ? AppColors.green
                                         : AppColors
                                             .red) // Use the `!` operator after null check
@@ -144,7 +146,7 @@ class QuestionHistoryScreen extends StatelessWidget {
                                     index: index,
                                     mainId: data.mainId?.id ?? '',
                                     questionId: data.questionId ?? '',
-                                    isCurrect: data.isCorrect ?? false,
+                                    isCurrect: data.isCurrect ?? false,
                                     performAnswer: data.performAnswer ?? '',
                                   );
                                 },
@@ -161,10 +163,15 @@ class QuestionHistoryScreen extends StatelessWidget {
                                         data: data,
                                       ));
                                 },
-                                conditionButton: (){ 
-                                  bookCategoriseController.searchConditionPdf(condition: data.mainId?.condition ?? '');
+                                conditionButton: () {
+                                  Get.to(() => PdfScreen(
+                                        pdfUrl:
+                                            data.mainId?.condition?.pdf ?? '',
+                                        title:
+                                            data.mainId?.condition?.name ?? '',
+                                      ));
+                                  //  bookCategoriseController.searchConditionPdf(condition: data.mainId?.condition ?? '');
                                 },
-                             
                               );
                             }));
                     }
