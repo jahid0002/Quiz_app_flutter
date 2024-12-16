@@ -1,7 +1,5 @@
 import 'dart:ui';
-
 class AppColors {
-
   static const Color neutral = Color(0xff0F0B18);
   static const Color neutral02 = Color(0xffF1F1F2);
   static const Color neutral03 = Color(0xff6D6D6D);
@@ -11,13 +9,7 @@ class AppColors {
   static const Color lightGreen = Color(0xff5BD7BC);
   static const Color lightWhite = Color(0xffEEF6FF);
   static const Color lightBlue = Color(0xff57b2f4);
-
   static const Color primary = Color(0xff1794EF);
-
-
-
-
-
   static const Color brinkPink = Color(0xffFFA496);
   static const Color black = Color(0xff0e0f0f);
   static const Color black_60 = Color(0xff242525);
@@ -41,7 +33,5 @@ class AppColors {
   static const Color blue = Color(0xff2497F3);
   static const Color grey001 = Color(0xffD1D1D1);
   static const Color grey002 = Color(0xff313131);
-
-
 
 }
