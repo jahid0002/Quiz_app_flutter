@@ -92,9 +92,9 @@ class CustomInvaitationCard extends StatelessWidget {
                   ), 
                   //
                   CustomText(
-                    text: score,
+                    text:"Rank: $score",
                     fontSize: 10.w,
-                    fontWeight: FontWeight.w400,
+                    fontWeight: FontWeight.w600,
                     color: AppColors.neutral03,
                   ),
                 ],

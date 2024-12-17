@@ -13,10 +13,8 @@ import 'package:flutter_project_quiz_app/service/api_url.dart';
 import 'package:flutter_project_quiz_app/service/socket_service.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
-import 'package:flutter_project_quiz_app/utils/app_icons/app_icons.dart';
 import 'package:flutter_project_quiz_app/utils/app_images/app_images.dart';
 import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
-import 'package:flutter_project_quiz_app/view/components/custom_image/custom_image.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_netwrok_image/custom_network_image.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_slider/custom_slider.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
@@ -31,14 +29,16 @@ import 'package:get/get.dart';
 class QuizScreen extends StatefulWidget {
   const QuizScreen({
     super.key,
-  });
+  });  
 
   @override
   State<QuizScreen> createState() => _QuizScreenState();
 }
 
 class _QuizScreenState extends State<QuizScreen> {
-  final double optionSize = 14.w;
+  final double optionSize = 14.w; 
+   final double imageSize = 42.w;
+  final double imageSize2 = 18.w;
   @override
   void initState() {
     super.initState();
@@ -332,8 +332,7 @@ class _QuizScreenState extends State<QuizScreen> {
       }
     });
   }
-
-  buldParticipantA(context) {
+ buldParticipantA(context) {
     return Scaffold(
       body: Stack(
         children: [
@@ -349,8 +348,8 @@ class _QuizScreenState extends State<QuizScreen> {
           ),
           SingleChildScrollView(
             child: Padding(
-              padding: const EdgeInsets.only(
-                top: 80,
+              padding: EdgeInsets.only(
+                top: 50.h,
                 left: 20,
                 right: 20,
               ),
@@ -364,243 +363,507 @@ class _QuizScreenState extends State<QuizScreen> {
                         borderRadius: BorderRadius.all(Radius.circular(10))),
                     child: Column(
                       children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            ///================== 1st Person =================
-                            Column(
-                              children: [
-                                Stack(
-                                  children: [
-                                    ///================== Profile Image ====================
-                                    CustomNetworkImage(
-                                      imageUrl: quizController.quizModel.value
-                                                      .participantA?.image !=
-                                                  null &&
-                                              quizController
-                                                  .quizModel
-                                                  .value
-                                                  .participantA!
-                                                  .image!
-                                                  .isNotEmpty
-                                          ? "${quizController.quizModel.value.participantA?.image}"
-                                          : AppConstants.unkown,
-                                      height: 50.h,
-                                      width: 50.w,
-                                      boxShape: BoxShape.circle,
-                                    ),
+                        //============================ Start ===================================
+                        quizController.quizModel.value.participantB?.id ==
+                                userId
+                            ? Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  ///================== 1st Person =================
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Stack(
+                                        children: [
+                                          ///================== Profile Image ====================
+                                          CustomNetworkImage(
+                                            imageUrl: quizController
+                                                            .quizModel
+                                                            .value
+                                                            .participantB
+                                                            ?.image !=
+                                                        null &&
+                                                    quizController
+                                                        .quizModel
+                                                        .value
+                                                        .participantB!
+                                                        .image!
+                                                        .isNotEmpty
+                                                ? "${quizController.quizModel.value.participantB?.image}"
+                                                : AppConstants.unkown,
+                                            height: imageSize,
+                                            width: imageSize,
+                                            boxShape: BoxShape.circle,
+                                          ),
 
-                                    ///================== Flag Image ====================
-                                    Positioned(
-                                      bottom: 0,
-                                      right: 0,
-                                      child: CustomNetworkImage(
-                                        imageUrl: quizController.quizModel.value.participantA?.country?.flagUrl ?? AppConstants.bdFlag,
-                                        height: 20.h,
-                                        width: 20.w,
+                                          ///================== Flag Image ====================
+                                          Positioned(
+                                            bottom: 0,
+                                            right: 0,
+                                            child: CustomNetworkImage(
+                                              imageUrl: quizController
+                                                      .quizModel
+                                                      .value
+                                                      .participantB
+                                                      ?.country
+                                                      ?.flagUrl ??
+                                                  AppConstants.bdFlag,
+                                              height: imageSize2,
+                                              width: imageSize2,
+                                            ),
+                                          ),
+                                        ],
                                       ),
-                                    ),
-                                  ],
-                                ),
-                                SizedBox(
-                                  height: 15.h,
-                                ),
-                                Container(
-                                  // height: 35,
-                                  // width: 150.w,
-                                  decoration: BoxDecoration(
-                                    color: AppColors.primary,
-                                    borderRadius:
-                                        BorderRadius.all(Radius.circular(10)),
+                                      SizedBox(
+                                        width: 5.w,
+                                      ),
+                                      Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          Container(
+                                            // height: 35,
+                                            // width: 150.w,
+                                            decoration: BoxDecoration(
+                                              color: AppColors.primary,
+                                              borderRadius: BorderRadius.all(
+                                                  Radius.circular(10)),
+                                            ),
+                                            child: Center(
+                                              child: Padding(
+                                                padding: EdgeInsets.all(5.0.w),
+                                                child: CustomText(
+                                                  text: quizController
+                                                          .quizModel
+                                                          .value
+                                                          .participantB
+                                                          ?.fullName ??
+                                                      "",
+                                                  fontSize: 12.w,
+                                                  fontWeight: FontWeight.w600,
+                                                  color: AppColors.white,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                          CustomText(
+                                            //right: 5.w,
+                                            // left: 40.w,
+                                            top: 8.h,
+                                            text: "${totalScore.toInt()}",
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w700,
+                                            color: AppColors.primary,
+                                          ),
+                                        ],
+                                      ),
+                                    ],
                                   ),
-                                  child: Center(
-                                    child: Padding(
-                                      padding: EdgeInsets.all(5.0.w),
-                                      child: CustomText(
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
+                                    children: [
+                                      ///================== 1 =================
+                                      CustomText(
+                                        text: "${index + 1}",
+                                        fontSize: 18.w,
+                                        fontWeight: FontWeight.w700,
+                                        color: AppColors.primary,
+                                      ),
+
+                                      ///================== / =================
+                                      CustomText(
+                                        text: "/",
+                                        fontSize: 18.w,
+                                        fontWeight: FontWeight.w700,
+                                        color: AppColors.primary,
+                                      ),
+
+                                      ///================== 8 =================
+                                      CustomText(
                                         text: quizController.quizModel.value
-                                                .participantA?.fullName ??
+                                                .questions?.length
+                                                .toString() ??
                                             "",
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w600,
-                                        color: AppColors.white,
+                                        fontSize: 18.w,
+                                        fontWeight: FontWeight.w700,
+                                        color: AppColors.primary,
                                       ),
-                                    ),
+                                    ],
                                   ),
-                                ),
-                                //=================== Participant A Score ===================
-                                CustomText(
-                                  top: 10.h,
-                                  text: "${totalScore.toInt()}",
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w700,
-                                  color: AppColors.primary,
-                                ),
-                              ],
-                            ),
 
-                            ///================== VS Icon ====================
-                            CustomImage(imageSrc: AppIcons.vsIcon),
+                                  ///================== VS Icon ====================
+                                  //  CustomImage(imageSrc: AppIcons.vsIcon),
 
-                            ///================== 2nd Person =================
-                            Column(
-                              children: [
-                                Stack(
-                                  children: [
-                                    ///================== Profile Image ====================
-                                    CustomNetworkImage(
-                                      imageUrl: quizController.quizModel.value
-                                                      .participantB?.image !=
-                                                  null &&
-                                              quizController
-                                                  .quizModel
-                                                  .value
-                                                  .participantB!
-                                                  .image!
-                                                  .isNotEmpty
-                                          ? "${quizController.quizModel.value.participantB?.image}"
-                                          : AppConstants.unkown,
-                                      height: 50.h,
-                                      width: 50.w,
-                                      boxShape: BoxShape.circle,
-                                    ),
-
-                                    ///================== Flag Image ====================
-                                    Positioned(
-                                      bottom: 0,
-                                      right: 0,
-                                      child: CustomNetworkImage(
-                                        imageUrl: quizController.quizModel.value.participantB?.country?.flagUrl ?? AppConstants.bdFlag,
-                                        height: 20.h,
-                                        width: 20.w,
+                                  ///================== 2nd Person =================
+                                  Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Column(
+                                        children: [
+                                          Container(
+                                            // height: 35,
+                                            //  width: 100.w,
+                                            decoration: BoxDecoration(
+                                              color: AppColors.primary,
+                                              borderRadius: BorderRadius.all(
+                                                  Radius.circular(10)),
+                                            ),
+                                            child: Center(
+                                              child: Padding(
+                                                padding: EdgeInsets.all(5.0.w),
+                                                child: CustomText(
+                                                  text: quizController
+                                                          .quizModel
+                                                          .value
+                                                          .participantA
+                                                          ?.fullName ??
+                                                      "",
+                                                  fontSize: 14,
+                                                  fontWeight: FontWeight.w600,
+                                                  color: AppColors.white,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                          CustomText(
+                                            top: 8.h,
+                                            text: oponentScrore.toString(),
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w700,
+                                            color: AppColors.primary,
+                                          ),
+                                        ],
                                       ),
-                                    ),
-                                  ],
-                                ),
-                                SizedBox(
-                                  height: 15.h,
-                                ),
-                                Container(
-                                  // height: 35,
-                                  //  width: 100.w,
-                                  decoration: BoxDecoration(
-                                    color: AppColors.primary,
-                                    borderRadius:
-                                        BorderRadius.all(Radius.circular(10)),
+                                      SizedBox(
+                                        width: 5.w,
+                                      ),
+                                      Stack(
+                                        children: [
+                                          ///================== Profile Image ====================
+                                          CustomNetworkImage(
+                                            imageUrl: quizController
+                                                            .quizModel
+                                                            .value
+                                                            .participantA
+                                                            ?.image !=
+                                                        null &&
+                                                    quizController
+                                                        .quizModel
+                                                        .value
+                                                        .participantA!
+                                                        .image!
+                                                        .isNotEmpty
+                                                ? "${quizController.quizModel.value.participantA?.image}"
+                                                : AppConstants.unkown,
+                                            height: imageSize,
+                                            width: imageSize,
+                                            boxShape: BoxShape.circle,
+                                          ),
+
+                                          ///================== Flag Image ====================
+                                          Positioned(
+                                            bottom: 0,
+                                            right: 0,
+                                            child: CustomNetworkImage(
+                                              imageUrl: quizController
+                                                      .quizModel
+                                                      .value
+                                                      .participantA
+                                                      ?.country
+                                                      ?.flagUrl ??
+                                                  AppConstants.bdFlag,
+                                              height: imageSize2,
+                                              width: imageSize2,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
                                   ),
-                                  child: Center(
-                                    child: Padding(
-                                      padding: EdgeInsets.all(5.0.w),
-                                      child: CustomText(
+                                ],
+                              )
+                            :
+                            //=========================== Else =======================
+
+                            Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  ///================== 1st Person =================
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Stack(
+                                        children: [
+                                          ///================== Profile Image ====================
+                                          CustomNetworkImage(
+                                            imageUrl: quizController
+                                                            .quizModel
+                                                            .value
+                                                            .participantA
+                                                            ?.image !=
+                                                        null &&
+                                                    quizController
+                                                        .quizModel
+                                                        .value
+                                                        .participantA!
+                                                        .image!
+                                                        .isNotEmpty
+                                                ? "${quizController.quizModel.value.participantA?.image}"
+                                                : AppConstants.unkown,
+                                            height: imageSize,
+                                            width: imageSize,
+                                            boxShape: BoxShape.circle,
+                                          ),
+
+                                          ///================== Flag Image ====================
+                                          Positioned(
+                                            bottom: 0,
+                                            right: 0,
+                                            child: CustomNetworkImage(
+                                              imageUrl: quizController
+                                                      .quizModel
+                                                      .value
+                                                      .participantA
+                                                      ?.country
+                                                      ?.flagUrl ??
+                                                  AppConstants.bdFlag,
+                                              height: imageSize2,
+                                              width: imageSize2,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      SizedBox(
+                                        width: 5.w,
+                                      ),
+                                      Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          Container(
+                                            // height: 35,
+                                            // width: 150.w,
+                                            decoration: BoxDecoration(
+                                              color: AppColors.primary,
+                                              borderRadius: BorderRadius.all(
+                                                  Radius.circular(10)),
+                                            ),
+                                            child: Center(
+                                              child: Padding(
+                                                padding: EdgeInsets.all(5.0.w),
+                                                child: CustomText(
+                                                  text: quizController
+                                                          .quizModel
+                                                          .value
+                                                          .participantA
+                                                          ?.fullName ??
+                                                      "",
+                                                  fontSize: 12.w,
+                                                  fontWeight: FontWeight.w600,
+                                                  color: AppColors.white,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                          CustomText(
+                                            //right: 5.w,
+                                            // left: 40.w,
+                                            top: 8.h,
+                                            text: "${totalScore.toInt()}",
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w700,
+                                            color: AppColors.primary,
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      ///================== 1 =================
+                                      CustomText(
+                                        text: "${index + 1}",
+                                        fontSize: 18.w,
+                                        fontWeight: FontWeight.w700,
+                                        color: AppColors.primary,
+                                      ),
+
+                                      ///================== / =================
+                                      CustomText(
+                                        text: "/",
+                                        fontSize: 18.w,
+                                        fontWeight: FontWeight.w700,
+                                        color: AppColors.primary,
+                                      ),
+
+                                      ///================== 8 =================
+                                      CustomText(
                                         text: quizController.quizModel.value
-                                                .participantB?.fullName ??
+                                                .questions?.length
+                                                .toString() ??
                                             "",
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w600,
-                                        color: AppColors.white,
+                                        fontSize: 18.w,
+                                        fontWeight: FontWeight.w700,
+                                        color: AppColors.primary,
                                       ),
-                                    ),
+                                    ],
                                   ),
-                                ),
-                                //===================== Participant B Score ================
-                                CustomText(
-                                  top: 10.h,
-                                  text: oponentScrore.toString(),
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w700,
-                                  color: AppColors.primary,
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
+
+                                  ///================== VS Icon ====================
+                                  //  CustomImage(imageSrc: AppIcons.vsIcon),
+
+                                  ///================== 2nd Person =================
+                                  Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Column(
+                                        children: [
+                                          Container(
+                                            // height: 35,
+                                            //  width: 100.w,
+                                            decoration: BoxDecoration(
+                                              color: AppColors.primary,
+                                              borderRadius: BorderRadius.all(
+                                                  Radius.circular(10)),
+                                            ),
+                                            child: Center(
+                                              child: Padding(
+                                                padding: EdgeInsets.all(5.0.w),
+                                                child: CustomText(
+                                                  text: quizController
+                                                          .quizModel
+                                                          .value
+                                                          .participantB
+                                                          ?.fullName ??
+                                                      "",
+                                                  fontSize: 14,
+                                                  fontWeight: FontWeight.w600,
+                                                  color: AppColors.white,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                          CustomText(
+                                            top: 8.h,
+                                            text: oponentScrore.toString(),
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w700,
+                                            color: AppColors.primary,
+                                          ),
+                                        ],
+                                      ),
+                                      SizedBox(
+                                        width: 5.w,
+                                      ),
+                                      Stack(
+                                        children: [
+                                          ///================== Profile Image ====================
+                                          CustomNetworkImage(
+                                            imageUrl: quizController
+                                                            .quizModel
+                                                            .value
+                                                            .participantB
+                                                            ?.image !=
+                                                        null &&
+                                                    quizController
+                                                        .quizModel
+                                                        .value
+                                                        .participantB!
+                                                        .image!
+                                                        .isNotEmpty
+                                                ? "${quizController.quizModel.value.participantB?.image}"
+                                                : AppConstants.unkown,
+                                            height: imageSize,
+                                            width: imageSize,
+                                            boxShape: BoxShape.circle,
+                                          ),
+
+                                          ///================== Flag Image ====================
+                                          Positioned(
+                                            bottom: 0,
+                                            right: 0,
+                                            child: CustomNetworkImage(
+                                              imageUrl: quizController
+                                                      .quizModel
+                                                      .value
+                                                      .participantB
+                                                      ?.country
+                                                      ?.flagUrl ??
+                                                  AppConstants.bdFlag,
+                                              height: imageSize2,
+                                              width: imageSize2,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
                         SizedBox(
-                          height: 20.h,
+                          height: 10.h,
                         ),
-                        Row(
+                        //========================= Slider ======================
+                        Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
+////////////////////// ================== SLIDER ====================
+
+                            CustomSlider(
+                              height: 5.h,
+                              currentWidth: 250.w,
+                              currentValue: isReadTime ? readTime : answerTime,
+                              min: 0,
+                              max: isReadTime
+                                  ? DateConverter.parseTime(quizController
+                                      .quizModel
+                                      .value
+                                      .questions![index]
+                                      .readTime!)
+                                  : DateConverter.parseTime(quizController
+                                      .quizModel
+                                      .value
+                                      .questions![index]
+                                      .answerTime!),
+                              color:
+                                  isReadTime ? AppColors.red : AppColors.green,
+                            ),
+                            SizedBox(
+                              height: 3.h,
+                            ),
                             CustomText(
                               text:
                                   "${isReadTime ? readTime.toInt() : answerTime.toInt()} s",
-                              fontSize: 12,
+                              fontSize: 12.w,
                               fontWeight: FontWeight.w500,
-                              color: AppColors.red,
-                              right: 20,
-                            ),
-
-////////////////////// ================== SLIDER ====================
-
-                            Flexible(
-                              child: CustomSlider(
-                                height: 12.h,
-                                currentWidth: 150.w,
-                                currentValue:
-                                    isReadTime ? readTime : answerTime,
-                                min: 0,
-                                max: isReadTime
-                                    ? DateConverter.parseTime(quizController
-                                        .quizModel
-                                        .value
-                                        .questions![index]
-                                        .readTime!)
-                                    : DateConverter.parseTime(quizController
-                                        .quizModel
-                                        .value
-                                        .questions![index]
-                                        .answerTime!),
-                                color: isReadTime
-                                    ? AppColors.red
-                                    : AppColors.green,
-                              ),
+                              color:
+                                  isReadTime ? AppColors.red : AppColors.green,
+                              // right: 20,
                             ),
                           ],
-                        )
+                        ),
                       ],
                     ),
                   ),
                   SizedBox(
                     height: 20.h,
                   ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      ///================== 1 =================
-                      CustomText(
-                        text: "${index + 1}",
-                        fontSize: 60.w,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.primary,
-                      ),
 
-                      ///================== / =================
-                      CustomText(
-                        text: "/",
-                        fontSize: 60.w,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.primary,
-                      ),
-
-                      ///================== 8 =================
-                      Column(
-                        children: [
-                          SizedBox(
-                            height: 40.h,
-                          ),
-                          CustomText(
-                            text: quizController
-                                    .quizModel.value.questions?.length
-                                    .toString() ??
-                                "",
-                            fontSize: 30,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.primary,
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
                   //=========================== Question =========================
                   SizedBox(
                     // height: 200.h,
@@ -610,8 +873,8 @@ class _QuizScreenState extends State<QuizScreen> {
                           "",
                       fontSize: 16.w,
                       fontWeight: FontWeight.w600,
-                      maxLines: 10,
-                      textAlign: TextAlign.justify,
+                      maxLines: 1000,
+                      textAlign: TextAlign.start,
                       color: AppColors.neutral,
                       bottom: 30.h,
                     ),
@@ -721,8 +984,397 @@ class _QuizScreenState extends State<QuizScreen> {
           ),
         ],
       ),
-    );
-  }
+    );}
+//   buldParticipantA(context) {
+//     return Scaffold(
+//       body: Stack(
+//         children: [
+//           SizedBox(
+//             width: double.infinity,
+//             height: double.infinity,
+//             child: SvgPicture.asset(
+//               AppImages.quizImage,
+//               width: MediaQuery.of(context).size.width,
+//               height: MediaQuery.of(context).size.height,
+//               fit: BoxFit.cover,
+//             ),
+//           ),
+//           SingleChildScrollView(
+//             child: Padding(
+//               padding: const EdgeInsets.only(
+//                 top: 80,
+//                 left: 20,
+//                 right: 20,
+//               ),
+//               child: Column(
+//                 children: [
+//                   Container(
+//                     padding: EdgeInsets.all(15),
+//                     width: MediaQuery.sizeOf(context).width,
+//                     decoration: BoxDecoration(
+//                         color: AppColors.purple.withOpacity(0.5),
+//                         borderRadius: BorderRadius.all(Radius.circular(10))),
+//                     child: Column(
+//                       children: [
+//                         Row(
+//                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+//                           crossAxisAlignment: CrossAxisAlignment.center,
+//                           children: [
+//                             ///================== 1st Person =================
+//                             Column(
+//                               children: [
+//                                 Stack(
+//                                   children: [
+//                                     ///================== Profile Image ====================
+//                                     CustomNetworkImage(
+//                                       imageUrl: quizController.quizModel.value
+//                                                       .participantA?.image !=
+//                                                   null &&
+//                                               quizController
+//                                                   .quizModel
+//                                                   .value
+//                                                   .participantA!
+//                                                   .image!
+//                                                   .isNotEmpty
+//                                           ? "${quizController.quizModel.value.participantA?.image}"
+//                                           : AppConstants.unkown,
+//                                       height: 50.h,
+//                                       width: 50.w,
+//                                       boxShape: BoxShape.circle,
+//                                     ),
+
+//                                     ///================== Flag Image ====================
+//                                     Positioned(
+//                                       bottom: 0,
+//                                       right: 0,
+//                                       child: CustomNetworkImage(
+//                                         imageUrl: quizController.quizModel.value.participantA?.country?.flagUrl ?? AppConstants.bdFlag,
+//                                         height: 20.h,
+//                                         width: 20.w,
+//                                       ),
+//                                     ),
+//                                   ],
+//                                 ),
+//                                 SizedBox(
+//                                   height: 15.h,
+//                                 ),
+//                                 Container(
+//                                   // height: 35,
+//                                   // width: 150.w,
+//                                   decoration: BoxDecoration(
+//                                     color: AppColors.primary,
+//                                     borderRadius:
+//                                         BorderRadius.all(Radius.circular(10)),
+//                                   ),
+//                                   child: Center(
+//                                     child: Padding(
+//                                       padding: EdgeInsets.all(5.0.w),
+//                                       child: CustomText(
+//                                         text: quizController.quizModel.value
+//                                                 .participantA?.fullName ??
+//                                             "",
+//                                         fontSize: 14,
+//                                         fontWeight: FontWeight.w600,
+//                                         color: AppColors.white,
+//                                       ),
+//                                     ),
+//                                   ),
+//                                 ),
+//                                 //=================== Participant A Score ===================
+//                                 CustomText(
+//                                   top: 10.h,
+//                                   text: "${totalScore.toInt()}",
+//                                   fontSize: 12,
+//                                   fontWeight: FontWeight.w700,
+//                                   color: AppColors.primary,
+//                                 ),
+//                               ],
+//                             ),
+
+//                             ///================== VS Icon ====================
+//                             CustomImage(imageSrc: AppIcons.vsIcon),
+
+//                             ///================== 2nd Person =================
+//                             Column(
+//                               children: [
+//                                 Stack(
+//                                   children: [
+//                                     ///================== Profile Image ====================
+//                                     CustomNetworkImage(
+//                                       imageUrl: quizController.quizModel.value
+//                                                       .participantB?.image !=
+//                                                   null &&
+//                                               quizController
+//                                                   .quizModel
+//                                                   .value
+//                                                   .participantB!
+//                                                   .image!
+//                                                   .isNotEmpty
+//                                           ? "${quizController.quizModel.value.participantB?.image}"
+//                                           : AppConstants.unkown,
+//                                       height: 50.h,
+//                                       width: 50.w,
+//                                       boxShape: BoxShape.circle,
+//                                     ),
+
+//                                     ///================== Flag Image ====================
+//                                     Positioned(
+//                                       bottom: 0,
+//                                       right: 0,
+//                                       child: CustomNetworkImage(
+//                                         imageUrl: quizController.quizModel.value.participantB?.country?.flagUrl ?? AppConstants.bdFlag,
+//                                         height: 20.h,
+//                                         width: 20.w,
+//                                       ),
+//                                     ),
+//                                   ],
+//                                 ),
+//                                 SizedBox(
+//                                   height: 15.h,
+//                                 ),
+//                                 Container(
+//                                   // height: 35,
+//                                   //  width: 100.w,
+//                                   decoration: BoxDecoration(
+//                                     color: AppColors.primary,
+//                                     borderRadius:
+//                                         BorderRadius.all(Radius.circular(10)),
+//                                   ),
+//                                   child: Center(
+//                                     child: Padding(
+//                                       padding: EdgeInsets.all(5.0.w),
+//                                       child: CustomText(
+//                                         text: quizController.quizModel.value
+//                                                 .participantB?.fullName ??
+//                                             "",
+//                                         fontSize: 14,
+//                                         fontWeight: FontWeight.w600,
+//                                         color: AppColors.white,
+//                                       ),
+//                                     ),
+//                                   ),
+//                                 ),
+//                                 //===================== Participant B Score ================
+//                                 CustomText(
+//                                   top: 10.h,
+//                                   text: oponentScrore.toString(),
+//                                   fontSize: 12,
+//                                   fontWeight: FontWeight.w700,
+//                                   color: AppColors.primary,
+//                                 ),
+//                               ],
+//                             ),
+//                           ],
+//                         ),
+//                         SizedBox(
+//                           height: 20.h,
+//                         ),
+//                         Row(
+//                           mainAxisAlignment: MainAxisAlignment.center,
+//                           children: [
+//                             CustomText(
+//                               text:
+//                                   "${isReadTime ? readTime.toInt() : answerTime.toInt()} s",
+//                               fontSize: 12,
+//                               fontWeight: FontWeight.w500,
+//                               color: AppColors.red,
+//                               right: 20,
+//                             ),
+
+// ////////////////////// ================== SLIDER ====================
+
+//                             Flexible(
+//                               child: CustomSlider(
+//                                 height: 12.h,
+//                                 currentWidth: 150.w,
+//                                 currentValue:
+//                                     isReadTime ? readTime : answerTime,
+//                                 min: 0,
+//                                 max: isReadTime
+//                                     ? DateConverter.parseTime(quizController
+//                                         .quizModel
+//                                         .value
+//                                         .questions![index]
+//                                         .readTime!)
+//                                     : DateConverter.parseTime(quizController
+//                                         .quizModel
+//                                         .value
+//                                         .questions![index]
+//                                         .answerTime!),
+//                                 color: isReadTime
+//                                     ? AppColors.red
+//                                     : AppColors.green,
+//                               ),
+//                             ),
+//                           ],
+//                         )
+//                       ],
+//                     ),
+//                   ),
+//                   SizedBox(
+//                     height: 20.h,
+//                   ),
+//                   Row(
+//                     mainAxisAlignment: MainAxisAlignment.center,
+//                     crossAxisAlignment: CrossAxisAlignment.center,
+//                     children: [
+//                       ///================== 1 =================
+//                       CustomText(
+//                         text: "${index + 1}",
+//                         fontSize: 60.w,
+//                         fontWeight: FontWeight.w700,
+//                         color: AppColors.primary,
+//                       ),
+
+//                       ///================== / =================
+//                       CustomText(
+//                         text: "/",
+//                         fontSize: 60.w,
+//                         fontWeight: FontWeight.w700,
+//                         color: AppColors.primary,
+//                       ),
+
+//                       ///================== 8 =================
+//                       Column(
+//                         children: [
+//                           SizedBox(
+//                             height: 40.h,
+//                           ),
+//                           CustomText(
+//                             text: quizController
+//                                     .quizModel.value.questions?.length
+//                                     .toString() ??
+//                                 "",
+//                             fontSize: 30,
+//                             fontWeight: FontWeight.w700,
+//                             color: AppColors.primary,
+//                           ),
+//                         ],
+//                       ),
+//                     ],
+//                   ),
+//                   //=========================== Question =========================
+//                   SizedBox(
+//                     // height: 200.h,
+//                     child: CustomText(
+//                       text: quizController
+//                               .quizModel.value.questions?[index].question ??
+//                           "",
+//                       fontSize: 16.w,
+//                       fontWeight: FontWeight.w600,
+//                       maxLines: 10,
+//                       textAlign: TextAlign.justify,
+//                       color: AppColors.neutral,
+//                       bottom: 30.h,
+//                     ),
+//                   ),
+//                   Column(
+//                     children: [
+//                       ///================== A =================
+//                       CustomQuizRow(
+//                         color: a,
+//                         optionName: "A",
+//                         option: quizController.quizModel.value.questions?[index]
+//                                 .options?.optionA ??
+//                             "",
+//                         onTap: () {
+//                           submitProcessPartA(
+//                               result: quizController.quizModel.value
+//                                       .questions?[index].options?.optionA ??
+//                                   "",
+//                               option: "a",
+//                               answer: quizController.quizModel.value
+//                                       .questions?[index].options?.answer ??
+//                                   "");
+//                         },
+//                       ),
+//                       //================== B =================
+
+//                       CustomQuizRow(
+//                         color: b,
+//                         optionName: "B",
+//                         option: quizController.quizModel.value.questions?[index]
+//                                 .options?.optionB ??
+//                             "",
+//                         onTap: () {
+//                           submitProcessPartA(
+//                               result: quizController.quizModel.value
+//                                       .questions?[index].options?.optionB ??
+//                                   "",
+//                               option: "b",
+//                               answer: quizController.quizModel.value
+//                                       .questions?[index].options?.answer ??
+//                                   "");
+//                         },
+//                       ),
+//                       //================== C =================
+//                       CustomQuizRow(
+//                         color: c,
+//                         optionName: "C",
+//                         option: quizController.quizModel.value.questions?[index]
+//                                 .options?.optionC ??
+//                             "",
+//                         onTap: () {
+//                           submitProcessPartA(
+//                               result: quizController.quizModel.value
+//                                       .questions?[index].options?.optionC ??
+//                                   "",
+//                               option: "c",
+//                               answer: quizController.quizModel.value
+//                                       .questions?[index].options?.answer ??
+//                                   "");
+//                         },
+//                       ),
+//                       //================== D =================
+//                       CustomQuizRow(
+//                         color: d,
+//                         optionName: "D",
+//                         option: quizController.quizModel.value.questions?[index]
+//                                 .options?.optionD ??
+//                             "",
+//                         onTap: () {
+//                           submitProcessPartA(
+//                               result: quizController.quizModel.value
+//                                       .questions?[index].options?.optionD ??
+//                                   "",
+//                               option: "d",
+//                               answer: quizController.quizModel.value
+//                                       .questions?[index].options?.answer ??
+//                                   "");
+//                         },
+//                       ),
+//                       //================== E =================
+//                       CustomQuizRow(
+//                         color: e,
+//                         optionName: "E",
+//                         option: quizController.quizModel.value.questions?[index]
+//                                 .options?.optionE ??
+//                             "",
+//                         onTap: () {
+//                           submitProcessPartA(
+//                               result: quizController.quizModel.value
+//                                       .questions?[index].options?.optionE ??
+//                                   "",
+//                               option: "e",
+//                               answer: quizController.quizModel.value
+//                                       .questions?[index].options?.answer ??
+//                                   "");
+//                         },
+//                       ),
+//                       //  Get.toNamed(AppRoutes.quizSuccess);
+//                       SizedBox(
+//                         height: 40.h,
+//                       ),
+//                     ],
+//                   )
+//                 ],
+//               ),
+//             ),
+//           ),
+//         ],
+//       ),
+//     );
+//   }
 //================================== PARTICIPANT B Time ================================
 
   void timeScoreB() {
@@ -907,10 +1559,7 @@ class _QuizScreenState extends State<QuizScreen> {
     d = AppColors.primary;
     e = AppColors.primary;
   }
-
- 
-
-  buldParticipantB(context) {
+ buldParticipantB(context) {
     return Scaffold(
       body: Stack(
         children: [
@@ -941,263 +1590,532 @@ class _QuizScreenState extends State<QuizScreen> {
                         borderRadius: BorderRadius.all(Radius.circular(10))),
                     child: Column(
                       children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            ///================== 1st Person =================
-                            Column(
-                              children: [
-                                Stack(
-                                  children: [
-                                    ///================== Profile Image ====================
-                                    CustomNetworkImage(
-                                      imageUrl: quizController
-                                                      .invitationModel
-                                                      .value
-                                                      .quiz
-                                                      ?.participantB
-                                                      ?.image !=
-                                                  null &&
-                                              quizController
-                                                  .invitationModel
-                                                  .value
-                                                  .quiz!
-                                                  .participantB!
-                                                  .image!
-                                                  .isNotEmpty
-                                          ? "${quizController.invitationModel.value.quiz?.participantB?.image}"
-                                          : AppConstants.unkown,
-                                      //  invitationController.invitationModel.value.quiz?.participantB?.image??
+                        //======================================== Start ==================================
+                        quizController.invitationModel.value.quiz?.participantA
+                                    ?.id ==
+                                userId
+                            ? Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  ///================== 1st Person =================
+                                  Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Stack(
+                                        children: [
+                                          ///================== Profile Image ====================
+                                          CustomNetworkImage(
+                                            imageUrl: quizController
+                                                            .invitationModel
+                                                            .value
+                                                            .quiz
+                                                            ?.participantA
+                                                            ?.image !=
+                                                        null &&
+                                                    quizController
+                                                        .invitationModel
+                                                        .value
+                                                        .quiz!
+                                                        .participantA!
+                                                        .image!
+                                                        .isNotEmpty
+                                                ? "${quizController.invitationModel.value.quiz?.participantA?.image}"
+                                                : AppConstants.unkown,
+                                            //  invitationController.invitationModel.value.quiz?.participantB?.image??
 
-                                      height: 50.h,
-                                      width: 50.w,
-                                      boxShape: BoxShape.circle,
-                                    ),
+                                            height: imageSize,
+                                            width: imageSize,
+                                            boxShape: BoxShape.circle,
+                                          ),
 
-                                    ///================== Flag Image ====================
-                                    Positioned(
-                                      bottom: 0,
-                                      right: 0,
-                                      child: CustomNetworkImage(
-                                        imageUrl: quizController.invitationModel.value.quiz?.participantB?.country?.flagUrl??AppConstants.bdFlag,
-                                        height: 20.h,
-                                        width: 20.w,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                SizedBox(
-                                  height: 15.h,
-                                ),
-                                Container(
-                                  height: 35,
-                                  // width: 100.w,
-                                  decoration: BoxDecoration(
-                                    color: AppColors.primary,
-                                    borderRadius:
-                                        BorderRadius.all(Radius.circular(10)),
-                                  ),
-                                  child: Center(
-                                    child: Padding(
-                                      padding: EdgeInsets.all(8.0.w),
-                                      child: CustomText(
-                                        text: quizController
-                                                .invitationModel
-                                                .value
-                                                .quiz
-                                                ?.participantB
-                                                ?.fullName ??
-                                            "",
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w600,
-                                        color: AppColors.white,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                                CustomText(
-                                  top: 10.h,
-                                  text: totalScore.toInt().toString(),
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w700,
-                                  color: AppColors.primary,
-                                ),
-                              ],
-                            ),
-
-                            ///================== VS Icon ====================
-                            CustomImage(
-                              imageSrc: AppIcons.vsIcon,
-                            ),
-
-                            ///================== 2nd Person =================
-                            Column(
-                              children: [
-                                Stack(
-                                  children: [
-                                    ///================== Profile Image ====================
-                                    CustomNetworkImage(
-                                      imageUrl: quizController
+                                          ///================== Flag Image ====================
+                                          Positioned(
+                                            bottom: 0,
+                                            right: 0,
+                                            child: CustomNetworkImage(
+                                              imageUrl: quizController
                                                       .invitationModel
                                                       .value
                                                       .quiz
                                                       ?.participantA
-                                                      ?.image !=
-                                                  null &&
-                                              quizController
-                                                  .invitationModel
-                                                  .value
-                                                  .quiz!
-                                                  .participantA!
-                                                  .image!
-                                                  .isNotEmpty
-                                          ? "${quizController.invitationModel.value.quiz?.participantA?.image}"
-                                          : AppConstants.unkown,
-                                      height: 50.h,
-                                      width: 50.w,
-                                      boxShape: BoxShape.circle,
-                                    ),
+                                                      ?.country
+                                                      ?.flagUrl ??
+                                                  AppConstants.bdFlag,
+                                              height: imageSize2,
+                                              width: imageSize2,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      // SizedBox(
+                                      //   height: 15.h,
+                                      // ),
+                                      SizedBox(
+                                        width: 5.w,
+                                      ),
+                                      Column(
+                                        children: [
+                                          Container(
+                                            height: 35,
+                                            // width: 100.w,
+                                            decoration: BoxDecoration(
+                                              color: AppColors.primary,
+                                              borderRadius: BorderRadius.all(
+                                                  Radius.circular(10)),
+                                            ),
+                                            child: Center(
+                                              child: Padding(
+                                                padding: EdgeInsets.all(8.0.w),
+                                                child: CustomText(
+                                                  text: quizController
+                                                          .invitationModel
+                                                          .value
+                                                          .quiz
+                                                          ?.participantA
+                                                          ?.fullName ??
+                                                      "",
+                                                  fontSize: 12.w,
+                                                  fontWeight: FontWeight.w600,
+                                                  color: AppColors.white,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                          CustomText(
+                                            top: 10.h,
+                                            text: totalScore.toInt().toString(),
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w700,
+                                            color: AppColors.primary,
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
 
-                                    ///================== Flag Image ====================
-                                    Positioned(
-                                      bottom: 0,
-                                      right: 0,
-                                      child: CustomNetworkImage(
-                                        imageUrl:quizController.invitationModel.value.quiz?.participantA?.country?.flagUrl??AppConstants.bdFlag,
-                                        height: 20.h,
-                                        width: 20.w,
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
+                                    children: [
+                                      ///================== 1 =================
+                                      CustomText(
+                                        text: "${index + 1}",
+                                        fontSize: 18.w,
+                                        fontWeight: FontWeight.w700,
+                                        color: AppColors.primary,
                                       ),
-                                    ),
-                                  ],
-                                ),
-                                SizedBox(
-                                  height: 15.h,
-                                ),
-                                Container(
-                                  height: 35,
-                                  // width: 100.w,
-                                  decoration: BoxDecoration(
-                                    color: AppColors.primary,
-                                    borderRadius:
-                                        BorderRadius.all(Radius.circular(10)),
-                                  ),
-                                  child: Center(
-                                    child: Padding(
-                                      padding: EdgeInsets.all(5.0.w),
-                                      child: CustomText(
-                                        text: quizController
-                                                .invitationModel
-                                                .value
-                                                .quiz
-                                                ?.participantA
-                                                ?.fullName ??
+
+                                      ///================== / =================
+                                      CustomText(
+                                        text: "/",
+                                        fontSize: 18.w,
+                                        fontWeight: FontWeight.w700,
+                                        color: AppColors.primary,
+                                      ),
+
+                                      ///================== 8 =================
+                                      CustomText(
+                                        text: quizController.invitationModel
+                                                .value.quiz?.questions?.length
+                                                .toString() ??
                                             "",
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w600,
-                                        color: AppColors.white,
+                                        fontSize: 18.w,
+                                        fontWeight: FontWeight.w700,
+                                        color: AppColors.primary,
                                       ),
-                                    ),
+                                    ],
                                   ),
-                                ),
-                                //=================== Score ===================
-                                CustomText(
-                                  top: 10.h,
-                                  text: "$oponentScrore",
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w700,
-                                  color: AppColors.primary,
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
+
+                                  ///================== VS Icon ====================
+                                  // CustomImage(
+                                  //   imageSrc: AppIcons.vsIcon,
+                                  // ),
+
+                                  ///================== 2nd Person =================
+                                  Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Column(
+                                        children: [
+                                          Container(
+                                            height: 35,
+                                            // width: 100.w,
+                                            decoration: BoxDecoration(
+                                              color: AppColors.primary,
+                                              borderRadius: BorderRadius.all(
+                                                  Radius.circular(10)),
+                                            ),
+                                            child: Center(
+                                              child: Padding(
+                                                padding: EdgeInsets.all(5.0.w),
+                                                child: CustomText(
+                                                  text: quizController
+                                                          .invitationModel
+                                                          .value
+                                                          .quiz
+                                                          ?.participantB
+                                                          ?.fullName ??
+                                                      "",
+                                                  fontSize: 12.w,
+                                                  fontWeight: FontWeight.w600,
+                                                  color: AppColors.white,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                          CustomText(
+                                            top: 10.h,
+                                            text: "$oponentScrore",
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w700,
+                                            color: AppColors.primary,
+                                          ),
+                                        ],
+                                      ),
+                                      SizedBox(
+                                        width: 5.w,
+                                      ),
+                                      Stack(
+                                        children: [
+                                          ///================== Profile Image ====================
+                                          CustomNetworkImage(
+                                            imageUrl: quizController
+                                                            .invitationModel
+                                                            .value
+                                                            .quiz
+                                                            ?.participantB
+                                                            ?.image !=
+                                                        null &&
+                                                    quizController
+                                                        .invitationModel
+                                                        .value
+                                                        .quiz!
+                                                        .participantB!
+                                                        .image!
+                                                        .isNotEmpty
+                                                ? "${quizController.invitationModel.value.quiz?.participantB?.image}"
+                                                : AppConstants.unkown,
+                                            height: imageSize,
+                                            width: imageSize,
+                                            boxShape: BoxShape.circle,
+                                          ),
+
+                                          ///================== Flag Image ====================
+                                          Positioned(
+                                            bottom: 0,
+                                            right: 0,
+                                            child: CustomNetworkImage(
+                                              imageUrl: quizController
+                                                      .invitationModel
+                                                      .value
+                                                      .quiz
+                                                      ?.participantB
+                                                      ?.country
+                                                      ?.flagUrl ??
+                                                  AppConstants.bdFlag,
+                                              height: 20.h,
+                                              width: 20.w,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+
+                                      //=================== Score ===================
+                                    ],
+                                  ),
+                                ],
+                              )
+                            //============================= Else ================
+                            : Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  ///================== 1st Person =================
+                                  Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Stack(
+                                        children: [
+                                          ///================== Profile Image ====================
+                                          CustomNetworkImage(
+                                            imageUrl: quizController
+                                                            .invitationModel
+                                                            .value
+                                                            .quiz
+                                                            ?.participantB
+                                                            ?.image !=
+                                                        null &&
+                                                    quizController
+                                                        .invitationModel
+                                                        .value
+                                                        .quiz!
+                                                        .participantB!
+                                                        .image!
+                                                        .isNotEmpty
+                                                ? "${quizController.invitationModel.value.quiz?.participantB?.image}"
+                                                : AppConstants.unkown,
+                                            //  invitationController.invitationModel.value.quiz?.participantB?.image??
+
+                                            height: imageSize,
+                                            width: imageSize,
+                                            boxShape: BoxShape.circle,
+                                          ),
+
+                                          ///================== Flag Image ====================
+                                          Positioned(
+                                            bottom: 0,
+                                            right: 0,
+                                            child: CustomNetworkImage(
+                                              imageUrl: quizController
+                                                      .invitationModel
+                                                      .value
+                                                      .quiz
+                                                      ?.participantB
+                                                      ?.country
+                                                      ?.flagUrl ??
+                                                  AppConstants.bdFlag,
+                                              height: imageSize2,
+                                              width: imageSize2,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      // SizedBox(
+                                      //   height: 15.h,
+                                      // ),
+                                      SizedBox(
+                                        width: 5.w,
+                                      ),
+                                      Column(
+                                        children: [
+                                          Container(
+                                            height: 35,
+                                            // width: 100.w,
+                                            decoration: BoxDecoration(
+                                              color: AppColors.primary,
+                                              borderRadius: BorderRadius.all(
+                                                  Radius.circular(10)),
+                                            ),
+                                            child: Center(
+                                              child: Padding(
+                                                padding: EdgeInsets.all(8.0.w),
+                                                child: CustomText(
+                                                  text: quizController
+                                                          .invitationModel
+                                                          .value
+                                                          .quiz
+                                                          ?.participantB
+                                                          ?.fullName ??
+                                                      "",
+                                                  fontSize: 12.w,
+                                                  fontWeight: FontWeight.w600,
+                                                  color: AppColors.white,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                          CustomText(
+                                            top: 10.h,
+                                            text: totalScore.toInt().toString(),
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w700,
+                                            color: AppColors.primary,
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
+                                    children: [
+                                      ///================== 1 =================
+                                      CustomText(
+                                        text: "${index + 1}",
+                                        fontSize: 18.w,
+                                        fontWeight: FontWeight.w700,
+                                        color: AppColors.primary,
+                                      ),
+
+                                      ///================== / =================
+                                      CustomText(
+                                        text: "/",
+                                        fontSize: 18.w,
+                                        fontWeight: FontWeight.w700,
+                                        color: AppColors.primary,
+                                      ),
+
+                                      ///================== 8 =================
+                                      CustomText(
+                                        text: quizController.invitationModel
+                                                .value.quiz?.questions?.length
+                                                .toString() ??
+                                            "",
+                                        fontSize: 18.w,
+                                        fontWeight: FontWeight.w700,
+                                        color: AppColors.primary,
+                                      ),
+                                    ],
+                                  ),
+
+                                  ///================== VS Icon ====================
+                                  // CustomImage(
+                                  //   imageSrc: AppIcons.vsIcon,
+                                  // ),
+
+                                  ///================== 2nd Person =================
+                                  Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Column(
+                                        children: [
+                                          Container(
+                                            height: 35,
+                                            // width: 100.w,
+                                            decoration: BoxDecoration(
+                                              color: AppColors.primary,
+                                              borderRadius: BorderRadius.all(
+                                                  Radius.circular(10)),
+                                            ),
+                                            child: Center(
+                                              child: Padding(
+                                                padding: EdgeInsets.all(5.0.w),
+                                                child: CustomText(
+                                                  text: quizController
+                                                          .invitationModel
+                                                          .value
+                                                          .quiz
+                                                          ?.participantA
+                                                          ?.fullName ??
+                                                      "",
+                                                  fontSize: 12.w,
+                                                  fontWeight: FontWeight.w600,
+                                                  color: AppColors.white,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                          CustomText(
+                                            top: 10.h,
+                                            text: "$oponentScrore",
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w700,
+                                            color: AppColors.primary,
+                                          ),
+                                        ],
+                                      ),
+                                      SizedBox(
+                                        width: 5.w,
+                                      ),
+                                      Stack(
+                                        children: [
+                                          ///================== Profile Image ====================
+                                          CustomNetworkImage(
+                                            imageUrl: quizController
+                                                            .invitationModel
+                                                            .value
+                                                            .quiz
+                                                            ?.participantA
+                                                            ?.image !=
+                                                        null &&
+                                                    quizController
+                                                        .invitationModel
+                                                        .value
+                                                        .quiz!
+                                                        .participantA!
+                                                        .image!
+                                                        .isNotEmpty
+                                                ? "${quizController.invitationModel.value.quiz?.participantA?.image}"
+                                                : AppConstants.unkown,
+                                            height: imageSize,
+                                            width: imageSize,
+                                            boxShape: BoxShape.circle,
+                                          ),
+
+                                          ///================== Flag Image ====================
+                                          Positioned(
+                                            bottom: 0,
+                                            right: 0,
+                                            child: CustomNetworkImage(
+                                              imageUrl: quizController
+                                                      .invitationModel
+                                                      .value
+                                                      .quiz
+                                                      ?.participantA
+                                                      ?.country
+                                                      ?.flagUrl ??
+                                                  AppConstants.bdFlag,
+                                              height: 20.h,
+                                              width: 20.w,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+
+                                      //=================== Score ===================
+                                    ],
+                                  ),
+                                ],
+                              ),
                         SizedBox(
-                          height: 20.h,
+                          height: 10.h,
                         ),
-                        Row(
+                        //================== Slider ===================
+                        Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
+////////////////////// ================== SLIDER ====================
+
+                            CustomSlider(
+                              height: 5.h,
+                              currentWidth: 250.w,
+                              currentValue: isReadTime ? readTime : answerTime,
+                              min: 0,
+                              max: isReadTime
+                                  ? DateConverter.parseTime(quizController
+                                      .invitationModel
+                                      .value
+                                      .quiz!
+                                      .questions![index]
+                                      .readTime!)
+                                  : DateConverter.parseTime(quizController
+                                      .invitationModel
+                                      .value
+                                      .quiz!
+                                      .questions![index]
+                                      .readTime!),
+                              color:
+                                  isReadTime ? AppColors.red : AppColors.green,
+                            ),
+                            SizedBox(
+                              height: 3.h,
+                            ),
                             CustomText(
                               text:
                                   "${isReadTime ? readTime.toInt() : answerTime.toInt()} s",
-                              fontSize: 12,
+                              fontSize: 12.w,
                               fontWeight: FontWeight.w500,
-                              color: AppColors.red,
-                              right: 20,
-                            ),
-                            //================== Slider ====================
-                            Flexible(
-                              child: CustomSlider(
-                                height: 12.h,
-                                currentWidth: 150.w,
-                                currentValue:
-                                    isReadTime ? readTime : answerTime,
-                                min: 0,
-                                max: isReadTime
-                                    ? DateConverter.parseTime(quizController
-                                        .invitationModel
-                                        .value
-                                        .quiz!
-                                        .questions![index]
-                                        .readTime!)
-                                    : DateConverter.parseTime(quizController
-                                        .invitationModel
-                                        .value
-                                        .quiz!
-                                        .questions![index]
-                                        .answerTime!),
-                                color: isReadTime
-                                    ? AppColors.red
-                                    : AppColors.green,
-                              ),
+                              color:
+                                  isReadTime ? AppColors.red : AppColors.green,
+                              // right: 20,
                             ),
                           ],
-                        )
+                        ),
                       ],
                     ),
                   ),
                   SizedBox(
                     height: 20.h,
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      ///================== 1 =================
-                      CustomText(
-                        text: "${index + 1}",
-                        fontSize: 60.w,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.primary,
-                      ),
-
-                      ///================== / =================
-                      CustomText(
-                        text: "/",
-                        fontSize: 60.w,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.primary,
-                      ),
-
-                      ///================== 8 =================
-                      Column(
-                        children: [
-                          SizedBox(
-                            height: 40.h,
-                          ),
-                          CustomText(
-                            text: quizController.invitationModel.value.quiz
-                                    ?.questions?.length
-                                    .toString() ??
-                                "",
-                            fontSize: 30,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.primary,
-                          ),
-                        ],
-                      ),
-                    ],
                   ),
                   SizedBox(
                     child: CustomText(
@@ -1322,6 +2240,420 @@ class _QuizScreenState extends State<QuizScreen> {
       ),
     );
   }
+ 
+
+  // buldParticipantB(context) {
+  //   return Scaffold(
+  //     body: Stack(
+  //       children: [
+  //         SizedBox(
+  //           width: double.infinity,
+  //           height: double.infinity,
+  //           child: SvgPicture.asset(
+  //             AppImages.quizImage,
+  //             width: MediaQuery.of(context).size.width,
+  //             height: MediaQuery.of(context).size.height,
+  //             fit: BoxFit.cover,
+  //           ),
+  //         ),
+  //         SingleChildScrollView(
+  //           child: Padding(
+  //             padding: const EdgeInsets.only(
+  //               top: 80,
+  //               left: 20,
+  //               right: 20,
+  //             ),
+  //             child: Column(
+  //               children: [
+  //                 Container(
+  //                   padding: EdgeInsets.all(15),
+  //                   width: MediaQuery.sizeOf(context).width,
+  //                   decoration: BoxDecoration(
+  //                       color: AppColors.purple.withOpacity(0.5),
+  //                       borderRadius: BorderRadius.all(Radius.circular(10))),
+  //                   child: Column(
+  //                     children: [
+  //                       Row(
+  //                         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+  //                         crossAxisAlignment: CrossAxisAlignment.center,
+  //                         children: [
+  //                           ///================== 1st Person =================
+  //                           Column(
+  //                             children: [
+  //                               Stack(
+  //                                 children: [
+  //                                   ///================== Profile Image ====================
+  //                                   CustomNetworkImage(
+  //                                     imageUrl: quizController
+  //                                                     .invitationModel
+  //                                                     .value
+  //                                                     .quiz
+  //                                                     ?.participantB
+  //                                                     ?.image !=
+  //                                                 null &&
+  //                                             quizController
+  //                                                 .invitationModel
+  //                                                 .value
+  //                                                 .quiz!
+  //                                                 .participantB!
+  //                                                 .image!
+  //                                                 .isNotEmpty
+  //                                         ? "${quizController.invitationModel.value.quiz?.participantB?.image}"
+  //                                         : AppConstants.unkown,
+  //                                     //  invitationController.invitationModel.value.quiz?.participantB?.image??
+
+  //                                     height: 50.h,
+  //                                     width: 50.w,
+  //                                     boxShape: BoxShape.circle,
+  //                                   ),
+
+  //                                   ///================== Flag Image ====================
+  //                                   Positioned(
+  //                                     bottom: 0,
+  //                                     right: 0,
+  //                                     child: CustomNetworkImage(
+  //                                       imageUrl: quizController.invitationModel.value.quiz?.participantB?.country?.flagUrl??AppConstants.bdFlag,
+  //                                       height: 20.h,
+  //                                       width: 20.w,
+  //                                     ),
+  //                                   ),
+  //                                 ],
+  //                               ),
+  //                               SizedBox(
+  //                                 height: 15.h,
+  //                               ),
+  //                               Container(
+  //                                 height: 35,
+  //                                 // width: 100.w,
+  //                                 decoration: BoxDecoration(
+  //                                   color: AppColors.primary,
+  //                                   borderRadius:
+  //                                       BorderRadius.all(Radius.circular(10)),
+  //                                 ),
+  //                                 child: Center(
+  //                                   child: Padding(
+  //                                     padding: EdgeInsets.all(8.0.w),
+  //                                     child: CustomText(
+  //                                       text: quizController
+  //                                               .invitationModel
+  //                                               .value
+  //                                               .quiz
+  //                                               ?.participantB
+  //                                               ?.fullName ??
+  //                                           "",
+  //                                       fontSize: 14,
+  //                                       fontWeight: FontWeight.w600,
+  //                                       color: AppColors.white,
+  //                                     ),
+  //                                   ),
+  //                                 ),
+  //                               ),
+  //                               CustomText(
+  //                                 top: 10.h,
+  //                                 text: totalScore.toInt().toString(),
+  //                                 fontSize: 12,
+  //                                 fontWeight: FontWeight.w700,
+  //                                 color: AppColors.primary,
+  //                               ),
+  //                             ],
+  //                           ),
+
+  //                           ///================== VS Icon ====================
+  //                           CustomImage(
+  //                             imageSrc: AppIcons.vsIcon,
+  //                           ),
+
+  //                           ///================== 2nd Person =================
+  //                           Column(
+  //                             children: [
+  //                               Stack(
+  //                                 children: [
+  //                                   ///================== Profile Image ====================
+  //                                   CustomNetworkImage(
+  //                                     imageUrl: quizController
+  //                                                     .invitationModel
+  //                                                     .value
+  //                                                     .quiz
+  //                                                     ?.participantA
+  //                                                     ?.image !=
+  //                                                 null &&
+  //                                             quizController
+  //                                                 .invitationModel
+  //                                                 .value
+  //                                                 .quiz!
+  //                                                 .participantA!
+  //                                                 .image!
+  //                                                 .isNotEmpty
+  //                                         ? "${quizController.invitationModel.value.quiz?.participantA?.image}"
+  //                                         : AppConstants.unkown,
+  //                                     height: 50.h,
+  //                                     width: 50.w,
+  //                                     boxShape: BoxShape.circle,
+  //                                   ),
+
+  //                                   ///================== Flag Image ====================
+  //                                   Positioned(
+  //                                     bottom: 0,
+  //                                     right: 0,
+  //                                     child: CustomNetworkImage(
+  //                                       imageUrl:quizController.invitationModel.value.quiz?.participantA?.country?.flagUrl??AppConstants.bdFlag,
+  //                                       height: 20.h,
+  //                                       width: 20.w,
+  //                                     ),
+  //                                   ),
+  //                                 ],
+  //                               ),
+  //                               SizedBox(
+  //                                 height: 15.h,
+  //                               ),
+  //                               Container(
+  //                                 height: 35,
+  //                                 // width: 100.w,
+  //                                 decoration: BoxDecoration(
+  //                                   color: AppColors.primary,
+  //                                   borderRadius:
+  //                                       BorderRadius.all(Radius.circular(10)),
+  //                                 ),
+  //                                 child: Center(
+  //                                   child: Padding(
+  //                                     padding: EdgeInsets.all(5.0.w),
+  //                                     child: CustomText(
+  //                                       text: quizController
+  //                                               .invitationModel
+  //                                               .value
+  //                                               .quiz
+  //                                               ?.participantA
+  //                                               ?.fullName ??
+  //                                           "",
+  //                                       fontSize: 14,
+  //                                       fontWeight: FontWeight.w600,
+  //                                       color: AppColors.white,
+  //                                     ),
+  //                                   ),
+  //                                 ),
+  //                               ),
+  //                               //=================== Score ===================
+  //                               CustomText(
+  //                                 top: 10.h,
+  //                                 text: "$oponentScrore",
+  //                                 fontSize: 12,
+  //                                 fontWeight: FontWeight.w700,
+  //                                 color: AppColors.primary,
+  //                               ),
+  //                             ],
+  //                           ),
+  //                         ],
+  //                       ),
+  //                       SizedBox(
+  //                         height: 20.h,
+  //                       ),
+  //                       Row(
+  //                         mainAxisAlignment: MainAxisAlignment.center,
+  //                         children: [
+  //                           CustomText(
+  //                             text:
+  //                                 "${isReadTime ? readTime.toInt() : answerTime.toInt()} s",
+  //                             fontSize: 12,
+  //                             fontWeight: FontWeight.w500,
+  //                             color: AppColors.red,
+  //                             right: 20,
+  //                           ),
+  //                           //================== Slider ====================
+  //                           Flexible(
+  //                             child: CustomSlider(
+  //                               height: 12.h,
+  //                               currentWidth: 150.w,
+  //                               currentValue:
+  //                                   isReadTime ? readTime : answerTime,
+  //                               min: 0,
+  //                               max: isReadTime
+  //                                   ? DateConverter.parseTime(quizController
+  //                                       .invitationModel
+  //                                       .value
+  //                                       .quiz!
+  //                                       .questions![index]
+  //                                       .readTime!)
+  //                                   : DateConverter.parseTime(quizController
+  //                                       .invitationModel
+  //                                       .value
+  //                                       .quiz!
+  //                                       .questions![index]
+  //                                       .answerTime!),
+  //                               color: isReadTime
+  //                                   ? AppColors.red
+  //                                   : AppColors.green,
+  //                             ),
+  //                           ),
+  //                         ],
+  //                       )
+  //                     ],
+  //                   ),
+  //                 ),
+  //                 SizedBox(
+  //                   height: 20.h,
+  //                 ),
+  //                 Row(
+  //                   mainAxisAlignment: MainAxisAlignment.center,
+  //                   crossAxisAlignment: CrossAxisAlignment.center,
+  //                   children: [
+  //                     ///================== 1 =================
+  //                     CustomText(
+  //                       text: "${index + 1}",
+  //                       fontSize: 60.w,
+  //                       fontWeight: FontWeight.w700,
+  //                       color: AppColors.primary,
+  //                     ),
+
+  //                     ///================== / =================
+  //                     CustomText(
+  //                       text: "/",
+  //                       fontSize: 60.w,
+  //                       fontWeight: FontWeight.w700,
+  //                       color: AppColors.primary,
+  //                     ),
+
+  //                     ///================== 8 =================
+  //                     Column(
+  //                       children: [
+  //                         SizedBox(
+  //                           height: 40.h,
+  //                         ),
+  //                         CustomText(
+  //                           text: quizController.invitationModel.value.quiz
+  //                                   ?.questions?.length
+  //                                   .toString() ??
+  //                               "",
+  //                           fontSize: 30,
+  //                           fontWeight: FontWeight.w700,
+  //                           color: AppColors.primary,
+  //                         ),
+  //                       ],
+  //                     ),
+  //                   ],
+  //                 ),
+  //                 SizedBox(
+  //                   child: CustomText(
+  //                     text: quizController.invitationModel.value.quiz
+  //                             ?.questions?[index].question ??
+  //                         "",
+  //                     fontSize: 16.w,
+  //                     fontWeight: FontWeight.w600,
+  //                     maxLines: 10,
+  //                     textAlign: TextAlign.justify,
+  //                     color: AppColors.neutral,
+  //                     bottom: 30.h,
+  //                   ),
+  //                 ),
+  //                 Column(
+  //                   children: [
+  //                     ///================== A =================
+  //                     CustomQuizRow(
+  //                       color: a,
+  //                       optionName: "A",
+  //                       option: quizController.invitationModel.value.quiz
+  //                               ?.questions?[index].options?.optionA ??
+  //                           "",
+  //                       onTap: () {
+  //                         submitProcessPartB(
+  //                           result: quizController.invitationModel.value.quiz
+  //                                   ?.questions?[index].options?.optionA ??
+  //                               "",
+  //                           option: "a",
+  //                           answer: quizController.invitationModel.value.quiz
+  //                                   ?.questions?[index].options?.answer ??
+  //                               "",
+  //                         );
+  //                       },
+  //                     ),
+  //                     //================== B =================
+  //                     CustomQuizRow(
+  //                       color: b,
+  //                       optionName: "B",
+  //                       option: quizController.invitationModel.value.quiz
+  //                               ?.questions?[index].options?.optionB ??
+  //                           "",
+  //                       onTap: () {
+  //                         submitProcessPartB(
+  //                           result: quizController.invitationModel.value.quiz
+  //                                   ?.questions?[index].options?.optionB ??
+  //                               "",
+  //                           option: "b",
+  //                           answer: quizController.invitationModel.value.quiz
+  //                                   ?.questions?[index].options?.answer ??
+  //                               "",
+  //                         );
+  //                       },
+  //                     ),
+  //                     //================== C =================
+  //                     CustomQuizRow(
+  //                       color: c,
+  //                       optionName: "C",
+  //                       option: quizController.invitationModel.value.quiz
+  //                               ?.questions?[index].options?.optionC ??
+  //                           "",
+  //                       onTap: () {
+  //                         submitProcessPartB(
+  //                           result: quizController.invitationModel.value.quiz
+  //                                   ?.questions?[index].options?.optionC ??
+  //                               "",
+  //                           option: "c",
+  //                           answer: quizController.invitationModel.value.quiz
+  //                                   ?.questions?[index].options?.answer ??
+  //                               "",
+  //                         );
+  //                       },
+  //                     ),
+  //                     //================== D =================
+  //                     CustomQuizRow(
+  //                       color: d,
+  //                       optionName: "D",
+  //                       option: quizController.invitationModel.value.quiz
+  //                               ?.questions?[index].options?.optionD ??
+  //                           "",
+  //                       onTap: () {
+  //                         submitProcessPartB(
+  //                           result: quizController.invitationModel.value.quiz
+  //                                   ?.questions?[index].options?.optionD ??
+  //                               "",
+  //                           option: "d",
+  //                           answer: quizController.invitationModel.value.quiz
+  //                                   ?.questions?[index].options?.answer ??
+  //                               "",
+  //                         );
+  //                       },
+  //                     ),
+  //                     //================== E =================
+  //                     CustomQuizRow(
+  //                       color: e,
+  //                       optionName: "E",
+  //                       option: quizController.invitationModel.value.quiz
+  //                               ?.questions?[index].options?.optionE ??
+  //                           "",
+  //                       onTap: () {
+  //                         submitProcessPartB(
+  //                           result: quizController.invitationModel.value.quiz
+  //                                   ?.questions?[index].options?.optionE ??
+  //                               "",
+  //                           option: "e",
+  //                           answer: quizController.invitationModel.value.quiz
+  //                                   ?.questions?[index].options?.answer ??
+  //                               "",
+  //                         );
+  //                       },
+  //                     ),
+  //                     SizedBox(
+  //                       height: 40.h,
+  //                     ),
+  //                   ],
+  //                 )
+  //               ],
+  //             ),
+  //           ),
+  //         ),
+  //       ],
+  //     ),
+  //   );
+  // }
 
 //===================================>> SEND EVENT <<==================================
 

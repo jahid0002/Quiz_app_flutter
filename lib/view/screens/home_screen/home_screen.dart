@@ -158,7 +158,9 @@ class HomeScreen extends StatelessWidget {
                         Get.to(()=> WaitForOpponentScreen( 
                           myFlagUrl: profileController.profileModel.value.country?.flagUrl ?? '', 
                           myImageUrl: profileController.profileModel.value.image ?? '', 
-                          myName: profileController.profileModel.value.fullName ?? '',
+                          myName: profileController.profileModel.value.fullName ?? '', 
+                          varsityName: profileController.profileModel.value.university ?? '', 
+                          rank: profileController.profileModel.value.rank != null ? profileController.profileModel.value.rank!.toString() : '',
                         ));
 
                       },

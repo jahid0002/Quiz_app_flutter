@@ -74,8 +74,9 @@ class _PartnerScreenState extends State<PartnerScreen> {
                         bottom: 0,
                         right: 0,
                         child: CustomNetworkImage(
-                          imageUrl: widget
-                                      .quizModel.participantA?.country?.flagUrl?? AppConstants.bdFlag ,
+                          imageUrl:
+                              widget.quizModel.participantA?.country?.flagUrl ??
+                                  AppConstants.bdFlag,
                           height: 40.h,
                           width: 40.w,
                         ),
@@ -93,27 +94,61 @@ class _PartnerScreenState extends State<PartnerScreen> {
                       color: AppColors.primary,
                       borderRadius: BorderRadius.all(Radius.circular(10)),
                     ),
-                    child: CustomText(
-                      text: widget.quizModel.participantA?.fullName ?? '',
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.white,
+                    child: Padding(
+                      padding:
+                          EdgeInsets.symmetric(horizontal: 20.0, vertical: 5),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          CustomText(
+                            text: widget.quizModel.participantA?.fullName ?? '',
+                            fontSize: 14,
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.white,
+                          ),
+                          SizedBox(
+                            width: 15.w,
+                          ),
+                          Container(
+                            height: 20.h,
+                            width: 1,
+                            color: AppColors.white,
+                          ),
+                          SizedBox(
+                            width: 15.w,
+                          ),
+                          CustomText(
+                            text: widget.quizModel.participantA?.rank ?? '',
+                            fontSize: 14,
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.white,
+                          ),
+                        ],
+                      ),
                     ),
+
+                    //  CustomText(
+                    //   text: widget.quizModel.participantA?.fullName ?? '',
+                    //   fontSize: 14,
+                    //   fontWeight: FontWeight.w500,
+                    //   color: AppColors.white,
+                    // ),
                   ),
-                  // CustomText(
-                  //   top: 10.h,
-                  //   text: "University",
-                  //   fontSize: 12,
-                  //   fontWeight: FontWeight.w400,
-                  //   color: AppColors.white,
-                  // ),
-                  // CustomText(
-                  //   top: 10.h,
-                  //   text: "King's College London",
-                  //   fontSize: 12,
-                  //   fontWeight: FontWeight.w400,
-                  //   color: AppColors.neutral,
-                  // ),
+                  CustomText(
+                    top: 10.h,
+                    text: "University",
+                    fontSize: 12,
+                    fontWeight: FontWeight.w400,
+                    color: AppColors.white,
+                  ),
+                  CustomText(
+                    top: 10.h,
+                    text: widget.quizModel.participantA?.university ?? '',
+                    fontSize: 12,
+                    fontWeight: FontWeight.w400,
+                    color: AppColors.neutral,
+                  ),
                 ],
               ),
             ),
@@ -141,7 +176,9 @@ class _PartnerScreenState extends State<PartnerScreen> {
                         bottom: 0,
                         right: 0,
                         child: CustomNetworkImage(
-                          imageUrl: widget.quizModel.participantB?.country?.flagUrl ?? AppConstants.bdFlag,
+                          imageUrl:
+                              widget.quizModel.participantB?.country?.flagUrl ??
+                                  AppConstants.bdFlag,
                           height: 40.h,
                           width: 40.w,
                         ),
@@ -159,27 +196,54 @@ class _PartnerScreenState extends State<PartnerScreen> {
                       color: AppColors.primary,
                       borderRadius: BorderRadius.all(Radius.circular(10)),
                     ),
-                    child: CustomText(
-                      text: widget.quizModel.participantB?.fullName ?? '',
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.white,
+                    child: Padding(
+                      padding:
+                          EdgeInsets.symmetric(horizontal: 20.0, vertical: 5),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          CustomText(
+                            text: widget.quizModel.participantB?.fullName ?? '',
+                            fontSize: 14,
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.white,
+                          ),
+                          SizedBox(
+                            width: 15.w,
+                          ),
+                          Container(
+                            height: 20.h,
+                            width: 1,
+                            color: AppColors.white,
+                          ),
+                          SizedBox(
+                            width: 15.w,
+                          ),
+                          CustomText(
+                            text: widget.quizModel.participantB?.rank ?? '',
+                            fontSize: 14,
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.white,
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                  // CustomText(
-                  //   top: 10.h,
-                  //   text: "University",
-                  //   fontSize: 12,
-                  //   fontWeight: FontWeight.w400,
-                  //   color: AppColors.white,
-                  // ),
-                  // CustomText(
-                  //   top: 10.h,
-                  //   text: "King's College London",
-                  //   fontSize: 12,
-                  //   fontWeight: FontWeight.w400,
-                  //   color: AppColors.neutral,
-                  // ),
+                  CustomText(
+                    top: 10.h,
+                    text: "University",
+                    fontSize: 12,
+                    fontWeight: FontWeight.w400,
+                    color: AppColors.white,
+                  ),
+                  CustomText(
+                    top: 10.h,
+                    text: widget.quizModel.participantB?.university ?? '',
+                    fontSize: 12,
+                    fontWeight: FontWeight.w400,
+                    color: AppColors.neutral,
+                  ),
                 ],
               ),
             ),

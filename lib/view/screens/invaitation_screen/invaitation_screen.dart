@@ -103,7 +103,7 @@ class InvaitationScreen extends StatelessWidget {
                                           return CustomInvaitationCard(
                                           possition: "",
                                           name: data.quiz?.participantA?.fullName??'',
-                                          score: "100",
+                                          score: data.quiz?.participantA?.rank??"New",
                                           image: data.quiz?.participantA?.image !=
                                                   null &&
                                              
