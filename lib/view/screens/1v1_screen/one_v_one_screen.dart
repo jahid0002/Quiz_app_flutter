@@ -12,10 +12,8 @@ import 'package:flutter_project_quiz_app/service/api_url.dart';
 import 'package:flutter_project_quiz_app/service/socket_service.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
-import 'package:flutter_project_quiz_app/utils/app_icons/app_icons.dart';
 import 'package:flutter_project_quiz_app/utils/app_images/app_images.dart';
 import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
-import 'package:flutter_project_quiz_app/view/components/custom_image/custom_image.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_netwrok_image/custom_network_image.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_slider/custom_slider.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
@@ -39,6 +37,8 @@ class OneVOneScreen extends StatefulWidget {
 
 class _QuizScreenState extends State<OneVOneScreen> {
   final double optionSize = 14.w;
+  final double imageSize = 42.w;
+  final double imageSize2 = 18.w;
   @override
   void initState() {
     super.initState();
@@ -347,8 +347,8 @@ class _QuizScreenState extends State<OneVOneScreen> {
           ),
           SingleChildScrollView(
             child: Padding(
-              padding: const EdgeInsets.only(
-                top: 80,
+              padding: EdgeInsets.only(
+                top: 50.h,
                 left: 20,
                 right: 20,
               ),
@@ -367,11 +367,14 @@ class _QuizScreenState extends State<OneVOneScreen> {
                                 userId
                             ? Row(
                                 mainAxisAlignment:
-                                    MainAxisAlignment.spaceEvenly,
+                                    MainAxisAlignment.spaceBetween,
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
                                   ///================== 1st Person =================
-                                  Column(
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Stack(
                                         children: [
@@ -391,8 +394,8 @@ class _QuizScreenState extends State<OneVOneScreen> {
                                                         .isNotEmpty
                                                 ? "${quizController.quizModel.value.participantB?.image}"
                                                 : AppConstants.unkown,
-                                            height: 50.h,
-                                            width: 50.w,
+                                            height: imageSize,
+                                            width: imageSize,
                                             boxShape: BoxShape.circle,
                                           ),
 
@@ -408,45 +411,85 @@ class _QuizScreenState extends State<OneVOneScreen> {
                                                       ?.country
                                                       ?.flagUrl ??
                                                   AppConstants.bdFlag,
-                                              height: 20.h,
-                                              width: 20.w,
+                                              height: imageSize2,
+                                              width: imageSize2,
                                             ),
                                           ),
                                         ],
                                       ),
                                       SizedBox(
-                                        height: 15.h,
+                                        width: 5.w,
                                       ),
-                                      Container(
-                                        // height: 35,
-                                        // width: 150.w,
-                                        decoration: BoxDecoration(
-                                          color: AppColors.primary,
-                                          borderRadius: BorderRadius.all(
-                                              Radius.circular(10)),
-                                        ),
-                                        child: Center(
-                                          child: Padding(
-                                            padding: EdgeInsets.all(5.0.w),
-                                            child: CustomText(
-                                              text: quizController
-                                                      .quizModel
-                                                      .value
-                                                      .participantB
-                                                      ?.fullName ??
-                                                  "",
-                                              fontSize: 14,
-                                              fontWeight: FontWeight.w600,
-                                              color: AppColors.white,
+                                      Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          Container(
+                                            // height: 35,
+                                            // width: 150.w,
+                                            decoration: BoxDecoration(
+                                              color: AppColors.primary,
+                                              borderRadius: BorderRadius.all(
+                                                  Radius.circular(10)),
+                                            ),
+                                            child: Center(
+                                              child: Padding(
+                                                padding: EdgeInsets.all(5.0.w),
+                                                child: CustomText(
+                                                  text: quizController
+                                                          .quizModel
+                                                          .value
+                                                          .participantB
+                                                          ?.fullName ??
+                                                      "",
+                                                  fontSize: 12.w,
+                                                  fontWeight: FontWeight.w600,
+                                                  color: AppColors.white,
+                                                ),
+                                              ),
                                             ),
                                           ),
-                                        ),
+                                          CustomText(
+                                            //right: 5.w,
+                                            // left: 40.w,
+                                            top: 8.h,
+                                            text: "${totalScore.toInt()}",
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w700,
+                                            color: AppColors.primary,
+                                          ),
+                                        ],
                                       ),
-                                      //=================== Participant B Score ===================
+                                    ],
+                                  ),
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
+                                    children: [
+                                      ///================== 1 =================
                                       CustomText(
-                                        top: 10.h,
-                                        text: "${totalScore.toInt()}",
-                                        fontSize: 12,
+                                        text: "${index + 1}",
+                                        fontSize: 18.w,
+                                        fontWeight: FontWeight.w700,
+                                        color: AppColors.primary,
+                                      ),
+
+                                      ///================== / =================
+                                      CustomText(
+                                        text: "/",
+                                        fontSize: 18.w,
+                                        fontWeight: FontWeight.w700,
+                                        color: AppColors.primary,
+                                      ),
+
+                                      ///================== 8 =================
+                                      CustomText(
+                                        text: quizController.quizModel.value
+                                                .questions?.length
+                                                .toString() ??
+                                            "",
+                                        fontSize: 18.w,
                                         fontWeight: FontWeight.w700,
                                         color: AppColors.primary,
                                       ),
@@ -454,11 +497,52 @@ class _QuizScreenState extends State<OneVOneScreen> {
                                   ),
 
                                   ///================== VS Icon ====================
-                                  CustomImage(imageSrc: AppIcons.vsIcon),
+                                  //  CustomImage(imageSrc: AppIcons.vsIcon),
 
                                   ///================== 2nd Person =================
-                                  Column(
+                                  Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
+                                      Column(
+                                        children: [
+                                          Container(
+                                            // height: 35,
+                                            //  width: 100.w,
+                                            decoration: BoxDecoration(
+                                              color: AppColors.primary,
+                                              borderRadius: BorderRadius.all(
+                                                  Radius.circular(10)),
+                                            ),
+                                            child: Center(
+                                              child: Padding(
+                                                padding: EdgeInsets.all(5.0.w),
+                                                child: CustomText(
+                                                  text: quizController
+                                                          .quizModel
+                                                          .value
+                                                          .participantA
+                                                          ?.fullName ??
+                                                      "",
+                                                  fontSize: 14,
+                                                  fontWeight: FontWeight.w600,
+                                                  color: AppColors.white,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                          CustomText(
+                                            top: 8.h,
+                                            text: oponentScrore.toString(),
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w700,
+                                            color: AppColors.primary,
+                                          ),
+                                        ],
+                                      ),
+                                      SizedBox(
+                                        width: 5.w,
+                                      ),
                                       Stack(
                                         children: [
                                           ///================== Profile Image ====================
@@ -477,8 +561,8 @@ class _QuizScreenState extends State<OneVOneScreen> {
                                                         .isNotEmpty
                                                 ? "${quizController.quizModel.value.participantA?.image}"
                                                 : AppConstants.unkown,
-                                            height: 50.h,
-                                            width: 50.w,
+                                            height: imageSize,
+                                            width: imageSize,
                                             boxShape: BoxShape.circle,
                                           ),
 
@@ -494,59 +578,29 @@ class _QuizScreenState extends State<OneVOneScreen> {
                                                       ?.country
                                                       ?.flagUrl ??
                                                   AppConstants.bdFlag,
-                                              height: 20.h,
-                                              width: 20.w,
+                                              height: imageSize2,
+                                              width: imageSize2,
                                             ),
                                           ),
                                         ],
-                                      ),
-                                      SizedBox(
-                                        height: 15.h,
-                                      ),
-                                      Container(
-                                        // height: 35,
-                                        //  width: 100.w,
-                                        decoration: BoxDecoration(
-                                          color: AppColors.primary,
-                                          borderRadius: BorderRadius.all(
-                                              Radius.circular(10)),
-                                        ),
-                                        child: Center(
-                                          child: Padding(
-                                            padding: EdgeInsets.all(5.0.w),
-                                            child: CustomText(
-                                              text: quizController
-                                                      .quizModel
-                                                      .value
-                                                      .participantA
-                                                      ?.fullName ??
-                                                  "",
-                                              fontSize: 14,
-                                              fontWeight: FontWeight.w600,
-                                              color: AppColors.white,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                      //===================== Participant B Score ================
-                                      CustomText(
-                                        top: 10.h,
-                                        text: oponentScrore.toString(),
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w700,
-                                        color: AppColors.primary,
                                       ),
                                     ],
                                   ),
                                 ],
                               )
-                            : Row(
+                            :
+                            //=========================== Else =======================
+
+                            Row(
                                 mainAxisAlignment:
-                                    MainAxisAlignment.spaceEvenly,
+                                    MainAxisAlignment.spaceBetween,
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
                                   ///================== 1st Person =================
-                                  Column(
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Stack(
                                         children: [
@@ -566,8 +620,8 @@ class _QuizScreenState extends State<OneVOneScreen> {
                                                         .isNotEmpty
                                                 ? "${quizController.quizModel.value.participantA?.image}"
                                                 : AppConstants.unkown,
-                                            height: 50.h,
-                                            width: 50.w,
+                                            height: imageSize,
+                                            width: imageSize,
                                             boxShape: BoxShape.circle,
                                           ),
 
@@ -583,45 +637,85 @@ class _QuizScreenState extends State<OneVOneScreen> {
                                                       ?.country
                                                       ?.flagUrl ??
                                                   AppConstants.bdFlag,
-                                              height: 20.h,
-                                              width: 20.w,
+                                              height: imageSize2,
+                                              width: imageSize2,
                                             ),
                                           ),
                                         ],
                                       ),
                                       SizedBox(
-                                        height: 15.h,
+                                        width: 5.w,
                                       ),
-                                      Container(
-                                        // height: 35,
-                                        // width: 150.w,
-                                        decoration: BoxDecoration(
-                                          color: AppColors.primary,
-                                          borderRadius: BorderRadius.all(
-                                              Radius.circular(10)),
-                                        ),
-                                        child: Center(
-                                          child: Padding(
-                                            padding: EdgeInsets.all(5.0.w),
-                                            child: CustomText(
-                                              text: quizController
-                                                      .quizModel
-                                                      .value
-                                                      .participantA
-                                                      ?.fullName ??
-                                                  "",
-                                              fontSize: 14,
-                                              fontWeight: FontWeight.w600,
-                                              color: AppColors.white,
+                                      Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          Container(
+                                            // height: 35,
+                                            // width: 150.w,
+                                            decoration: BoxDecoration(
+                                              color: AppColors.primary,
+                                              borderRadius: BorderRadius.all(
+                                                  Radius.circular(10)),
+                                            ),
+                                            child: Center(
+                                              child: Padding(
+                                                padding: EdgeInsets.all(5.0.w),
+                                                child: CustomText(
+                                                  text: quizController
+                                                          .quizModel
+                                                          .value
+                                                          .participantA
+                                                          ?.fullName ??
+                                                      "",
+                                                  fontSize: 12.w,
+                                                  fontWeight: FontWeight.w600,
+                                                  color: AppColors.white,
+                                                ),
+                                              ),
                                             ),
                                           ),
-                                        ),
+                                          CustomText(
+                                            //right: 5.w,
+                                            // left: 40.w,
+                                            top: 8.h,
+                                            text: "${totalScore.toInt()}",
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w700,
+                                            color: AppColors.primary,
+                                          ),
+                                        ],
                                       ),
-                                      //=================== Participant B Score ===================
+                                    ],
+                                  ),
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      ///================== 1 =================
                                       CustomText(
-                                        top: 10.h,
-                                        text: "${totalScore.toInt()}",
-                                        fontSize: 12,
+                                        text: "${index + 1}",
+                                        fontSize: 18.w,
+                                        fontWeight: FontWeight.w700,
+                                        color: AppColors.primary,
+                                      ),
+
+                                      ///================== / =================
+                                      CustomText(
+                                        text: "/",
+                                        fontSize: 18.w,
+                                        fontWeight: FontWeight.w700,
+                                        color: AppColors.primary,
+                                      ),
+
+                                      ///================== 8 =================
+                                      CustomText(
+                                        text: quizController.quizModel.value
+                                                .questions?.length
+                                                .toString() ??
+                                            "",
+                                        fontSize: 18.w,
                                         fontWeight: FontWeight.w700,
                                         color: AppColors.primary,
                                       ),
@@ -629,11 +723,52 @@ class _QuizScreenState extends State<OneVOneScreen> {
                                   ),
 
                                   ///================== VS Icon ====================
-                                  CustomImage(imageSrc: AppIcons.vsIcon),
+                                  //  CustomImage(imageSrc: AppIcons.vsIcon),
 
                                   ///================== 2nd Person =================
-                                  Column(
+                                  Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
+                                      Column(
+                                        children: [
+                                          Container(
+                                            // height: 35,
+                                            //  width: 100.w,
+                                            decoration: BoxDecoration(
+                                              color: AppColors.primary,
+                                              borderRadius: BorderRadius.all(
+                                                  Radius.circular(10)),
+                                            ),
+                                            child: Center(
+                                              child: Padding(
+                                                padding: EdgeInsets.all(5.0.w),
+                                                child: CustomText(
+                                                  text: quizController
+                                                          .quizModel
+                                                          .value
+                                                          .participantB
+                                                          ?.fullName ??
+                                                      "",
+                                                  fontSize: 14,
+                                                  fontWeight: FontWeight.w600,
+                                                  color: AppColors.white,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                          CustomText(
+                                            top: 8.h,
+                                            text: oponentScrore.toString(),
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w700,
+                                            color: AppColors.primary,
+                                          ),
+                                        ],
+                                      ),
+                                      SizedBox(
+                                        width: 5.w,
+                                      ),
                                       Stack(
                                         children: [
                                           ///================== Profile Image ====================
@@ -652,8 +787,8 @@ class _QuizScreenState extends State<OneVOneScreen> {
                                                         .isNotEmpty
                                                 ? "${quizController.quizModel.value.participantB?.image}"
                                                 : AppConstants.unkown,
-                                            height: 50.h,
-                                            width: 50.w,
+                                            height: imageSize,
+                                            width: imageSize,
                                             boxShape: BoxShape.circle,
                                           ),
 
@@ -669,141 +804,65 @@ class _QuizScreenState extends State<OneVOneScreen> {
                                                       ?.country
                                                       ?.flagUrl ??
                                                   AppConstants.bdFlag,
-                                              height: 20.h,
-                                              width: 20.w,
+                                              height: imageSize2,
+                                              width: imageSize2,
                                             ),
                                           ),
                                         ],
-                                      ),
-                                      SizedBox(
-                                        height: 15.h,
-                                      ),
-                                      Container(
-                                        // height: 35,
-                                        //  width: 100.w,
-                                        decoration: BoxDecoration(
-                                          color: AppColors.primary,
-                                          borderRadius: BorderRadius.all(
-                                              Radius.circular(10)),
-                                        ),
-                                        child: Center(
-                                          child: Padding(
-                                            padding: EdgeInsets.all(5.0.w),
-                                            child: CustomText(
-                                              text: quizController
-                                                      .quizModel
-                                                      .value
-                                                      .participantB
-                                                      ?.fullName ??
-                                                  "",
-                                              fontSize: 14,
-                                              fontWeight: FontWeight.w600,
-                                              color: AppColors.white,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                      //===================== Participant B Score ================
-                                      CustomText(
-                                        top: 10.h,
-                                        text: oponentScrore.toString(),
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w700,
-                                        color: AppColors.primary,
                                       ),
                                     ],
                                   ),
                                 ],
                               ),
-
-                        //======================================== End ==============================
                         SizedBox(
-                          height: 20.h,
+                          height: 10.h,
                         ),
-                        Row(
+                        //========================= Slider ======================
+                        Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
+////////////////////// ================== SLIDER ====================
+
+                            CustomSlider(
+                              height: 5.h,
+                              currentWidth: 250.w,
+                              currentValue: isReadTime ? readTime : answerTime,
+                              min: 0,
+                              max: isReadTime
+                                  ? DateConverter.parseTime(quizController
+                                      .quizModel
+                                      .value
+                                      .questions![index]
+                                      .readTime!)
+                                  : DateConverter.parseTime(quizController
+                                      .quizModel
+                                      .value
+                                      .questions![index]
+                                      .answerTime!),
+                              color:
+                                  isReadTime ? AppColors.red : AppColors.green,
+                            ),
+                            SizedBox(
+                              height: 3.h,
+                            ),
                             CustomText(
                               text:
                                   "${isReadTime ? readTime.toInt() : answerTime.toInt()} s",
-                              fontSize: 12,
+                              fontSize: 12.w,
                               fontWeight: FontWeight.w500,
-                              color: AppColors.red,
-                              right: 20,
-                            ),
-
-////////////////////// ================== SLIDER ====================
-
-                            Flexible(
-                              child: CustomSlider(
-                                height: 12.h,
-                                currentWidth: 150.w,
-                                currentValue:
-                                    isReadTime ? readTime : answerTime,
-                                min: 0,
-                                max: isReadTime
-                                    ? DateConverter.parseTime(quizController
-                                        .quizModel
-                                        .value
-                                        .questions![index]
-                                        .readTime!)
-                                    : DateConverter.parseTime(quizController
-                                        .quizModel
-                                        .value
-                                        .questions![index]
-                                        .answerTime!),
-                                color: isReadTime
-                                    ? AppColors.red
-                                    : AppColors.green,
-                              ),
+                              color:
+                                  isReadTime ? AppColors.red : AppColors.green,
+                              // right: 20,
                             ),
                           ],
-                        )
+                        ),
                       ],
                     ),
                   ),
                   SizedBox(
                     height: 20.h,
                   ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      ///================== 1 =================
-                      CustomText(
-                        text: "${index + 1}",
-                        fontSize: 60.w,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.primary,
-                      ),
 
-                      ///================== / =================
-                      CustomText(
-                        text: "/",
-                        fontSize: 60.w,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.primary,
-                      ),
-
-                      ///================== 8 =================
-                      Column(
-                        children: [
-                          SizedBox(
-                            height: 40.h,
-                          ),
-                          CustomText(
-                            text: quizController
-                                    .quizModel.value.questions?.length
-                                    .toString() ??
-                                "",
-                            fontSize: 30,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.primary,
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
                   //=========================== Question =========================
                   SizedBox(
                     // height: 200.h,
@@ -813,8 +872,8 @@ class _QuizScreenState extends State<OneVOneScreen> {
                           "",
                       fontSize: 16.w,
                       fontWeight: FontWeight.w600,
-                      maxLines: 10,
-                      textAlign: TextAlign.justify,
+                      maxLines: 1000,
+                      textAlign: TextAlign.start,
                       color: AppColors.neutral,
                       bottom: 30.h,
                     ),
@@ -1148,11 +1207,13 @@ class _QuizScreenState extends State<OneVOneScreen> {
                                 userId
                             ? Row(
                                 mainAxisAlignment:
-                                    MainAxisAlignment.spaceEvenly,
+                                    MainAxisAlignment.spaceBetween,
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
                                   ///================== 1st Person =================
-                                  Column(
+                                  Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Stack(
                                         children: [
@@ -1176,8 +1237,8 @@ class _QuizScreenState extends State<OneVOneScreen> {
                                                 : AppConstants.unkown,
                                             //  invitationController.invitationModel.value.quiz?.participantB?.image??
 
-                                            height: 50.h,
-                                            width: 50.w,
+                                            height: imageSize,
+                                            width: imageSize,
                                             boxShape: BoxShape.circle,
                                           ),
 
@@ -1194,45 +1255,86 @@ class _QuizScreenState extends State<OneVOneScreen> {
                                                       ?.country
                                                       ?.flagUrl ??
                                                   AppConstants.bdFlag,
-                                              height: 20.h,
-                                              width: 20.w,
+                                              height: imageSize2,
+                                              width: imageSize2,
                                             ),
                                           ),
                                         ],
                                       ),
+                                      // SizedBox(
+                                      //   height: 15.h,
+                                      // ),
                                       SizedBox(
-                                        height: 15.h,
+                                        width: 5.w,
                                       ),
-                                      Container(
-                                        height: 35,
-                                        // width: 100.w,
-                                        decoration: BoxDecoration(
-                                          color: AppColors.primary,
-                                          borderRadius: BorderRadius.all(
-                                              Radius.circular(10)),
-                                        ),
-                                        child: Center(
-                                          child: Padding(
-                                            padding: EdgeInsets.all(8.0.w),
-                                            child: CustomText(
-                                              text: quizController
-                                                      .invitationModel
-                                                      .value
-                                                      .quiz
-                                                      ?.participantA
-                                                      ?.fullName ??
-                                                  "",
-                                              fontSize: 14,
-                                              fontWeight: FontWeight.w600,
-                                              color: AppColors.white,
+                                      Column(
+                                        children: [
+                                          Container(
+                                            height: 35,
+                                            // width: 100.w,
+                                            decoration: BoxDecoration(
+                                              color: AppColors.primary,
+                                              borderRadius: BorderRadius.all(
+                                                  Radius.circular(10)),
+                                            ),
+                                            child: Center(
+                                              child: Padding(
+                                                padding: EdgeInsets.all(8.0.w),
+                                                child: CustomText(
+                                                  text: quizController
+                                                          .invitationModel
+                                                          .value
+                                                          .quiz
+                                                          ?.participantA
+                                                          ?.fullName ??
+                                                      "",
+                                                  fontSize: 12.w,
+                                                  fontWeight: FontWeight.w600,
+                                                  color: AppColors.white,
+                                                ),
+                                              ),
                                             ),
                                           ),
-                                        ),
+                                          CustomText(
+                                            top: 10.h,
+                                            text: totalScore.toInt().toString(),
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w700,
+                                            color: AppColors.primary,
+                                          ),
+                                        ],
                                       ),
+                                    ],
+                                  ),
+
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
+                                    children: [
+                                      ///================== 1 =================
                                       CustomText(
-                                        top: 10.h,
-                                        text: totalScore.toInt().toString(),
-                                        fontSize: 12,
+                                        text: "${index + 1}",
+                                        fontSize: 18.w,
+                                        fontWeight: FontWeight.w700,
+                                        color: AppColors.primary,
+                                      ),
+
+                                      ///================== / =================
+                                      CustomText(
+                                        text: "/",
+                                        fontSize: 18.w,
+                                        fontWeight: FontWeight.w700,
+                                        color: AppColors.primary,
+                                      ),
+
+                                      ///================== 8 =================
+                                      CustomText(
+                                        text: quizController.invitationModel
+                                                .value.quiz?.questions?.length
+                                                .toString() ??
+                                            "",
+                                        fontSize: 18.w,
                                         fontWeight: FontWeight.w700,
                                         color: AppColors.primary,
                                       ),
@@ -1240,13 +1342,55 @@ class _QuizScreenState extends State<OneVOneScreen> {
                                   ),
 
                                   ///================== VS Icon ====================
-                                  CustomImage(
-                                    imageSrc: AppIcons.vsIcon,
-                                  ),
+                                  // CustomImage(
+                                  //   imageSrc: AppIcons.vsIcon,
+                                  // ),
 
                                   ///================== 2nd Person =================
-                                  Column(
+                                  Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
+                                      Column(
+                                        children: [
+                                          Container(
+                                            height: 35,
+                                            // width: 100.w,
+                                            decoration: BoxDecoration(
+                                              color: AppColors.primary,
+                                              borderRadius: BorderRadius.all(
+                                                  Radius.circular(10)),
+                                            ),
+                                            child: Center(
+                                              child: Padding(
+                                                padding: EdgeInsets.all(5.0.w),
+                                                child: CustomText(
+                                                  text: quizController
+                                                          .invitationModel
+                                                          .value
+                                                          .quiz
+                                                          ?.participantB
+                                                          ?.fullName ??
+                                                      "",
+                                                  fontSize: 12.w,
+                                                  fontWeight: FontWeight.w600,
+                                                  color: AppColors.white,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                          CustomText(
+                                            top: 10.h,
+                                            text: "$oponentScrore",
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w700,
+                                            color: AppColors.primary,
+                                          ),
+                                        ],
+                                      ),
+                                      SizedBox(
+                                        width: 5.w,
+                                      ),
                                       Stack(
                                         children: [
                                           ///================== Profile Image ====================
@@ -1267,8 +1411,8 @@ class _QuizScreenState extends State<OneVOneScreen> {
                                                         .isNotEmpty
                                                 ? "${quizController.invitationModel.value.quiz?.participantB?.image}"
                                                 : AppConstants.unkown,
-                                            height: 50.h,
-                                            width: 50.w,
+                                            height: imageSize,
+                                            width: imageSize,
                                             boxShape: BoxShape.circle,
                                           ),
 
@@ -1291,54 +1435,22 @@ class _QuizScreenState extends State<OneVOneScreen> {
                                           ),
                                         ],
                                       ),
-                                      SizedBox(
-                                        height: 15.h,
-                                      ),
-                                      Container(
-                                        height: 35,
-                                        // width: 100.w,
-                                        decoration: BoxDecoration(
-                                          color: AppColors.primary,
-                                          borderRadius: BorderRadius.all(
-                                              Radius.circular(10)),
-                                        ),
-                                        child: Center(
-                                          child: Padding(
-                                            padding: EdgeInsets.all(5.0.w),
-                                            child: CustomText(
-                                              text: quizController
-                                                      .invitationModel
-                                                      .value
-                                                      .quiz
-                                                      ?.participantB
-                                                      ?.fullName ??
-                                                  "",
-                                              fontSize: 14,
-                                              fontWeight: FontWeight.w600,
-                                              color: AppColors.white,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
+
                                       //=================== Score ===================
-                                      CustomText(
-                                        top: 10.h,
-                                        text: "$oponentScrore",
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w700,
-                                        color: AppColors.primary,
-                                      ),
                                     ],
                                   ),
                                 ],
                               )
+                            //============================= Else ================
                             : Row(
                                 mainAxisAlignment:
-                                    MainAxisAlignment.spaceEvenly,
+                                    MainAxisAlignment.spaceBetween,
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
                                   ///================== 1st Person =================
-                                  Column(
+                                  Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Stack(
                                         children: [
@@ -1362,8 +1474,8 @@ class _QuizScreenState extends State<OneVOneScreen> {
                                                 : AppConstants.unkown,
                                             //  invitationController.invitationModel.value.quiz?.participantB?.image??
 
-                                            height: 50.h,
-                                            width: 50.w,
+                                            height: imageSize,
+                                            width: imageSize,
                                             boxShape: BoxShape.circle,
                                           ),
 
@@ -1380,45 +1492,86 @@ class _QuizScreenState extends State<OneVOneScreen> {
                                                       ?.country
                                                       ?.flagUrl ??
                                                   AppConstants.bdFlag,
-                                              height: 20.h,
-                                              width: 20.w,
+                                              height: imageSize2,
+                                              width: imageSize2,
                                             ),
                                           ),
                                         ],
                                       ),
+                                      // SizedBox(
+                                      //   height: 15.h,
+                                      // ),
                                       SizedBox(
-                                        height: 15.h,
+                                        width: 5.w,
                                       ),
-                                      Container(
-                                        height: 35,
-                                        // width: 100.w,
-                                        decoration: BoxDecoration(
-                                          color: AppColors.primary,
-                                          borderRadius: BorderRadius.all(
-                                              Radius.circular(10)),
-                                        ),
-                                        child: Center(
-                                          child: Padding(
-                                            padding: EdgeInsets.all(8.0.w),
-                                            child: CustomText(
-                                              text: quizController
-                                                      .invitationModel
-                                                      .value
-                                                      .quiz
-                                                      ?.participantB
-                                                      ?.fullName ??
-                                                  "",
-                                              fontSize: 14,
-                                              fontWeight: FontWeight.w600,
-                                              color: AppColors.white,
+                                      Column(
+                                        children: [
+                                          Container(
+                                            height: 35,
+                                            // width: 100.w,
+                                            decoration: BoxDecoration(
+                                              color: AppColors.primary,
+                                              borderRadius: BorderRadius.all(
+                                                  Radius.circular(10)),
+                                            ),
+                                            child: Center(
+                                              child: Padding(
+                                                padding: EdgeInsets.all(8.0.w),
+                                                child: CustomText(
+                                                  text: quizController
+                                                          .invitationModel
+                                                          .value
+                                                          .quiz
+                                                          ?.participantB
+                                                          ?.fullName ??
+                                                      "",
+                                                  fontSize: 12.w,
+                                                  fontWeight: FontWeight.w600,
+                                                  color: AppColors.white,
+                                                ),
+                                              ),
                                             ),
                                           ),
-                                        ),
+                                          CustomText(
+                                            top: 10.h,
+                                            text: totalScore.toInt().toString(),
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w700,
+                                            color: AppColors.primary,
+                                          ),
+                                        ],
                                       ),
+                                    ],
+                                  ),
+
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
+                                    children: [
+                                      ///================== 1 =================
                                       CustomText(
-                                        top: 10.h,
-                                        text: totalScore.toInt().toString(),
-                                        fontSize: 12,
+                                        text: "${index + 1}",
+                                        fontSize: 18.w,
+                                        fontWeight: FontWeight.w700,
+                                        color: AppColors.primary,
+                                      ),
+
+                                      ///================== / =================
+                                      CustomText(
+                                        text: "/",
+                                        fontSize: 18.w,
+                                        fontWeight: FontWeight.w700,
+                                        color: AppColors.primary,
+                                      ),
+
+                                      ///================== 8 =================
+                                      CustomText(
+                                        text: quizController.invitationModel
+                                                .value.quiz?.questions?.length
+                                                .toString() ??
+                                            "",
+                                        fontSize: 18.w,
                                         fontWeight: FontWeight.w700,
                                         color: AppColors.primary,
                                       ),
@@ -1426,13 +1579,55 @@ class _QuizScreenState extends State<OneVOneScreen> {
                                   ),
 
                                   ///================== VS Icon ====================
-                                  CustomImage(
-                                    imageSrc: AppIcons.vsIcon,
-                                  ),
+                                  // CustomImage(
+                                  //   imageSrc: AppIcons.vsIcon,
+                                  // ),
 
                                   ///================== 2nd Person =================
-                                  Column(
+                                  Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
+                                      Column(
+                                        children: [
+                                          Container(
+                                            height: 35,
+                                            // width: 100.w,
+                                            decoration: BoxDecoration(
+                                              color: AppColors.primary,
+                                              borderRadius: BorderRadius.all(
+                                                  Radius.circular(10)),
+                                            ),
+                                            child: Center(
+                                              child: Padding(
+                                                padding: EdgeInsets.all(5.0.w),
+                                                child: CustomText(
+                                                  text: quizController
+                                                          .invitationModel
+                                                          .value
+                                                          .quiz
+                                                          ?.participantA
+                                                          ?.fullName ??
+                                                      "",
+                                                  fontSize: 12.w,
+                                                  fontWeight: FontWeight.w600,
+                                                  color: AppColors.white,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                          CustomText(
+                                            top: 10.h,
+                                            text: "$oponentScrore",
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w700,
+                                            color: AppColors.primary,
+                                          ),
+                                        ],
+                                      ),
+                                      SizedBox(
+                                        width: 5.w,
+                                      ),
                                       Stack(
                                         children: [
                                           ///================== Profile Image ====================
@@ -1453,8 +1648,8 @@ class _QuizScreenState extends State<OneVOneScreen> {
                                                         .isNotEmpty
                                                 ? "${quizController.invitationModel.value.quiz?.participantA?.image}"
                                                 : AppConstants.unkown,
-                                            height: 50.h,
-                                            width: 50.w,
+                                            height: imageSize,
+                                            width: imageSize,
                                             boxShape: BoxShape.circle,
                                           ),
 
@@ -1477,133 +1672,61 @@ class _QuizScreenState extends State<OneVOneScreen> {
                                           ),
                                         ],
                                       ),
-                                      SizedBox(
-                                        height: 15.h,
-                                      ),
-                                      Container(
-                                        height: 35,
-                                        // width: 100.w,
-                                        decoration: BoxDecoration(
-                                          color: AppColors.primary,
-                                          borderRadius: BorderRadius.all(
-                                              Radius.circular(10)),
-                                        ),
-                                        child: Center(
-                                          child: Padding(
-                                            padding: EdgeInsets.all(5.0.w),
-                                            child: CustomText(
-                                              text: quizController
-                                                      .invitationModel
-                                                      .value
-                                                      .quiz
-                                                      ?.participantA
-                                                      ?.fullName ??
-                                                  "",
-                                              fontSize: 14,
-                                              fontWeight: FontWeight.w600,
-                                              color: AppColors.white,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
+
                                       //=================== Score ===================
-                                      CustomText(
-                                        top: 10.h,
-                                        text: "$oponentScrore",
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w700,
-                                        color: AppColors.primary,
-                                      ),
                                     ],
                                   ),
                                 ],
                               ),
                         SizedBox(
-                          height: 20.h,
+                          height: 10.h,
                         ),
-                        Row(
+                        //================== Slider ===================
+                        Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
+////////////////////// ================== SLIDER ====================
+
+                            CustomSlider(
+                              height: 5.h,
+                              currentWidth: 250.w,
+                              currentValue: isReadTime ? readTime : answerTime,
+                              min: 0,
+                              max: isReadTime
+                                  ? DateConverter.parseTime(quizController
+                                      .invitationModel
+                                      .value
+                                      .quiz!
+                                      .questions![index]
+                                      .readTime!)
+                                  : DateConverter.parseTime(quizController
+                                      .invitationModel
+                                      .value
+                                      .quiz!
+                                      .questions![index]
+                                      .readTime!),
+                              color:
+                                  isReadTime ? AppColors.red : AppColors.green,
+                            ),
+                            SizedBox(
+                              height: 3.h,
+                            ),
                             CustomText(
                               text:
                                   "${isReadTime ? readTime.toInt() : answerTime.toInt()} s",
-                              fontSize: 12,
+                              fontSize: 12.w,
                               fontWeight: FontWeight.w500,
-                              color: AppColors.red,
-                              right: 20,
-                            ),
-                            //================== Slider ====================
-                            Flexible(
-                              child: CustomSlider(
-                                height: 12.h,
-                                currentWidth: 150.w,
-                                currentValue:
-                                    isReadTime ? readTime : answerTime,
-                                min: 0,
-                                max: isReadTime
-                                    ? DateConverter.parseTime(quizController
-                                        .invitationModel
-                                        .value
-                                        .quiz!
-                                        .questions![index]
-                                        .readTime!)
-                                    : DateConverter.parseTime(quizController
-                                        .invitationModel
-                                        .value
-                                        .quiz!
-                                        .questions![index]
-                                        .answerTime!),
-                                color: isReadTime
-                                    ? AppColors.red
-                                    : AppColors.green,
-                              ),
+                              color:
+                                  isReadTime ? AppColors.red : AppColors.green,
+                              // right: 20,
                             ),
                           ],
-                        )
+                        ),
                       ],
                     ),
                   ),
                   SizedBox(
                     height: 20.h,
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      ///================== 1 =================
-                      CustomText(
-                        text: "${index + 1}",
-                        fontSize: 60.w,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.primary,
-                      ),
-
-                      ///================== / =================
-                      CustomText(
-                        text: "/",
-                        fontSize: 60.w,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.primary,
-                      ),
-
-                      ///================== 8 =================
-                      Column(
-                        children: [
-                          SizedBox(
-                            height: 40.h,
-                          ),
-                          CustomText(
-                            text: quizController.invitationModel.value.quiz
-                                    ?.questions?.length
-                                    .toString() ??
-                                "",
-                            fontSize: 30,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.primary,
-                          ),
-                        ],
-                      ),
-                    ],
                   ),
                   SizedBox(
                     child: CustomText(
@@ -1612,8 +1735,8 @@ class _QuizScreenState extends State<OneVOneScreen> {
                           "",
                       fontSize: 16.w,
                       fontWeight: FontWeight.w600,
-                      maxLines: 10,
-                      textAlign: TextAlign.justify,
+                      maxLines: 1000,
+                      textAlign: TextAlign.start,
                       color: AppColors.neutral,
                       bottom: 30.h,
                     ),
@@ -1765,8 +1888,8 @@ class _QuizScreenState extends State<OneVOneScreen> {
         "============is AnswerOpponent ==================== $isAnswerOpponent");
 
     if (quizController.quizModel.value.questions != null) {
-      if ( isAnswerOpponent) {
-        if (index < quizController.quizModel.value.questions!.length - 1) {
+      if (isAnswerOpponent) {
+        if (index < quizController.quizModel.value.questions!.length) {
           Future.delayed(Duration(seconds: 1), () {
             index++;
             isAnswer = false;
@@ -1790,9 +1913,9 @@ class _QuizScreenState extends State<OneVOneScreen> {
         }
       }
     } else {
-      if ( isAnswerOpponent) {
+      if (isAnswerOpponent) {
         if (index <
-            quizController.invitationModel.value.quiz!.questions!.length - 1) {
+            quizController.invitationModel.value.quiz!.questions!.length) {
           Future.delayed(Duration(seconds: 1), () {
             if (mounted) {
               setState(() {
@@ -1882,7 +2005,7 @@ class _QuizScreenState extends State<OneVOneScreen> {
 
       if (quizController.quizModel.value.questions != null) {
         if (isAnswer) {
-          if (index < quizController.quizModel.value.questions!.length - 1) {
+          if (index < quizController.quizModel.value.questions!.length) {
             Future.delayed(Duration(seconds: 1), () {
               index++;
               isAnswer = false;
@@ -1908,8 +2031,7 @@ class _QuizScreenState extends State<OneVOneScreen> {
       } else {
         if (isAnswer) {
           if (index <
-              quizController.invitationModel.value.quiz!.questions!.length -
-                  1) {
+              quizController.invitationModel.value.quiz!.questions!.length) {
             Future.delayed(Duration(seconds: 1), () {
               if (mounted) {
                 setState(() {

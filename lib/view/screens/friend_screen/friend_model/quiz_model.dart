@@ -346,6 +346,7 @@ class Participant {
     String? university;
     String? profession;
     String? image;
+    String? rank;
 
     Participant({
         this.fullName,
@@ -355,6 +356,7 @@ class Participant {
         this.university,
         this.profession,
         this.image,
+        this.rank,
     });
 
     factory Participant.fromJson(Map<String, dynamic> json) => Participant(
@@ -365,6 +367,7 @@ class Participant {
         university: json["university"],
         profession: json["profession"],
         image: json["image"],
+        rank: json["rank"],
     );
 
     Map<String, dynamic> toJson() => {
@@ -375,6 +378,7 @@ class Participant {
         "university": university,
         "profession": profession,
         "image": image,
+        "rank": rank,
     };
 }
 
