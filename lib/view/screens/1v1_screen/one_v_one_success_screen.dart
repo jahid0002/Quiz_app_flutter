@@ -95,7 +95,7 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                           userId
                       ? Row(
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          crossAxisAlignment: CrossAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             ///================== 1st Person =================
                             Column(
@@ -220,7 +220,12 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                             ),
 
                             ///================== VS Icon ====================
-                            CustomImage(imageSrc: AppIcons.vsIcon),
+                          Column(
+                              children: [ 
+                                SizedBox(height: 60.h),
+                                Center(child: CustomImage(imageSrc: AppIcons.vsIcon)),
+                              ],
+                            ),
 
                             ///================== 2nd Person =================
                             Column(
@@ -356,7 +361,7 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                         )
                       : Row(
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          crossAxisAlignment: CrossAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             ///================== 1st Person =================
                             Column(
@@ -491,7 +496,12 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                             ),
 
                             ///================== VS Icon ====================
-                            CustomImage(imageSrc: AppIcons.vsIcon),
+                           Column(
+                              children: [ 
+                                SizedBox(height: 60.h),
+                                Center(child: CustomImage(imageSrc: AppIcons.vsIcon)),
+                              ],
+                            ),
 
                             ///================== 2nd Person =================
                             Column(
@@ -882,7 +892,7 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                           userId
                       ? Row(
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          crossAxisAlignment: CrossAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             ///================== 1st Person =================
                             Column(
@@ -1025,7 +1035,12 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                             ),
 
                             ///================== VS Icon ====================
-                            CustomImage(imageSrc: AppIcons.vsIcon),
+                            Column(
+                              children: [ 
+                                SizedBox(height: 60.h),
+                                Center(child: CustomImage(imageSrc: AppIcons.vsIcon)),
+                              ],
+                            ),
 
                             ///================== 2nd Person =================
                             Column(
@@ -1169,7 +1184,7 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                         )
                       : Row(
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          crossAxisAlignment: CrossAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             ///================== 1st Person =================
                             Column(
@@ -1308,7 +1323,12 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                             ),
 
                             ///================== VS Icon ====================
-                            CustomImage(imageSrc: AppIcons.vsIcon),
+                            Column(
+                              children: [ 
+                                SizedBox(height: 60.h),
+                                Center(child: CustomImage(imageSrc: AppIcons.vsIcon)),
+                              ],
+                            ),
 
                             ///================== 2nd Person =================
                             Column(
@@ -1452,25 +1472,7 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                   SizedBox(
                     height: 10.h,
                   ),
-                  // Row(
-                  //   mainAxisAlignment: MainAxisAlignment.center,
-                  //   children: [
-                  //     CustomText(
-                  //       text: "-10",
-                  //       fontSize: 12,
-                  //       fontWeight: FontWeight.w500,
-                  //       color: AppColors.red,
-                  //       right: 20,
-                  //     ),
-                  //     CustomSlider(
-                  //       height: 12,
-                  //       currentWidth: 250,
-                  //       currentValue: 50,
-                  //       min: 0,
-                  //       max: 100,
-                  //     ),
-                  //   ],
-                  // ),
+                  
 
                   ///================== Name =================
                   oneVOneController.invitationModelSucessScreen.value.quiz

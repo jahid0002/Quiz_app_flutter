@@ -66,7 +66,7 @@ class _QuizSuccessState extends State<QuizSuccess> {
                 children: [
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    crossAxisAlignment: CrossAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       ///================== 1st Person =================
                       Column(
@@ -181,8 +181,12 @@ class _QuizSuccessState extends State<QuizSuccess> {
                       ),
 
                       ///================== VS Icon ====================
-                      CustomImage(imageSrc: AppIcons.vsIcon),
-
+                      Column(
+                              children: [ 
+                                SizedBox(height: 60.h),
+                                Center(child: CustomImage(imageSrc: AppIcons.vsIcon)),
+                              ],
+                            ),
                       ///================== 2nd Person =================
                       Column(
                         children: [
@@ -473,7 +477,7 @@ class _QuizSuccessState extends State<QuizSuccess> {
                 children: [
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    crossAxisAlignment: CrossAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       ///================== 1st Person =================
                       Column(
@@ -593,7 +597,12 @@ class _QuizSuccessState extends State<QuizSuccess> {
                       ),
 
                       ///================== VS Icon ====================
-                      CustomImage(imageSrc: AppIcons.vsIcon),
+                     Column(
+                              children: [ 
+                                SizedBox(height: 60.h),
+                                Center(child: CustomImage(imageSrc: AppIcons.vsIcon)),
+                              ],
+                            ),
 
                       ///================== 2nd Person =================
                       Column(

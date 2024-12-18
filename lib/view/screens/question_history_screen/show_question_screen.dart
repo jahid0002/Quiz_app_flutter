@@ -33,7 +33,7 @@ class ShowQuestionScreen extends StatelessWidget {
 
           // Main Content Positioned
           Positioned(
-              top: 180.h,
+              top: 130.h,
               left: 0,
               right: 0,
               bottom: 0, // Specify bottom to take full screen height
