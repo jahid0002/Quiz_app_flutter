@@ -158,13 +158,13 @@ class _PartnerScreenState extends State<WaitForOpponentScreen> {
                     SizedBox(
                       height: 0.h,
                     ),
-                    CustomText(
-                      top: 10.h,
-                      text: "University",
-                      fontSize: 12.w,
-                      fontWeight: FontWeight.w400,
-                      color: AppColors.white,
-                    ),
+                    // CustomText(
+                    //   top: 10.h,
+                    //   text: "University",
+                    //   fontSize: 12.w,
+                    //   fontWeight: FontWeight.w400,
+                    //   color: AppColors.white,
+                    // ),
                     SizedBox(
                       child: CustomText(
                         top: 10.h,
@@ -281,15 +281,15 @@ class _PartnerScreenState extends State<WaitForOpponentScreen> {
                                   ),
                                 ),
                                 SizedBox(
-                                  height: 10.h,
+                                  height: 00.h,
                                 ),
-                                CustomText(
-                                  top: 10.h,
-                                  text: "University",
-                                  fontSize: 12.w,
-                                  fontWeight: FontWeight.w400,
-                                  color: AppColors.white,
-                                ),
+                                // CustomText(
+                                //   top: 10.h,
+                                //   text: "University",
+                                //   fontSize: 12.w,
+                                //   fontWeight: FontWeight.w400,
+                                //   color: AppColors.white,
+                                // ),
                                 SizedBox(
                                   child: CustomText(
                                     top: 10.h,
@@ -397,15 +397,15 @@ class _PartnerScreenState extends State<WaitForOpponentScreen> {
                                   ),
                                 ),
                                 SizedBox(
-                                  height: 10.h,
+                                  height: 0.h,
                                 ),
-                                CustomText(
-                                  top: 10.h,
-                                  text: "University",
-                                  fontSize: 12.w,
-                                  fontWeight: FontWeight.w400,
-                                  color: AppColors.white,
-                                ),
+                                // CustomText(
+                                //   top: 10.h,
+                                //   text: "University",
+                                //   fontSize: 12.w,
+                                //   fontWeight: FontWeight.w400,
+                                //   color: AppColors.white,
+                                // ),
                                 SizedBox(
                                   child: CustomText(
                                     top: 10.h,
@@ -538,13 +538,13 @@ class _PartnerScreenState extends State<WaitForOpponentScreen> {
                                 SizedBox(
                                   height: 0.h,
                                 ),
-                                CustomText(
-                                  top: 10.h,
-                                  text: "University",
-                                  fontSize: 12.w,
-                                  fontWeight: FontWeight.w400,
-                                  color: AppColors.white,
-                                ),
+                                // CustomText(
+                                //   top: 10.h,
+                                //   text: "University",
+                                //   fontSize: 12.w,
+                                //   fontWeight: FontWeight.w400,
+                                //   color: AppColors.white,
+                                // ),
                                 SizedBox(
                                   child: CustomText(
                                     top: 10.h,
@@ -666,15 +666,15 @@ class _PartnerScreenState extends State<WaitForOpponentScreen> {
                                   ),
                                 ),
                                 SizedBox(
-                                  height: 10.h,
+                                  height: 0.h,
                                 ),
-                                CustomText(
-                                  top: 10.h,
-                                  text: "University",
-                                  fontSize: 12.w,
-                                  fontWeight: FontWeight.w400,
-                                  color: AppColors.white,
-                                ),
+                                // CustomText(
+                                //   top: 10.h,
+                                //   text: "University",
+                                //   fontSize: 12.w,
+                                //   fontWeight: FontWeight.w400,
+                                //   color: AppColors.white,
+                                // ),
                                 SizedBox(
                                   child: CustomText(
                                     top: 10.h,
@@ -713,7 +713,7 @@ class _PartnerScreenState extends State<WaitForOpponentScreen> {
                                   BorderRadius.all(Radius.circular(10)),
                             ),
                             child: CustomText(
-                              text: 'Wait for opponent...',
+                              text: 'Waiting for opponent...',
                               fontSize: 14,
                               fontWeight: FontWeight.w500,
                               color: AppColors.white,
