@@ -30,6 +30,8 @@ class OneVOneSuccessScreen extends StatefulWidget {
 class _QuizSuccessState extends State<OneVOneSuccessScreen> {
   final OneVOneController oneVOneController = Get.find<OneVOneController>();
 
+  final double imageSize = 80;
+
   @override
   void initState() {
     oneVOneController.datachanges();
@@ -93,7 +95,7 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                           userId
                       ? Row(
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          crossAxisAlignment: CrossAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             ///================== 1st Person =================
                             Column(
@@ -108,8 +110,8 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                                               .participantB
                                               ?.image ??
                                           AppConstants.unkown,
-                                      height: 50.h,
-                                      width: 50.w,
+                                      height: imageSize.h,
+                                      width: imageSize.w,
                                       boxShape: BoxShape.circle,
                                     ),
 
@@ -142,25 +144,72 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                                     borderRadius:
                                         BorderRadius.all(Radius.circular(10)),
                                   ),
-                                  child: Center(
-                                    child: Padding(
-                                      padding: EdgeInsets.all(5.0.w),
-                                      child: CustomText(
-                                        text: oneVOneController
-                                                .quizModelSuccessScreen
-                                                .value
-                                                .participantB
-                                                ?.fullName ??
-                                            '',
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w600,
-                                        color: AppColors.white,
-                                      ),
+                                  child: Padding(
+                                    padding: EdgeInsets.symmetric(
+                                        vertical: 2.0.w, horizontal: 15.w),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
+                                      children: [
+                                        CustomText(
+                                          text: oneVOneController
+                                                  .quizModelSuccessScreen
+                                                  .value
+                                                  .participantB
+                                                  ?.fullName ??
+                                              '',
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w600,
+                                          color: AppColors.white,
+                                        ),
+                                        SizedBox(width: 10.w),
+                                        Container(
+                                          height: 15.h,
+                                          width: 2.w,
+                                          color: AppColors.white,
+                                        ),
+                                        SizedBox(width: 10.w),
+                                        CustomText(
+                                          text: oneVOneController
+                                                  .quizModelSuccessScreen
+                                                  .value
+                                                  .participantB
+                                                  ?.rank ??
+                                              '',
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w600,
+                                          color: AppColors.white,
+                                        ),
+                                      ],
                                     ),
                                   ),
-                                ),
+                                ), 
+                                 SizedBox( 
+                                  width: 130.w,
+                                   child: CustomText(
+                                    top: 5.h,
+                                    text: oneVOneController.quizModelSuccessScreen
+                                            .value.participantB?.university ??
+                                        '',
+                                    fontSize: 12, 
+                                    maxLines: 4,
+                                    fontWeight: FontWeight.w400,
+                                    color: AppColors.white,
+                                                                   ),
+                                 ),
+                                // CustomText(
+                                //   top: 5.h,
+                                //   text: oneVOneController.quizModelSuccessScreen
+                                //           .value.participantB?.university ??
+                                //       '',
+                                //   fontSize: 12,
+                                //   fontWeight: FontWeight.w400,
+                                //   color: AppColors.white,
+                                // ),
                                 CustomText(
-                                  top: 10.h,
+                                  top: 5.h,
                                   text:
                                       "${widget.finalResultModel.playerScore ?? 0}",
                                   fontSize: 12,
@@ -171,7 +220,12 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                             ),
 
                             ///================== VS Icon ====================
-                            CustomImage(imageSrc: AppIcons.vsIcon),
+                          Column(
+                              children: [ 
+                                SizedBox(height: 60.h),
+                                Center(child: CustomImage(imageSrc: AppIcons.vsIcon)),
+                              ],
+                            ),
 
                             ///================== 2nd Person =================
                             Column(
@@ -186,8 +240,8 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                                               .participantA
                                               ?.image ??
                                           AppConstants.unkown,
-                                      height: 50.h,
-                                      width: 50.w,
+                                      height: imageSize.h,
+                                      width: imageSize.w,
                                       boxShape: BoxShape.circle,
                                     ),
 
@@ -220,23 +274,79 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                                     borderRadius:
                                         BorderRadius.all(Radius.circular(10)),
                                   ),
-                                  child: Center(
-                                    child: Padding(
-                                      padding: EdgeInsets.all(5.0.w),
-                                      child: CustomText(
-                                        text: oneVOneController
-                                                .quizModelSuccessScreen
-                                                .value
-                                                .participantA
-                                                ?.fullName ??
-                                            '',
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w600,
-                                        color: AppColors.white,
-                                      ),
+                                  child:  Padding(
+                                    padding: EdgeInsets.symmetric(
+                                        vertical: 2.0.w, horizontal: 15.w),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
+                                      children: [
+                                        CustomText(
+                                          text: oneVOneController
+                                                  .quizModelSuccessScreen
+                                                  .value
+                                                  .participantA
+                                                  ?.fullName ??
+                                              '',
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w600,
+                                          color: AppColors.white,
+                                        ),
+                                        SizedBox(width: 10.w),
+                                        Container(
+                                          height: 15.h,
+                                          width: 2.w,
+                                          color: AppColors.white,
+                                        ),
+                                        SizedBox(width: 10.w),
+                                        CustomText(
+                                          text: oneVOneController
+                                                  .quizModelSuccessScreen
+                                                  .value
+                                                  .participantA
+                                                  ?.rank ??
+                                              '',
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w600,
+                                          color: AppColors.white,
+                                        ),
+                                      ],
                                     ),
                                   ),
-                                ),
+                                  
+                                  
+                                  // Center(
+                                  //   child: Padding(
+                                  //     padding: EdgeInsets.all(5.0.w),
+                                  //     child: CustomText(
+                                  //       text: oneVOneController
+                                  //               .quizModelSuccessScreen
+                                  //               .value
+                                  //               .participantA
+                                  //               ?.fullName ??
+                                  //           '',
+                                  //       fontSize: 14,
+                                  //       fontWeight: FontWeight.w600,
+                                  //       color: AppColors.white,
+                                  //     ),
+                                  //   ),
+                                  // ),
+                                ), 
+                                 SizedBox( 
+                                  width: 130.w,
+                                   child: CustomText(
+                                    top: 5.h,
+                                    text: oneVOneController.quizModelSuccessScreen
+                                            .value.participantA?.university ??
+                                        '',
+                                    fontSize: 12, 
+                                    maxLines: 4,
+                                    fontWeight: FontWeight.w400,
+                                    color: AppColors.white,
+                                                                   ),
+                                 ),
                                 CustomText(
                                   top: 10.h,
                                   text:
@@ -251,7 +361,7 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                         )
                       : Row(
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          crossAxisAlignment: CrossAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             ///================== 1st Person =================
                             Column(
@@ -266,8 +376,8 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                                               .participantA
                                               ?.image ??
                                           AppConstants.unkown,
-                                      height: 50.h,
-                                      width: 50.w,
+                                      height: imageSize.h,
+                                      width: imageSize.w,
                                       boxShape: BoxShape.circle,
                                     ),
 
@@ -300,23 +410,80 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                                     borderRadius:
                                         BorderRadius.all(Radius.circular(10)),
                                   ),
-                                  child: Center(
-                                    child: Padding(
-                                      padding: EdgeInsets.all(5.0.w),
-                                      child: CustomText(
-                                        text: oneVOneController
-                                                .quizModelSuccessScreen
-                                                .value
-                                                .participantA
-                                                ?.fullName ??
-                                            '',
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w600,
-                                        color: AppColors.white,
-                                      ),
+                                  child:  Padding(
+                                    padding: EdgeInsets.symmetric(
+                                        vertical: 2.0.w, horizontal: 15.w),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
+                                      children: [
+                                        CustomText(
+                                          text: oneVOneController
+                                                  .quizModelSuccessScreen
+                                                  .value
+                                                  .participantA
+                                                  ?.fullName ??
+                                              '',
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w600,
+                                          color: AppColors.white,
+                                        ),
+                                        SizedBox(width: 10.w),
+                                        Container(
+                                          height: 15.h,
+                                          width: 2.w,
+                                          color: AppColors.white,
+                                        ),
+                                        SizedBox(width: 10.w),
+                                        CustomText(
+                                          text: oneVOneController
+                                                  .quizModelSuccessScreen
+                                                  .value
+                                                  .participantA
+                                                  ?.rank ??
+                                              '',
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w600,
+                                          color: AppColors.white,
+                                        ),
+                                      ],
                                     ),
                                   ),
-                                ),
+                                  
+                                  
+                                  
+                                  //  Center(
+                                  //   child: Padding(
+                                  //     padding: EdgeInsets.all(5.0.w),
+                                  //     child: CustomText(
+                                  //       text: oneVOneController
+                                  //               .quizModelSuccessScreen
+                                  //               .value
+                                  //               .participantA
+                                  //               ?.fullName ??
+                                  //           '',
+                                  //       fontSize: 14,
+                                  //       fontWeight: FontWeight.w600,
+                                  //       color: AppColors.white,
+                                  //     ),
+                                  //   ),
+                                  // ),
+                                ), 
+                                 SizedBox( 
+                                  width: 130.w,
+                                   child: CustomText(
+                                    top: 5.h,
+                                    text: oneVOneController.quizModelSuccessScreen
+                                            .value.participantA?.university ??
+                                        '',
+                                    fontSize: 12, 
+                                    maxLines: 4,
+                                    fontWeight: FontWeight.w400,
+                                    color: AppColors.white,
+                                                                   ),
+                                 ),
                                 CustomText(
                                   top: 10.h,
                                   text:
@@ -329,7 +496,12 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                             ),
 
                             ///================== VS Icon ====================
-                            CustomImage(imageSrc: AppIcons.vsIcon),
+                           Column(
+                              children: [ 
+                                SizedBox(height: 60.h),
+                                Center(child: CustomImage(imageSrc: AppIcons.vsIcon)),
+                              ],
+                            ),
 
                             ///================== 2nd Person =================
                             Column(
@@ -344,8 +516,8 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                                               .participantB
                                               ?.image ??
                                           AppConstants.unkown,
-                                      height: 50.h,
-                                      width: 50.w,
+                                      height: imageSize.h,
+                                      width: imageSize.w,
                                       boxShape: BoxShape.circle,
                                     ),
 
@@ -378,25 +550,81 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                                     borderRadius:
                                         BorderRadius.all(Radius.circular(10)),
                                   ),
-                                  child: Center(
-                                    child: Padding(
-                                      padding: EdgeInsets.all(5.0.w),
-                                      child: CustomText(
-                                        text: oneVOneController
-                                                .quizModelSuccessScreen
-                                                .value
-                                                .participantB
-                                                ?.fullName ??
-                                            '',
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w600,
-                                        color: AppColors.white,
-                                      ),
+                                  child:  Padding(
+                                    padding: EdgeInsets.symmetric(
+                                        vertical: 2.0.w, horizontal: 15.w),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
+                                      children: [
+                                        CustomText(
+                                          text: oneVOneController
+                                                  .quizModelSuccessScreen
+                                                  .value
+                                                  .participantB
+                                                  ?.fullName ??
+                                              '',
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w600,
+                                          color: AppColors.white,
+                                        ),
+                                        SizedBox(width: 10.w),
+                                        Container(
+                                          height: 15.h,
+                                          width: 2.w,
+                                          color: AppColors.white,
+                                        ),
+                                        SizedBox(width: 10.w),
+                                        CustomText(
+                                          text: oneVOneController
+                                                  .quizModelSuccessScreen
+                                                  .value
+                                                  .participantB
+                                                  ?.rank ??
+                                              '',
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w600,
+                                          color: AppColors.white,
+                                        ),
+                                      ],
                                     ),
                                   ),
-                                ),
+                                  
+                                  //  Center(
+                                  //   child: Padding(
+                                  //     padding: EdgeInsets.all(5.0.w),
+                                  //     child: CustomText(
+                                  //       text: oneVOneController
+                                  //               .quizModelSuccessScreen
+                                  //               .value
+                                  //               .participantB
+                                  //               ?.fullName ??
+                                  //           '',
+                                  //       fontSize: 14,
+                                  //       fontWeight: FontWeight.w600,
+                                  //       color: AppColors.white,
+                                  //     ),
+                                  //   ),
+                                  // ),
+                                ), 
+                                  SizedBox( 
+                                  width: 150.w,
+                                   child: CustomText(
+                                    top: 5.h,
+                                    text: oneVOneController.quizModelSuccessScreen
+                                            .value.participantB?.university ??
+                                        '',
+                                    fontSize: 12, 
+                                    maxLines: 4,
+                                    fontWeight: FontWeight.w400,
+                                    color: AppColors.white,
+                                                                   ),
+                                 ),
+
                                 CustomText(
-                                  top: 10.h,
+                                  top: 5.h,
                                   text:
                                       "${widget.finalResultModel.opponentScore ?? 0}",
                                   fontSize: 12,
@@ -461,7 +689,10 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                         ? AppColors.green
                         : AppColors.red,
                     bottom: 20.h,
-                  ),
+                  ), 
+                  //Spacer(), 
+                  // SizedBox(
+                  //   height: 170.h,),
                   Padding(
                     padding: const EdgeInsets.only(
                       left: 20,
@@ -481,43 +712,6 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                           height: 10.h,
                         ),
 
-                        //============================= Play Again Button ===========================
-                        // oneVOneController.invitationList.isNotEmpty
-                        //     ? Row(
-                        //         mainAxisAlignment:
-                        //             MainAxisAlignment.spaceEvenly,
-                        //         children: [
-                        //           Expanded(
-                        //             child: CustomButton(
-                        //               height: 45.h,
-                        //               width: 200.w,
-                        //               onTap: () {
-                        //                 oneVOneController.sendEvent(
-                        //                     data: oneVOneController
-                        //                         .invitationList[0]);
-                        //               },
-                        //               title: AppStrings.playAgain,
-                        //             ),
-                        //           ),
-                        //           SizedBox(
-                        //             width: 10.w,
-                        //           ),
-                        //           Expanded(
-                        //             child: CustomButton(
-                        //               height: 45.h,
-                        //               width: 200.w,
-                        //               onTap: () {
-                        //                 //  oneVOneController.sendEvent(data: oneVOneController.invitationList[0]);
-                        //                 oneVOneController.delete(oneVOneController
-                        //                         .invitationList[0].quizId ??
-                        //                     "");
-                        //               },
-                        //               title: AppStrings.cancel,
-                        //             ),
-                        //           ),
-                        //         ],
-                        //       )
-                        //     : SizedBox(),
                         SizedBox(
                           height: 10.h,
                         ),
@@ -698,7 +892,7 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                           userId
                       ? Row(
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          crossAxisAlignment: CrossAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             ///================== 1st Person =================
                             Column(
@@ -714,8 +908,8 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                                               ?.participantA
                                               ?.image ??
                                           AppConstants.unkown,
-                                      height: 50.h,
-                                      width: 50.w,
+                                      height: imageSize.h,
+                                      width: imageSize.w,
                                       boxShape: BoxShape.circle,
                                     ),
 
@@ -749,24 +943,86 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                                     borderRadius:
                                         BorderRadius.all(Radius.circular(10)),
                                   ),
-                                  child: Center(
-                                    child: Padding(
-                                      padding: EdgeInsets.all(5.0.w),
-                                      child: CustomText(
-                                        text: oneVOneController
+                                  child:  Padding(
+                                    padding: EdgeInsets.symmetric(
+                                        vertical: 2.0.w, horizontal: 15.w),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
+                                      children: [
+                                        CustomText(
+                                          text: oneVOneController
                                                 .invitationModelSucessScreen
                                                 .value
                                                 .quiz
                                                 ?.participantA
                                                 ?.fullName ??
                                             "",
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w600,
-                                        color: AppColors.white,
-                                      ),
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w600,
+                                          color: AppColors.white,
+                                        ),
+                                        SizedBox(width: 10.w),
+                                        Container(
+                                          height: 15.h,
+                                          width: 2.w,
+                                          color: AppColors.white,
+                                        ),
+                                        SizedBox(width: 10.w),
+                                        CustomText(
+                                          text: oneVOneController
+                                                .invitationModelSucessScreen
+                                                .value
+                                                .quiz
+                                                ?.participantA
+                                                ?.rank ??
+                                            "",
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w600,
+                                          color: AppColors.white,
+                                        ),
+                                      ],
                                     ),
                                   ),
-                                ),
+                                  
+                                  
+                                  // Center(
+                                  //   child: Padding(
+                                  //     padding: EdgeInsets.all(5.0.w),
+                                  //     child: CustomText(
+                                  //       text: oneVOneController
+                                  //               .invitationModelSucessScreen
+                                  //               .value
+                                  //               .quiz
+                                  //               ?.participantA
+                                  //               ?.fullName ??
+                                  //           "",
+                                  //       fontSize: 14,
+                                  //       fontWeight: FontWeight.w600,
+                                  //       color: AppColors.white,
+                                  //     ),
+                                  //   ),
+                                  // ),
+                                ), 
+                                 SizedBox( 
+                                  width: 130.w,
+                                   child: CustomText(
+                                    top: 5.h,
+                                    text: oneVOneController
+                                                .invitationModelSucessScreen
+                                                .value
+                                                .quiz
+                                                ?.participantA
+                                                ?.university ??
+                                            "",
+                                    fontSize: 12, 
+                                    maxLines: 4,
+                                    fontWeight: FontWeight.w400,
+                                    color: AppColors.white,
+                                                                   ),
+                                 ),
                                 CustomText(
                                   top: 10.h,
                                   text:
@@ -779,7 +1035,12 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                             ),
 
                             ///================== VS Icon ====================
-                            CustomImage(imageSrc: AppIcons.vsIcon),
+                            Column(
+                              children: [ 
+                                SizedBox(height: 60.h),
+                                Center(child: CustomImage(imageSrc: AppIcons.vsIcon)),
+                              ],
+                            ),
 
                             ///================== 2nd Person =================
                             Column(
@@ -795,8 +1056,8 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                                               ?.participantB
                                               ?.image ??
                                           AppConstants.unkown,
-                                      height: 50.h,
-                                      width: 50.w,
+                                      height: imageSize.h,
+                                      width: imageSize.w,
                                       boxShape: BoxShape.circle,
                                     ),
 
@@ -830,24 +1091,85 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                                     borderRadius:
                                         BorderRadius.all(Radius.circular(10)),
                                   ),
-                                  child: Center(
-                                    child: Padding(
-                                      padding: EdgeInsets.all(5.0.w),
-                                      child: CustomText(
-                                        text: oneVOneController
+                                  child: Padding(
+                                    padding: EdgeInsets.symmetric(
+                                        vertical: 2.0.w, horizontal: 15.w),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
+                                      children: [
+                                        CustomText(
+                                          text: oneVOneController
                                                 .invitationModelSucessScreen
                                                 .value
                                                 .quiz
                                                 ?.participantB
                                                 ?.fullName ??
                                             "",
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w600,
-                                        color: AppColors.white,
-                                      ),
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w600,
+                                          color: AppColors.white,
+                                        ),
+                                        SizedBox(width: 10.w),
+                                        Container(
+                                          height: 15.h,
+                                          width: 2.w,
+                                          color: AppColors.white,
+                                        ),
+                                        SizedBox(width: 10.w),
+                                        CustomText(
+                                          text: oneVOneController
+                                                .invitationModelSucessScreen
+                                                .value
+                                                .quiz
+                                                ?.participantB
+                                                ?.rank ??
+                                            "",
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w600,
+                                          color: AppColors.white,
+                                        ),
+                                      ],
                                     ),
                                   ),
-                                ),
+                                  
+                                  //  Center(
+                                  //   child: Padding(
+                                  //     padding: EdgeInsets.all(5.0.w),
+                                  //     child: CustomText(
+                                  //       text: oneVOneController
+                                  //               .invitationModelSucessScreen
+                                  //               .value
+                                  //               .quiz
+                                  //               ?.participantB
+                                  //               ?.fullName ??
+                                  //           "",
+                                  //       fontSize: 14,
+                                  //       fontWeight: FontWeight.w600,
+                                  //       color: AppColors.white,
+                                  //     ),
+                                  //   ),
+                                  // ),
+                                ), 
+                                 SizedBox( 
+                                  width: 130.w,
+                                   child: CustomText(
+                                    top: 5.h,
+                                    text: oneVOneController
+                                                .invitationModelSucessScreen
+                                                .value
+                                                .quiz
+                                                ?.participantB
+                                                ?.university ??
+                                            "",
+                                    fontSize: 12, 
+                                    maxLines: 4,
+                                    fontWeight: FontWeight.w400,
+                                    color: AppColors.white,
+                                                                   ),
+                                 ),
                                 CustomText(
                                   top: 10.h,
                                   text:
@@ -862,7 +1184,7 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                         )
                       : Row(
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          crossAxisAlignment: CrossAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             ///================== 1st Person =================
                             Column(
@@ -878,8 +1200,8 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                                               ?.participantB
                                               ?.image ??
                                           AppConstants.unkown,
-                                      height: 50.h,
-                                      width: 50.w,
+                                      height: imageSize.h,
+                                      width: imageSize.w,
                                       boxShape: BoxShape.circle,
                                     ),
 
@@ -913,24 +1235,82 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                                     borderRadius:
                                         BorderRadius.all(Radius.circular(10)),
                                   ),
-                                  child: Center(
-                                    child: Padding(
-                                      padding: EdgeInsets.all(5.0.w),
-                                      child: CustomText(
-                                        text: oneVOneController
-                                                .invitationModelSucessScreen
-                                                .value
-                                                .quiz
-                                                ?.participantB
-                                                ?.fullName ??
-                                            "",
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w600,
-                                        color: AppColors.white,
-                                      ),
+                                  child:   Padding(
+                                    padding: EdgeInsets.symmetric(
+                                        vertical: 2.0.w, horizontal: 15.w),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
+                                      children: [
+                                        CustomText(
+                                          text: oneVOneController
+                                                  .invitationModelSucessScreen
+                                                  .value.quiz
+                                                  ?.participantB
+                                                  ?.fullName ??
+                                              '',
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w600,
+                                          color: AppColors.white,
+                                        ),
+                                        SizedBox(width: 10.w),
+                                        Container(
+                                          height: 15.h,
+                                          width: 2.w,
+                                          color: AppColors.white,
+                                        ),
+                                        SizedBox(width: 10.w),
+                                        CustomText(
+                                          text: oneVOneController
+                                                  .invitationModelSucessScreen
+                                                  .value.quiz
+                                                  ?.participantB
+                                                  ?.rank ??
+                                              '',
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w600,
+                                          color: AppColors.white,
+                                        ),
+                                      ],
                                     ),
                                   ),
-                                ),
+                                  
+                                  // Center(
+                                  //   child: Padding(
+                                  //     padding: EdgeInsets.all(5.0.w),
+                                  //     child: CustomText(
+                                  //       text: oneVOneController
+                                  //               .invitationModelSucessScreen
+                                  //               .value
+                                  //               .quiz
+                                  //               ?.participantB
+                                  //               ?.fullName ??
+                                  //           "",
+                                  //       fontSize: 14,
+                                  //       fontWeight: FontWeight.w600,
+                                  //       color: AppColors.white,
+                                  //     ),
+                                  //   ),
+                                  // ),
+                                ), 
+                                 SizedBox( 
+                                  width: 130.w,
+                                   child: CustomText(
+                                    top: 5.h,
+                                    text: oneVOneController
+                                                  .invitationModelSucessScreen
+                                                  .value.quiz
+                                                  ?.participantB
+                                                  ?.university ??
+                                              '',
+                                    fontSize: 12, 
+                                    maxLines: 4,
+                                    fontWeight: FontWeight.w400,
+                                    color: AppColors.white,
+                                                                   ),
+                                 ),
                                 CustomText(
                                   top: 10.h,
                                   text:
@@ -943,7 +1323,12 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                             ),
 
                             ///================== VS Icon ====================
-                            CustomImage(imageSrc: AppIcons.vsIcon),
+                            Column(
+                              children: [ 
+                                SizedBox(height: 60.h),
+                                Center(child: CustomImage(imageSrc: AppIcons.vsIcon)),
+                              ],
+                            ),
 
                             ///================== 2nd Person =================
                             Column(
@@ -959,8 +1344,8 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                                               ?.participantA
                                               ?.image ??
                                           AppConstants.unkown,
-                                      height: 50.h,
-                                      width: 50.w,
+                                      height: imageSize.h,
+                                      width: imageSize.w,
                                       boxShape: BoxShape.circle,
                                     ),
 
@@ -994,24 +1379,83 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                                     borderRadius:
                                         BorderRadius.all(Radius.circular(10)),
                                   ),
-                                  child: Center(
-                                    child: Padding(
-                                      padding: EdgeInsets.all(5.0.w),
-                                      child: CustomText(
-                                        text: oneVOneController
-                                                .invitationModelSucessScreen
-                                                .value
-                                                .quiz
-                                                ?.participantA
-                                                ?.fullName ??
-                                            "",
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w600,
-                                        color: AppColors.white,
-                                      ),
+                                  child: Padding(
+                                    padding: EdgeInsets.symmetric(
+                                        vertical: 2.0.w, horizontal: 15.w),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
+                                      children: [
+                                        CustomText(
+                                          text: oneVOneController
+                                                  .invitationModelSucessScreen
+                                                  .value.quiz
+                                                  ?.participantA
+                                                  ?.fullName ??
+                                              '',
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w600,
+                                          color: AppColors.white,
+                                        ),
+                                        SizedBox(width: 10.w),
+                                        Container(
+                                          height: 15.h,
+                                          width: 2.w,
+                                          color: AppColors.white,
+                                        ),
+                                        SizedBox(width: 10.w),
+                                        CustomText(
+                                          text: oneVOneController
+                                                  .invitationModelSucessScreen
+                                                  .value.quiz
+                                                  ?.participantA
+                                                  ?.rank ??
+                                              '',
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w600,
+                                          color: AppColors.white,
+                                        ),
+                                      ],
                                     ),
                                   ),
-                                ),
+                                  
+                                  
+                                  //  Center(
+                                  //   child: Padding(
+                                  //     padding: EdgeInsets.all(5.0.w),
+                                  //     child: CustomText(
+                                  //       text: oneVOneController
+                                  //               .invitationModelSucessScreen
+                                  //               .value
+                                  //               .quiz
+                                  //               ?.participantA
+                                  //               ?.fullName ??
+                                  //           "",
+                                  //       fontSize: 14,
+                                  //       fontWeight: FontWeight.w600,
+                                  //       color: AppColors.white,
+                                  //     ),
+                                  //   ),
+                                  // ),
+                                ), 
+                                 SizedBox( 
+                                  width: 130.w,
+                                   child: CustomText(
+                                    top: 5.h,
+                                    text: oneVOneController
+                                                  .invitationModelSucessScreen
+                                                  .value.quiz
+                                                  ?.participantA
+                                                  ?.university ??
+                                              '',
+                                    fontSize: 12, 
+                                    maxLines: 4,
+                                    fontWeight: FontWeight.w400,
+                                    color: AppColors.white,
+                                                                   ),
+                                 ),
                                 CustomText(
                                   top: 10.h,
                                   text:
@@ -1028,25 +1472,7 @@ class _QuizSuccessState extends State<OneVOneSuccessScreen> {
                   SizedBox(
                     height: 10.h,
                   ),
-                  // Row(
-                  //   mainAxisAlignment: MainAxisAlignment.center,
-                  //   children: [
-                  //     CustomText(
-                  //       text: "-10",
-                  //       fontSize: 12,
-                  //       fontWeight: FontWeight.w500,
-                  //       color: AppColors.red,
-                  //       right: 20,
-                  //     ),
-                  //     CustomSlider(
-                  //       height: 12,
-                  //       currentWidth: 250,
-                  //       currentValue: 50,
-                  //       min: 0,
-                  //       max: 100,
-                  //     ),
-                  //   ],
-                  // ),
+                  
 
                   ///================== Name =================
                   oneVOneController.invitationModelSucessScreen.value.quiz

@@ -106,11 +106,11 @@ class   AppStrings {
   static const String endName5 = "Tests";
   static const String rematch = "Rematch";
   static const String findOpponent = "Find new opponent";
-  static const String backToHome = "Back To Home";
+  static const String backToHome = "Back to home";
   static const String profile = "Profile";
   static const String invitedList = "Invited List";
   static const String friends = "Friends";
-  static const String leaderBoard = "Leader Board";
+  static const String leaderBoard = "Leaderboard";
   static const String recentMatches = "Recent Matches";
   static const String settings = "Settings";
   static const String account = "ACCOUNT";
@@ -138,8 +138,8 @@ class   AppStrings {
   static const String cancel = "Cancel";
   static const String finish = "Finish";
   static const String win = "win";
-  static const String congratulation = "Congratulation";
-  static const String loseGame = "Lose Game";
+  static const String congratulation = "You win!";
+  static const String loseGame = "You lose!";
 
   static const String ex7d = "Ex. 7 d";
 

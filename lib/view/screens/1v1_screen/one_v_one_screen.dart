@@ -1704,7 +1704,7 @@ class _QuizScreenState extends State<OneVOneScreen> {
                                       .value
                                       .quiz!
                                       .questions![index]
-                                      .readTime!),
+                                      .answerTime!),
                               color:
                                   isReadTime ? AppColors.red : AppColors.green,
                             ),

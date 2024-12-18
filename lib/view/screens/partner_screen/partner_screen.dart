@@ -135,13 +135,13 @@ class _PartnerScreenState extends State<PartnerScreen> {
                     //   color: AppColors.white,
                     // ),
                   ),
-                  CustomText(
-                    top: 10.h,
-                    text: "University",
-                    fontSize: 12,
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.white,
-                  ),
+                  // CustomText(
+                  //   top: 10.h,
+                  //   text: "University",
+                  //   fontSize: 12,
+                  //   fontWeight: FontWeight.w400,
+                  //   color: AppColors.white,
+                  // ),
                   CustomText(
                     top: 10.h,
                     text: widget.quizModel.participantA?.university ?? '',
@@ -230,13 +230,13 @@ class _PartnerScreenState extends State<PartnerScreen> {
                       ),
                     ),
                   ),
-                  CustomText(
-                    top: 10.h,
-                    text: "University",
-                    fontSize: 12,
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.white,
-                  ),
+                  // CustomText(
+                  //   top: 10.h,
+                  //   text: "University",
+                  //   fontSize: 12,
+                  //   fontWeight: FontWeight.w400,
+                  //   color: AppColors.white,
+                  // ),
                   CustomText(
                     top: 10.h,
                     text: widget.quizModel.participantB?.university ?? '',
