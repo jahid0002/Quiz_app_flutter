@@ -119,7 +119,8 @@ class QuestionHistoryScreen extends StatelessWidget {
                           },
                         ));
                       case Status.completed:
-                        return ListView(
+                        return ListView( 
+                          reverse: true,
                             padding: EdgeInsets.zero,
                             shrinkWrap: true,
                             physics: BouncingScrollPhysics(),

@@ -82,7 +82,7 @@ class CustomInvaitationCard extends StatelessWidget {
                 children: [ 
                   ///================== Name ====================
                   Flexible(
-                    child: CustomText(
+                    child: CustomTextName(
                       text: name,
                       fontSize: 14.w,
                       fontWeight: FontWeight.w500,

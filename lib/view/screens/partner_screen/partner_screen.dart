@@ -89,7 +89,7 @@ class _PartnerScreenState extends State<PartnerScreen> {
                   Container(
                     alignment: Alignment.center,
                     height: 40,
-                    width: 170.w,
+                  //  width: 170.w,
                     decoration: BoxDecoration(
                       color: AppColors.primary,
                       borderRadius: BorderRadius.all(Radius.circular(10)),
@@ -128,20 +128,9 @@ class _PartnerScreenState extends State<PartnerScreen> {
                       ),
                     ),
 
-                    //  CustomText(
-                    //   text: widget.quizModel.participantA?.fullName ?? '',
-                    //   fontSize: 14,
-                    //   fontWeight: FontWeight.w500,
-                    //   color: AppColors.white,
-                    // ),
+                  
                   ),
-                  // CustomText(
-                  //   top: 10.h,
-                  //   text: "University",
-                  //   fontSize: 12,
-                  //   fontWeight: FontWeight.w400,
-                  //   color: AppColors.white,
-                  // ),
+                 
                   CustomText(
                     top: 10.h,
                     text: widget.quizModel.participantA?.university ?? '',
