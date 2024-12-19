@@ -1,6 +1,5 @@
 // ignore_for_file: prefer_const_constructors
 import 'package:flutter/material.dart';
-import 'package:flutter_project_quiz_app/service/api_url.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/utils/app_images/app_images.dart';
@@ -18,6 +17,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
+
 class InfoScreen extends StatelessWidget {
   InfoScreen({super.key});
   final InfoController infoController = Get.find<InfoController>();
@@ -26,178 +26,136 @@ class InfoScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        body: Stack(
-      children: [
-        SizedBox(
-          width: double.infinity,
-          height: double.infinity,
-          child: SvgPicture.asset(
-            AppImages.homeImage,
-            width: MediaQuery.of(context).size.width,
-            height: MediaQuery.of(context).size.height,
-            fit: BoxFit.cover,
+      body: Stack(
+        children: [
+          // Background Image
+          SizedBox(
+            width: double.infinity,
+            height: double.infinity,
+            child: SvgPicture.asset(
+              AppImages.homeImage,
+              width: MediaQuery.of(context).size.width,
+              height: MediaQuery.of(context).size.height,
+              fit: BoxFit.cover,
+            ),
           ),
-        ),
-        Positioned(
+          Positioned(
             top: 0,
             left: 0,
             right: 0,
+            bottom: 0,
             child: Padding(
-              padding: const EdgeInsets.only(
-                left: 20,
-                right: 20,
-              ),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  CustomAppBar(
-                    appBarContent: "Info",
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Obx(() {
+                switch (infoController.rxRequestStatus.value) {
+                  case Status.loading:
+                    return Center(child: CustomLoader());
+                  case Status.internetError:
+                    return GeneralErrorScreen(
+                        onTap: () => infoController.getInfoRetrieve());
+                  case Status.error:
+                    return GeneralErrorScreen(
+                        onTap: () => infoController.getInfoRetrieve());
+                  case Status.completed:
+                    return SingleChildScrollView(
+                      physics: BouncingScrollPhysics(),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // Custom App Bar
+                          CustomAppBar(appBarContent: "Info"),
+                          SizedBox(height: 20.h),
 
-                    // onTap: () {},
-                  ),
+                          // Profile Image Section
+                          profileController.sponserModel.value.image != null
+                              ? CustomNetworkImage(
+                                  imageUrl: profileController.sponserModel.value.image ?? '',
+                                  height: 180.h,
+                                  width: MediaQuery.sizeOf(context).width,
+                                  borderRadius: BorderRadius.all(Radius.circular(8)),
+                                )
+                              : CustomImage(
+                                  width: MediaQuery.sizeOf(context).width,
+                                  boxFit: BoxFit.cover,
+                                  imageSrc: AppImages.banner3,
+                                ),
+                          SizedBox(height: 50.h),
 
-                  SizedBox(
-                    height: 20.h,
-                  ),
+                          // Info Title Section
+                          if (infoController.infoModel.isNotEmpty)
+                            CustomText(
+                              top: 30.h,
+                              text: infoController.infoModel[infoController.currentIndex.value].title ?? "",
+                              color: AppColors.neutral,
+                              fontSize: 24.sp,
+                              fontWeight: FontWeight.w700,
+                              bottom: 10.h, 
+                              maxLines: 100, 
+                              textAlign: TextAlign.start,
+                            ),
 
-                  ///================== Banner ====================
-                  Obx(() {
-                    switch (infoController.rxRequestStatus.value) {
-                      case Status.loading: 
-                        return Center(
-                          child: Center(child: CustomLoader()),
-                        );
-                      case Status.internetError:
-                        return GeneralErrorScreen(
-                            onTap: () => infoController.getInfoRetrieve());
-                      case Status.error:
-                        return GeneralErrorScreen(
-                            onTap: () => infoController.getInfoRetrieve());
-                      case Status.completed:
-                        return ListView( 
-                          shrinkWrap: true, 
-                          physics: BouncingScrollPhysics(),
-                          children: [
-                            profileController.sponserModel.value.image != null
-                                ? CustomNetworkImage(
-                                    imageUrl: "${ApiUrl.imageUrl}${profileController.sponserModel.value.image ??
-                                    ''}",
-                                    height: 180.h,
-                                    width: MediaQuery.sizeOf(context).width,
-                                    borderRadius:
-                                        BorderRadius.all(Radius.circular(8)),
-                                  )
-                                : CustomImage(
-                                    // height: 150.h,
-                                    width: MediaQuery.sizeOf(context).width,
-                                    boxFit: BoxFit.cover,
-                                    imageSrc: AppImages.banner3,
+                          // Info Subtitle Section
+                          if (infoController.infoModel.isNotEmpty)
+                            CustomText(
+                              top: 20.h,
+                              text: infoController.infoModel[infoController.currentIndex.value].subTitle ?? "",
+                              color: AppColors.neutral03,
+                              fontSize: 16.sp,
+                              maxLines: 100,
+                              textAlign: TextAlign.start,
+                              fontWeight: FontWeight.w500,
+                              bottom: 30.h,
+                            ),
+                             
+                             SizedBox(height: 100.h),
+                          // Dots and Button Row
+                          if (infoController.infoModel.isNotEmpty)
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: List.generate(
+                                    infoController.infoModel.length,
+                                    (index) => buildDot(index, context),
                                   ),
-                            SizedBox(
-                              height: 140.h,
+                                ), 
+                                CustomButton(
+                                  height: 45.h,
+                                  width: 90.w,
+                                  onTap: () {
+                                    if (infoController.currentIndex.value < infoController.infoModel.length - 1) {
+                                      infoController.currentIndex.value += 1;
+                                    } else {
+                                      Get.back();
+                                    }
+                                  },
+                                  title: infoController.currentIndex.value >= infoController.infoModel.length - 1
+                                      ? 'Back'
+                                      : AppStrings.next,
+                                  fillColor: AppColors.primary,
+                                  isBorder: true,
+                                  borderWidth: 1,
+                                  textColor: AppColors.white,
+                                  borderRadius: 5,
+                                  fontSize: 16,
+                                ),
+                              ],
                             ),
-                            infoController.infoModel.isNotEmpty
-                                ? Align( 
-                                    alignment: Alignment.centerLeft,
-                                  child: CustomText(
-                                      top: 30.h,
-                                      text: infoController
-                                              .infoModel[infoController
-                                                  .currentIndex.value]
-                                              .title ??
-                                          "",
-                                      color: AppColors.neutral,
-                                      fontSize: 34.sp,
-                                      fontWeight: FontWeight.w700,
-                                      bottom: 10,
-                                    ),
-                                )
-                                : SizedBox(),
-                            infoController.infoModel.isNotEmpty
-                                ? Align( 
-                                    alignment: Alignment.centerLeft,
-                                  child: CustomText(
-                                      top: 20.h,
-                                      text: infoController
-                                              .infoModel[infoController
-                                                  .currentIndex.value]
-                                              .subTitle ??
-                                          "",
-                                      color: AppColors.neutral03,
-                                      fontSize: 16.sp,
-                                      maxLines: 100,
-                                      textAlign: TextAlign.start,
-                                      fontWeight: FontWeight.w500,
-                                      bottom: 30.h,
-                                    ),
-                                )
-                                : SizedBox(),
-                            // Spacer(),
-                            SizedBox(
-                              height: MediaQuery.of(context).size.height * 0.1,
-                            ),
-                            infoController.infoModel.isNotEmpty
-                                ? Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        children: List.generate(
-                                          infoController.infoModel.length,
-                                          (index) => buildDot(index, context),
-                                        ),
-                                      ),
-                                      CustomButton(
-                                        height: 45.h,
-                                        width: 90.w,
-                                        onTap: () {
-                                          if (infoController
-                                                  .currentIndex.value <
-                                              infoController.infoModel.length -
-                                                  1) {
-                                            infoController.currentIndex.value =
-                                                infoController
-                                                        .currentIndex.value +
-                                                    1;
-                                          } else {
-                                            // Get.offAllNamed(AppRoutes.homeScreen);
-                                            Get.back();
-                                          }
-                                        },
-                                        title:
-                                            infoController.currentIndex.value >=
-                                                    infoController
-                                                            .infoModel.length -
-                                                        1
-                                                ? 'Back'
-                                                : AppStrings.next,
-                                        fillColor: AppColors.primary,
-                                        isBorder: true,
-                                        borderWidth: 1,
-                                        textColor: AppColors.white,
-                                        borderRadius: 5,
-                                        fontSize: 16,
-                                      ),
-                                    ],
-                                  )
-                                : SizedBox(),
-                          ],
-                        );
-                    }
-                  }),
-                ],
-              ),
-            ))
-      ],
-    )
-
-        // bottomNavigationBar: NavBar(currentIndex: 0),
-        );
+                          SizedBox(height: 50.h),
+                        ],
+                      ),
+                    );
+                }
+              }),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
+  // Dot Indicator Widget
   Container buildDot(int index, BuildContext context) {
     return Container(
       height: 12,

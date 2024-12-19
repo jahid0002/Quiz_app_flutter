@@ -17,7 +17,7 @@ import 'package:flutter_project_quiz_app/view/screens/home_screen/home_model/ads
 import 'package:flutter_project_quiz_app/view/screens/home_screen/home_model/sponser_model.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/profile_model/profile_model.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/review_mode_model/review_mode_model.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart'; 
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
@@ -84,7 +84,7 @@ class ProfileController extends GetxController {
   Rx<TextEditingController> fullNameController = TextEditingController().obs;
   Rx<TextEditingController> countryController = TextEditingController().obs;
   Rx<TextEditingController> universityController = TextEditingController().obs;
-  Rx<TextEditingController> professionController = TextEditingController().obs;   
+  Rx<TextEditingController> professionController = TextEditingController().obs;
 
   RxString countrySortName = "".obs;
   RxString countryFlagUrl = "".obs;
@@ -93,10 +93,10 @@ class ProfileController extends GetxController {
     fullNameController.value.text = model.fullName ?? '';
     countryController.value.text = model.country?.common ?? '';
     universityController.value.text = model.university ?? '';
-    professionController.value.text = model.profession ?? '';   
+    professionController.value.text = model.profession ?? '';
 
-    countrySortName.value = model.country?.shortName ?? ''; 
-    countryFlagUrl.value = model.country?.flagUrl ?? '';            
+    countrySortName.value = model.country?.shortName ?? '';
+    countryFlagUrl.value = model.country?.flagUrl ?? '';
   }
 
   //======================================== Update Profile ==============================
@@ -113,23 +113,20 @@ class ProfileController extends GetxController {
       "country": {
         "common": countryController.value.text,
         "shortName": countrySortName.value,
-         "flagUrl": countryFlagUrl.value,
+        "flagUrl": countryFlagUrl.value,
       },
       "university": universityController.value.text,
       "profession": professionController.value.text,
     };
-  Map<String, String> body2 = {
-
-    };
+    Map<String, String> body2 = {};
     var respons = profileImage.value == null
         ? await ApiClient.patchData(
             ApiUrl.updateProfile(userId: id), jsonEncode(body))
         : await ApiClient.patchMultipartData(
-            ApiUrl.updateProfileImage(userId: id), body2, multipartBody: [
-            MultipartBody('image', profileImage.value!)
-          ]);
+            ApiUrl.updateProfileImage(userId: id), body2,
+            multipartBody: [MultipartBody('image', profileImage.value!)]);
 
-    if (respons.statusCode == 200) { 
+    if (respons.statusCode == 200) {
       updateLoading.value = false;
       profileImage.value = null;
       getUserProfile();
@@ -219,27 +216,25 @@ class ProfileController extends GetxController {
     }
   }
 
-
   void initReviewModeTextField(ReviewModeModel2 model) {
+    if (model.intervalSettings != null) {
+      set1Controller.value.text = model.intervalSettings?[0].toString() ?? "0";
+      set2Controller.value.text = model.intervalSettings?[1].toString() ?? "0";
+      set3Controller.value.text = model.intervalSettings?[2].toString() ?? "0";
+      set4Controller.value.text = model.intervalSettings?[3].toString() ?? "0";
+      set5Controller.value.text = model.intervalSettings?[4].toString() ?? "0";
+      set6Controller.value.text = model.intervalSettings?[5].toString() ?? "0";
+      set7Controller.value.text = model.intervalSettings?[6].toString() ?? "0";
 
-
-     set1Controller.value.text = model.intervalSettings?[0].toString()??"0";
-     set2Controller.value.text = model.intervalSettings?[1].toString()??"0";
-     set3Controller.value.text = model.intervalSettings?[2].toString()??"0";
-     set4Controller.value.text = model.intervalSettings?[3].toString()??"0";
-     set5Controller.value.text = model.intervalSettings?[4].toString()??"0";
-     set6Controller.value.text = model.intervalSettings?[5].toString()??"0";
-     set7Controller.value.text = model.intervalSettings?[6].toString()??"0";
-
-     set1.value = double.parse(model.intervalSettings?[0].toString()??"0");
-     set2.value = double.parse(model.intervalSettings?[1].toString()??"0");
-     set3.value = double.parse(model.intervalSettings?[2].toString()??"0");
-     set4.value = double.parse(model.intervalSettings?[3].toString()??"0");
-     set5.value = double.parse(model.intervalSettings?[4].toString()??"0");
-     set6.value = double.parse(model.intervalSettings?[5].toString()??"0");
-     set7.value = double.parse(model.intervalSettings?[6].toString()??"0");
+      set1.value = double.parse(model.intervalSettings?[0].toString() ?? "0");
+      set2.value = double.parse(model.intervalSettings?[1].toString() ?? "0");
+      set3.value = double.parse(model.intervalSettings?[2].toString() ?? "0");
+      set4.value = double.parse(model.intervalSettings?[3].toString() ?? "0");
+      set5.value = double.parse(model.intervalSettings?[4].toString() ?? "0");
+      set6.value = double.parse(model.intervalSettings?[5].toString() ?? "0");
+      set7.value = double.parse(model.intervalSettings?[6].toString() ?? "0");
+    }
   }
-
 
   ///============ Review Mode Setting =====================
   Rx<TextEditingController> set1Controller = TextEditingController().obs;
@@ -270,7 +265,7 @@ class ProfileController extends GetxController {
         set1.value,
         set2.value,
         set3.value,
-        set4.value   ,
+        set4.value,
         set5.value,
         set6.value,
         set7.value,
@@ -282,7 +277,7 @@ class ProfileController extends GetxController {
     if (response.statusCode == 200) {
       reviewModeLoading.value = false;
       refresh();
-     // showCustomSnackBar(response.body['message'], isError: false);
+      // showCustomSnackBar(response.body['message'], isError: false);
       //Get.offAndToNamed(AppRoutes.signInScreen);
       getReviewMode();
       Get.back();
@@ -297,14 +292,11 @@ class ProfileController extends GetxController {
 
 //===================================== Get Resend Match ==========================
 
- 
-  //=================================================== Get Sponser And Ads ================================= 
-    
+  //=================================================== Get Sponser And Ads =================================
 
-    Rx<SponserModel> sponserModel = SponserModel().obs;
+  Rx<SponserModel> sponserModel = SponserModel().obs;
 
-  getSponser() async {  
-
+  getSponser() async {
     final userId = await SharePrefsHelper.getString(AppConstants.userId);
 
     var response = await ApiClient.getData(ApiUrl.getSponsor(userId: userId));
@@ -317,8 +309,7 @@ class ProfileController extends GetxController {
 
   Rx<AdsModel> adsModel = AdsModel().obs;
 
-  getAds() async {  
-
+  getAds() async {
     final userId = await SharePrefsHelper.getString(AppConstants.userId);
 
     var response = await ApiClient.getData(ApiUrl.getAdds(userId: userId));
@@ -327,12 +318,11 @@ class ProfileController extends GetxController {
     } else {
       ApiChecker.checkApi(response);
     }
-  } 
+  }
   //=================================================== find univercity ================================
 
-
-   RxList<VersityNameModel> univercityList = <VersityNameModel>[].obs;
-   searchUnivercity() async {
+  RxList<VersityNameModel> univercityList = <VersityNameModel>[].obs;
+  searchUnivercity() async {
     var response = await ApiClient.getData(
         ApiUrl.getVersityList(query: universityController.value.text));
 
@@ -348,8 +338,7 @@ class ProfileController extends GetxController {
     }
   }
 
- //=================================================== find univercity ================================   
-
+  //=================================================== find univercity ================================
 
   RxList<Country> countriesList = <Country>[].obs;
 
@@ -367,17 +356,13 @@ class ProfileController extends GetxController {
     }
   }
 
-
-
-
-
   @override
   void onInit() {
     getUserProfile();
     getReviewMode();
- 
+
     getSponser();
-    getAds(); 
+    getAds();
     fetchCountries();
     super.onInit();
   }
@@ -395,18 +380,17 @@ class Country {
   });
 
   factory Country.fromJson(Map<String, dynamic> json) => Country(
-    common: json["common"],
-    shortName: json["shortName"],
-    flagUrl: json["flagUrl"],
-  );
+        common: json["common"],
+        shortName: json["shortName"],
+        flagUrl: json["flagUrl"],
+      );
 
   Map<String, dynamic> toJson() => {
-    "common": common,
-    "shortName": shortName,
-    "flagUrl": flagUrl,
-  };
+        "common": common,
+        "shortName": shortName,
+        "flagUrl": flagUrl,
+      };
 }
-
 
 class CustomPopupmenuButton2 extends StatelessWidget {
   const CustomPopupmenuButton2({
@@ -414,7 +398,7 @@ class CustomPopupmenuButton2 extends StatelessWidget {
     required this.onChanged,
     this.icons,
     required this.items,
-  }); 
+  });
 
   final List<Country> items;
   final ValueChanged<Country> onChanged;
@@ -433,7 +417,7 @@ class CustomPopupmenuButton2 extends StatelessWidget {
           onTap: () => onChanged(items[index]),
           child: CustomText(
             textAlign: TextAlign.center,
-            text: items[index].common??'',
+            text: items[index].common ?? '',
             color: AppColors.primary,
             fontSize: 14.w,
             fontWeight: FontWeight.w300,

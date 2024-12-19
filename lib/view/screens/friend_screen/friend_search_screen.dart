@@ -123,7 +123,7 @@ class FriendSearchScreen extends StatelessWidget {
                                   //  countryFlag: AppConstants.bdFlag,
                                     //  data.country?.flagUrl ?? AppIcons.flag1,
                                     playButtonOnTap: () {
-                                      controller.addFriend(friendId: data.id ?? "" , index: index);
+                                      controller.addFriend(friendId:friendController.searchList[index].id ?? "" , index: index);
                                     },
                                   ): CustomFriendRow(  
                                     loadingAddFriend:  false,
@@ -136,7 +136,7 @@ class FriendSearchScreen extends StatelessWidget {
                                   //  countryFlag: AppConstants.bdFlag,
                                     //  data.country?.flagUrl ?? AppIcons.flag1,
                                     playButtonOnTap: () {
-                                      controller.addFriend(friendId: data.id ?? "" , index: index);
+                                      controller.addFriend(friendId: friendController.searchList[index].id ?? "" , index: index);
                                     },
                                   ) ;
                                 }),

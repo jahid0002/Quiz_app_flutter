@@ -38,7 +38,10 @@ class OneVOneScreen extends StatefulWidget {
 class _QuizScreenState extends State<OneVOneScreen> {
   final double optionSize = 14.w;
   final double imageSize = 42.w;
-  final double imageSize2 = 18.w;
+  final double imageSize2 = 18.w; 
+
+   Timer? _timer;  
+  //Timer? _time;
   @override
   void initState() {
     super.initState();
@@ -49,11 +52,14 @@ class _QuizScreenState extends State<OneVOneScreen> {
 
       quizController.dataDecode();
       isFinish = false;
-      listenEvent();
+     //listenEvent();
       finishQuiz();
-      selected(); // Defer calling `selected()` until after the initial build
+      selected();  
+        listenEvent();
+ // Defer calling `selected()` until after the initial build
     });
-  }
+  } 
+  
 
   String? userId;
 
@@ -129,7 +135,7 @@ class _QuizScreenState extends State<OneVOneScreen> {
   bool firstTime = true;
   //============================= Time and Score =======================
 
-  Timer? _timer; // Define the Timer globally within your class
+ // Define the Timer globally within your class
 
   void timeScoreA() {
     if (firstTime) {
@@ -173,10 +179,14 @@ class _QuizScreenState extends State<OneVOneScreen> {
       index++;
       isSubmit = false;
       isReadTime = true;
+      a = b = c = d = e = AppColors.primary;
+      isAnswerOpponent = false;
+      isAnswer = false;
       readTime = DateConverter.parseTime(
           quizController.quizModel.value.questions![index].readTime!);
       answerTime = DateConverter.parseTime(
           quizController.quizModel.value.questions![index].answerTime!);
+      if (mounted) setState(() {});
       timeScoreA(); // Restart timer for the next question
     } else {
       sendEvent(
@@ -193,7 +203,8 @@ class _QuizScreenState extends State<OneVOneScreen> {
 
   @override
   void dispose() {
-    _timer?.cancel(); // Clean up the timer when the widget is disposed
+    _timer?.cancel();  
+   // _time?.cancel(); // Clean up the timer when the widget is disposed
     super.dispose();
   }
 
@@ -435,7 +446,7 @@ class _QuizScreenState extends State<OneVOneScreen> {
                                             child: Center(
                                               child: Padding(
                                                 padding: EdgeInsets.all(5.0.w),
-                                                child: CustomText(
+                                                child: CustomTextName(
                                                   text: quizController
                                                           .quizModel
                                                           .value
@@ -517,7 +528,7 @@ class _QuizScreenState extends State<OneVOneScreen> {
                                             child: Center(
                                               child: Padding(
                                                 padding: EdgeInsets.all(5.0.w),
-                                                child: CustomText(
+                                                child: CustomTextName(
                                                   text: quizController
                                                           .quizModel
                                                           .value
@@ -743,7 +754,7 @@ class _QuizScreenState extends State<OneVOneScreen> {
                                             child: Center(
                                               child: Padding(
                                                 padding: EdgeInsets.all(5.0.w),
-                                                child: CustomText(
+                                                child: CustomTextName(
                                                   text: quizController
                                                           .quizModel
                                                           .value
@@ -1026,12 +1037,16 @@ class _QuizScreenState extends State<OneVOneScreen> {
     if (index <
         quizController.invitationModel.value.quiz!.questions!.length - 1) {
       index++;
+      a = b = c = d = e = AppColors.primary;
+      isAnswerOpponent = false;
+      isAnswer = false;
       isSubmit = false;
       isReadTime = true;
       readTime = DateConverter.parseTime(quizController
           .invitationModel.value.quiz!.questions![index].readTime!);
       answerTime = DateConverter.parseTime(quizController
           .invitationModel.value.quiz!.questions![index].answerTime!);
+      if (mounted) setState(() {});
       timeScoreB(); // Restart timer for the next question
     } else {
       sendEvent(
@@ -1280,7 +1295,7 @@ class _QuizScreenState extends State<OneVOneScreen> {
                                             child: Center(
                                               child: Padding(
                                                 padding: EdgeInsets.all(8.0.w),
-                                                child: CustomText(
+                                                child: CustomTextName(
                                                   text: quizController
                                                           .invitationModel
                                                           .value
@@ -1364,7 +1379,7 @@ class _QuizScreenState extends State<OneVOneScreen> {
                                             child: Center(
                                               child: Padding(
                                                 padding: EdgeInsets.all(5.0.w),
-                                                child: CustomText(
+                                                child: CustomTextName(
                                                   text: quizController
                                                           .invitationModel
                                                           .value
@@ -1517,7 +1532,7 @@ class _QuizScreenState extends State<OneVOneScreen> {
                                             child: Center(
                                               child: Padding(
                                                 padding: EdgeInsets.all(8.0.w),
-                                                child: CustomText(
+                                                child: CustomTextName(
                                                   text: quizController
                                                           .invitationModel
                                                           .value
@@ -1601,7 +1616,7 @@ class _QuizScreenState extends State<OneVOneScreen> {
                                             child: Center(
                                               child: Padding(
                                                 padding: EdgeInsets.all(5.0.w),
-                                                child: CustomText(
+                                                child: CustomTextName(
                                                   text: quizController
                                                           .invitationModel
                                                           .value
@@ -1888,8 +1903,8 @@ class _QuizScreenState extends State<OneVOneScreen> {
         "============is AnswerOpponent ==================== $isAnswerOpponent");
 
     if (quizController.quizModel.value.questions != null) {
-      if (isAnswerOpponent) {
-        if (index < quizController.quizModel.value.questions!.length) {
+      if (isAnswerOpponent && isAnswer) {
+        if (index < quizController.quizModel.value.questions!.length - 1) {
           Future.delayed(Duration(seconds: 1), () {
             index++;
             isAnswer = false;
@@ -1913,9 +1928,10 @@ class _QuizScreenState extends State<OneVOneScreen> {
         }
       }
     } else {
-      if (isAnswerOpponent) {
+      if (isAnswerOpponent&& isAnswer) {
         if (index <
-            quizController.invitationModel.value.quiz!.questions!.length) {
+                quizController.invitationModel.value.quiz!.questions!.length &&
+            index + 1 != quizController.quizModel.value.questions!.length) {
           Future.delayed(Duration(seconds: 1), () {
             if (mounted) {
               setState(() {
@@ -1996,7 +2012,9 @@ class _QuizScreenState extends State<OneVOneScreen> {
       isAnswerOpponent = true;
 
       if (mounted) {
-        setState(() {});
+        setState(() { 
+                isAnswerOpponent = true;
+        });
       }
 
       debugPrint("============is Answer ==================== $isAnswer");
@@ -2004,8 +2022,9 @@ class _QuizScreenState extends State<OneVOneScreen> {
           "============is AnswerOpponent ================== $isAnswerOpponent");
 
       if (quizController.quizModel.value.questions != null) {
-        if (isAnswer) {
-          if (index < quizController.quizModel.value.questions!.length) {
+        if (isAnswer&& isAnswerOpponent) {
+          if (index < quizController.quizModel.value.questions!.length - 1 &&
+              index + 1 != quizController.quizModel.value.questions!.length) {
             Future.delayed(Duration(seconds: 1), () {
               index++;
               isAnswer = false;
@@ -2029,7 +2048,7 @@ class _QuizScreenState extends State<OneVOneScreen> {
           }
         }
       } else {
-        if (isAnswer) {
+        if (isAnswer&& isAnswerOpponent) {
           if (index <
               quizController.invitationModel.value.quiz!.questions!.length) {
             Future.delayed(Duration(seconds: 1), () {

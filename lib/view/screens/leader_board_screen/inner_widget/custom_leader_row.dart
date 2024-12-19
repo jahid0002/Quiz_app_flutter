@@ -48,25 +48,31 @@ class  CustomLeaderRow extends StatelessWidget {
 
                ),
               SizedBox(width: 20.w,),
-              Column(
-                mainAxisAlignment:
-                MainAxisAlignment.center,
-                crossAxisAlignment:
-                CrossAxisAlignment.start,
-                children: [
-                  CustomText(
-                    text: name,
-                    fontSize: 16.w,
-                    fontWeight: FontWeight.w500,
-                    color: AppColors.neutral,
-                  ),
-                  CustomText(
-                    text: xp,
-                    fontSize: 14.w,
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.neutral03,
-                  ),
-                ],
+              Expanded(
+                child: Column(
+                  mainAxisAlignment:
+                  MainAxisAlignment.center,
+                  crossAxisAlignment:
+                  CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      child: CustomText(
+                        text: name,
+                        fontSize: 16.w,
+                        fontWeight: FontWeight.w500,
+                        color: AppColors.neutral, 
+                        overflow: TextOverflow.ellipsis, 
+                       // maxLines: 2,
+                      ),
+                    ),
+                    CustomText(
+                      text: xp,
+                      fontSize: 14.w,
+                      fontWeight: FontWeight.w400,
+                      color: AppColors.neutral03,
+                    ),
+                  ],
+                ),
               )
             ],
           ),

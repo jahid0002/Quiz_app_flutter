@@ -115,7 +115,7 @@ class _QuizSuccessState extends State<QuizSuccess> {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
-                                  CustomText(
+                                  CustomTextName(
                                     text: quizController.quizModel.value
                                             .participantA?.fullName ??
                                         '',
@@ -234,7 +234,7 @@ class _QuizSuccessState extends State<QuizSuccess> {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
-                                  CustomText(
+                                  CustomTextName(
                                     text: quizController.quizModel.value
                                             .participantB?.fullName ??
                                         '',
@@ -324,7 +324,7 @@ class _QuizSuccessState extends State<QuizSuccess> {
                   // ),
 
                   ///================== Name =================
-                  CustomText(
+                  CustomTextName(
                     top: 20.h,
                     text:
                         quizController.quizModel.value.participantA?.fullName ??
@@ -531,7 +531,7 @@ class _QuizSuccessState extends State<QuizSuccess> {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
-                                  CustomText(
+                                  CustomTextName(
                                     text: quizController.invitationModel.value
                                             .quiz?.participantB?.fullName ??
                                         "",
@@ -656,7 +656,7 @@ class _QuizSuccessState extends State<QuizSuccess> {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
-                                  CustomText(
+                                  CustomTextName(
                                     text: quizController.invitationModel.value
                                             .quiz?.participantA?.fullName ??
                                         "",
@@ -728,7 +728,7 @@ class _QuizSuccessState extends State<QuizSuccess> {
                   ),
 
                   ///================== Name =================
-                  CustomText(
+                  CustomTextName(
                     top: 20.h,
                     text: quizController.invitationModel.value.quiz
                             ?.participantB?.fullName ??

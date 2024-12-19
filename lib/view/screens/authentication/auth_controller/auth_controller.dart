@@ -49,14 +49,14 @@ class AuthController extends GetxController {
       );
 
       // Sign in the user with the credential
-     // final UserCredential userCredential =
-          await auth.signInWithCredential(credential).then(
-        (value) {
-          userLoginSocial(
-              email: value.user?.email??"",
-              token: value.user?.refreshToken??"",
-              name: value.user?.displayName??"",);
-        });
+      // final UserCredential userCredential =
+      await auth.signInWithCredential(credential).then((value) {
+        userLoginSocial(
+          email: value.user?.email ?? "",
+          token: value.user?.refreshToken ?? "",
+          name: value.user?.displayName ?? "",
+        );
+      });
       showCustomSnackBar("User Signed In With Google");
 
       // Access user details
@@ -121,7 +121,7 @@ class AuthController extends GetxController {
 
         // Sign in with Firebase
         final UserCredential userCredential =
-        await FirebaseAuth.instance.signInWithCredential(oauthCredential);
+            await FirebaseAuth.instance.signInWithCredential(oauthCredential);
 
         print("Firebase Sign-In success: ${userCredential.user?.uid}");
         return userCredential.user;
@@ -209,7 +209,7 @@ class AuthController extends GetxController {
     if (response.statusCode == 200) {
       signInLoading.value = false;
       refresh();
-     // showCustomSnackBar(response.body["message"]!, isError: false);
+      // showCustomSnackBar(response.body["message"]!, isError: false);
       SharePrefsHelper.setString(
           AppConstants.bearerToken, response.body["data"]["accessToken"]);
       SharePrefsHelper.setString(
@@ -238,7 +238,7 @@ class AuthController extends GetxController {
       } else {
         signInLoading.value = false;
         refresh();
-       // ApiChecker.checkApi(response);
+        // ApiChecker.checkApi(response);
         return;
       }
     }
@@ -336,43 +336,49 @@ class AuthController extends GetxController {
       "password": signInPasswordController.value.text
     };
 
-    var response = await ApiClient.postData(ApiUrl.login, jsonEncode(body));
+    try {
+      var response = await ApiClient.postData(ApiUrl.login, jsonEncode(body));
+      if (response.statusCode == 200) {
+        signInLoading.value = false;
+        refresh();
+        showCustomSnackBar(response.body["message"]!, isError: false);
+        SharePrefsHelper.setString(
+            AppConstants.bearerToken, response.body["data"]["accessToken"]);
+        SharePrefsHelper.setString(
+            AppConstants.userId, response.body["data"]["_id"]);
 
-    if (response.statusCode == 200) {
+        SharePrefsHelper.setBool(
+            AppConstants.isVarify, response.body["data"]["isEmailVerified"]);
+
+        SocketApi.init();
+
+        if (response.body["data"]["isEmailVerified"] == false) {
+          forgetPassword(
+              isForgot: false, email: signInEmailController.value.text);
+        } else {
+          SharePrefsHelper.setBool(AppConstants.isVarify, true);
+          Get.offAllNamed(AppRoutes.homeScreen);
+        }
+      } else {
+        debugPrint(
+            "===========response status code ${response.body["error"]}===============${response.body}");
+
+        if (response.statusText == ApiClient.somethingWentWrong) {
+          showCustomSnackBar(AppStrings.checknetworkconnection, isError: true);
+          signInLoading.value = false;
+          refresh();
+          return;
+        } 
+          signInLoading.value = false;
+          refresh();
+          ApiChecker.checkApi(response);
+          return;
+        
+      }
+    } catch (e) {
       signInLoading.value = false;
       refresh();
-      showCustomSnackBar(response.body["message"]!, isError: false); 
-        SharePrefsHelper.setString(
-          AppConstants.bearerToken, response.body["data"]["accessToken"]);
-      SharePrefsHelper.setString(
-          AppConstants.userId, response.body["data"]["_id"]);  
-
-          SharePrefsHelper.setBool(AppConstants.isVarify, response.body["data"]["isEmailVerified"]);
-    
-      SocketApi.init(); 
-
-      if (response.body["data"]["isEmailVerified"] == false) {
-        forgetPassword(
-            isForgot: false, email: signInEmailController.value.text);
-      } else { 
-        SharePrefsHelper.setBool(AppConstants.isVarify, true);
-        Get.offAllNamed(AppRoutes.homeScreen);
-      }
-    } else {
-      debugPrint(
-          "===========response status code ${response.body["error"]}===============${response.body}");
-
-      if (response.statusText == ApiClient.somethingWentWrong) {
-        showCustomSnackBar(AppStrings.checknetworkconnection, isError: true);
-        signInLoading.value = false;
-        refresh();
-        return;
-      } else {
-        signInLoading.value = false;
-        refresh();
-        ApiChecker.checkApi(response);
-        return;
-      }
+      debugPrint("error $e");
     }
   }
 
@@ -460,8 +466,8 @@ class AuthController extends GetxController {
         Get.offAllNamed(AppRoutes.createNewPassword);
       } else if (screenName == AppStrings.signUp) {
         Get.offAllNamed(AppRoutes.loginScreen);
-      } else { 
-         SharePrefsHelper.setBool(AppConstants.isVarify, true);
+      } else {
+        SharePrefsHelper.setBool(AppConstants.isVarify, true);
         Get.offAllNamed(AppRoutes.homeScreen);
       }
     } else {
@@ -576,8 +582,6 @@ class AuthModel {
 // To parse this JSON data, do
 //
 //     final country = countryFromJson(jsonString);
-
-
 
 // To parse this JSON data, do
 //

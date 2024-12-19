@@ -91,11 +91,17 @@ class CustomFriendRow extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      CustomText(
-                        text: name ?? "Madelyn Dias",
-                        fontSize: 14.w,
-                        fontWeight: FontWeight.w500,
-                        color: AppColors.neutral,
+                      SizedBox( 
+                        width: 120.w,
+                        child: CustomText(
+                          text: name ?? "Madelyn Dias",
+                          fontSize: 14.w,
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.neutral, 
+                          overflow: TextOverflow.ellipsis,   
+                          textAlign: TextAlign.start,
+                          
+                        ),
                       ),
                       CustomText(
                         text: xp ?? "50 XP",

@@ -164,51 +164,32 @@ class Options {
     };
 }
 
+// To parse this JSON data, do
+//
+//     final reviewModeModel2 = reviewModeModel2FromJson(jsonString);
 
-ReviewModeModel2 reviewModeModel2FromJson(String str) =>
-    ReviewModeModel2.fromJson(json.decode(str));
 
-String reviewModeModel2ToJson(ReviewModeModel2 data) =>
-    json.encode(data.toJson());
+
+ReviewModeModel2 reviewModeModel2FromJson(String str) => ReviewModeModel2.fromJson(json.decode(str));
+
+String reviewModeModel2ToJson(ReviewModeModel2 data) => json.encode(data.toJson());
 
 class ReviewModeModel2 {
-  String? id;
-  int? v;
-  DateTime? createdAt;
-  List<double>? intervalSettings;
-  DateTime? updatedAt;
+    String? id;
+    List<int>? intervalSettings;
 
-  ReviewModeModel2({
-    this.id,
-    this.v,
-    this.createdAt,
-    this.intervalSettings,
-    this.updatedAt,
-  });
+    ReviewModeModel2({
+        this.id,
+        this.intervalSettings,
+    });
 
-  factory ReviewModeModel2.fromJson(Map<String, dynamic> json) =>
-      ReviewModeModel2(
+    factory ReviewModeModel2.fromJson(Map<String, dynamic> json) => ReviewModeModel2(
         id: json["_id"],
-        v: json["__v"],
-        createdAt: json["createdAt"] == null
-            ? null
-            : DateTime.parse(json["createdAt"]),
-        intervalSettings: json["intervalSettings"] == null
-            ? []
-            : List<double>.from(
-                json["intervalSettings"]!.map((x) => x?.toDouble())),
-        updatedAt: json["updatedAt"] == null
-            ? null
-            : DateTime.parse(json["updatedAt"]),
-      );
+        intervalSettings: json["intervalSettings"] == null ? [] : List<int>.from(json["intervalSettings"]!.map((x) => x)),
+    );
 
-  Map<String, dynamic> toJson() => {
+    Map<String, dynamic> toJson() => {
         "_id": id,
-        "__v": v,
-        "createdAt": createdAt?.toIso8601String(),
-        "intervalSettings": intervalSettings == null
-            ? []
-            : List<dynamic>.from(intervalSettings!.map((x) => x)),
-        "updatedAt": updatedAt?.toIso8601String(),
-      };
+        "intervalSettings": intervalSettings == null ? [] : List<dynamic>.from(intervalSettings!.map((x) => x)),
+    };
 }

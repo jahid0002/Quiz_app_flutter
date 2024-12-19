@@ -170,15 +170,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                     SizedBox(height: 70.h),
                                     Row(
                                       mainAxisAlignment:
-                                          MainAxisAlignment.center,
+                                          MainAxisAlignment.center, 
+                                          crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
-                                        CustomText(
-                                          text: profileController.profileModel
-                                                  .value.fullName ??
-                                              "",
-                                          fontSize: 24,
-                                          fontWeight: FontWeight.w700,
-                                          color: AppColors.neutral,
+                                        SizedBox( 
+                                          width: 300.w,
+                                          child: CustomText(
+                                            text: profileController.profileModel
+                                                    .value.fullName ??
+                                                "",
+                                            fontSize: 24,
+                                            fontWeight: FontWeight.w700,
+                                            color: AppColors.neutral,  
+                                            maxLines: 3,
+                                          ),
                                         ),
                                         SizedBox(width: 10.w),
                                         CustomNetworkImage(
