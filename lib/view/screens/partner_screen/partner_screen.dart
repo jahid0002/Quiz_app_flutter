@@ -180,7 +180,7 @@ class _PartnerScreenState extends State<PartnerScreen> {
                   Container(
                     alignment: Alignment.center,
                     height: 40,
-                    width: 170.w,
+                  //  width: 170.w,
                     decoration: BoxDecoration(
                       color: AppColors.primary,
                       borderRadius: BorderRadius.all(Radius.circular(10)),

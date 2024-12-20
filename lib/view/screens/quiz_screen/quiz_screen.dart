@@ -112,8 +112,7 @@ class _QuizScreenState extends State<QuizScreen> {
   Color e = AppColors.primary;
   bool isSubmit = false;
 
-
- bool isAnswer = false;
+  bool isAnswer = false;
   bool isAnswerOpponent = false;
 //============================== Time and Score =======================
   String status = AppStrings.playing;
@@ -172,8 +171,8 @@ class _QuizScreenState extends State<QuizScreen> {
       index++;
       isSubmit = false;
       isReadTime = true;
-      a = b = c = d = e = AppColors.primary; 
-      isAnswer = false; 
+      a = b = c = d = e = AppColors.primary;
+      isAnswer = false;
       isAnswerOpponent = false;
       //  _resetOptionColors();
       readTime = DateConverter.parseTime(
@@ -1033,7 +1032,7 @@ class _QuizScreenState extends State<QuizScreen> {
       index++;
       isSubmit = false;
       isReadTime = true;
-      a = b = c = d = e = AppColors.primary; 
+      a = b = c = d = e = AppColors.primary;
       isAnswerOpponent = false;
       isAnswer = false;
       // _resetOptionColors();
@@ -1881,38 +1880,37 @@ class _QuizScreenState extends State<QuizScreen> {
       "quizId": quizId,
       "participantId": participantId,
       "score": score.toInt(),
-      "state": state ,
+      "state": state,
       "isCompletedAnswer": true,
     };
 
-    SocketApi.sendEvent("update-score", event); 
+    SocketApi.sendEvent("update-score", event);
 
-
-     if (mounted) {
+    if (mounted) {
       setState(() {
         isAnswer = true;
       });
-    } 
+    }
 
-      if (quizController.quizModel.value.questions != null) {
+    if (quizController.quizModel.value.questions != null) {
       if (isAnswerOpponent && isAnswer) {
         if (index < quizController.quizModel.value.questions!.length - 1) {
           Future.delayed(Duration(seconds: 1), () {
-            index++;
-            isAnswer = false;
-            isAnswerOpponent = false;
-            a = b = c = d = e = AppColors.primary;
-            isSubmit = false;
-            isReadTime = true;
-            readTime = DateConverter.parseTime(
-              quizController.quizModel.value.questions![index].readTime!,
-            );
-            answerTime = DateConverter.parseTime(
-              quizController.quizModel.value.questions![index].answerTime!,
-            );
-
             if (mounted) {
-              setState(() {});
+              setState(() {
+                index++;
+                isAnswer = false;
+                isAnswerOpponent = false;
+                a = b = c = d = e = AppColors.primary;
+                isSubmit = false;
+                isReadTime = true;
+                readTime = DateConverter.parseTime(
+                  quizController.quizModel.value.questions![index].readTime!,
+                );
+                answerTime = DateConverter.parseTime(
+                  quizController.quizModel.value.questions![index].answerTime!,
+                );
+              });
             }
           });
         } else {
@@ -1920,7 +1918,7 @@ class _QuizScreenState extends State<QuizScreen> {
         }
       }
     } else {
-      if (isAnswerOpponent&& isAnswer) {
+      if (isAnswerOpponent && isAnswer) {
         if (index <
                 quizController.invitationModel.value.quiz!.questions!.length &&
             index + 1 != quizController.quizModel.value.questions!.length) {
@@ -1937,6 +1935,9 @@ class _QuizScreenState extends State<QuizScreen> {
                     .invitationModel.value.quiz!.questions![index].readTime!);
                 answerTime = DateConverter.parseTime(quizController
                     .invitationModel.value.quiz!.questions![index].answerTime!);
+                if (mounted) {
+                  // setState(() {});
+                }
               });
             }
           });
@@ -2001,37 +2002,38 @@ class _QuizScreenState extends State<QuizScreen> {
       Map<String, dynamic> dataMap = data;
 
       oponentScrore = dataMap["score"];
-      status = dataMap["state"]; 
-          isAnswerOpponent = true;
+      status = dataMap["state"];
+      isAnswerOpponent = true;
       if (mounted) {
-        setState(() { 
-                isAnswerOpponent = true;
+        setState(() {
+          isAnswerOpponent = true;
         });
-      } 
-        debugPrint("============is Answer ==================== $isAnswer");
+      }
+      debugPrint("============is Answer ==================== $isAnswer");
       debugPrint(
           "============is AnswerOpponent ================== $isAnswerOpponent");
 
       if (quizController.quizModel.value.questions != null) {
-        if (isAnswer&& isAnswerOpponent) {
+        if (isAnswer && isAnswerOpponent) {
           if (index < quizController.quizModel.value.questions!.length - 1 &&
               index + 1 != quizController.quizModel.value.questions!.length) {
             Future.delayed(Duration(seconds: 1), () {
-              index++;
-              isAnswer = false;
-              isAnswerOpponent = false;
-              a = b = c = d = e = AppColors.primary;
-              isSubmit = false;
-              isReadTime = true;
-              readTime = DateConverter.parseTime(
-                quizController.quizModel.value.questions![index].readTime!,
-              );
-              answerTime = DateConverter.parseTime(
-                quizController.quizModel.value.questions![index].answerTime!,
-              );
-
               if (mounted) {
-                setState(() {});
+                setState(() {
+                  index++;
+                  isAnswer = false;
+                  isAnswerOpponent = false;
+                  a = b = c = d = e = AppColors.primary;
+                  isSubmit = false;
+                  isReadTime = true;
+                  readTime = DateConverter.parseTime(
+                    quizController.quizModel.value.questions![index].readTime!,
+                  );
+                  answerTime = DateConverter.parseTime(
+                    quizController
+                        .quizModel.value.questions![index].answerTime!,
+                  );
+                });
               }
             });
           } else {
@@ -2039,7 +2041,7 @@ class _QuizScreenState extends State<QuizScreen> {
           }
         }
       } else {
-        if (isAnswer&& isAnswerOpponent) {
+        if (isAnswer && isAnswerOpponent) {
           if (index <
               quizController.invitationModel.value.quiz!.questions!.length) {
             Future.delayed(Duration(seconds: 1), () {
@@ -2068,8 +2070,6 @@ class _QuizScreenState extends State<QuizScreen> {
           }
         }
       }
-
-    
 
       debugPrint("=======================>> Parse Data $dataMap");
     });
