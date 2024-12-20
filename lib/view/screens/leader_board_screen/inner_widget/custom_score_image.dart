@@ -33,7 +33,7 @@ class CustomScoreImage extends StatelessWidget {
           height: height,
           width: width,
         ),
-        CustomText(
+        CustomTextName(
           top: 5.h,
           text: name,
           fontSize: 10.w,

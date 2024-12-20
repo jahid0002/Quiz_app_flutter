@@ -133,7 +133,7 @@ class LeaderBoardScreen extends StatelessWidget {
   }
 
   Widget weeklyScreen() {
-    int size = 55;
+    int size = 65;
     return SizedBox(
       height: 650.h,
       child: ListView(
@@ -154,7 +154,7 @@ class LeaderBoardScreen extends StatelessWidget {
               controller.leaderBoardModelList.length < 2
                   ? SizedBox()
                   : Positioned(
-                      top: -70.h,
+                      top: -80.h,
                       left: 50.h,
                       child: CustomScoreImage(
                         /// countryFlag: ,
@@ -174,7 +174,7 @@ class LeaderBoardScreen extends StatelessWidget {
               controller.leaderBoardModelList.length < 3
                   ? SizedBox()
                   : Positioned(
-                      top: -40.h,
+                      top: -50.h,
                       right: 50.h,
                       child: CustomScoreImage(
                         imageSrc:
@@ -191,7 +191,7 @@ class LeaderBoardScreen extends StatelessWidget {
                     ),
               //================ 1st Possition ===================
               Positioned(
-                top: -100.h,
+                top: -110.h,
                 // right: 50.h,
                 left: 150.h,
                 child: CustomScoreImage(

@@ -42,7 +42,8 @@ class QuizQuestionController extends GetxController {
     var response = await ApiClient.getData(ApiUrl.getReviewModeQuestion(
         userId: id, condition: tabIndex.value == 0 ? "new" : "due"));
 
-    if (response.statusCode == 200) {
+    if (response.statusCode == 200) { 
+         resetColor();
       isAnswered.value = false;
       reviewModeList.value = List<ReviewModeModel>.from(
           response.body["data"].map((x) => ReviewModeModel.fromJson(x)));
@@ -101,7 +102,7 @@ class QuizQuestionController extends GetxController {
         refresh();
       }
 
-      Timer(const Duration(seconds: 2), () async {
+      Timer(const Duration(seconds: 1), () async {
         var body = {
           "userId": userId,
           "questionId": questionId,
@@ -146,7 +147,8 @@ class QuizQuestionController extends GetxController {
         body: jsonEncode(body));
 
     if (response.statusCode == 200) {
-      getAllReviewMode();
+      getAllReviewMode(); 
+   
 
       showCustomSnackBar('Question deleted successfully', isError: false);
     } else {
@@ -158,7 +160,20 @@ class QuizQuestionController extends GetxController {
       ApiChecker.checkApi(response);
       refresh();
     }
-  }
+  } 
+
+
+resetColor(){
+ optionsA = AppColors.white.obs;
+ optionsB = AppColors.white.obs;
+ optionsC = AppColors.white.obs;
+ optionsD = AppColors.white.obs;
+ optionsE = AppColors.white.obs;
+ isCorrect = false.obs;
+ isAnswered = false.obs; 
+ refresh();
+}
+
 
   @override
   void onInit() {
