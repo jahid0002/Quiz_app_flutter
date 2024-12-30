@@ -1,8 +1,8 @@
 class ApiUrl {
-  static const String baseUrl = "http://13.60.145.81:5005/v1";
-  static const String imageUrl = "http://13.60.145.81:5005/v1/";
-  static  String socketUrl({required String id}) => "http://13.60.145.81:5005?userId=$id";
-  // server url : http://13.60.145.81:5005/v1
+  static const String baseUrl = "https://api.medroyale.net/v1"; 
+  static const String imageUrl = "https://api.medroyale.net/v1/";
+  static  String socketUrl({required String id}) => "https://api.medroyale.net?userId=$id";
+  // server url : https://api.medroyale.net/v1
   // local url : http://192.168.12.100:5005/v1
 //========================= Authentication =========================
 

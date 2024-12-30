@@ -14,7 +14,7 @@ import 'package:flutter_project_quiz_app/view/screens/quiz_question_screen/inner
 import 'package:get/get.dart';
 
 class QuizQuestionController extends GetxController {
-  RxList<String> tabList = ["New 23", "Deu 47"].obs;
+  RxList<String> tabList = ["New", "Deu"].obs;
 
   RxInt tabIndex = 0.obs;
   Rx<Status> rxRequestStatus = Status.loading.obs;
