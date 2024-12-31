@@ -41,12 +41,14 @@ class ProfileController extends GetxController {
 
   //=========================== Get Profile ===============================//
 
-  final rxRequestStatus = Status.loading.obs;
+  final rxRequestStatus = Status.loading.obs; 
+
   void setRxRequestStatus(Status value) => rxRequestStatus.value = value;
 
   Rx<ProfileModel> profileModel = ProfileModel().obs;
 
-  Future<void> getUserProfile() async {
+  Future<void> getUserProfile() async { 
+    
     final userId = await SharePrefsHelper.getString(AppConstants.userId);
 
     var response =
