@@ -54,8 +54,8 @@ class BookCategoriseScreen extends StatelessWidget {
                       case Status.completed :  return GridView(
                         // physics: NeverScrollableScrollPhysics(),
                         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          childAspectRatio: 0.60.w,
-                          mainAxisSpacing: 20.w,
+                          childAspectRatio: 0.70.h,
+                          mainAxisSpacing: 20.h,
                           crossAxisSpacing: 20.w,
                           crossAxisCount: 2,
                         ),
