@@ -15,10 +15,16 @@ import 'package:get/get.dart';
 class BookCategoriseScreen extends StatelessWidget {
    BookCategoriseScreen({super.key}); 
 
-  final BookCategoriseController bookCategoriseController = Get.find<BookCategoriseController>();
+  final BookCategoriseController bookCategoriseController = Get.find<BookCategoriseController>(); 
+   
+     // Calculate the childAspectRatio dynamically
+ 
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) { 
+       double screenWidth = MediaQuery.of(context).size.width;
+    double screenHeight = MediaQuery.of(context).size.height;
+    double childAspectRatio = screenWidth / (screenHeight / 1.4);
     return Scaffold(
       backgroundColor: AppColors.primary, 
       appBar: AppBar( 
@@ -54,7 +60,7 @@ class BookCategoriseScreen extends StatelessWidget {
                       case Status.completed :  return GridView(
                         // physics: NeverScrollableScrollPhysics(),
                         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          childAspectRatio: 0.70.h,
+                          childAspectRatio: childAspectRatio,
                           mainAxisSpacing: 20.h,
                           crossAxisSpacing: 20.w,
                           crossAxisCount: 2,
