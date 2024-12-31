@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -19,8 +18,8 @@ class QuizQuestionController extends GetxController {
   RxInt tabIndex = 0.obs;
   Rx<Status> rxRequestStatus = Status.loading.obs;
 
-  showDeletePopUp({required String id}) { 
-    debugPrint("=============================>> id $id"); 
+  showDeletePopUp({required String id}) {
+    debugPrint("=============================>> id $id");
     return showDialog(
         context: Get.context!,
         builder: (context) {
@@ -42,8 +41,8 @@ class QuizQuestionController extends GetxController {
     var response = await ApiClient.getData(ApiUrl.getReviewModeQuestion(
         userId: id, condition: tabIndex.value == 0 ? "new" : "due"));
 
-    if (response.statusCode == 200) { 
-         resetColor();
+    if (response.statusCode == 200) {
+      resetColor();
       isAnswered.value = false;
       reviewModeList.value = List<ReviewModeModel>.from(
           response.body["data"].map((x) => ReviewModeModel.fromJson(x)));
@@ -79,10 +78,10 @@ class QuizQuestionController extends GetxController {
       required String option,
       required String answer,
       required String optionName}) async {
-    final userId = await SharePrefsHelper.getString(AppConstants.userId);
-
     if (isAnswered.value == false) {
       isAnswered.value = true;
+      selectedQuestionId.value = questionId;
+      selectedAnswer.value = option;
 
       if (option == answer) {
         isCorrect.value = true;
@@ -101,38 +100,50 @@ class QuizQuestionController extends GetxController {
         if (optionName == "E") optionsE.value = AppColors.red;
         refresh();
       }
+    }
+  }
 
-      Timer(const Duration(seconds: 1), () async {
-        var body = {
-          "userId": userId,
-          "questionId": questionId,
-          "isCurrect": isCorrect.value,
-          "performAnswer": option,
-        };
+//=================================== Get Review Mode Data =======================
 
-        var response =
-            await ApiClient.postData(ApiUrl.submitReviewMode, jsonEncode(body));
+  RxString selectedAnswer = "".obs;
+  RxString selectedQuestionId = "".obs;
 
-        if (response.statusCode == 200) {
-          isAnswered.value = false;
-          optionsA.value = AppColors.white;
-          optionsB.value = AppColors.white;
-          optionsC.value = AppColors.white;
-          optionsD.value = AppColors.white;
-          optionsE.value = AppColors.white;
+  nextButtonAction() async {
+    final userId = await SharePrefsHelper.getString(AppConstants.userId);
 
-          refresh();
-          getAllReviewMode();
-        } else {
-          if (response.statusText == ApiClient.somethingWentWrong) {
-            rxRequestStatus.value = Status.internetError;
-          } else {
-            rxRequestStatus.value = Status.error;
-          }
-          ApiChecker.checkApi(response);
-          refresh();
-        }
-      });
+    if (!isAnswered.value) {
+      showCustomSnackBar("Please answer the question first", isError: true);
+      return;
+    }
+
+    var body = {
+      "userId": userId,
+      "questionId": selectedQuestionId.value,
+      "isCurrect": isCorrect.value,
+      "performAnswer": selectedAnswer.value,
+    };
+
+    var response =
+        await ApiClient.postData(ApiUrl.submitReviewMode, jsonEncode(body));
+
+    if (response.statusCode == 200) {
+      isAnswered.value = false;
+      optionsA.value = AppColors.white;
+      optionsB.value = AppColors.white;
+      optionsC.value = AppColors.white;
+      optionsD.value = AppColors.white;
+      optionsE.value = AppColors.white;
+
+      refresh();
+      getAllReviewMode();
+    } else {
+      if (response.statusText == ApiClient.somethingWentWrong) {
+        rxRequestStatus.value = Status.internetError;
+      } else {
+        rxRequestStatus.value = Status.error;
+      }
+      ApiChecker.checkApi(response);
+      refresh();
     }
   }
 
@@ -147,8 +158,7 @@ class QuizQuestionController extends GetxController {
         body: jsonEncode(body));
 
     if (response.statusCode == 200) {
-      getAllReviewMode(); 
-   
+      getAllReviewMode();
 
       showCustomSnackBar('Question deleted successfully', isError: false);
     } else {
@@ -160,20 +170,18 @@ class QuizQuestionController extends GetxController {
       ApiChecker.checkApi(response);
       refresh();
     }
-  } 
+  }
 
-
-resetColor(){
- optionsA = AppColors.white.obs;
- optionsB = AppColors.white.obs;
- optionsC = AppColors.white.obs;
- optionsD = AppColors.white.obs;
- optionsE = AppColors.white.obs;
- isCorrect = false.obs;
- isAnswered = false.obs; 
- refresh();
-}
-
+  resetColor() {
+    optionsA = AppColors.white.obs;
+    optionsB = AppColors.white.obs;
+    optionsC = AppColors.white.obs;
+    optionsD = AppColors.white.obs;
+    optionsE = AppColors.white.obs;
+    isCorrect = false.obs;
+    isAnswered = false.obs;
+    refresh();
+  }
 
   @override
   void onInit() {

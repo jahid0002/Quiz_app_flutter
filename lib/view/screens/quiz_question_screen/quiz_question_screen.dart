@@ -299,7 +299,24 @@ class QuizQuestionScreen extends StatelessWidget {
                                                 .optionsE.value,
                                           ),
 
-                                          SizedBox(height: 20.h),
+                                          // SizedBox(height: 05.h),
+
+                                          Align(
+                                            alignment: Alignment.centerRight,
+                                            child: IconButton(
+                                              onPressed: () {
+                                                quizQuestionController
+                                                    .nextButtonAction();
+                                              },
+                                              icon: Icon(
+                                                Icons.arrow_forward,
+                                                color: AppColors.primary,
+                                                size: 22.w,
+                                              ),
+                                            ),
+                                          ),
+
+                                          //   SizedBox(height: 10.h),
 
                                           // Description Box
                                           data.mainId?.explanation != null
