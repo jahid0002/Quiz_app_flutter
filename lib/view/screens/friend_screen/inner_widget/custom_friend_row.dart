@@ -56,8 +56,8 @@ class CustomFriendRow extends StatelessWidget {
               Row(
                 children: [
                   CustomText(
-                    text: position ?? "1",
-                    fontSize: 20,
+                    text: position ?? "New",
+                    fontSize: 20.w,
                     fontWeight: FontWeight.w500,
                     color: AppColors.neutral03,
                   ),
@@ -92,9 +92,9 @@ class CustomFriendRow extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       SizedBox( 
-                        width: 120.w,
+                        width: 110.w,
                         child: CustomText(
-                          text: name ?? "Madelyn Dias",
+                          text: name ?? "Name",
                           fontSize: 14.w,
                           fontWeight: FontWeight.w500,
                           color: AppColors.neutral, 
@@ -104,7 +104,7 @@ class CustomFriendRow extends StatelessWidget {
                         ),
                       ),
                       CustomText(
-                        text: xp ?? "50 XP",
+                        text: xp ?? "10 XP",
                         fontSize: 12.w,
                         fontWeight: FontWeight.w400,
                         color: AppColors.neutral03,

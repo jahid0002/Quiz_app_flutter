@@ -302,38 +302,59 @@ class _QuizScreenState extends State<QuizScreen> {
 
   @override
   Widget build(BuildContext context) {
-    //  debugPrint("whoAreYou: ${widget.whoAreYou}");
+    //  debugPrint("whoAreYou: ${widget.whoAreYou}"); 
+
     return Obx(() {
-      if (quizController.invitationModel.value.quiz?.participantA?.fullName !=
-          null) {
-        return buldParticipantB(context);
-        // timeScoreB();
-      } else if (quizController.quizModel.value.participantA?.fullName !=
-          null) {
-        return buldParticipantA(context);
-        // timeScoreA();
-      } else if (userId != null &&
-          userId ==
-              quizController.invitationModel.value.quiz?.participantB?.id) {
-        return buldParticipantB(context);
-        // timeScoreB();
-      } else if (userId != null &&
-          userId == quizController.quizModel.value.participantB?.id) {
-        return buldParticipantB(context);
-        // timeScoreB();
-      } else if (userId != null &&
-          userId ==
-              quizController.invitationModel.value.quiz?.participantA?.id) {
-        return buldParticipantA(context);
-        //  timeScoreA();
-      } else if (userId != null &&
-          userId == quizController.quizModel.value.participantA?.id) {
-        return buldParticipantA(context);
-        // timeScoreA();
-      } else {
-        return Container();
-      }
-    });
+  final invitationQuiz = quizController.invitationModel.value.quiz;
+  final quizModel = quizController.quizModel.value;
+
+  if (invitationQuiz?.participantA?.fullName != null) {
+    return buldParticipantB(context);
+  } else if (quizModel.participantA?.fullName != null) {
+    return buldParticipantA(context);
+  } else if (userId != null && userId == invitationQuiz?.participantB?.id) {
+    return buldParticipantB(context);
+  } else if (userId != null && userId == quizModel.participantB?.id) {
+    return buldParticipantB(context);
+  } else if (userId != null && userId == invitationQuiz?.participantA?.id) {
+    return buldParticipantA(context);
+  } else if (userId != null && userId == quizModel.participantA?.id) {
+    return buldParticipantA(context);
+  } else {
+    return Container();
+  }
+});
+    // return Obx(() {
+    //   if (quizController.invitationModel.value.quiz?.participantA?.fullName !=
+    //       null) {
+    //     return buldParticipantB(context);
+    //     // timeScoreB();
+    //   } else if (quizController.quizModel.value.participantA?.fullName !=
+    //       null) {
+    //     return buldParticipantA(context);
+    //     // timeScoreA();
+    //   } else if (userId != null &&
+    //       userId ==
+    //           quizController.invitationModel.value.quiz?.participantB?.id) {
+    //     return buldParticipantB(context);
+    //     // timeScoreB();
+    //   } else if (userId != null &&
+    //       userId == quizController.quizModel.value.participantB?.id) {
+    //     return buldParticipantB(context);
+    //     // timeScoreB();
+    //   } else if (userId != null &&
+    //       userId ==
+    //           quizController.invitationModel.value.quiz?.participantA?.id) {
+    //     return buldParticipantA(context);
+    //     //  timeScoreA();
+    //   } else if (userId != null &&
+    //       userId == quizController.quizModel.value.participantA?.id) {
+    //     return buldParticipantA(context);
+    //     // timeScoreA();
+    //   } else {
+    //     return Container();
+    //   }
+    // });
   }
 
   buldParticipantA(context) {
@@ -1170,7 +1191,7 @@ class _QuizScreenState extends State<QuizScreen> {
     if (answer == options?.optionE) e = AppColors.green;
   }
 
-// Utility function to reset option colors
+// Utility function to reset option colors 
   void _resetOptionColors() {
     a = AppColors.primary;
     b = AppColors.primary;
@@ -1864,216 +1885,470 @@ class _QuizScreenState extends State<QuizScreen> {
 //===================================>> SEND EVENT <<==================================
 
   bool isFinish = false;
-  sendEvent(
-      {required String quizId,
-      required String participantId,
-      required double score,
-      required int indexY,
-      required int questionLength}) {
-    String state =
-        indexY + 1 == questionLength ? AppStrings.finish : AppStrings.playing;
+  // sendEvent(
+  //     {required String quizId,
+  //     required String participantId,
+  //     required double score,
+  //     required int indexY,
+  //     required int questionLength}) {
+  //   String state =
+  //       indexY + 1 == questionLength ? AppStrings.finish : AppStrings.playing;
 
-    debugPrint(
-        "=======================>> Send Event $quizId $participantId $score $state");
+  //   debugPrint(
+  //       "=======================>> Send Event $quizId $participantId $score $state");
 
-    var event = {
-      "quizId": quizId,
-      "participantId": participantId,
-      "score": score.toInt(),
-      "state": state,
-      "isCompletedAnswer": true,
-    };
+  //   var event = {
+  //     "quizId": quizId,
+  //     "participantId": participantId,
+  //     "score": score.toInt(),
+  //     "state": state,
+  //     "isCompletedAnswer": true,
+  //   };
 
-    SocketApi.sendEvent("update-score", event);
+  //   SocketApi.sendEvent("update-score", event);
 
+  //   if (mounted) {
+  //     setState(() {
+  //       isAnswer = true;
+  //     });
+  //   }
+
+  //   if (quizController.quizModel.value.questions != null) {
+  //     if (isAnswerOpponent && isAnswer) {
+  //       if (index < quizController.quizModel.value.questions!.length - 1) {
+  //         Future.delayed(Duration(seconds: 1), () {
+  //           if (mounted) {
+  //             setState(() {
+  //               index++;
+  //               isAnswer = false;
+  //               isAnswerOpponent = false;
+  //               a = b = c = d = e = AppColors.primary;
+  //               isSubmit = false;
+  //               isReadTime = true;
+  //               readTime = DateConverter.parseTime(
+  //                 quizController.quizModel.value.questions![index].readTime!,
+  //               );
+  //               answerTime = DateConverter.parseTime(
+  //                 quizController.quizModel.value.questions![index].answerTime!,
+  //               );
+  //             });
+  //           }
+  //         });
+  //       } else {
+  //         // Get.toNamed(AppRoutes.resultScreen);
+  //       }
+  //     }
+  //   } else {
+  //     if (isAnswerOpponent && isAnswer) {
+  //       if (index <
+  //               quizController.invitationModel.value.quiz!.questions!.length &&
+  //           index + 1 != quizController.quizModel.value.questions!.length) {
+  //         Future.delayed(Duration(seconds: 1), () {
+  //           if (mounted) {
+  //             setState(() {
+  //               index++;
+  //               isAnswer = false;
+  //               isAnswerOpponent = false;
+  //               _resetOptionColors();
+  //               isSubmit = false;
+  //               isReadTime = true;
+  //               readTime = DateConverter.parseTime(quizController
+  //                   .invitationModel.value.quiz!.questions![index].readTime!);
+  //               answerTime = DateConverter.parseTime(quizController
+  //                   .invitationModel.value.quiz!.questions![index].answerTime!);
+  //               if (mounted) {
+  //                 // setState(() {});
+  //               }
+  //             });
+  //           }
+  //         });
+  //       } else {
+          
+  //       }
+  //     }
+  //   }
+
+  //   if (!isFinish) {
+  //     if (quizController.quizModel.value.participantA != null) {
+  //       if (
+  //           // status == AppStrings.finish &&
+  //           indexY + 1 == quizController.quizModel.value.questions!.length) {
+  //         debugPrint(
+  //             "=======================>> Participant A Finish with Send Response");
+  //         sendResult(
+  //           quizId: quizController.quizModel.value.quizId ?? '',
+  //           participantId:
+  //               quizController.quizModel.value.participantA?.id ?? '',
+  //         );
+  //         isFinish = true;
+  //         if (mounted) {
+  //           setState(() {});
+  //         }
+  //       }
+  //     } else {
+  //       if (
+  //           //status == AppStrings.finish &&
+  //           index + 1 ==
+  //               quizController.invitationModel.value.quiz!.questions!.length) {
+  //         debugPrint(
+  //             "=======================>> Participant B Finish with Send Response");
+  //         sendResult(
+  //           quizId: quizController.invitationModel.value.quiz?.quizId ?? "",
+  //           participantId:
+  //               quizController.invitationModel.value.quiz?.participantB?.id ??
+  //                   "",
+  //         );
+  //         isFinish = true;
+  //         if (mounted) {
+  //           setState(() {});
+  //         }
+  //       }
+  //     }
+  //   } else {
+  //     debugPrint("==============================>> All Ready Finish");
+  //   }
+
+  //   debugPrint("==============================>> Send Event $event");
+  // } 
+  void sendEvent({
+  required String quizId,
+  required String participantId,
+  required double score,
+  required int indexY,
+  required int questionLength,
+}) {
+  // Determine the state based on the current question index
+  String state = indexY + 1 == questionLength ? AppStrings.finish : AppStrings.playing;
+
+  debugPrint(">>>>>>>>>> Send Event $quizId $participantId $score $state");
+
+  // Create the event payload
+  var event = {
+    "quizId": quizId,
+    "participantId": participantId,
+    "score": score.toInt(),
+    "state": state,
+    "isCompletedAnswer": true,
+  };
+
+  // Send event to the socket API
+  SocketApi.sendEvent("update-score", event);
+
+  // Update UI state if the widget is mounted
+  if (mounted) {
+    setState(() {
+      isAnswer = true;
+    });
+  }
+
+  // Handle advancing to the next question or finishing the quiz
+  if (quizController.quizModel.value.questions != null &&
+      quizController.quizModel.value.questions!.isNotEmpty) {
+    _handleNextQuestionForQuizModel();
+  } else if (quizController.invitationModel.value.quiz?.questions != null &&
+             quizController.invitationModel.value.quiz!.questions!.isNotEmpty) {
+    _handleNextQuestionForInvitationModel();
+  } else {
+    debugPrint("No questions available to process.");
+  }
+
+  // Handle quiz finish logic
+  if (!isFinish) {
+    if (_isParticipantAFinished(indexY)) {
+      debugPrint(">> Participant A Finished - Sending Result");
+      sendResult(
+        quizId: quizController.quizModel.value.quizId ?? '',
+        participantId: quizController.quizModel.value.participantA?.id ?? '',
+      );
+      _markAsFinished();
+    } else if (_isParticipantBFinished(indexY)) {
+      debugPrint(">> Participant B Finished - Sending Result");
+      sendResult(
+        quizId: quizController.invitationModel.value.quiz?.quizId ?? "",
+        participantId:
+            quizController.invitationModel.value.quiz?.participantB?.id ?? "",
+      );
+      _markAsFinished();
+    }
+  } else {
+    debugPrint(">> All Ready Finished");
+  }
+
+  debugPrint(">> Event Sent: $event");
+}
+
+// Helper for advancing the quiz model's questions
+void _handleNextQuestionForQuizModel() {
+  if (isAnswerOpponent && isAnswer && index < quizController.quizModel.value.questions!.length - 1) {
+    Future.delayed(Duration(seconds: 1), () {
+      if (mounted) {
+        setState(() {
+          index++;
+          _resetStateForNextQuestion();
+          readTime = DateConverter.parseTime(
+            quizController.quizModel.value.questions![index].readTime!,
+          );
+          answerTime = DateConverter.parseTime(
+            quizController.quizModel.value.questions![index].answerTime!,
+          );
+        });
+      }
+    });
+  }
+}
+
+// Helper for advancing the invitation model's questions
+void _handleNextQuestionForInvitationModel() {
+  if (isAnswerOpponent &&
+      isAnswer &&
+      index < quizController.invitationModel.value.quiz!.questions!.length - 1) {
+    Future.delayed(Duration(seconds: 1), () {
+      if (mounted) {
+        setState(() {
+          index++;
+          _resetStateForNextQuestion();
+          readTime = DateConverter.parseTime(
+            quizController.invitationModel.value.quiz!.questions![index].readTime!,
+          );
+          answerTime = DateConverter.parseTime(
+            quizController.invitationModel.value.quiz!.questions![index].answerTime!,
+          );
+        });
+      }
+    });
+  }
+}
+
+// Check if Participant A has finished
+bool _isParticipantAFinished(int indexY) {
+  return quizController.quizModel.value.participantA != null &&
+         indexY + 1 == quizController.quizModel.value.questions!.length;
+}
+
+// Check if Participant B has finished
+bool _isParticipantBFinished(int index) {
+  return quizController.invitationModel.value.quiz?.questions != null &&
+         index + 1 == quizController.invitationModel.value.quiz!.questions!.length;
+}
+
+// Mark the quiz as finished
+void _markAsFinished() {
+  isFinish = true;
+  if (mounted) {
+    setState(() {});
+  }
+}
+
+// Reset state for the next question
+void _resetStateForNextQuestion() {
+  isAnswer = false;
+  isAnswerOpponent = false;
+  a = b = c = d = e = AppColors.primary; // Reset colors
+  isSubmit = false;
+  isReadTime = true;
+}
+
+
+  //===================================>> LISTEN EVENT <<================================== 
+  void listenEvent() {
+  debugPrint(">> Listening for Online Score Updates");
+
+  // Listen for "score-update" event from the socket
+  SocketApi.socket.on("score-update", (dynamic data) {
+    debugPrint(">> Received Online Score Update: $data");
+
+    // Safely parse the incoming data into a map
+    Map<String, dynamic> dataMap = Map<String, dynamic>.from(data);
+
+    // Update opponent score and state
+    oponentScrore = dataMap["score"] ?? 0;
+    status = dataMap["state"] ?? '';
+    isAnswerOpponent = true;
+
+    // Update the UI state if the widget is mounted
     if (mounted) {
       setState(() {
-        isAnswer = true;
+        isAnswerOpponent = true;
       });
     }
 
-    if (quizController.quizModel.value.questions != null) {
-      if (isAnswerOpponent && isAnswer) {
-        if (index < quizController.quizModel.value.questions!.length - 1) {
-          Future.delayed(Duration(seconds: 1), () {
-            if (mounted) {
-              setState(() {
-                index++;
-                isAnswer = false;
-                isAnswerOpponent = false;
-                a = b = c = d = e = AppColors.primary;
-                isSubmit = false;
-                isReadTime = true;
-                readTime = DateConverter.parseTime(
-                  quizController.quizModel.value.questions![index].readTime!,
-                );
-                answerTime = DateConverter.parseTime(
-                  quizController.quizModel.value.questions![index].answerTime!,
-                );
-              });
-            }
-          });
-        } else {
-          // Get.toNamed(AppRoutes.resultScreen);
-        }
-      }
+    debugPrint(">> isAnswer: $isAnswer, isAnswerOpponent: $isAnswerOpponent");
+
+    // Handle advancing questions based on conditions
+    if (_hasQuestionsInQuizModel()) {
+      _handleNextQuestionForQuizModel();
+    } else if (_hasQuestionsInInvitationModel()) {
+      _handleNextQuestionForInvitationModel();
     } else {
-      if (isAnswerOpponent && isAnswer) {
-        if (index <
-                quizController.invitationModel.value.quiz!.questions!.length &&
-            index + 1 != quizController.quizModel.value.questions!.length) {
-          Future.delayed(Duration(seconds: 1), () {
-            if (mounted) {
-              setState(() {
-                index++;
-                isAnswer = false;
-                isAnswerOpponent = false;
-                _resetOptionColors();
-                isSubmit = false;
-                isReadTime = true;
-                readTime = DateConverter.parseTime(quizController
-                    .invitationModel.value.quiz!.questions![index].readTime!);
-                answerTime = DateConverter.parseTime(quizController
-                    .invitationModel.value.quiz!.questions![index].answerTime!);
-                if (mounted) {
-                  // setState(() {});
-                }
-              });
-            }
-          });
-        } else {
-          // Navigate to result screen
-          // Get.toNamed(AppRoutes.resultScreen);
-        }
-      }
+      debugPrint(">> No questions available to process.");
     }
 
-    if (!isFinish) {
-      if (quizController.quizModel.value.participantA != null) {
-        if (
-            // status == AppStrings.finish &&
-            indexY + 1 == quizController.quizModel.value.questions!.length) {
-          debugPrint(
-              "=======================>> Participant A Finish with Send Response");
-          sendResult(
-            quizId: quizController.quizModel.value.quizId ?? '',
-            participantId:
-                quizController.quizModel.value.participantA?.id ?? '',
-          );
-          isFinish = true;
-          if (mounted) {
-            setState(() {});
-          }
-        }
-      } else {
-        if (
-            //status == AppStrings.finish &&
-            index + 1 ==
-                quizController.invitationModel.value.quiz!.questions!.length) {
-          debugPrint(
-              "=======================>> Participant B Finish with Send Response");
-          sendResult(
-            quizId: quizController.invitationModel.value.quiz?.quizId ?? "",
-            participantId:
-                quizController.invitationModel.value.quiz?.participantB?.id ??
-                    "",
-          );
-          isFinish = true;
-          if (mounted) {
-            setState(() {});
-          }
-        }
-      }
-    } else {
-      debugPrint("==============================>> All Ready Finish");
-    }
+    debugPrint(">> Finished Processing Score Update Event: $dataMap");
+  });
+}
 
-    debugPrint("==============================>> Send Event $event");
-  }
+// Check if quiz model has valid questions
+bool _hasQuestionsInQuizModel() {
+  return quizController.quizModel.value.questions != null &&
+         quizController.quizModel.value.questions!.isNotEmpty;
+}
 
-  //===================================>> LISTEN EVENT <<==================================
-  listenEvent() {
-    debugPrint(
-        "=======================>> Get Online Score Socket On ================..");
+// Check if invitation model has valid questions
+bool _hasQuestionsInInvitationModel() {
+  return quizController.invitationModel.value.quiz?.questions != null &&
+         quizController.invitationModel.value.quiz!.questions!.isNotEmpty;
+}
 
-    SocketApi.socket.on("score-update", (dynamic data) {
-      debugPrint("=======================>> Received Online Score $data");
+// Handle advancing the quiz model's questions
+// void _handleNextQuestionForQuizModel() {
+//   if (isAnswer && isAnswerOpponent && index < quizController.quizModel.value.questions!.length - 1) {
+//     Future.delayed(Duration(seconds: 1), () {
+//       if (mounted) {
+//         setState(() {
+//           index++;
+//           _resetStateForNextQuestion();
+//           readTime = DateConverter.parseTime(
+//             quizController.quizModel.value.questions![index].readTime!,
+//           );
+//           answerTime = DateConverter.parseTime(
+//             quizController.quizModel.value.questions![index].answerTime!,
+//           );
+//         });
+//       }
+//     });
+//   } else {
+//     _navigateToResultScreen();
+//   }
+// }
 
-      Map<String, dynamic> dataMap = data;
+// Handle advancing the invitation model's questions
+// void _handleNextQuestionForInvitationModel() {
+//   if (isAnswer && isAnswerOpponent && index < quizController.invitationModel.value.quiz!.questions!.length) {
+//     Future.delayed(Duration(seconds: 1), () {
+//       if (mounted) {
+//         setState(() {
+//           index++;
+//           _resetStateForNextQuestion();
+//           readTime = DateConverter.parseTime(
+//             quizController.invitationModel.value.quiz!.questions![index].readTime!,
+//           );
+//           answerTime = DateConverter.parseTime(
+//             quizController.invitationModel.value.quiz!.questions![index].answerTime!,
+//           );
+//         });
+//       }
+//     });
+//   } else {
+//     _navigateToResultScreen();
+//   }
+// }
 
-      oponentScrore = dataMap["score"];
-      status = dataMap["state"];
-      isAnswerOpponent = true;
-      if (mounted) {
-        setState(() {
-          isAnswerOpponent = true;
-        });
-      }
-      debugPrint("============is Answer ==================== $isAnswer");
-      debugPrint(
-          "============is AnswerOpponent ================== $isAnswerOpponent");
+// Reset state for the next question
+// void _resetStateForNextQuestion() {
+//   isAnswer = false;
+//   isAnswerOpponent = false;
+//   a = b = c = d = e = AppColors.primary; // Reset option colors
+//   isSubmit = false;
+//   isReadTime = true;
+// } 
 
-      if (quizController.quizModel.value.questions != null) {
-        if (isAnswer && isAnswerOpponent) {
-          if (index < quizController.quizModel.value.questions!.length - 1 &&
-              index + 1 != quizController.quizModel.value.questions!.length) {
-            Future.delayed(Duration(seconds: 1), () {
-              if (mounted) {
-                setState(() {
-                  index++;
-                  isAnswer = false;
-                  isAnswerOpponent = false;
-                  a = b = c = d = e = AppColors.primary;
-                  isSubmit = false;
-                  isReadTime = true;
-                  readTime = DateConverter.parseTime(
-                    quizController.quizModel.value.questions![index].readTime!,
-                  );
-                  answerTime = DateConverter.parseTime(
-                    quizController
-                        .quizModel.value.questions![index].answerTime!,
-                  );
-                });
-              }
-            });
-          } else {
-            // Get.toNamed(AppRoutes.resultScreen);
-          }
-        }
-      } else {
-        if (isAnswer && isAnswerOpponent) {
-          if (index <
-              quizController.invitationModel.value.quiz!.questions!.length) {
-            Future.delayed(Duration(seconds: 1), () {
-              if (mounted) {
-                setState(() {
-                  index++;
-                  isAnswer = false;
-                  isAnswerOpponent = false;
-                  _resetOptionColors();
-                  isSubmit = false;
-                  isReadTime = true;
-                  readTime = DateConverter.parseTime(quizController
-                      .invitationModel.value.quiz!.questions![index].readTime!);
-                  answerTime = DateConverter.parseTime(quizController
-                      .invitationModel
-                      .value
-                      .quiz!
-                      .questions![index]
-                      .answerTime!);
-                });
-              }
-            });
-          } else {
-            // Navigate to result screen
-            // Get.toNamed(AppRoutes.resultScreen);
-          }
-        }
-      }
+// void _resetStateForNextQuestion() {
+//   isAnswer = false;
+//   isAnswerOpponent = false;
+//   a = b = c = d = e = AppColors.primary; // Reset colors
+//   isSubmit = false;
+//   isReadTime = true;
+// }
 
-      debugPrint("=======================>> Parse Data $dataMap");
-    });
-  }
+// Navigate to the result screen
+void navigateToResultScreen() {
+  debugPrint(">> Navigating to Result Screen");
+  // Uncomment the below line to enable navigation
+  // Get.toNamed(AppRoutes.resultScreen);
+}
+
+  // listenEvent() {
+  //   debugPrint(
+  //       "=======================>> Get Online Score Socket On ================..");
+
+  //   SocketApi.socket.on("score-update", (dynamic data) {
+  //     debugPrint("=======================>> Received Online Score $data");
+
+  //     Map<String, dynamic> dataMap = data;
+
+  //     oponentScrore = dataMap["score"];
+  //     status = dataMap["state"];
+  //     isAnswerOpponent = true;
+  //     if (mounted) {
+  //       setState(() {
+  //         isAnswerOpponent = true;
+  //       });
+  //     }
+  //     debugPrint("============is Answer ==================== $isAnswer");
+  //     debugPrint(
+  //         "============is AnswerOpponent ================== $isAnswerOpponent");
+
+  //     if (quizController.quizModel.value.questions != null) {
+  //       if (isAnswer && isAnswerOpponent) {
+  //         if (index < quizController.quizModel.value.questions!.length - 1 &&
+  //             index + 1 != quizController.quizModel.value.questions!.length) {
+  //           Future.delayed(Duration(seconds: 1), () {
+  //             if (mounted) {
+  //               setState(() {
+  //                 index++;
+  //                 isAnswer = false;
+  //                 isAnswerOpponent = false;
+  //                 a = b = c = d = e = AppColors.primary;
+  //                 isSubmit = false;
+  //                 isReadTime = true;
+  //                 readTime = DateConverter.parseTime(
+  //                   quizController.quizModel.value.questions![index].readTime!,
+  //                 );
+  //                 answerTime = DateConverter.parseTime(
+  //                   quizController
+  //                       .quizModel.value.questions![index].answerTime!,
+  //                 );
+  //               });
+  //             }
+  //           });
+  //         } else {
+  //           // Get.toNamed(AppRoutes.resultScreen);
+  //         }
+  //       }
+  //     } else {
+  //       if (isAnswer && isAnswerOpponent) {
+  //         if (index <
+  //             quizController.invitationModel.value.quiz!.questions!.length) {
+  //           Future.delayed(Duration(seconds: 1), () {
+  //             if (mounted) {
+  //               setState(() {
+  //                 index++;
+  //                 isAnswer = false;
+  //                 isAnswerOpponent = false;
+  //                 _resetOptionColors();
+  //                 isSubmit = false;
+  //                 isReadTime = true;
+  //                 readTime = DateConverter.parseTime(quizController
+  //                     .invitationModel.value.quiz!.questions![index].readTime!);
+  //                 answerTime = DateConverter.parseTime(quizController
+  //                     .invitationModel
+  //                     .value
+  //                     .quiz!
+  //                     .questions![index]
+  //                     .answerTime!);
+  //               });
+  //             }
+  //           });
+  //         } else {
+  //           // Navigate to result screen
+  //           // Get.toNamed(AppRoutes.resultScreen);
+  //         }
+  //       }
+  //     }
+
+  //     debugPrint("=======================>> Parse Data $dataMap");
+  //   });
+  // }
 
   sendResult({required String quizId, required String participantId}) async {
     var body = {

@@ -15,6 +15,7 @@ import 'package:flutter_project_quiz_app/utils/ToastMsg/toast_message.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_popupmenu_button/custom_popupmenu_button.dart';
+import 'package:flutter_project_quiz_app/view/screens/authentication/loader/loader.dart';
 import 'package:flutter_project_quiz_app/view/screens/authentication/sing_up_screen/google_signup_screen.dart';
 import 'package:get/get.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -27,6 +28,7 @@ class AuthController extends GetxController {
 
 //============================= Sign Up With Google ==============================
   Future<void> signUpWithGoogle() async {
+    Loader.show(Get.context!);
     try {
       // Trigger Google Sign-In
       final GoogleSignInAccount? googleSignInAccount =
@@ -57,7 +59,7 @@ class AuthController extends GetxController {
           name: value.user?.displayName ?? "",
         );
       });
-      showCustomSnackBar("User Signed In With Google");
+      showCustomSnackBar("User Signed In With Google", isError: false);
 
       // Access user details
       // final user = userCredential.user;
@@ -207,6 +209,7 @@ class AuthController extends GetxController {
     var response = await ApiClient.postData(ApiUrl.login, jsonEncode(body));
 
     if (response.statusCode == 200) {
+      Loader.hide(Get.context!);
       signInLoading.value = false;
       refresh();
       // showCustomSnackBar(response.body["message"]!, isError: false);
@@ -223,15 +226,17 @@ class AuthController extends GetxController {
       }
     } else if (response.statusCode == 400) {
       if (response.body["error"] == "Invalid email or password!") {
+        Loader.hide(Get.context!);
         Get.to(() =>
             GoogleSignupScreen(email: email, fullName: name, token: token));
+        return;
       }
     } else {
       debugPrint(
           "===========response status code ${response.body["error"]}===============${response.body}");
 
       if (response.statusText == ApiClient.somethingWentWrong) {
-        showCustomSnackBar(AppStrings.checknetworkconnection, isError: true);
+        //  showCustomSnackBar(AppStrings.checknetworkconnection, isError: true);
         signInLoading.value = false;
         refresh();
         return;
@@ -368,12 +373,11 @@ class AuthController extends GetxController {
           signInLoading.value = false;
           refresh();
           return;
-        } 
-          signInLoading.value = false;
-          refresh();
-          ApiChecker.checkApi(response);
-          return;
-        
+        }
+        signInLoading.value = false;
+        refresh();
+        ApiChecker.checkApi(response);
+        return;
       }
     } catch (e) {
       signInLoading.value = false;
