@@ -374,13 +374,15 @@ class ProfileController extends GetxController {
   }
 
   @override
-  void onInit() {
+  void onInit() { 
+    getSponser();
+    getAds();
     getUserProfile();
     getReviewMode();
 
-    getSponser();
-    getAds();
-    fetchCountries();
+   
+    fetchCountries(); 
+    
     super.onInit();
   }
 }

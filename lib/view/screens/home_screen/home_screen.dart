@@ -85,10 +85,10 @@ class HomeScreen extends StatelessWidget {
                             SizedBox(height: 20.h),
 
                             ///================== Banner ====================
-                            // profileController.sponserModel.value.image != null &&
-                            //         profileController
-                            //             .sponserModel.value.image!.isNotEmpty
-                            //     ?
+                            profileController.sponserModel.value.image != null &&
+                                    profileController
+                                        .sponserModel.value.image!.isNotEmpty
+                                ?
                             CustomNetworkImage(
                               imageUrl:
                                   profileController.sponserModel.value.image ??
@@ -97,6 +97,13 @@ class HomeScreen extends StatelessWidget {
                               width: MediaQuery.sizeOf(context).width,
                               borderRadius:
                                   BorderRadius.all(Radius.circular(8)),
+                            ) : Container( 
+                              height: 180.h,
+                              width: MediaQuery.sizeOf(context).width, 
+                              decoration: BoxDecoration(
+                                color: AppColors.primary,
+                                borderRadius: BorderRadius.all(Radius.circular(8)),
+                              ),
                             ),
                             // : CustomImage(
                             //     // height: 150.h,
