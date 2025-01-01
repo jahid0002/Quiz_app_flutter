@@ -41,14 +41,13 @@ class ProfileController extends GetxController {
 
   //=========================== Get Profile ===============================//
 
-  final rxRequestStatus = Status.loading.obs; 
+  final rxRequestStatus = Status.loading.obs;
 
   void setRxRequestStatus(Status value) => rxRequestStatus.value = value;
 
   Rx<ProfileModel> profileModel = ProfileModel().obs;
 
-  Future<void> getUserProfile() async { 
-    
+  Future<void> getUserProfile() async {
     final userId = await SharePrefsHelper.getString(AppConstants.userId);
 
     var response =
@@ -56,14 +55,13 @@ class ProfileController extends GetxController {
 
     if (response.statusCode == 200) {
       try {
-        setRxRequestStatus(Status.completed);
-
         var data = response.body["data"];
         profileModel.value = ProfileModel.fromJson(data);
 
         initProfileTextField(profileModel.value);
         debugPrint(
             '======================================>Profile Image ${profileModel.value}');
+        setRxRequestStatus(Status.completed);
         refresh();
       } catch (e) {
         // Catch parsing issues
@@ -192,14 +190,15 @@ class ProfileController extends GetxController {
         await ApiClient.getData(ApiUrl.getReviewMode(userId: userId));
     if (response.statusCode == 200) {
       try {
-        rxReviewModeStatus.value = Status.completed;
+      
         var data = response.body["data"];
         reviewModeModel.value = ReviewModeModel2.fromJson(data);
         refresh();
-        initReviewModeTextField(reviewModeModel.value);
+        initReviewModeTextField(reviewModeModel.value); 
         //initProfileTextField(reviewModeModel.value);
         debugPrint(
-            '======================================> Image ${reviewModeModel.value.toJson()}');
+            '======================================> Image ${reviewModeModel.value.toJson()}'); 
+              rxReviewModeStatus.value = Status.completed;
         refresh();
       } catch (e) {
         // Catch parsing issues
@@ -245,7 +244,23 @@ class ProfileController extends GetxController {
   Rx<TextEditingController> set4Controller = TextEditingController().obs;
   Rx<TextEditingController> set5Controller = TextEditingController().obs;
   Rx<TextEditingController> set6Controller = TextEditingController().obs;
-  Rx<TextEditingController> set7Controller = TextEditingController().obs;
+  Rx<TextEditingController> set7Controller = TextEditingController().obs; 
+
+   setvalue({required String value,required int index}){
+     switch(index){
+     case 0:  set1.value = double.parse(value) ;
+     case 1: set2.value = double.parse(value);
+     case 2: set3.value = double.parse(value);
+     case 3: set4.value = double.parse(value);
+     case 4: set5.value = double.parse(value);
+     case 5: set6.value = double.parse(value);
+     case 6: set7.value = double.parse(value); 
+
+   }
+
+
+   }
+
 
   RxDouble set1 = 0.0.obs;
   RxDouble set2 = 0.0.obs;
