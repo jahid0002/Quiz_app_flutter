@@ -672,7 +672,7 @@ class _QuizScreenState extends State<OneVOneScreen> {
                                             child: Center(
                                               child: Padding(
                                                 padding: EdgeInsets.all(5.0.w),
-                                                child: CustomText(
+                                                child: CustomTextName(
                                                   text: quizController
                                                           .quizModel
                                                           .value
