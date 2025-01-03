@@ -1957,20 +1957,26 @@ class _QuizScreenState extends State<OneVOneScreen> {
 
 // Helper method to progress to the next question
   void _progressToNextQuestion(String? readTimeStr, String? answerTimeStr) {
-    Future.delayed(Duration(seconds: 1), () {
-      if (mounted) {
-        setState(() {
-          index++;
-          isAnswer = false;
-          isAnswerOpponent = false;
-          _resetOptionColors();
-          isSubmit = false;
-          isReadTime = true;
-          readTime = DateConverter.parseTime(readTimeStr ?? "0");
-          answerTime = DateConverter.parseTime(answerTimeStr ?? "0");
-        });
-      }
-    });
+    if (answerTime == 0) {
+      return;
+    } else if (answerTime == 1) {
+      return;
+    } else {
+      Future.delayed(const Duration(seconds: 1), () {
+        if (mounted) {
+          setState(() {
+            index++;
+            isAnswer = false;
+            isAnswerOpponent = false;
+            _resetOptionColors();
+            isSubmit = false;
+            isReadTime = true;
+            readTime = DateConverter.parseTime(readTimeStr ?? "5");
+            answerTime = DateConverter.parseTime(answerTimeStr ?? "5");
+          });
+        }
+      });
+    }
   }
 
 // Helper method to handle participant finish
@@ -2168,12 +2174,10 @@ class _QuizScreenState extends State<OneVOneScreen> {
     final questions = quizController.quizModel.value.questions;
     if (isAnswer && isAnswerOpponent && questions != null) {
       if (index < questions.length - 1) {
-        Future.delayed(Duration(seconds: 1), () {
-          _updateStateForNextQuestion(
-            readTime: questions[index].readTime,
-            answerTime: questions[index].answerTime,
-          );
-        });
+        _updateStateForNextQuestion(
+          readTimeStr: questions[index].readTime,
+          answerTimeStr: questions[index].answerTime,
+        );
       } else {
         debugPrint("=======================>> Navigating to Result Screen");
         // Get.toNamed(AppRoutes.resultScreen);
@@ -2188,12 +2192,10 @@ class _QuizScreenState extends State<OneVOneScreen> {
         quizController.invitationModel.value.quiz?.questions;
     if (isAnswer && isAnswerOpponent && invitationQuestions != null) {
       if (index < invitationQuestions.length - 1) {
-        Future.delayed(Duration(seconds: 1), () {
-          _updateStateForNextQuestion(
-            readTime: invitationQuestions[index].readTime,
-            answerTime: invitationQuestions[index].answerTime,
-          );
-        });
+        _updateStateForNextQuestion(
+          readTimeStr: invitationQuestions[index].readTime,
+          answerTimeStr: invitationQuestions[index].answerTime,
+        );
       } else {
         debugPrint("=======================>> Navigating to Result Screen");
         // Get.toNamed(AppRoutes.resultScreen);
@@ -2202,17 +2204,26 @@ class _QuizScreenState extends State<OneVOneScreen> {
   }
 
 // Update state for the next question
-  void _updateStateForNextQuestion({String? readTime, String? answerTime}) {
-    if (mounted) {
-      setState(() {
-        index++;
-        isAnswer = false;
-        isAnswerOpponent = false;
-        a = b = c = d = e = AppColors.primary;
-        isSubmit = false;
-        isReadTime = true;
-        this.readTime = DateConverter.parseTime(readTime ?? "0");
-        this.answerTime = DateConverter.parseTime(answerTime ?? "0");
+  void _updateStateForNextQuestion(
+      {String? readTimeStr, String? answerTimeStr}) {
+    if (answerTime == 0) {
+      return;
+    } else if (answerTime == 1) {
+      return;
+    } else {
+      Future.delayed(const Duration(seconds: 1), () {
+        if (mounted) {
+          setState(() {
+            index++;
+            isAnswer = false;
+            isAnswerOpponent = false;
+            a = b = c = d = e = AppColors.primary;
+            isSubmit = false;
+            isReadTime = true;
+            readTime = DateConverter.parseTime(readTimeStr ?? "5");
+            answerTime = DateConverter.parseTime(answerTimeStr ?? "5");
+          });
+        }
       });
     }
   }
