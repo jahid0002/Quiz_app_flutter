@@ -187,6 +187,7 @@ import 'package:flutter_project_quiz_app/service/socket_service.dart';
 import 'package:flutter_project_quiz_app/utils/ToastMsg/toast_message.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
+import 'package:flutter_project_quiz_app/view/screens/1v1_screen/one_vs_one_controller/one_vs_one_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/friend_screen/friend_model/friend_model.dart';
 import 'package:flutter_project_quiz_app/view/screens/friend_screen/friend_model/quiz_model.dart';
 import 'package:flutter_project_quiz_app/view/screens/invaitation_screen/invitation_model/invitation_model2.dart';
@@ -632,12 +633,18 @@ class QuizController extends GetxController {
 
   @override
   void onInit() {
-    SocketApi.init();
+    SocketApi.init(); 
 
-    Timer.periodic(const Duration(seconds: 15), (timer) {
-      startQuiz();
-      listenNewNotification();
-      rejectInvitationListener();
+      final OneVOneController oneVOneController = Get.find<OneVOneController>();  
+
+    
+
+    Timer.periodic(const Duration(seconds: 5), (timer) {
+      if (oneVOneController.isSocketConnected.value) {
+        startQuiz();
+        listenNewNotification();
+        rejectInvitationListener();
+      }
     });
     getAll();
     super.onInit();

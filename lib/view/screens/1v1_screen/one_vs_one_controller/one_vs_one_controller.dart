@@ -45,12 +45,8 @@ class OneVOneController extends GetxController {
         : await ApiClient.postData(ApiUrl.playRandom, jsonEncode(body));
 //================================== Go to 1v1 ================================
     if (response.statusCode == 201) {
-
-
       SharePrefsHelper.remove(AppConstants.invitationModel);
       invitationModel.value = InvitationModel2();
-
-
 
       playStartLoading.value = false;
 
@@ -64,10 +60,9 @@ class OneVOneController extends GetxController {
       refresh();
       Future.delayed(const Duration(seconds: 3), () async {
         Get.offAll(() => const OneVOneScreen());
-      }); 
+      });
       //================================ Wait for opponent ================================
     } else if (response.statusCode == 200) {
-    
       listenNewNotification();
     } else {
       if (response.statusText == ApiClient.somethingWentWrong) {
@@ -195,7 +190,7 @@ class OneVOneController extends GetxController {
     }
   }
 
-  RxBool isSocketConnected = false.obs;
+  // RxBool isSocketConnected = false.obs;
 
   // ============================= Back To Home ================================
 
@@ -244,12 +239,26 @@ class OneVOneController extends GetxController {
     });
   }
 
+  RxBool isSocketConnected = true.obs;
+
+  void chakeSocketConnection({required bool isConnecting}) async {
+    isSocketConnected.value = isConnecting;
+
+    debugPrint(
+        '===============>> Socket connection status: $isSocketConnected');
+    refresh();
+  }
+
   @override
   void onInit() {
     SocketApi.init();
 
     Timer.periodic(const Duration(seconds: 5), (timer) {
-      reMatchStart();
+      if (isSocketConnected.value) {
+        reMatchStart(); 
+        chakeSocketConnection(isConnecting: true);
+      }
+
       // dataDecode();
       // startQuiz();
       //listenNewNotification();

@@ -2,6 +2,8 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_project_quiz_app/core/app_routes/app_routes.dart';
+import 'package:flutter_project_quiz_app/service/socket_service.dart';
+import 'package:flutter_project_quiz_app/utils/ToastMsg/toast_message.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/utils/app_icons/app_icons.dart';
@@ -11,6 +13,7 @@ import 'package:flutter_project_quiz_app/view/components/custom_netwrok_image/cu
 import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
 import 'package:flutter_project_quiz_app/view/components/general_error.dart';
 import 'package:flutter_project_quiz_app/view/components/nav_bar/nav_bar.dart';
+import 'package:flutter_project_quiz_app/view/screens/1v1_screen/one_vs_one_controller/one_vs_one_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/home_screen/inner_widget/custom_home_appbar.dart';
 import 'package:flutter_project_quiz_app/view/screens/home_screen/inner_widget/custom_home_card.dart';
 import 'package:flutter_project_quiz_app/view/screens/home_screen/inner_widget/custom_home_row.dart';
@@ -25,8 +28,9 @@ import 'package:get/get.dart';
 class HomeScreen extends StatelessWidget {
   HomeScreen({super.key});
 
-  final QuizController quizController = Get.find<QuizController>();
   final ProfileController profileController = Get.find<ProfileController>();
+  final QuizController quizController = Get.find<QuizController>();
+  final OneVOneController oneVOneControllerroller = Get.find<OneVOneController>();
 
   @override
   Widget build(BuildContext context) {
@@ -182,9 +186,10 @@ class HomeScreen extends StatelessWidget {
                                 // final userId = await SharePrefsHelper.getString(
                                 //     AppConstants.userId);
                                 // quizController.playFriend(
-                                //     friendId: userId, isOneVsOne: true);
+                                //     friendId: userId, isOneVsOne: true); 
 
-                                Get.to(() => WaitForOpponentScreen(
+                              if( oneVOneControllerroller.isSocketConnected.value){
+                                   Get.to(() => WaitForOpponentScreen(
                                       myFlagUrl: profileController.profileModel
                                               .value.country?.flagUrl ??
                                           '',
@@ -205,6 +210,13 @@ class HomeScreen extends StatelessWidget {
                                               .toString()
                                           : '',
                                     ));
+                              }else{  
+                                SocketApi.init();
+                                showCustomSnackBar(
+                                    "Please check your internet connection",);
+                              }
+
+                               
                               },
                             ),
 

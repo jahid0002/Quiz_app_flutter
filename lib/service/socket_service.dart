@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_project_quiz_app/helper/shared_prefe/shared_prefe.dart';
 import 'package:flutter_project_quiz_app/service/api_url.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
+import 'package:flutter_project_quiz_app/view/screens/1v1_screen/one_vs_one_controller/one_vs_one_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/quiz_screen/quiz_controller/quiz_controller.dart';
 import 'package:get/get.dart';
 import 'package:socket_io_client/socket_io_client.dart' as io;
@@ -20,7 +21,8 @@ class SocketApi {
 
   ///<------------------------- Socket Initialization with dynamic User ID ------------------------->
   static Future<void> init() async {
-    if (_isInitialized || _isConnecting) return; // Prevent multiple initializations
+    if (_isInitialized || _isConnecting)
+      return; // Prevent multiple initializations
     _isConnecting = true;
 
     String userId = await SharePrefsHelper.getString(AppConstants.userId);
@@ -34,13 +36,14 @@ class SocketApi {
       ApiUrl.socketUrl(id: userId),
       io.OptionBuilder()
           .setTransports(['websocket']) // Use websocket transport
-          .setReconnectionAttempts(5)    // Number of reconnection attempts
-          .setReconnectionDelay(1000)    // Delay between attempts in milliseconds (1 second)
-          .setTimeout(5000)              // Connection timeout in milliseconds (5 seconds)
+          .setReconnectionAttempts(5) // Number of reconnection attempts
+          .setReconnectionDelay(
+              1000) // Delay between attempts in milliseconds (1 second)
+          .setTimeout(5000) // Connection timeout in milliseconds (5 seconds)
           .build(),
     );
 
-    _setupListeners();  // Set up core listeners
+    _setupListeners(); // Set up core listeners
     _isInitialized = true;
     _isConnecting = false;
     debugPrint('Socket initialized for User ID: $userId');
@@ -50,26 +53,40 @@ class SocketApi {
   static void _setupListeners() {
     socket.onConnect((_) {
       debugPrint('Socket connected successfully.');
-       
+
+      final QuizController quizController = Get.find<QuizController>();
+      final OneVOneController oneVOneController = Get.find<OneVOneController>();
+
+      oneVOneController.chakeSocketConnection(isConnecting: true);
+
       // Get the controller and call methods
-      final QuizController quizController = Get.find<QuizController>(); 
-      quizController.isSocketConnected.value = true; 
+
+      quizController.isSocketConnected.value = true;
       quizController.isSocketConnected.refresh();
       quizController.startQuiz();
-      quizController.listenNewNotification();  
-     //  quizController.rejectInvitationListener();
+      quizController.listenNewNotification();
+      //  quizController.rejectInvitationListener();
     });
 
     socket.onDisconnect((_) {
       debugPrint('Socket disconnected. Attempting to reconnect...');
+      final OneVOneController oneVOneController = Get.find<OneVOneController>();
+
+      oneVOneController.chakeSocketConnection(isConnecting: false);
     });
 
     socket.onConnectError((error) {
       debugPrint('Connection Error: $error');
+      final OneVOneController oneVOneController = Get.find<OneVOneController>();
+
+      oneVOneController.chakeSocketConnection(isConnecting: false);
     });
 
     socket.onError((error) {
       debugPrint('Socket Error: $error');
+      final OneVOneController oneVOneController = Get.find<OneVOneController>();
+
+      oneVOneController.chakeSocketConnection(isConnecting: false);
     });
 
     socket.on('unauthorized', (data) {
@@ -78,18 +95,30 @@ class SocketApi {
 
     socket.onReconnect((_) {
       debugPrint('Socket reconnected.');
+      final OneVOneController oneVOneController = Get.find<OneVOneController>();
+
+      oneVOneController.chakeSocketConnection(isConnecting: false);
     });
 
     socket.onReconnectAttempt((attempt) {
       debugPrint('Reconnect attempt #$attempt');
+      final OneVOneController oneVOneController = Get.find<OneVOneController>();
+
+      oneVOneController.chakeSocketConnection(isConnecting: false);
     });
 
     socket.onReconnectError((error) {
       debugPrint('Reconnect Error: $error');
+      final OneVOneController oneVOneController = Get.find<OneVOneController>();
+
+      oneVOneController.chakeSocketConnection(isConnecting: false);
     });
 
     socket.onReconnectFailed((_) {
       debugPrint('Reconnection failed.');
+      final OneVOneController oneVOneController = Get.find<OneVOneController>();
+
+      oneVOneController.chakeSocketConnection(isConnecting: false);
     });
   }
 
@@ -109,7 +138,8 @@ class SocketApi {
   }
 
   ///<------------------------- Send Events with Acknowledgment ------------------------->
-  static void sendEvent(String eventName, dynamic data, {Function(dynamic)? ack}) {
+  static void sendEvent(String eventName, dynamic data,
+      {Function(dynamic)? ack}) {
     if (socket.connected) {
       socket.emitWithAck(eventName, data, ack: (response) {
         if (ack != null) {

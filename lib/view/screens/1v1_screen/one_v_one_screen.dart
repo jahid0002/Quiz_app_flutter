@@ -50,7 +50,8 @@ class _QuizScreenState extends State<OneVOneScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       quizController.onReady();
 
-      quizController.dataDecode();
+      quizController.dataDecode(); 
+      getReadTime();
       isFinish = false;
       //listenEvent();
       finishQuiz();
@@ -62,7 +63,29 @@ class _QuizScreenState extends State<OneVOneScreen> {
 
   String? userId;
 
-  final OneVOneController quizController = Get.find<OneVOneController>();
+  final OneVOneController quizController = Get.find<OneVOneController>(); 
+
+   List<String> readTimes = [];   
+   List<String> answerTimes = [];
+
+   getReadTime(){ 
+     
+     if(quizController.invitationModel.value.quiz?.questions  != null){
+        for (int i = 0; i < quizController.invitationModel.value.quiz!.questions!.length; i++) {
+          readTimes.add(quizController.invitationModel.value.quiz!.questions![i].readTime!);
+        }
+     }else{
+       for (int i = 0; i < quizController.quizModel.value.questions!.length; i++) {
+          readTimes.add(quizController.quizModel.value.questions![i].readTime!);
+       }
+     }
+
+    debugPrint("------------------------------> readTimes: $readTimes");
+
+
+   }
+ 
+         
 
 //============================== Right Function =======================
   void selected() async {
@@ -181,11 +204,13 @@ class _QuizScreenState extends State<OneVOneScreen> {
       a = b = c = d = e = AppColors.primary;
       isAnswerOpponent = false;
       isAnswer = false;
-      readTime = DateConverter.parseTime(
-          quizController.quizModel.value.questions![index].readTime!);
-      answerTime = DateConverter.parseTime(
-          quizController.quizModel.value.questions![index].answerTime!);
-      if (mounted) setState(() {});
+     
+      if (mounted) setState(() {});  
+      
+       readTime = DateConverter.parseTime(readTimes[index]);
+      answerTime = DateConverter.parseTime("10");	 
+
+           if (mounted) setState(() {} ); 
       timeScoreA(); // Restart timer for the next question
     } else {
       sendEvent(
@@ -303,7 +328,10 @@ class _QuizScreenState extends State<OneVOneScreen> {
         // }
       });
     }
-  }
+  }    
+
+   
+
 
   @override
   Widget build(BuildContext context) {
@@ -1041,11 +1069,16 @@ class _QuizScreenState extends State<OneVOneScreen> {
       isAnswer = false;
       isSubmit = false;
       isReadTime = true;
-      readTime = DateConverter.parseTime(quizController
-          .invitationModel.value.quiz!.questions![index].readTime!);
-      answerTime = DateConverter.parseTime(quizController
-          .invitationModel.value.quiz!.questions![index].answerTime!);
-      if (mounted) setState(() {});
+     
+      if (mounted) setState(() {} ); 
+
+
+
+      readTime = DateConverter.parseTime(readTimes[index]);
+      answerTime = DateConverter.parseTime("10");	 
+
+           if (mounted) setState(() {} ); 
+
       timeScoreB(); // Restart timer for the next question
     } else {
       sendEvent(
@@ -1913,10 +1946,10 @@ class _QuizScreenState extends State<OneVOneScreen> {
 
     if (currentQuestions != null) {
       if (isAnswerOpponent && isAnswer) {
-        if (index < currentQuestions.length - 1) {
+        if (index < currentQuestions.length - 1) { 
           _progressToNextQuestion(
-            currentQuestions[index].readTime,
-            currentQuestions[index].answerTime,
+            currentQuestions[index+1].readTime!,
+            currentQuestions[index+1].answerTime!,
           );
         } else {
           // Navigate to result screen
@@ -1927,8 +1960,8 @@ class _QuizScreenState extends State<OneVOneScreen> {
       if (isAnswerOpponent && isAnswer) {
         if (index < invitationQuestions.length - 1) {
           _progressToNextQuestion(
-            invitationQuestions[index].readTime,
-            invitationQuestions[index].answerTime,
+            invitationQuestions[index+1].readTime!,
+            invitationQuestions[index + 1].answerTime!,
           );
         } else {
           // Navigate to result screen
@@ -1956,23 +1989,26 @@ class _QuizScreenState extends State<OneVOneScreen> {
   }
 
 // Helper method to progress to the next question
-  void _progressToNextQuestion(String? readTimeStr, String? answerTimeStr) {
+  void _progressToNextQuestion(String readTimeStr, String answerTimeStr) {
     if (answerTime == 0) {
       return;
     } else if (answerTime == 1) {
       return;
-    } else {
+    } else{
       Future.delayed(const Duration(seconds: 1), () {
         if (mounted) {
           setState(() {
-            index++;
-            isAnswer = false;
-            isAnswerOpponent = false;
-            _resetOptionColors();
-            isSubmit = false;
-            isReadTime = true;
-            readTime = DateConverter.parseTime(readTimeStr ?? "5");
-            answerTime = DateConverter.parseTime(answerTimeStr ?? "5");
+            index++; 
+            isAnswer = false; 
+            isAnswerOpponent = false; 
+            _resetOptionColors(); 
+            isSubmit = false;    
+            isReadTime = true; 
+            
+          });  
+           setState(() {
+            readTime = DateConverter.parseTime(readTimes[index]);
+            answerTime = DateConverter.parseTime("10");
           });
         }
       });
@@ -2175,8 +2211,8 @@ class _QuizScreenState extends State<OneVOneScreen> {
     if (isAnswer && isAnswerOpponent && questions != null) {
       if (index < questions.length - 1) {
         _updateStateForNextQuestion(
-          readTimeStr: questions[index].readTime,
-          answerTimeStr: questions[index].answerTime,
+         questions[index+1].readTime!,
+           questions[index+1].answerTime!,
         );
       } else {
         debugPrint("=======================>> Navigating to Result Screen");
@@ -2193,8 +2229,8 @@ class _QuizScreenState extends State<OneVOneScreen> {
     if (isAnswer && isAnswerOpponent && invitationQuestions != null) {
       if (index < invitationQuestions.length - 1) {
         _updateStateForNextQuestion(
-          readTimeStr: invitationQuestions[index].readTime,
-          answerTimeStr: invitationQuestions[index].answerTime,
+          invitationQuestions[index+1].readTime!,
+           invitationQuestions[index+1].answerTime!,
         );
       } else {
         debugPrint("=======================>> Navigating to Result Screen");
@@ -2205,7 +2241,7 @@ class _QuizScreenState extends State<OneVOneScreen> {
 
 // Update state for the next question
   void _updateStateForNextQuestion(
-      {String? readTimeStr, String? answerTimeStr}) {
+      String readTimeStr, String answerTimeStr) {
     if (answerTime == 0) {
       return;
     } else if (answerTime == 1) {
@@ -2220,9 +2256,14 @@ class _QuizScreenState extends State<OneVOneScreen> {
             a = b = c = d = e = AppColors.primary;
             isSubmit = false;
             isReadTime = true;
-            readTime = DateConverter.parseTime(readTimeStr ?? "5");
-            answerTime = DateConverter.parseTime(answerTimeStr ?? "5");
+            
+          });  
+
+          setState(() {
+            readTime = DateConverter.parseTime(readTimes[index]);
+            answerTime = DateConverter.parseTime("10");
           });
+
         }
       });
     }

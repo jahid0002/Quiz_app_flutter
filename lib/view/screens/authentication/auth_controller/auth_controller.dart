@@ -216,7 +216,8 @@ class AuthController extends GetxController {
       SharePrefsHelper.setString(
           AppConstants.bearerToken, response.body["data"]["accessToken"]);
       SharePrefsHelper.setString(
-          AppConstants.userId, response.body["data"]["_id"]);
+          AppConstants.userId, response.body["data"]["_id"]); 
+          SocketApi.init();
       SocketApi.init();
       if (response.body["data"]["isEmailVerified"] == false) {
         forgetPassword(
