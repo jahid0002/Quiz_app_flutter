@@ -256,13 +256,13 @@ class OneVOneController extends GetxController {
     Timer.periodic(const Duration(seconds: 5), (timer) {
       if (isSocketConnected.value) {
         reMatchStart(); 
-        chakeSocketConnection(isConnecting: true);
+        chakeSocketConnection(isConnecting: true); 
       }
 
       // dataDecode();
       // startQuiz();
       //listenNewNotification();
-      // rejectInvitationListener();
+      // rejectInvitationListener(); 
     });
     // getAll();
     super.onInit();
