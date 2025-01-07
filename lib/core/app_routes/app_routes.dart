@@ -27,6 +27,7 @@ import 'package:flutter_project_quiz_app/view/screens/profile_screen/update_prof
 import 'package:flutter_project_quiz_app/view/screens/question_history_screen/question_history_screen.dart';
 import 'package:flutter_project_quiz_app/view/screens/quiz_question_part_screen/quiz_question_part_screen.dart';
 import 'package:flutter_project_quiz_app/view/screens/quiz_question_screen/quiz_question_screen.dart';
+import 'package:flutter_project_quiz_app/view/screens/splash_screen/loading_screen.dart';
 import 'package:flutter_project_quiz_app/view/screens/splash_screen/splash_screen.dart';
 import 'package:get/get.dart';
 
@@ -61,6 +62,7 @@ class AppRoutes {
   static const String quizQuestionPartScreen = "/QuizQuestionPartScreen";
   static const String friendScreen = "/FriendScreen";
   static const String friendSearchScreen = "/FriendSearchScreen";
+  static const String loadingScreen = "/LoadingScreen";
 
 
 
@@ -96,6 +98,7 @@ class AppRoutes {
     GetPage(name: quizQuestionPartScreen, page: () =>  QuizQuestionPartScreen()),
     GetPage(name: friendScreen, page: () =>  FriendScreen()),
     GetPage(name: friendSearchScreen, page: () =>  FriendSearchScreen()),
+    GetPage(name: loadingScreen, page: () =>  LoadingScreen()),
 
 
 

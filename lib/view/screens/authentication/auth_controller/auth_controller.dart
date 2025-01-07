@@ -173,7 +173,7 @@ class AuthController extends GetxController {
       SharePrefsHelper.setString(
           AppConstants.userId, response.body["data"]["_id"]);
       SocketApi.init();
-      Get.offAllNamed(AppRoutes.homeScreen);
+     Get.offAllNamed(AppRoutes.loadingScreen);
       clearSignUp();
     } else {
       if (response.statusText == ApiClient.somethingWentWrong) {
@@ -223,7 +223,7 @@ class AuthController extends GetxController {
         forgetPassword(
             isForgot: false, email: signInEmailController.value.text);
       } else {
-        Get.offAllNamed(AppRoutes.homeScreen);
+        Get.offAllNamed(AppRoutes.loadingScreen);
       }
     } else if (response.statusCode == 400) {
       if (response.body["error"] == "Invalid email or password!") {
@@ -363,7 +363,7 @@ class AuthController extends GetxController {
               isForgot: false, email: signInEmailController.value.text);
         } else {
           SharePrefsHelper.setBool(AppConstants.isVarify, true);
-          Get.offAllNamed(AppRoutes.homeScreen);
+          Get.offAllNamed(AppRoutes.loadingScreen);
         }
       } else {
         debugPrint(

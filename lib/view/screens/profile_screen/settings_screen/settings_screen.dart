@@ -120,7 +120,7 @@ class SettingsScreen extends StatelessWidget {
         showCustomSnackBar('Logged out successfully', isError: false); 
 
 
-         
+      
         SharePrefsHelper.remove(AppConstants.bearerToken);
         SharePrefsHelper.remove(AppConstants.userId);
         Get.offAllNamed(AppRoutes.loginScreen);
