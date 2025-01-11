@@ -97,12 +97,20 @@ class QuizQuestionScreen extends StatelessWidget {
                                     ? AppColors.primary
                                     : AppColors.white.withOpacity(0),
                           ),
-                          child: CustomText(
-                            text: quizQuestionController.tabList[index],
-                            fontSize: 14.sp,
-                            fontWeight: FontWeight.w400,
-                            color: AppColors.white,
-                          ),
+                          child: index == quizQuestionController.tabIndex.value
+                              ? CustomText(
+                                  text:
+                                      "${quizQuestionController.tabList[index]} ${quizQuestionController.reviewModeList.length}",
+                                  fontSize: 14.sp,
+                                  fontWeight: FontWeight.w400,
+                                  color: AppColors.white,
+                                )
+                              : CustomText(
+                                  text: quizQuestionController.tabList[index],
+                                  fontSize: 14.sp,
+                                  fontWeight: FontWeight.w400,
+                                  color: AppColors.white,
+                                ),
                         ),
                       );
                     }),

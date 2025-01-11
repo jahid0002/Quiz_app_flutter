@@ -109,12 +109,7 @@ class HomeScreen extends StatelessWidget {
                                 borderRadius: BorderRadius.all(Radius.circular(8)),
                               ),
                             ),
-                            // : CustomImage(
-                            //     // height: 150.h,
-                            //     width: MediaQuery.sizeOf(context).width,
-                            //     boxFit: BoxFit.cover,
-                            //     imageSrc: AppImages.banner3,
-                            //   ),
+                          
                             SizedBox(height: 20.h),
 
                             ///============== Play Friend ================
