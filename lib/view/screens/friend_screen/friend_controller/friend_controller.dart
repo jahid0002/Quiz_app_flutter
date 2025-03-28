@@ -1,83 +1,92 @@
-import 'package:flutter/cupertino.dart';
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
 import 'package:flutter_project_quiz_app/helper/shared_prefe/shared_prefe.dart';
 import 'package:flutter_project_quiz_app/service/api_check.dart';
 import 'package:flutter_project_quiz_app/service/api_client.dart';
 import 'package:flutter_project_quiz_app/service/api_url.dart';
+import 'package:flutter_project_quiz_app/utils/ToastMsg/toast_message.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
-import 'package:flutter_project_quiz_app/view/screens/friend_screen/friend_model/friend_model.dart';
+import 'package:flutter_project_quiz_app/view/screens/friend_screen/friend_model/friend_model2.dart';
 import 'package:get/get.dart';
 
 class FriendController extends GetxController {
-  //=========================== Get Profile ===============================//
-  final rxRequestStatus = Status.loading.obs;
-  void setRxRequestStatus(Status value) => rxRequestStatus.value = value;
+  Rx<Status> status = Status.loading.obs;
+  RxList<FriendModel2> friendList = <FriendModel2>[].obs;
 
-  Rx<FriendsModel> friendsModel = FriendsModel().obs;
+  void getAllFriends() async {
+    final id = await SharePrefsHelper.getString(AppConstants.userId);
 
-  Future<void> getUserProfile() async {
-    final userId = await SharePrefsHelper.getString(AppConstants.userId);
-
-    var response =
-        await ApiClient.getData(ApiUrl.getUserProfile(userId: userId));
+    var response = await ApiClient.getData(ApiUrl.getAllFriends(id: id));
 
     if (response.statusCode == 200) {
-      try {
-        setRxRequestStatus(Status.completed);
+      friendList.value = List<FriendModel2>.from(response.body["data"]
+              ["friends"]
+          .map((x) => FriendModel2.fromJson(x)));
 
-        var data = response.body["data"];
-        friendsModel.value = FriendsModel.fromJson(data);
-
-        SharePrefsHelper.setString(AppConstants.userId, friendsModel.value.id);
-        //initProfileTextField(friendsModel.value);
-        debugPrint(
-            '======================================>Profile Image ${friendsModel.value}');
-        refresh();
-      } catch (e) {
-        // Catch parsing issues
-        setRxRequestStatus(Status.error);
-        debugPrint("Parsing error: $e");
-        refresh();
-      }
+      debugPrint(
+          "friendList length ===========>>>>>>>>>>>>${friendList.length}");
+      status.value = Status.completed;
+      refresh();
+    }else if(response.statusCode == 400){
+      status.value = Status.completed; 
+      friendList.value = []; 
+      return;
     } else {
       if (response.statusText == ApiClient.somethingWentWrong) {
-        setRxRequestStatus(Status.internetError);
+        status.value = Status.internetError;
       } else {
-        setRxRequestStatus(Status.error);
+        status.value = Status.error;
       }
       ApiChecker.checkApi(response);
       refresh();
     }
   }
-  //=========================Search Friend==============================//
 
-  RxList<String> cetagoryList = [
-    AppStrings.name,
-    AppStrings.email2,
-    AppStrings.country2,
-    AppStrings.profession2,
-    AppStrings.university2
-  ].obs;
+  //================================ Add Friend ================================
 
-RxString currentCetagory = AppStrings.name.obs;
-  RxInt cetagoryIndex = 0.obs;
+  RxBool isLoading = false.obs; 
+  RxInt currentIndex = 0.obs; 
 
-String getCetagoryPrams(){
-  switch (currentCetagory.value) {
-    case AppStrings.name:
-      return "fullName";
-    case AppStrings.email2:
-      return "email";
-    case AppStrings.country2:
-      return "country";
-    case AppStrings.profession2:
-      return "profession";
-    case AppStrings.university2:
-      return "university";
-    default:
-      return "fullName";
+  addFriend({required String friendId, int? index}) async {  
+    currentIndex.value = index ?? 0;
+    isLoading.value = true;
+    refresh();
+
+    final userId = await SharePrefsHelper.getString(AppConstants.userId);
+
+    var body = {
+      "userId": userId,
+      "friendId": friendId,
+    };
+
+    var response = await ApiClient.postData(ApiUrl.addFriend, jsonEncode(body));
+
+    if (response.statusCode == 200) {
+      showCustomSnackBar(response.body["message"], isError: false);
+      getAllFriends(); 
+          isLoading.value = false;
+      refresh(); 
+  
+    } else { 
+      if (response.statusText == ApiClient.somethingWentWrong) {
+        showCustomSnackBar(AppStrings.checknetworkconnection, isError: false);
+        isLoading.value = false;
+        refresh();
+        return;
+      } else {
+        ApiChecker.checkApi(response);
+        isLoading.value = false;
+        refresh();
+        return;
+      }
+    }
   }
-}
 
-
+  @override
+  void onInit() {
+    getAllFriends();
+    super.onInit();
+  }
 }

@@ -10,7 +10,10 @@ import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 class CustomHomeAppbar extends StatelessWidget {
-  const CustomHomeAppbar({super.key});
+  const CustomHomeAppbar({super.key, required this.name, required this.image}); 
+
+  final String name; 
+  final String image;
 
   @override
   Widget build(BuildContext context) {
@@ -19,14 +22,19 @@ class CustomHomeAppbar extends StatelessWidget {
       children: [
         Column(
           // mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start, 
           children: [
             ///================== Name ====================
-            CustomText(
-              text: AppStrings.nahid,
-              fontSize: 24,
-              fontWeight: FontWeight.w600,
-              color: AppColors.neutral,
+            SizedBox( 
+              width: 250.w,
+              child: CustomText(
+                text: name,
+                fontSize: 24,
+                fontWeight: FontWeight.w600,
+                color: AppColors.neutral, 
+                maxLines: 3, 
+                textAlign: TextAlign.start,
+              ),
             ),
             ///================== Title ====================
             CustomText(
@@ -43,7 +51,7 @@ class CustomHomeAppbar extends StatelessWidget {
             Get.toNamed(AppRoutes.profileScreen);
           },
           child: CustomNetworkImage(
-            imageUrl: AppConstants.profileImage,
+            imageUrl: image.isEmpty && image == ""? AppConstants.unkown :image,
             height: 56.h,
             width: 56.w,
             boxShape: BoxShape.circle,

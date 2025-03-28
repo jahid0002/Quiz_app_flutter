@@ -21,22 +21,22 @@ class BlackTextAppbar extends StatelessWidget implements PreferredSizeWidget {
         foregroundColor: Colors.transparent,
         centerTitle: true,
         scrolledUnderElevation: 0,
-        backgroundColor: Colors.transparent,
+        backgroundColor: AppColors.primary,
         leading: IconButton(
             onPressed: onTap ??
-                    () {
+                () {
                   Navigator.pop(context);
                 },
             icon: const Icon(
               Icons.arrow_back_ios,
-              color: AppColors.neutral,
+              color: AppColors.white,
               size: 20,
             )),
         title: CustomText(
           text: appBarContent,
           fontSize: 20.w,
-          fontWeight: FontWeight.w700,
-          color: AppColors.neutral,
+          fontWeight: FontWeight.w500,
+          color: AppColors.white,
         ));
   }
 

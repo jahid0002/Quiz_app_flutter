@@ -1,5 +1,6 @@
 // ignore_for_file: prefer_const_constructors
 import 'package:flutter/material.dart';
+import 'package:flutter_project_quiz_app/core/app_routes/app_routes.dart';
 import 'package:flutter_project_quiz_app/utils/ToastMsg/toast_message.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
 import 'package:flutter_project_quiz_app/utils/app_images/app_images.dart';
@@ -35,7 +36,9 @@ class OtpVerifyScreen extends StatelessWidget {
                       imageSrc: AppImages.forgotImage),
 
                   ///============= appbar ============
-                  CustomAppBar(appBarContent: AppStrings.otpVerify),
+                  CustomAppBar(appBarContent: AppStrings.otpVerify, onTap: () {
+                    Get.offAllNamed(AppRoutes.loginScreen);
+                  },),
                 ],
               ),
               CustomText(
@@ -51,17 +54,17 @@ class OtpVerifyScreen extends StatelessWidget {
               ///================== Pin Code ====================
               CustomPinCode(controller: authController.otpController.value),
               SizedBox(
-                height: 50.h,
+                height: 100.h,
               ),
 
               ///================== Resend Code Time ====================
-              CustomText(
-                text: AppStrings.resendCode,
-                fontSize: 18,
-                fontWeight: FontWeight.w500,
-                color: AppColors.neutral,
-                bottom: 50.h,
-              ),
+              // CustomText(
+              //   text: AppStrings.resendCode,
+              //   fontSize: 18,
+              //   fontWeight: FontWeight.w500,
+              //   color: AppColors.neutral,
+              //   bottom: 50.h,
+              // ),
 
               ///================== confirm Button ====================
               Padding(

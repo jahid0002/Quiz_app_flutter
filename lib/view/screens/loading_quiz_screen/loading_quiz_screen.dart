@@ -3,11 +3,41 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_project_quiz_app/core/app_routes/app_routes.dart';
 import 'package:flutter_project_quiz_app/utils/app_images/app_images.dart';
-import 'package:flutter_project_quiz_app/view/components/custom_slider/custom_slider.dart';
+import 'package:flutter_project_quiz_app/view/components/custom_loader/custom_loader.dart';
+import 'package:flutter_project_quiz_app/view/screens/quiz_screen/quiz_controller/quiz_controller.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-class LoadingQuizScreen extends StatelessWidget {
-  const LoadingQuizScreen({super.key});
+
+class LoadingQuizScreen extends StatefulWidget {
+   LoadingQuizScreen({super.key,});
+
+ // final String whoAreYou;
+// final FriendController friendController = Get.find<FriendController>();
+//   final InvitationController invitationController =
+//       Get.find<InvitationController>(); 
+      final QuizController quizController = Get.find<QuizController>();
+  
+
+  @override
+  State<LoadingQuizScreen> createState() => _LoadingQuizScreenState();
+}
+
+class _LoadingQuizScreenState extends State<LoadingQuizScreen> {  
+
+
+  
+  @override
+  void initState() { 
+    widget.quizController.onReady();
+    super.initState();
+    
+   
+       
+      Future.delayed(Duration(seconds: 3), () {
+      Get.toNamed(AppRoutes.quizScreen);
+      });
+    
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -15,8 +45,8 @@ class LoadingQuizScreen extends StatelessWidget {
       body: Stack(
         children: [
           GestureDetector(
-            onTap: (){
-              Get.toNamed(AppRoutes.partnerScreen);
+            onTap: () {
+            //  Get.toNamed(AppRoutes.partnerScreen);
             },
             child: SizedBox(
               width: double.infinity,
@@ -34,17 +64,9 @@ class LoadingQuizScreen extends StatelessWidget {
             right: 0,
             bottom: 150,
             child: Center(
-              child: CustomSlider(
-                height: 28,
-                currentWidth: 250,
-                currentValue: 50,
-                min: 0,
-                max: 100,
-              ),
+              child: CustomLoader(),
             ),
           ),
-
-
         ],
       ),
     );

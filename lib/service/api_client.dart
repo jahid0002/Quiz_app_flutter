@@ -29,16 +29,16 @@ class ApiClient extends GetxService {
       //'Content-Type': 'application/x-www-form-urlencoded',
       'Accept': 'application/json',
 
-      'Authorization': bearerToken
+      'Authorization': 'Bearer $bearerToken'
     };
     try {
       debugPrint('====> API Call: $uri\nHeader: ${headers ?? mainHeaders}');
 
       http.Response response = await client
           .get(
-        Uri.parse(ApiUrl.baseUrl + uri),
-        headers: headers ?? mainHeaders,
-      )
+            Uri.parse(ApiUrl.baseUrl + uri),
+            headers: headers ?? mainHeaders,
+          )
           .timeout(const Duration(seconds: timeoutInSeconds));
       return handleResponse(response, uri);
     } catch (e) {
@@ -53,23 +53,23 @@ class ApiClient extends GetxService {
 
     var mainHeaders = isContentType
         ? {
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer $bearerToken'
-    }
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer $bearerToken'
+          }
         : {
-      'Accept': 'application/json',
-      'Authorization': 'Bearer $bearerToken'
-    };
+            'Accept': 'application/json',
+            'Authorization': 'Bearer $bearerToken'
+          };
     try {
       debugPrint('====> API Call: $uri\nHeader: ${headers ?? mainHeaders}');
       debugPrint('====> API Body: $body');
 
       http.Response response = await client
           .post(
-        Uri.parse(ApiUrl.baseUrl + uri),
-        body: body,
-        headers: headers ?? mainHeaders,
-      )
+            Uri.parse(ApiUrl.baseUrl + uri),
+            body: body,
+            headers: headers ?? mainHeaders,
+          )
           .timeout(const Duration(seconds: timeoutInSeconds));
       return handleResponse(response, uri);
     } catch (e, s) {
@@ -85,7 +85,10 @@ class ApiClient extends GetxService {
     bearerToken = await SharePrefsHelper.getString(AppConstants.bearerToken);
 
     var mainHeaders = isContentType
-        ? {'Content-Type': 'application/json', 'Authorization': bearerToken}
+        ? {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer $bearerToken'
+          }
         : {'Accept': 'application/json', 'Authorization': bearerToken};
     try {
       debugPrint('====> API Call: $uri\nHeader: ${headers ?? mainHeaders}');
@@ -93,10 +96,10 @@ class ApiClient extends GetxService {
 
       http.Response response = await client
           .patch(
-        Uri.parse(ApiUrl.baseUrl + uri),
-        body: body,
-        headers: headers ?? mainHeaders,
-      )
+            Uri.parse(ApiUrl.baseUrl + uri),
+            body: body,
+            headers: headers ?? mainHeaders,
+          )
           .timeout(const Duration(seconds: timeoutInSeconds));
       return handleResponse(response, uri);
     } catch (e) {
@@ -120,10 +123,10 @@ class ApiClient extends GetxService {
 
       http.Response response = await http
           .put(
-        Uri.parse(ApiUrl.baseUrl + uri),
-        body: jsonEncode(body),
-        headers: headers ?? mainHeaders,
-      )
+            Uri.parse(ApiUrl.baseUrl + uri),
+            body: jsonEncode(body),
+            headers: headers ?? mainHeaders,
+          )
           .timeout(const Duration(seconds: timeoutInSeconds));
       return handleResponse(response, uri);
     } catch (e) {
@@ -133,7 +136,7 @@ class ApiClient extends GetxService {
 
   static Future<Response> postMultipartData(String uri, dynamic body,
       {List<MultipartBody>? multipartBody,
-        Map<String, String>? headers}) async {
+      Map<String, String>? headers}) async {
     try {
       bearerToken = await SharePrefsHelper.getString(AppConstants.bearerToken);
 
@@ -146,7 +149,7 @@ class ApiClient extends GetxService {
       debugPrint('====> API Body: $body with ${multipartBody?.length} picture');
 
       var request =
-      http.MultipartRequest('POST', Uri.parse(ApiUrl.baseUrl + uri));
+          http.MultipartRequest('POST', Uri.parse(ApiUrl.baseUrl + uri));
       request.fields.addAll(body);
 
       if (multipartBody!.isNotEmpty) {
@@ -184,9 +187,10 @@ class ApiClient extends GetxService {
     }
   }
 
+
   static Future<Response> patchMultipartData(String uri, dynamic body,
       {List<MultipartBody>? multipartBody,
-        Map<String, String>? headers}) async {
+      Map<String, String>? headers}) async {
     try {
       bearerToken = await SharePrefsHelper.getString(AppConstants.bearerToken);
 
@@ -199,7 +203,7 @@ class ApiClient extends GetxService {
       debugPrint('====> API Body: $body with ${multipartBody?.length} picture');
 
       var request =
-      http.MultipartRequest('PATCH', Uri.parse(ApiUrl.baseUrl + uri));
+          http.MultipartRequest('PATCH', Uri.parse(ApiUrl.baseUrl + uri));
       request.fields.addAll(body);
 
       if (multipartBody!.isNotEmpty) {
@@ -240,8 +244,8 @@ class ApiClient extends GetxService {
 
   static Future<Response> putMultipartData(String uri, Map<String, String> body,
       {List<MultipartBody>? multipartBody,
-        List<MultipartListBody>? multipartListBody,
-        Map<String, String>? headers}) async {
+      List<MultipartListBody>? multipartListBody,
+      Map<String, String>? headers}) async {
     try {
       bearerToken = await SharePrefsHelper.getString(AppConstants.bearerToken);
 
@@ -266,7 +270,7 @@ class ApiClient extends GetxService {
       // }
 
       var request =
-      http.MultipartRequest('PUT', Uri.parse(ApiUrl.baseUrl + uri));
+          http.MultipartRequest('PUT', Uri.parse(ApiUrl.baseUrl + uri));
       request.fields.addAll(body);
 
       if (multipartBody!.isNotEmpty) {
@@ -319,7 +323,7 @@ class ApiClient extends GetxService {
 
     var mainHeaders = {
       'Content-Type': 'application/json',
-      'Authorization': bearerToken
+      'Authorization':'Bearer $bearerToken'
     };
     try {
       debugPrint('====> API Call: $uri\nHeader: ${headers ?? mainHeaders}');
@@ -327,7 +331,7 @@ class ApiClient extends GetxService {
 
       http.Response response = await http
           .delete(Uri.parse(ApiUrl.baseUrl + uri),
-          headers: headers ?? mainHeaders, body: body)
+              headers: headers ?? mainHeaders, body: body)
           .timeout(const Duration(seconds: timeoutInSeconds));
       return handleResponse(response, uri);
     } catch (e) {
@@ -409,8 +413,8 @@ class ErrorResponse {
   });
 
   factory ErrorResponse.fromJson(Map<String, dynamic> json) => ErrorResponse(
-    status: json["status"],
-    statusCode: json["statusCode"],
-    message: json["message"],
-  );
+        status: json["status"],
+        statusCode: json["statusCode"],
+        message: json["message"],
+      );
 }

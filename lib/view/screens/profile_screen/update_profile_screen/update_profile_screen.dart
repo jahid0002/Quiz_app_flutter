@@ -3,7 +3,6 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_project_quiz_app/service/api_url.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
 import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
@@ -12,6 +11,7 @@ import 'package:flutter_project_quiz_app/view/components/custom_button/custom_bu
 import 'package:flutter_project_quiz_app/view/components/custom_from_card/custom_from_card.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_loader/custom_loader.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_netwrok_image/custom_network_image.dart';
+import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/profile_controller/profile_controller.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -27,7 +27,7 @@ class UpdateProfileScreen extends StatelessWidget {
       appBar: BlackTextAppbar(appBarContent: AppStrings.accountInformation),
       body: SingleChildScrollView(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.w),
           child: Obx(() {
             return Form(
               key: formKey,
@@ -41,8 +41,8 @@ class UpdateProfileScreen extends StatelessWidget {
                           children: [
                             Center(
                                 child: Container(
-                                    width: 130,
-                                    height: 130,
+                                    width: 130.w,
+                                    height: 130.h,
                                     decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(70),
                                       border: Border.all(
@@ -51,7 +51,8 @@ class UpdateProfileScreen extends StatelessWidget {
                                         BoxShadow(
                                           spreadRadius: 2,
                                           blurRadius: 10,
-                                          color: AppColors.white.withOpacity(0.1),
+                                          color:
+                                              AppColors.white.withOpacity(0.1),
                                         ),
                                       ],
                                     ),
@@ -61,27 +62,34 @@ class UpdateProfileScreen extends StatelessWidget {
                                       children: [
                                         profileController.profileImage.value ==
                                                 null
-                                            ? CustomNetworkImage(
-                                                imageUrl: profileController
+                                            ? profileController.profileModel
+                                                            .value.image !=
+                                                        null &&
+                                                    profileController
+                                                        .profileModel
+                                                        .value
+                                                        .image!
+                                                        .isNotEmpty
+                                                ? CustomNetworkImage(
+                                                    imageUrl: profileController
                                                             .profileModel
                                                             .value
-                                                            .userId ==
-                                                        null
-                                                    ? AppConstants.profileImage
-                                                    : profileController
-                                                            .profileModel
-                                                            .value
-                                                            .image!
-                                                            .isEmpty
-                                                        ? AppConstants.profileImage
-                                                        : "${ApiUrl.imageUrl}${profileController.profileModel.value.userId}",
-                                                height: 130,
-                                                width: 130,
-                                                boxShape: BoxShape.circle,
-                                              )
+                                                            .image ??
+                                                        "",
+                                                    width: 130.w,
+                                                    height: 130.h,
+                                                    boxShape: BoxShape.circle,
+                                                  )
+                                                : CustomNetworkImage(
+                                                    imageUrl:
+                                                        AppConstants.unkown,
+                                                    width: 130.w,
+                                                    height: 130.h,
+                                                    boxShape: BoxShape.circle,
+                                                  )
                                             : Container(
-                                                width: 130,
-                                                height: 130,
+                                                width: 130.w,
+                                                height: 130.h,
                                                 decoration: BoxDecoration(
                                                     shape: BoxShape.circle,
                                                     image: DecorationImage(
@@ -104,14 +112,14 @@ class UpdateProfileScreen extends StatelessWidget {
                                               profileController.getFileImage();
                                             },
                                             child: Container(
-                                              height: 30,
-                                              width: 30,
+                                              height: 30.h,
+                                              width: 30.w,
                                               decoration: BoxDecoration(
                                                   color: AppColors.primary,
                                                   shape: BoxShape.circle),
-                                              child: const Icon(
+                                              child: Icon(
                                                 Icons.camera_alt,
-                                                size: 18,
+                                                size: 18.w,
                                                 color: AppColors.white,
                                               ),
                                             ),
@@ -134,22 +142,47 @@ class UpdateProfileScreen extends StatelessWidget {
                             ),
 
                             ///================== Country ====================
-                            CustomFormCard(
-                              prefixIcon: Icon(
-                                Icons.keyboard_arrow_down,
-                                color: AppColors.neutral03,
-                              ),
-                              hintText: AppStrings.country,
-                              title: AppStrings.country,
-                              controller:
-                                  profileController.countryController.value,
-                              validator: (value) {
-                                if (value!.isEmpty || value == null) {
-                                  return AppStrings.fieldCantBeEmpty;
-                                }
-                                return null;
-                              },
-                            ),
+                            Obx(() {
+                              return CustomFormCard(
+                                readOnly: true,
+                                prefixIcon:
+                                    profileController.countryFlagUrl.isEmpty
+                                        ? null
+                                        : CustomNetworkImage(
+                                            imageUrl: profileController
+                                                .countryFlagUrl.value,
+                                            height: 20.w,
+                                            width: 50.w,
+                                            boxShape: BoxShape.circle,
+                                            //  borderRadius: BorderRadius.circular(70),
+                                          ),
+                                hintText: AppStrings.countryname,
+                                title: AppStrings.country,
+                                controller:
+                                    profileController.countryController.value,
+                                validator: (value) {
+                                  if (value == null || value.isEmpty) {
+                                    return AppStrings.fieldCantBeEmpty;
+                                  }
+                                  return null;
+                                },
+                                suffixIcon: CustomPopupmenuButton2(
+                                  onChanged: (value) {
+                                    profileController.countryController.value
+                                        .text = value.common ?? '';
+                                    profileController.countrySortName.value =
+                                        value.shortName ?? '';
+                                    profileController.countryFlagUrl.value =
+                                        value.flagUrl ?? '';
+                                    profileController.countrySortName.refresh();
+                                    profileController.countryFlagUrl.refresh();
+                                    debugPrint(
+                                        "================>>> Country Sort Name ${profileController.countrySortName.value}");
+                                  },
+                                  items: profileController.countriesList,
+                                ),
+                              );
+                            }),
 
                             ///================== university ====================
                             CustomFormCard(
@@ -158,12 +191,69 @@ class UpdateProfileScreen extends StatelessWidget {
                               controller:
                                   profileController.universityController.value,
                               validator: (value) {
-                                if (value!.isEmpty || value == null) {
+                                if (value == null || value.isEmpty) {
                                   return AppStrings.fieldCantBeEmpty;
                                 }
                                 return null;
                               },
+                              onChanged: (value) {
+                                if (value.isNotEmpty) {
+                                  profileController.searchUnivercity();
+                                } else {
+                                  profileController.univercityList.clear();
+                                  profileController.universityController.value
+                                      .clear();
+                                  profileController.univercityList.refresh();
+                                  profileController.universityController
+                                      .refresh();
+                                }
+                              },
                             ),
+                            if (profileController.univercityList.isNotEmpty &&
+                                profileController
+                                    .universityController.value.text.isNotEmpty)
+                              Container(
+                                height: 80, // Adjust based on your UI design
+                                decoration: BoxDecoration(
+                                  color: AppColors.white,
+                                  borderRadius: BorderRadius.circular(10),
+                                  border: Border.all(color: AppColors.black_60),
+                                ),
+                                child: ListView.builder(
+                                  padding: EdgeInsets.zero,
+                                  physics: BouncingScrollPhysics(),
+                                  itemCount:
+                                      profileController.univercityList.length,
+                                  itemBuilder: (context, index) {
+                                    final university =
+                                        profileController.univercityList[index];
+                                    return GestureDetector(
+                                      onTap: () {
+                                        profileController.universityController
+                                            .value.text = university.name ?? '';
+                                        profileController.univercityList
+                                            .clear();
+                                        profileController.universityController
+                                            .refresh();
+                                        profileController.univercityList
+                                            .refresh();
+                                      },
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(8.0),
+                                        child: CustomText(
+                                          textAlign: TextAlign.start,
+                                          text: university.name ?? '',
+                                          overflow: TextOverflow.ellipsis,
+                                          maxLines: 1,
+                                          color: AppColors.black,
+                                          fontSize: 10.w,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                ),
+                              ),
 
                             ///================== profession ====================
                             CustomFormCard(

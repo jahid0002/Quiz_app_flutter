@@ -11,7 +11,7 @@ class CustomLoader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: SpinKitCircle(
-        color: AppColors.brinkPink,
+        color: AppColors.red,
         // color: AppColors.appBarBackground,
         size: 60.h,
       ),

@@ -14,7 +14,8 @@ class   AppStrings {
 
   ///====================== Onboarding Strings =========================
   static const String loginOrSignUp = "Login or Sign Up";
-  static const String login = "Login";
+  static const String login = "Sign In";
+  static const String next = "Next";
   static const String save = "Save Changes";
   static const String signUp = "Sign Up";
   static const String signUpForFree = "Sign up for free";
@@ -23,13 +24,16 @@ class   AppStrings {
   static const String questionHistory = "Question History";
   static const String quizQuestion = "Quiz Question";
   static const String weekly = "Weekly";
+  static const String weeklySmall = "weekly";
   static const String newText = "New 23";
   static const String monthly = "Monthly";
+  static const String monthlySamll = "monthly";
   static const String deuText = "Deu 47";
   static const String incorrect = "Incorrect";
   static const String verify = "Verify";
   static const String confirm = "Confirm";
   static const String play = "Play";
+  static const String add = "Add";
   static const String createAccount = "Create an account";
   static const String joinMedroyale = "Join Medroyale!";
   static const String createAccountTitle = "Create An Account.";
@@ -85,7 +89,7 @@ class   AppStrings {
   static const String letSPlayTheQuiz = "Let’s play the quiz";
   static const String rank = "Rank";
   static const String xp = "XP";
-  static const String next = "Next";
+ // static const String next = "Next";
   static const String headerName1 = "Knowledge with ";
   static const String headerName2 = "World Scenarios to ";
   static const String headerName3 = "Track Your Progress ";
@@ -103,10 +107,11 @@ class   AppStrings {
   static const String endName5 = "Tests";
   static const String rematch = "Rematch";
   static const String findOpponent = "Find new opponent";
-  static const String backToHome = "Back To Home";
+  static const String backToHome = "Back to home";
   static const String profile = "Profile";
+  static const String invitedList = "Invited List";
   static const String friends = "Friends";
-  static const String leaderBoard = "Leader Board";
+  static const String leaderBoard = "Leaderboard";
   static const String recentMatches = "Recent Matches";
   static const String settings = "Settings";
   static const String account = "ACCOUNT";
@@ -115,7 +120,7 @@ class   AppStrings {
   static const String changePassword = "Change Password";
   static const String changePasswordTitle = "last change 1 year ago";
   static const String reviewModeSettings = "Review mode settings";
-  static const String reviewModeSettingsTitle = "Change the time for each interval";
+  static const String reviewModeSettingsTitle = "Change the time";
   static const String privacyPolicy = "Privacy Policy";
   static const String termsCondition = "Terms & Condition";
   static const String privacyPolicyTitle1 = "We collect and use your information to manage accounts and bookings. We do not sell your data but may share it for bookings or legal purposes. We take steps to protect your data but cannot guarantee complete security. You can update or delete your information at any time. This policy may change, and by continuing to use the app, you agree to the changes. Contact us at [Contact Email] with privacy concerns.";
@@ -125,6 +130,19 @@ class   AppStrings {
   static const String accountInformation = "Edit Profile";
   static const String title1 = "Find best quiz for your career that will help you to develop your skill";
   static const String quizQuestionTitle = "Which symptom combination most strongly suggests bacterial tonsillitis rather than\nviral?";
+  static const String participantB = "Participant B";
+  static const String participantA = "Participant A";
+  static const String noReviewModeFound = "No Review Mode Found";
+
+  static const String playing = "Playing";
+  static const String playAgain = "Play Again";
+  static const String cancel = "Cancel";
+  static const String finish = "Finish";
+  static const String win = "win";
+  static const String congratulation = "You win!";
+  static const String loseGame = "You lose!";
+
+  static const String ex7d = "Ex. 7 d";
 
 
 }

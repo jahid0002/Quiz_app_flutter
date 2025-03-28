@@ -22,7 +22,14 @@ class AppImages {
   static const String rankmember = "$basePath/rankmember.svg";
   static const String profileimage = "$basePath/profileimage.png";
   static const String appleICon = "$basePath/apple.svg";
-  static const String googleIcon = "$basePath/google.svg";
+  static const String googleIcon = "$basePath/google.svg"; 
 
+    //========================== Gif ==========================  
+
+    static const String basePathGif = "assets/lottie";     
+
+
+    static const String loading = "$basePathGif/loading_1.gif";
+    static const String loading2 = "$basePathGif/loading_2.gif";
 
 }

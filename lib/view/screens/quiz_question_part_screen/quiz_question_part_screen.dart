@@ -113,7 +113,7 @@ class QuizQuestionPartScreen extends StatelessWidget {
                             ListView(
                               shrinkWrap: true,
                               children: List.generate(8, (index) {
-                                return CustomQuizQuestionRow();
+                                return CustomQuizQuestionRow(optionsName: '', optionsValue: '', onTap: () {  },);
                               }),
                             ),
                             SizedBox(height: 20.h),

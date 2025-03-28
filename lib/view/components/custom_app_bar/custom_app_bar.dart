@@ -8,23 +8,35 @@ import '../custom_text/custom_text.dart';
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String appBarContent;
   final IconData? icon;
-  final void Function()? onTap;
+  final void Function()? onTap; 
+  final Widget? suffixIcon;
 
   const CustomAppBar({
     super.key,
     required this.appBarContent,
-    this.onTap, this.icon,
+    this.onTap,
+    this.icon, this.suffixIcon,
   });
 
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      toolbarHeight: 80,
+        toolbarHeight: 80,
         elevation: 0,
         foregroundColor: Colors.transparent,
         centerTitle: true,
         scrolledUnderElevation: 0,
-        actions: [Icon(icon, color: AppColors.white,size: 28,),SizedBox(width: 10,)],
+        actions: [
+          // Icon(
+          //   icon,
+          //   color: AppColors.white,
+          //   size: 28,
+          // ), 
+          suffixIcon ?? SizedBox(),
+          SizedBox(
+            width: 10,
+          ),
+        ],
         backgroundColor: Colors.transparent,
         leading: IconButton(
             onPressed: onTap ??
@@ -41,8 +53,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
           fontSize: 20.w,
           fontWeight: FontWeight.w700,
           color: AppColors.white,
-        )
-    );
+        ));
   }
 
   @override

@@ -113,7 +113,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
                 onTap: toggle,
                 child: Padding(
                   padding: const EdgeInsets.all(16),
-                  child: Icon(obscureText ? Icons.visibility : Icons.visibility_off, color: Colors.grey,),
+                  child: Icon(obscureText ? Icons.visibility_off : Icons.visibility, color: Colors.grey,),
 
                   /*SvgPicture.asset(
                     obscureText ? AppIcons.eyeOff : AppIcons.eye,

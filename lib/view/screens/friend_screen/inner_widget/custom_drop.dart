@@ -4,18 +4,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
 import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
-import 'package:flutter_project_quiz_app/view/screens/friend_screen/friend_controller/friend_controller.dart';
+import 'package:flutter_project_quiz_app/view/screens/quiz_screen/quiz_controller/quiz_controller.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 class CustomDrop extends StatelessWidget {
-  final FriendController friendController = Get.find();
+  final QuizController friendController = Get.find<QuizController>();
   CustomDrop({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Obx(() {
       return Container(
-
+      alignment: Alignment.center,
         height: 50.h,
         //width: 80.w,
         padding: EdgeInsets.only(left: 10.w),
@@ -29,7 +30,7 @@ class CustomDrop extends StatelessWidget {
         child: DropdownButton<String>(
           hint: CustomText(
               text: AppStrings.country,
-              fontSize: 14,
+              fontSize: 12.w,
               color: AppColors.white,
               fontWeight: FontWeight.w700),
           borderRadius: BorderRadius.circular(15),
@@ -42,9 +43,9 @@ class CustomDrop extends StatelessWidget {
           iconSize: 25,
           underline: const SizedBox(),
           //isExpanded: true, // This makes the dropdown full-width
-          style: const TextStyle(
+          style:  GoogleFonts.poppins(
             color: Colors.white,
-            fontSize: 16,
+            fontSize: 12.w,
           ),
           value: friendController.currentCetagory.value,
           onChanged: (String? newValue) {
@@ -56,7 +57,7 @@ class CustomDrop extends StatelessWidget {
               child: CustomText(
                 text: item,
                 color: AppColors.black_60,
-                fontSize: 16.w,
+                fontSize: 12.w,
                 fontWeight: FontWeight.w500,
               ),
             );

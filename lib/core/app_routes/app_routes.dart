@@ -13,9 +13,8 @@ import 'package:flutter_project_quiz_app/view/screens/home_screen/home_screen.da
 import 'package:flutter_project_quiz_app/view/screens/info_screen/info_screen.dart';
 import 'package:flutter_project_quiz_app/view/screens/leader_board_screen/leader_board_screen.dart';
 import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/loading_quiz_screen.dart';
-import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/partner_screen/partner_screen.dart';
-import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/quiz_screen/quiz_screen.dart';
-import 'package:flutter_project_quiz_app/view/screens/loading_quiz_screen/quiz_success/quiz_success.dart';
+import 'package:flutter_project_quiz_app/view/screens/quiz_screen/quiz_screen.dart';
+import 'package:flutter_project_quiz_app/view/screens/quiz_success/quiz_success.dart';
 import 'package:flutter_project_quiz_app/view/screens/onboarding_screen/onboarding_screen_one.dart';
 import 'package:flutter_project_quiz_app/view/screens/onboarding_screen/onboarding_screen_two.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/change_password_profile/change_password_profile.dart';
@@ -28,6 +27,7 @@ import 'package:flutter_project_quiz_app/view/screens/profile_screen/update_prof
 import 'package:flutter_project_quiz_app/view/screens/question_history_screen/question_history_screen.dart';
 import 'package:flutter_project_quiz_app/view/screens/quiz_question_part_screen/quiz_question_part_screen.dart';
 import 'package:flutter_project_quiz_app/view/screens/quiz_question_screen/quiz_question_screen.dart';
+import 'package:flutter_project_quiz_app/view/screens/splash_screen/loading_screen.dart';
 import 'package:flutter_project_quiz_app/view/screens/splash_screen/splash_screen.dart';
 import 'package:get/get.dart';
 
@@ -62,6 +62,7 @@ class AppRoutes {
   static const String quizQuestionPartScreen = "/QuizQuestionPartScreen";
   static const String friendScreen = "/FriendScreen";
   static const String friendSearchScreen = "/FriendSearchScreen";
+  static const String loadingScreen = "/LoadingScreen";
 
 
 
@@ -77,10 +78,10 @@ class AppRoutes {
     GetPage(name: forgetPassword, page: () => ForgetPassword()),
     GetPage(name: otpVerifyScreen, page: () => OtpVerifyScreen()),
     GetPage(name: createNewPassword, page: () => CreateNewPassword()),
-    GetPage(name: homeScreen, page: () => const HomeScreen()),
+    GetPage(name: homeScreen, page: () =>  HomeScreen()),
     GetPage(name: infoScreen, page: () =>  InfoScreen()),
     GetPage(name: loadingQuizScreen, page: () =>  LoadingQuizScreen()),
-    GetPage(name: partnerScreen, page: () =>  PartnerScreen()),
+   //GetPage(name: partnerScreen, page: () =>  PartnerScreen()),
     GetPage(name: quizScreen, page: () =>  QuizScreen()),
     GetPage(name: quizSuccess, page: () =>  QuizSuccess()),
     GetPage(name: profileScreen, page: () =>  ProfileScreen()),
@@ -97,6 +98,7 @@ class AppRoutes {
     GetPage(name: quizQuestionPartScreen, page: () =>  QuizQuestionPartScreen()),
     GetPage(name: friendScreen, page: () =>  FriendScreen()),
     GetPage(name: friendSearchScreen, page: () =>  FriendSearchScreen()),
+    GetPage(name: loadingScreen, page: () =>  LoadingScreen()),
 
 
 

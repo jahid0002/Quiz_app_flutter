@@ -2,10 +2,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_project_quiz_app/core/app_routes/app_routes.dart';
 import 'package:flutter_project_quiz_app/utils/app_icons/app_icons.dart';
-import 'package:flutter_project_quiz_app/utils/app_strings/app_strings.dart';
 import 'package:flutter_project_quiz_app/view/screens/book_categorise_screen/book_categorise_screen.dart';
+import 'package:flutter_project_quiz_app/view/screens/home_screen/home_screen.dart';
+import 'package:flutter_project_quiz_app/view/screens/invaitation_screen/invaitation_screen.dart';
 import 'package:flutter_project_quiz_app/view/screens/leader_board_screen/leader_board_screen.dart';
-import 'package:flutter_project_quiz_app/view/screens/profile_screen/profile_screen.dart';
+import 'package:flutter_project_quiz_app/view/screens/quiz_screen/quiz_controller/quiz_controller.dart';
 import 'package:flutter_project_quiz_app/view/screens/question_history_screen/question_history_screen.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -22,27 +23,31 @@ class NavBar extends StatefulWidget {
 }
 
 class _UserNavBarState extends State<NavBar> {
+  final QuizController quizController = Get.find<QuizController>();
+
   late int bottomNavIndex;
 
   final List<String> selectedIcon = [
     AppIcons.homeIcon,
     AppIcons.question,
+    AppIcons.homeIcon,
     AppIcons.leaderboard,
-    AppIcons.person,
+    AppIcons.invitaionIcon,
   ];
   final List<String> unselectedIcon = [
     AppIcons.homeIcon,
     AppIcons.question,
+    AppIcons.homeIcon,
     AppIcons.leaderboard,
-    AppIcons.person,
+    AppIcons.invitaionIcon,
   ];
 
-  final List<String> userNavText = [
-    AppStrings.singUp,
-    AppStrings.singUp,
-    AppStrings.singUp,
-    AppStrings.singUp,
-  ];
+  // final List<String> userNavText = [
+  //   AppStrings.singUp,
+  //   AppStrings.singUp,
+  //   AppStrings.singUp,
+  //   AppStrings.singUp,
+  // ];
 
   @override
   void initState() {
@@ -69,8 +74,8 @@ class _UserNavBarState extends State<NavBar> {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: List.generate(
-                  selectedIcon.length,
-                      (index) => Row(
+                  5,
+                  (index) => Row(
                     children: [
                       InkWell(
                         onTap: () => onTap(index),
@@ -78,41 +83,60 @@ class _UserNavBarState extends State<NavBar> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             index == bottomNavIndex
-                                ? Card(
-                              elevation: 100,
-                              shadowColor: AppColors.brinkPink,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(100.r),
-                              ),
-                              color: Colors.transparent,
-                              child: Container(
-                                height: 45.h,
-                                width: 45.w,
-                                decoration: BoxDecoration(
-                                  color: AppColors.primary,
-                                  borderRadius:
-                                  BorderRadius.circular(100.r),
-                                ),
-                                child: Padding(
-                                  padding: const EdgeInsets.all(10.0),
-                                  child: SvgPicture.asset(
-                                    selectedIcon[index],
-                                    height: 24.h,
-                                    width: 24.w,
-                                    // ignore: deprecated_member_use
-                                    color: AppColors.white,
-                                  ),
-                                ),
-                              ),
-                            )
-                                : SvgPicture.asset(
-                              unselectedIcon[index],
-                              height: 24.h,
-                              width: 24.w,
-                              // ignore: deprecated_member_use
-                              color: AppColors.neutral03,
-                            ),
-                           /* SizedBox(height: 4.h),
+                                ? index == 2
+                                    ? SizedBox()
+                                    : Card(
+                                        elevation: 100,
+                                        shadowColor: AppColors.brinkPink,
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius:
+                                              BorderRadius.circular(100.r),
+                                        ),
+                                        color: Colors.transparent,
+                                        child: Container(
+                                          height: 45.h,
+                                          width: 45.w,
+                                          decoration: BoxDecoration(
+                                            color: AppColors.primary,
+                                            borderRadius:
+                                                BorderRadius.circular(100.r),
+                                          ),
+                                          child: Padding(
+                                            padding: const EdgeInsets.all(10.0),
+                                            child: SvgPicture.asset(
+                                              selectedIcon[index],
+                                              height: 24.h,
+                                              width: 24.w,
+                                              // ignore: deprecated_member_use
+                                              color: AppColors.white,
+                                            ),
+                                          ),
+                                        ),
+                                      )
+                                : index == 2
+                                    ? SizedBox()
+                                    : index == 4
+                                        ? Obx(() {
+                                            return Badge.count(
+                                              count: quizController
+                                                  .invitationList.length,
+                                              child: SvgPicture.asset(
+                                                unselectedIcon[index],
+                                                height: 24.h,
+                                                width: 24.w,
+                                                // ignore: deprecated_member_use
+                                                color: AppColors.neutral03,
+                                              ),
+                                            );
+                                          })
+                                        : SvgPicture.asset(
+                                            unselectedIcon[index],
+                                            height: 24.h,
+                                            width: 24.w,
+                                            // ignore: deprecated_member_use
+                                            color: AppColors.neutral03,
+                                          ),
+                            /* SizedBox(height: 4.h),
                             index == bottomNavIndex
                                 ? const SizedBox()
                                 : CustomText(
@@ -124,7 +148,7 @@ class _UserNavBarState extends State<NavBar> {
                           ],
                         ),
                       ),
-                      index == 1? SizedBox(width: 60.w): SizedBox()
+                      index == 1 ? SizedBox(width: 20.w) : SizedBox()
                     ],
                   ),
                 ),
@@ -133,37 +157,51 @@ class _UserNavBarState extends State<NavBar> {
           ),
         ),
         Positioned(
-          top: -40.h,
+          top: -30.h,
           left: 0,
           right: 0,
-          child: Column(
-            children: [
-              Stack(
-                children: [
-                  GestureDetector(
-                    onTap: () {
-                      Get.toNamed(AppRoutes.homeScreen);
-                    },
-                    child: Container(
-                      // padding: EdgeInsets.symmetric(horizontal: 20.w),
-                      height: 80,
-                      width: 80,
-                      decoration: BoxDecoration(
-                          color: AppColors.primary,
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: Color(0xffEEF6FF),
-                            width: 6,
-                          )),
-                      child: Icon(
-                        Icons.home,
-                        color: AppColors.white,
+          child: GestureDetector(
+            onTap: () {
+              Get.toNamed(AppRoutes.homeScreen);
+            },
+            child: Column(
+              children: [
+                Stack(
+                  children: [
+                    GestureDetector(
+                      onTap: () {
+                        Get.toNamed(AppRoutes.homeScreen);
+                      },
+                      child: Container(
+                        // padding: EdgeInsets.symmetric(horizontal: 20.w),
+                        height: 70.w,
+                        width: 70.w,
+                        decoration: BoxDecoration(
+                            color: widget.currentIndex == 2
+                                ? AppColors.primary
+                                : AppColors.white,
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: Color(0xffEEF6FF),
+                              width: 6,
+                            )),
+                        child: GestureDetector(
+                          onTap: () {
+                            Get.toNamed(AppRoutes.homeScreen);
+                          },
+                          child: Icon(
+                            Icons.home,
+                            color: widget.currentIndex == 2
+                                ? AppColors.white
+                                : AppColors.primary,
+                          ),
+                        ),
                       ),
                     ),
-                  ),
-                ],
-              ),
-            ],
+                  ],
+                ),
+              ],
+            ),
           ),
         )
       ],
@@ -180,10 +218,13 @@ class _UserNavBarState extends State<NavBar> {
           Get.to(() => QuestionHistoryScreen());
           break;
         case 2:
-          Get.to(() => LeaderBoardScreen());
+          Get.to(() => HomeScreen());
           break;
         case 3:
-          Get.to(() => ProfileScreen());
+          Get.to(() => LeaderBoardScreen());
+          break;
+        case 4:
+          Get.to(() => InvaitationScreen());
           break;
       }
     }

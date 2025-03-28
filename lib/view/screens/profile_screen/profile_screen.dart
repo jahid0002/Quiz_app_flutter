@@ -2,6 +2,9 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_project_quiz_app/core/app_routes/app_routes.dart';
+import 'package:flutter_project_quiz_app/helper/shared_prefe/shared_prefe.dart';
+import 'package:flutter_project_quiz_app/service/api_check.dart';
+import 'package:flutter_project_quiz_app/service/api_client.dart';
 import 'package:flutter_project_quiz_app/service/api_url.dart';
 import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
 import 'package:flutter_project_quiz_app/utils/app_const/app_const.dart';
@@ -11,18 +14,57 @@ import 'package:flutter_project_quiz_app/view/components/custom_loader/custom_lo
 import 'package:flutter_project_quiz_app/view/components/custom_netwrok_image/custom_network_image.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
 import 'package:flutter_project_quiz_app/view/components/general_error.dart';
-import 'package:flutter_project_quiz_app/view/components/nav_bar/nav_bar.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/inner_widget/custom_recent_profile.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/inner_widget/custrom_profile_score.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/profile_controller/profile_controller.dart';
+import 'package:flutter_project_quiz_app/view/screens/profile_screen/profile_model/resend_match_model.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
-class ProfileScreen extends StatelessWidget {
-  ProfileScreen({super.key});
+class ProfileScreen extends StatefulWidget {
+  const ProfileScreen({super.key});
+
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {  
+
+
+
+  
+    RxList<ResaendMatchModel> resendMatchList = <ResaendMatchModel>[].obs;
+
+  getResendMatch() async {
+    final id = await SharePrefsHelper.getString(AppConstants.userId);
+
+    var response = await ApiClient.getData(ApiUrl.resendMatch(userId: id));
+
+    if (response.statusCode == 200) {
+     // showCustomSnackBar(response.body['message'], isError: false);
+
+      resendMatchList.value = List<ResaendMatchModel>.from(response.body["data"]
+              ["matches"]
+          .map((x) => ResaendMatchModel.fromJson(x)));
+    }else if(response.statusCode == 400){
+     // rxRequestStatus.value = Status.completed; 
+      resendMatchList.value = []; 
+      return;
+    } else {
+      ApiChecker.checkApi(response);
+    }
+  }
   final ProfileController profileController = Get.find<ProfileController>();
-  final ScrollController scrollController = ScrollController();
+
+  final ScrollController scrollController = ScrollController();   
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    getResendMatch();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -62,7 +104,7 @@ class ProfileScreen extends StatelessWidget {
                   // ),
                   Padding(
                     padding: const EdgeInsets.only(
-                      top: 80,
+                      top: 40,
                       left: 10,
                       right: 10,
                     ),
@@ -73,14 +115,14 @@ class ProfileScreen extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             GestureDetector(
-                              onTap: () {
-                                Navigator.pop(context);
-                              },
-                              child: Icon(
-                                Icons.arrow_back,
-                                color: AppColors.white,
-                              ),
-                            ),
+                                onTap: () {
+                                  Get.toNamed(AppRoutes.homeScreen);
+                                },
+                                child: Icon(
+                                  Icons.arrow_back_ios,
+                                  size: 22,
+                                  color: AppColors.white,
+                                )),
                             CustomText(
                               text: AppStrings.profile,
                               fontSize: 24,
@@ -128,30 +170,45 @@ class ProfileScreen extends StatelessWidget {
                                     SizedBox(height: 70.h),
                                     Row(
                                       mainAxisAlignment:
-                                          MainAxisAlignment.center,
+                                          MainAxisAlignment.center, 
+                                          crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
-                                        CustomText(
-                                          text: profileController.profileModel
-                                                  .value.fullName ??
-                                              "",
-                                          fontSize: 24,
-                                          fontWeight: FontWeight.w700,
-                                          color: AppColors.neutral,
+                                        SizedBox( 
+                                          width: 300.w,
+                                          child: CustomText(
+                                            text: profileController.profileModel
+                                                    .value.fullName ??
+                                                "",
+                                            fontSize: 24,
+                                            fontWeight: FontWeight.w700,
+                                            color: AppColors.neutral,  
+                                            maxLines: 3,
+                                          ),
                                         ),
                                         SizedBox(width: 10.w),
                                         CustomNetworkImage(
                                             imageUrl: profileController
-                                                    .profileModel
-                                                    .value
-                                                    .country!
-                                                    .flagUrl ??
-                                               AppConstants.bdFlag,
+                                                            .profileModel
+                                                            .value
+                                                            .country!
+                                                            .flagUrl !=
+                                                        null &&
+                                                    profileController
+                                                        .profileModel
+                                                        .value
+                                                        .country!
+                                                        .flagUrl!
+                                                        .isNotEmpty
+                                                ? profileController.profileModel
+                                                    .value.country!.flagUrl!
+                                                : AppConstants.bdFlag,
                                             height: 25,
                                             width: 35)
                                       ],
                                     ),
                                     SizedBox(height: 20.h),
-                                    CustromProfileScore(),
+                                    CustromProfileScore(
+                                        xp: "${profileController.profileModel.value.xp ?? 0}"),
                                     Expanded(
                                       child: Padding(
                                         padding: const EdgeInsets.symmetric(
@@ -168,21 +225,48 @@ class ProfileScreen extends StatelessWidget {
                                             padding: EdgeInsets.symmetric(
                                                 horizontal: 20.0.w,
                                                 vertical: 20.w),
+
+                                            //========================= Recent Matches =========================//
+
                                             child: ListView(
                                               padding: EdgeInsets.zero,
                                               shrinkWrap: true,
                                               physics: BouncingScrollPhysics(),
-                                              children: [
-                                                CustomRecentProfile(),
-                                                CustomRecentProfile(),
-                                                CustomRecentProfile(),
-                                                CustomRecentProfile(),
-                                                CustomRecentProfile(),
-                                                CustomRecentProfile(),
-                                                CustomRecentProfile(),
-                                                CustomRecentProfile(),
-                                                CustomRecentProfile(),
-                                              ],
+                                              children: List.generate(
+                                            
+                                                      resendMatchList
+                                                      .length, (index) {
+                                                final item = 
+                                                    resendMatchList[index];
+                                                return CustomRecentProfile(
+                                                  myImageSrc: profileController
+                                                          .profileModel
+                                                          .value
+                                                          .image ??
+                                                      "",
+                                                  myCountryImageSrc:
+                                                      profileController
+                                                              .profileModel
+                                                              .value
+                                                              .country
+                                                              ?.flagUrl ??
+                                                          "",
+                                                  oppoentImageSrc:
+                                                      item.opponentId?.image ??
+                                                          "",
+                                                  oppoentCountryImageSrc: item
+                                                          .opponentId
+                                                          ?.country
+                                                          ?.flagUrl ??
+                                                      "",
+                                                  xp: item.result == "win"
+                                                      ? "+ ${item.xp ?? "0"} XP"
+                                                      : "- ${item.xp ?? "0"} XP",
+                                                  xpColor: item.result == "win"
+                                                      ? AppColors.lightGreen
+                                                      : AppColors.red,
+                                                );
+                                              }),
                                             ),
                                           ),
                                         ),
@@ -196,16 +280,20 @@ class ProfileScreen extends StatelessWidget {
                                 top: -60.h,
                                 // right: 0,
                                 left: MediaQuery.sizeOf(context).width / 3.2,
-                                child: profileController.profileImage.value != null
+                                child: profileController
+                                                .profileModel.value.image !=
+                                            null &&
+                                        profileController.profileModel.value
+                                            .image!.isNotEmpty
                                     ? CustomNetworkImage(
                                         imageUrl:
-                                            "${ApiUrl.imageUrl}${profileController.profileModel.value.image ?? ""}",
+                                            profileController.profileModel.value.image ?? "",
                                         height: 120.h,
                                         width: 120.w,
                                         boxShape: BoxShape.circle,
                                       )
                                     : CustomNetworkImage(
-                                        imageUrl: AppConstants.profileImage,
+                                        imageUrl: AppConstants.unkown,
                                         height: 120.h,
                                         width: 120.w,
                                         boxShape: BoxShape.circle,
@@ -222,7 +310,7 @@ class ProfileScreen extends StatelessWidget {
           }
         },
       ),
-      bottomNavigationBar: NavBar(currentIndex: 3),
+      //  bottomNavigationBar: NavBar(currentIndex: 3),
     );
   }
 }

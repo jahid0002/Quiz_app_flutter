@@ -5,8 +5,17 @@ import 'package:flutter_project_quiz_app/utils/app_colors/app_colors.dart';
 import 'package:flutter_project_quiz_app/view/components/custom_text/custom_text.dart';
 import 'package:flutter_project_quiz_app/view/screens/profile_screen/inner_widget/custom_stack_profile.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-class CustomLeaderRow extends StatelessWidget {
-  const CustomLeaderRow({super.key});
+class  CustomLeaderRow extends StatelessWidget {
+  const  CustomLeaderRow({super.key, required this.image, required this.name, required this.xp, required this.rank, required this.countryImage}); 
+
+     
+     final String image; 
+     final String name; 
+     final String xp;   
+     final String rank;  
+     final String countryImage;
+
+
 
   @override
   Widget build(BuildContext context) {
@@ -27,33 +36,43 @@ class CustomLeaderRow extends StatelessWidget {
             CrossAxisAlignment.center,
             children: [
               CustomText(
-                text: "1",
-                fontSize: 20,
+                text: rank,
+                fontSize: 20.w,
                 fontWeight: FontWeight.w500,
                 color: AppColors.neutral03,
               ),
               SizedBox(width: 20.w,),
-              CustomStackProfile(),
+              CustomStackProfile(
+                imageSrc: image,  
+                countryFlag: countryImage,
+
+               ),
               SizedBox(width: 20.w,),
-              Column(
-                mainAxisAlignment:
-                MainAxisAlignment.center,
-                crossAxisAlignment:
-                CrossAxisAlignment.start,
-                children: [
-                  CustomText(
-                    text: "Madelyn Dias",
-                    fontSize: 16,
-                    fontWeight: FontWeight.w500,
-                    color: AppColors.neutral,
-                  ),
-                  CustomText(
-                    text: "950 XP",
-                    fontSize: 14,
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.neutral03,
-                  ),
-                ],
+              Expanded(
+                child: Column(
+                  mainAxisAlignment:
+                  MainAxisAlignment.center,
+                  crossAxisAlignment:
+                  CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      child: CustomText(
+                        text: name,
+                        fontSize: 16.w,
+                        fontWeight: FontWeight.w500,
+                        color: AppColors.neutral, 
+                        overflow: TextOverflow.ellipsis, 
+                       // maxLines: 2,
+                      ),
+                    ),
+                    CustomText(
+                      text: xp,
+                      fontSize: 14.w,
+                      fontWeight: FontWeight.w400,
+                      color: AppColors.neutral03,
+                    ),
+                  ],
+                ),
               )
             ],
           ),
