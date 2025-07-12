@@ -1,4 +1,4 @@
-// ignore_for_file: prefer_const_constructors, prefer_const_literals_to_create_immutables
+// ignore_for_file: prefer_const_constructors, prefer_const_literals_to_create_immutables, unreachable_switch_default
 
 import 'package:flutter/material.dart';
 import 'package:flutter_project_quiz_app/core/app_routes/app_routes.dart';
@@ -19,7 +19,7 @@ import 'package:get/get.dart';
 class FriendScreen extends StatelessWidget {
   FriendScreen({super.key});
 
-  final FriendController friendController = Get.find<FriendController>(); 
+  final FriendController friendController = Get.find<FriendController>();
   final QuizController quizController = Get.find<QuizController>();
 
   @override
@@ -46,7 +46,8 @@ class FriendScreen extends StatelessWidget {
                 left: 10,
                 right: 10,
               ),
-              child: Column(  // Removed Expanded here
+              child: Column(
+                // Removed Expanded here
                 children: [
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -100,28 +101,29 @@ class FriendScreen extends StatelessWidget {
                             return Center(child: CustomLoader());
                           case Status.internetError:
                             return GeneralErrorScreen(
-                                onTap: () =>
-                                    friendController.getAllFriends());
+                                onTap: () => friendController.getAllFriends());
                           case Status.error:
                             return GeneralErrorScreen(
-                                onTap: () =>
-                                    friendController.getAllFriends());
+                                onTap: () => friendController.getAllFriends());
                           case Status.completed:
                             return ListView(
                               shrinkWrap: true,
                               padding: EdgeInsets.only(top: 20),
                               children: List.generate(
                                 friendController.friendList.length,
-                                (index) { 
-                                  final friend = friendController.friendList[index];
-                                  return CustomFriendRow(  
-                                    countryFlag: friend.friendId?.country?.flagUrl,
-                                    imageUrl: friend.friendId?.image??AppConstants.unkown,  
-                                    name: friend.friendId?.fullName??'',  
-                                    position: "${friend.friendId?.rank??0}",  
-                                    xp: "${friend.friendId?.xp??0} XP", 
+                                (index) {
+                                  final friend =
+                                      friendController.friendList[index];
+                                  return CustomFriendRow(
+                                    countryFlag:
+                                        friend.friendId?.country?.flagUrl,
+                                    imageUrl: friend.friendId?.image ??
+                                        AppConstants.unkown,
+                                    name: friend.friendId?.fullName ?? '',
+                                    position: "${friend.friendId?.rank ?? 0}",
+                                    xp: "${friend.friendId?.xp ?? 0} XP",
                                     playButtonOnTap: () {
-                                       quizController.playFriend(
+                                      quizController.playFriend(
                                         friendId: friend.friendId?.id ?? '',
                                       );
                                     },

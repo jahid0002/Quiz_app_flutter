@@ -1,0 +1,2 @@
+/Users/jahidhassan/Projects/real_time_quiz_app/android/app/.cxx/Debug/06p5f3f3/x86/CMakeFiles/edit_cache.dir
+/Users/jahidhassan/Projects/real_time_quiz_app/android/app/.cxx/Debug/06p5f3f3/x86/CMakeFiles/rebuild_cache.dir
